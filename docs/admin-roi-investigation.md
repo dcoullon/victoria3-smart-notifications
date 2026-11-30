@@ -103,6 +103,8 @@ positive weekly amounts. Not counted: government dividends waste,
 universities' paper.
 
 **Run recipe** (one confirmation run, Korea save):
+0. Launch with `-debug_mode` and, in the console (`~`), run `script_docs`
+   (missed on the 2026-11-30 dump launch). Claude copies the output in.
 1. Load, unpause, let one month pass (the paper store and `BC_ADMIN|` lines
    fill on the monthly pulse). Claude reads them with `scan_logs.py`.
 2. Construction, pick Government Administration. Screenshot the list, then
