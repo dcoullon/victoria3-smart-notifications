@@ -94,7 +94,8 @@ That writes the five files above. **While you are in there, also run:**
 which prints the script-side documentation -- the effects, triggers and
 scopes list. That is the other half of this repo's recurring question, since
 `dump_data_types` covers the dynamic-text/GUI function tables but not script
-syntax. Not captured yet as of 2026-11-30 (the 1.15.2 refresh ran only dump_data_types); grab it on the next debug launch.
+syntax. Captured 2026-11-30 (game 1.15.2) in `reference/script_docs/`; it
+writes to `Documents/Paradox Interactive/Victoria 3/docs/`, not `logs/`.
 
 Other dump commands that exist and may be worth a pass if a question ever
 needs them: `exportbuildings` (all building type info),

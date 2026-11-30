@@ -103,8 +103,6 @@ positive weekly amounts. Not counted: government dividends waste,
 universities' paper.
 
 **Run recipe** (one confirmation run, Korea save):
-0. Launch with `-debug_mode` and, in the console (`~`), run `script_docs`
-   (missed on the 2026-11-30 dump launch). Claude copies the output in.
 1. Load, unpause, let one month pass (the paper store and `BC_ADMIN|` lines
    fill on the monthly pulse). Claude reads them with `scan_logs.py`.
 2. Construction, pick Government Administration. Screenshot the list, then
@@ -178,8 +176,9 @@ an upper bound that also counts non-paper goods.
 
 Checks, in order: (1) `check_references.py` type-checks every new `[...]`
 chain against the refreshed dump (done: a sabotaged copy fails, the real one
-passes). (2) Script values have no dump to check against; the `BC_ADMIN|`
-debug lines and error.log cover them. (3) GUI values cannot be logged, so
+passes). (2) Script values: scopes checked by hand against
+`reference/script_docs`; the `BC_ADMIN|` debug lines and error.log cover the
+figures. (3) GUI values cannot be logged, so
 1 to 3 and 6 are screenshot recipes (run recipe above).
 
 **Out of v1:** taxes on the new clerks' wages, government dividends waste,
@@ -192,9 +191,9 @@ a production method group (vanilla `building_details_panel.gui:3394`); the
 build reads PMs in script instead (`has_active_production_method`).
 
 **Engine dump refreshed 2026-11-30** (game 1.15.2) by Damien's debug launch;
-`reference/data_types` now has the State tax functions. `script_docs` did not
-run (the console history shows only `dump_data_types`), so script-side
-syntax is still checked against vanilla usage, not a dump. Not in the dump
+`reference/data_types` now has the State tax functions. `script_docs` ran in
+a second launch the same day (`reference/script_docs/`): every trigger and
+link in `bc_admin_roi_values.txt` is valid for the scope it runs in. Not in the dump
 under the spec's earlier names: `Country.GetAverageTaxWaste` (does not
 exist; the build divides by the script-side waste rate instead).
 
