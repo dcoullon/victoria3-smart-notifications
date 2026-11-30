@@ -1,0 +1,9 @@
+﻿l_korean:
+ BC_ROI_HEADER:0 "#tooltip_header (Build All) 여기에 한 단계 더#!"
+ BC_ROI_BALANCE:0 "조세 역량: [State.CalcTaxCapacityUsage|0] / [State.CalcTaxCapacity|0] 사용 중. 한 단계 더 지으면 [State.MakeScope.ScriptValue('bc_admin_dc')|1] 증가."
+ BC_ROI_TAX:0 "조세 역량 부족으로 더 이상 잃지 않는 세금"
+ BC_ROI_WASTE:0 "행정력 부족으로 더 이상 낭비되지 않는 세금"
+ BC_ROI_COST:0 "운영 비용(임금과 종이)"
+ BC_ROI_PAPER:0 "정부가 사는 모든 종이의 가격 상승"
+ BC_ROI_NET:0 "#bold 주당 순액#!"
+ BC_ROI_NOTE:0 "#i 새 단계가 완전히 채워진다고 가정합니다. 이 열의 정렬은 여전히 조세 역량 잔여량 기준입니다.#!"

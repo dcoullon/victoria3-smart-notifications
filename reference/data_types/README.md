@@ -6,7 +6,9 @@ datafunction. **The user generated it on 2026-09-14** by launching the game in
 debug mode and dumping the data types from the console; the game wrote it to
 `Documents/Paradox Interactive/Victoria 3/logs/data_types/`. Snapshotted here
 2026-09-18 (game 1.13), because the `logs/` folder rotates and this is too
-useful to lose.
+useful to lose. **Refreshed 2026-11-30 (game 1.15.2)**: same five files, 645
+more records in the uncategorized one, including the State tax functions the
+1.13 dump lacked. On this machine the files land under OneDrive Documents.
 
 **It does not appear on its own.** Nobody gets this by playing normally — it
 costs a debug-mode launch, so treat the snapshot as a scarce asset rather than
@@ -77,7 +79,7 @@ dump, yet calling it from script-side dynamic text errors outright with
 
 Costs a debug-mode game launch by the user, so ask rather than assume. Re-dump
 after a game patch and re-copy: a stale dump is worse than none, because
-"absence is conclusive" quietly stops being true. The snapshot above is 1.13,
+"absence is conclusive" quietly stops being true. The snapshot above is 1.15.2,
 and `supported_game_version` in each mod's `metadata.json` is the thing to
 check it against.
 
@@ -92,7 +94,7 @@ That writes the five files above. **While you are in there, also run:**
 which prints the script-side documentation -- the effects, triggers and
 scopes list. That is the other half of this repo's recurring question, since
 `dump_data_types` covers the dynamic-text/GUI function tables but not script
-syntax. Not captured yet as of 2026-09-18; grab it on the next debug launch.
+syntax. Not captured yet as of 2026-11-30 (the 1.15.2 refresh ran only dump_data_types); grab it on the next debug launch.
 
 Other dump commands that exist and may be worth a pass if a question ever
 needs them: `exportbuildings` (all building type info),

@@ -1,0 +1,9 @@
+﻿l_japanese:
+ BC_ROI_HEADER:0 "#tooltip_header (Build All) ここにもう1レベル#!"
+ BC_ROI_BALANCE:0 "課税キャパシティ：[State.CalcTaxCapacityUsage|0] / [State.CalcTaxCapacity|0] 使用中。1レベル追加で [State.MakeScope.ScriptValue('bc_admin_dc')|1] 増加。"
+ BC_ROI_TAX:0 "課税キャパシティ不足で失われなくなる税"
+ BC_ROI_WASTE:0 "行政力不足で浪費されなくなる税"
+ BC_ROI_COST:0 "運営費（賃金と紙）"
+ BC_ROI_PAPER:0 "政府が買う紙すべての値上がり"
+ BC_ROI_NET:0 "#bold 週あたりの純額#!"
+ BC_ROI_NOTE:0 "#i レベルが完全に充足する前提です。この列の並べ替えは引き続き課税キャパシティの収支順です。#!"
