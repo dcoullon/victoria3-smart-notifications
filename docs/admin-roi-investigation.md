@@ -1,10 +1,10 @@
 # Government Administration ROI: investigation
 
 Idea (2026-11-29): show, per state, whether one more level of Government
-Administration is net positive for the treasury. Working plan: a column in
-Bulk Construction's "where to build" list (`build_building_map_list_panel`),
-since a standalone mod would have to override the same type and would
-conflict with Build All.
+Administration is net positive for the treasury. Working plan: part of Bulk
+Construction, on vanilla's existing "Tax" cell in the "where to build" list
+(see Spec v1). A standalone mod would have to override the same list and
+would conflict with Build All.
 
 ## Confirmed formulas
 
@@ -43,6 +43,74 @@ linear: waste = min(1, (usage - production) / production). One level adds
 
 **Paper price after the new demand:** reuse Smart Treaties' price rule
 (`tools/gen_smart_trade_gui.py`, confirmed 2026-10-03).
+
+## Spec v1 (drafted 2026-11-29)
+
+**What the player sees.** Bulk Construction, Government Administration picked,
+"where to build" list. Vanilla already has a "Tax" column there: the cell
+`productivity_or_other_information` in `gui/map_list_panel.gui` prints
+`State.CalcTaxCapacityBalance`. v1 keeps that number, so vanilla's
+`tax_capacity_balance` sort still matches what is shown, and adds:
+
+- the number turns green when +1 level is net positive for the treasury, red
+  when net negative, and stays neutral when the state has no shortfall and
+  bureaucracy is not in deficit;
+- a tooltip, headed "(Build All) +1 level", with three lines and a total:
+  tax recovered, waste recovered, running cost, net per week.
+
+Decision for Damien: showing the net figure in the cell instead is clearer
+but breaks the sort, which would still order by balance. Recommended: colour
+plus tooltip.
+
+**Inputs, per row** (all GUI functions vanilla already calls in 1.15.2):
+
+| Term | Formula | Source functions |
+|---|---|---|
+| dC, capacity per new level | PM value (2 / 10 / 15 / 30) x (1 + state_tax_capacity_mult) | `Building.AccessProductionMethod`, `State.GetModifier` |
+| Tax recovered | uncollected x min(dC, shortfall) / shortfall | `State.GetUncollectedTaxAmount`, `CalcTaxCapacityBalance` |
+| Waste recovered | waste amount x (w_b now - w_b after) / average waste, where w_b = min(1, (usage - production) / production) and the level adds bureaucracy (+50 / +65 / +100) and costs 1 | `GetPlayer.GetPowerIncome('bureaucracy')`, `GetPowerDelta('bureaucracy')`, `GetUnrealizedTaxesFromWaste`, `GetAverageTaxWaste` |
+| Running cost | admin government expenses / levels in this state; capital's admin if the state has none | `State.GetBuilding('building_government_administration')`, `Building.GetGovernmentExpenses`, `GetExpansionLevel`, `GetPlayer.GetCapital` |
+
+Waste recovered is the same for every row (country-wide), so it is computed
+once, not per row.
+
+**Acceptance criteria**
+
+1. Government Administration picked, a state with a capacity shortfall and
+   recovered tax above running cost: balance shows green; tooltip net is
+   positive and its tax line equals uncollected x dC / shortfall to within
+   display rounding.
+2. Same, but running cost above everything recovered: red, net negative.
+3. A state with no shortfall while bureaucracy is in surplus: neutral colour,
+   tooltip says nothing is recovered and shows the cost.
+4. Bureaucracy in deficit: every row's waste line is the same figure, and is
+   zero when bureaucracy is in surplus.
+5. Any building other than Government Administration: the cell shows what
+   vanilla shows (productivity, or trade capacity for a trade center).
+   Nothing new appears.
+6. After building one level in a deficit state and letting it staff up, the
+   state's uncollected tax falls by the tooltip's tax line, within 10%.
+
+Checks, in order: (1) `check_references.py` type-checks every new `[...]`
+chain against the dump (the State tax functions need adding to
+`reference/data_types` first, or the check fails on them). (2) No debug_log
+route exists for GUI values, so criterion 6 is a screenshot recipe: tooltip
+before, uncollected after. (3) One confirmation run carries 1, 2, 4 and 6
+together, plus the open bureaucracy-linearity check below.
+
+**Out of v1:** paper price impact of the new demand (reuse Smart Treaties'
+rule; matters when the government is the main paper buyer), taxes on the new
+clerks' wages, construction cost and payback, staffing risk when the state
+has no jobseekers, a Build All filter "only net-positive states".
+
+**Unverified before coding:** what `Building.AccessProductionMethod` takes
+as its argument, and whether `state_tax_capacity_mult` scales building
+capacity or only the base 100. The state's own capacity tooltip
+(`GetTaxCapacityDesc`) answers the second in the same run.
+
+**Cost:** one override of a 38-line vanilla type in Build All's `00_` file,
+about 10 loc keys x 11 languages, no script. Bump Build All by 0.01 once
+criterion 6 passes.
 
 ## Open questions
 
