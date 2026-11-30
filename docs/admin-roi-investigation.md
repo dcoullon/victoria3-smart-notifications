@@ -35,11 +35,23 @@ uncollected / penalty. All inputs are GUI functions vanilla already uses:
 `State.CalcTaxCapacityUsage`. Yangho at +10 capacity per level
 (horizontal drawer cabinets): 10.8K x 10 / 331 = about 326 per week per level.
 
-**Bureaucracy deficit** (vanilla comment, not yet checked in game):
-`administrative_overburden` adds up to 100% tax waste and government dividends
-waste "at 2x usage to production", capped by `MAX_POWER_EFFECT = 1.0`. Assumed
-linear: waste = min(1, (usage - production) / production). One level adds
-+50 / +65 / +100 bureaucracy (by PM) and costs 1.
+**Bureaucracy deficit** (confirmed 2026-11-29, Korea July 1866):
+
+    tax waste and government dividends waste = min(1, (usage - production) / production)
+
+- Evidence: top-bar tooltip showed generation 1104.5, usage parts
+  618 + 377 + 208 + 10 = 1213, balance -110, and "Effects from 10% Bureaucracy
+  deficit: +10% Government Dividends Waste, +10% Tax Waste". 110 / 1104.5 =
+  9.96%; rounding of the parts allows 9.64..10.00%. Dividing by usage instead
+  gives 8.8..9.1%, which would display as 9%. Screenshot `20261129233010_1.jpg`.
+- Vanilla source: `administrative_overburden` ("100% at 2x usage to
+  production"), capped by `MAX_POWER_EFFECT = 1.0`.
+- One level adds +50 / +65 / +100 bureaucracy (by PM) and costs 1
+  (`BUILDING_LEVEL_BUREAUCRACY_COST`; the tooltip's "208 from 208 Nationally
+  Owned Building Levels" counts all state-owned levels, not only admin).
+- Size in that game: one +50 level takes the waste from 9.96% to 5.28% of all
+  taxes and government dividends (+65: 3.93%, +100: 0.91%). It is the
+  dominant term whenever bureaucracy is in deficit.
 
 **Paper price after the new demand:** reuse Smart Treaties' price rule
 (`tools/gen_smart_trade_gui.py`, confirmed 2026-10-03).
@@ -55,8 +67,9 @@ linear: waste = min(1, (usage - production) / production). One level adds
 - the number turns green when +1 level is net positive for the treasury, red
   when net negative, and stays neutral when the state has no shortfall and
   bureaucracy is not in deficit;
-- a tooltip, headed "(Build All) +1 level", with three lines and a total:
-  tax recovered, waste recovered, running cost, net per week.
+- a tooltip, headed "(Build All) +1 level", with four lines and a total:
+  tax recovered, waste recovered, running cost, paper price rise, net per
+  week.
 
 Decision for Damien: showing the net figure in the cell instead is clearer
 but breaks the sort, which would still order by balance. Recommended: colour
@@ -71,8 +84,22 @@ plus tooltip.
 | Waste recovered | waste amount x (w_b now - w_b after) / average waste, where w_b = min(1, (usage - production) / production) and the level adds bureaucracy (+50 / +65 / +100) and costs 1 | `GetPlayer.GetPowerIncome('bureaucracy')`, `GetPowerDelta('bureaucracy')`, `GetUnrealizedTaxesFromWaste`, `GetAverageTaxWaste` |
 | Running cost | admin government expenses / levels in this state; capital's admin if the state has none | `State.GetBuilding('building_government_administration')`, `Building.GetGovernmentExpenses`, `GetExpansionLevel`, `GetPlayer.GetCapital` |
 
+| Paper price rise | dp x (government paper bought + this level's paper), where dp = base x 0.75 x added / sell orders while buy >= sell (base x 0.75 x added x sell / buy^2 below), capped at +75% | Smart Treaties' price rule; market paper orders; government paper volume from a script value (below) |
+
 Waste recovered is the same for every row (country-wide), so it is computed
 once, not per row.
+
+**Paper price rise is in v1.** The government pays the higher price on all
+the paper it already buys, not only the new level's 10. Grid (base 30, +10
+paper per level, buy >= sell): the rise is 7.5% of base with 100 paper sold
+in the market, 0.38% with 2000. Extra weekly cost on 50..500 paper already
+bought: 112..1125 at 100 sold, 6..56 at 2000 sold. In a small market that is
+the same order as the 326/wk Yangho tax gain. The GUI cannot sum the
+government's paper across states (no fold over a datamodel), so v1 needs a
+script value that sums admin levels x paper per level over owned states,
+read in the GUI with `.ScriptValue`. Whether a script value can iterate states
+that way is unverified; fallback is `Country.GetGovernmentGoodsExpenses` /
+paper price, an upper bound that also counts non-paper goods.
 
 **Acceptance criteria**
 
@@ -96,17 +123,27 @@ chain against the dump (the State tax functions need adding to
 `reference/data_types` first, or the check fails on them). (2) No debug_log
 route exists for GUI values, so criterion 6 is a screenshot recipe: tooltip
 before, uncollected after. (3) One confirmation run carries 1, 2, 4 and 6
-together, plus the open bureaucracy-linearity check below.
+together, plus the capital capacity-multiplier check.
 
-**Out of v1:** paper price impact of the new demand (reuse Smart Treaties'
-rule; matters when the government is the main paper buyer), taxes on the new
-clerks' wages, construction cost and payback, staffing risk when the state
+**Out of v1:** taxes on the new clerks' wages, construction cost and payback, staffing risk when the state
 has no jobseekers, a Build All filter "only net-positive states".
 
-**Unverified before coding:** what `Building.AccessProductionMethod` takes
-as its argument, and whether `state_tax_capacity_mult` scales building
-capacity or only the base 100. The state's own capacity tooltip
-(`GetTaxCapacityDesc`) answers the second in the same run.
+**Unverified before coding:**
+- what `Building.AccessProductionMethod` takes as its argument (the refreshed
+  dump answers it);
+- whether `state_tax_capacity_mult` scales building capacity or only the base
+  100. Test: hover the underlined capacity number in the capital's state
+  panel. The capital always carries `capital_state` (+25%), so the test works
+  whatever the laws (Korea's traditionalism -25% and isolationism +25% may
+  cancel elsewhere). Pass/fail: total = (100 + buildings + techs) x (1 + mult)
+  means it scales buildings; total = 100 x (1 + mult) + buildings means it
+  does not.
+
+**Refreshing the engine dump** (`reference/data_types`, still 1.13): launch
+with `-debug_mode` (Steam launch options; debug mode disables achievements
+for that session), press `~`, run `dump_data_types` and `script_docs`. Files
+land in `Documents/Paradox Interactive/Victoria 3/logs/` (OneDrive Documents
+on this machine); Claude copies them in.
 
 **Cost:** one override of a 38-line vanilla type in Build All's `00_` file,
 about 10 loc keys x 11 languages, no script. Bump Build All by 0.01 once
@@ -123,7 +160,11 @@ criterion 6 passes.
    capacity penalty: additive before a floor, or multiplicative. Matters only
    in states that have both. The uncollected-amount formula overstates the
    gain there if they add.
-3. Bureaucracy linearity between 1x and 2x usage: one top-bar tooltip in a
-   country with a deficit settles it.
+3. Resolved 2026-11-29: bureaucracy waste is linear in deficit / production
+   (see Confirmed formulas). One in-game point (10% at 1.10x) plus the
+   vanilla endpoint (100% at 2x); a second in-game point at a deeper deficit
+   would rule out a curve between them.
 4. `reference/data_types` is from 1.13 and lacks the State tax functions; they
-   exist in 1.15.2 because vanilla loc calls them.
+   exist in 1.15.2 because vanilla loc calls them. Refresh steps above.
+5. Whether a script value can sum admin levels over owned states (needed for
+   the paper term).
