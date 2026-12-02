@@ -86,6 +86,25 @@ st_rec_in_cap = {
 # A row must earn at least 1 a week: the top 5 profitable deals show, however
 # small (Damien, 2026-11-13; the 1%-of-income bar is gone).
 st_rec_in_min = { value = 1 }
+# Q0: what the player already sends this partner of this good, over every
+# treaty binding them (gain() in the mirror). every_scope_X = { add = ... }
+# in a value: vanilla 00_infamy_values.txt. input_quantity on an article:
+# the observer's st_obs_q. binds / has_type / input_goods / source_country:
+# st_rec_pair_ok's own article test.
+st_rec_in_q0 = {
+	value = 0
+	every_scope_treaty = {
+		limit = { binds = scope:st_rec_c }
+		every_scope_article = {
+			limit = {
+				has_type = goods_transfer
+				input_goods = scope:st_rec_g
+				source_country = root
+			}
+			add = input_quantity
+		}
+	}
+}
 
 # --- the price rule at the trial quantity ----------------------------------
 st_rec_b = { value = var:st_rec_bh add = var:st_rec_t }
@@ -103,7 +122,11 @@ st_rec_rh_c = { value = st_rec_rh min = -1 max = 1 }
 st_rec_ph_t = { value = st_rec_rh_c add = 1.33333 multiply = var:st_rec_kh }
 st_rec_pp_t = { value = st_rec_rp min = -1 max = 1 add = 1.33333 multiply = var:st_rec_kp }
 st_rec_spread = { value = st_rec_pp_t subtract = st_rec_ph_t }
-st_rec_gain = { value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t }
+# The joint gain (gain() in the mirror): the new deal's own gain, plus what it
+# changes on the Q0 units already sent, Q0 x (spread(t) - spread today). The
+# spread today is the real prices' difference. Zero when Q0 = 0.
+st_rec_stack = { value = st_rec_spread subtract = var:st_rec_pp add = var:st_rec_ph multiply = var:st_rec_q0 }
+st_rec_gain = { value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t add = st_rec_stack }
 
 # Price slopes, zero while that price sits at its cap (Market.marginal).
 # save_temporary_value_as then scope:x in a limit: vanilla
@@ -132,7 +155,8 @@ st_rec_slope_p = {
 		min = st_rec_slope_p_b
 	}
 }
-st_rec_marg_q = { value = st_rec_slope_h add = st_rec_slope_p multiply = var:st_rec_t }
+st_rec_t_q0 = { value = var:st_rec_t add = var:st_rec_q0 }
+st_rec_marg_q = { value = st_rec_slope_h add = st_rec_slope_p multiply = st_rec_t_q0 }
 st_rec_marginal = { value = st_rec_spread subtract = var:st_rec_ship subtract = st_rec_marg_q }
 
 # --- search helpers ---------------------------------------------------------

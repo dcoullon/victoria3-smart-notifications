@@ -11,8 +11,9 @@
 # refused any treaty with the partner moving the good either way, which hid
 # Damien's best deal: coffee to the North German Federation, +654 a week for
 # 66 more on top of a coffee treaty already signed (probe, 17 Nov 1861). The
-# estimate needs no change for a good already sent: the market orders and
-# treaty_imports it reads already include the existing transfer.
+# market orders and treaty_imports it reads already include the existing
+# transfer; since 2026-12-02 the figure also counts what the new deal costs
+# it (st_rec_in_q0, st_rec_stack).
 st_rec_pair_ok = {
 	NOT = { this = scope:st_rec_c }
 	NOT = { has_war_with = scope:st_rec_c }

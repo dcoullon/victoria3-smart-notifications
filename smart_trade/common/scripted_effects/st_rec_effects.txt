@@ -91,6 +91,8 @@ st_rec_scan = {
 	if = { limit = { has_variable = st_rec_kp } remove_variable = st_rec_kp }
 	if = { limit = { has_variable = st_rec_hc } remove_variable = st_rec_hc }
 	if = { limit = { has_variable = st_rec_lim } remove_variable = st_rec_lim }
+	if = { limit = { has_variable = st_rec_q0 } remove_variable = st_rec_q0 }
+	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 }
 
 # Shared by st_rec_scan and st_rec_scan_one: the home market, the bars, and
@@ -2978,6 +2980,8 @@ st_rec_scan_one = {
 	if = { limit = { has_variable = st_rec_kp } remove_variable = st_rec_kp }
 	if = { limit = { has_variable = st_rec_hc } remove_variable = st_rec_hc }
 	if = { limit = { has_variable = st_rec_lim } remove_variable = st_rec_lim }
+	if = { limit = { has_variable = st_rec_q0 } remove_variable = st_rec_q0 }
+	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 }
 
 # One partner market for st_rec_scan_one: the same rules and search as
@@ -3002,6 +3006,7 @@ st_rec_try_partner_x = {
 		set_variable = { name = st_rec_cap value = st_rec_in_cap }
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
+		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
 		set_variable = { name = st_rec_t value = 10 }
 		set_variable = { name = st_rec_gq value = st_rec_gain }
 		if = {
@@ -3010,6 +3015,7 @@ st_rec_try_partner_x = {
 			st_rec_search = yes
 			set_variable = { name = st_rec_t value = var:st_rec_q }
 			set_variable = { name = st_rec_gq value = st_rec_gain }
+			if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
 			set_variable = { name = st_rec_best value = var:st_rec_gq }
 			set_variable = { name = st_rec_bestq value = var:st_rec_q }
 			set_variable = { name = st_rec_bc value = scope:st_rec_c }
@@ -3059,6 +3065,7 @@ st_rec_try_partner_x = {
 						}
 			}
 		}
+		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain10=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3088,6 +3095,7 @@ st_rec_try_partner = {
 		set_variable = { name = st_rec_cap value = st_rec_in_cap }
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
+		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
 		# Profitable at its best <=> profitable at 10 units (Market.pays10):
 		# the margin per unit only falls as quantity grows.
 		set_variable = { name = st_rec_t value = 10 }
@@ -3098,6 +3106,7 @@ st_rec_try_partner = {
 			st_rec_search = yes
 			set_variable = { name = st_rec_t value = var:st_rec_q }
 			set_variable = { name = st_rec_gq value = st_rec_gain }
+			if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
 			set_variable = { name = st_rec_d value = st_rec_vs_best }
 			if = {
 				limit = { var:st_rec_d > 0 }
@@ -3107,6 +3116,7 @@ st_rec_try_partner = {
 				set_variable = { name = st_rec_bk value = scope:st_rec_g }
 			}
 		}
+		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain10=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3154,6 +3164,15 @@ st_rec_search = {
 		st_rec_try_kink = yes
 		set_variable = { name = st_rec_t value = st_rec_kink_h }
 		st_rec_try_kink = yes
+		# A good already sent: each kink wherever it lies within the limit
+		# (port() in the mirror: the joint gain can peak at a kink).
+		if = {
+			limit = { var:st_rec_q0 > 0 }
+			set_variable = { name = st_rec_t value = st_rec_kink_p }
+			st_rec_try_in_lim = yes
+			set_variable = { name = st_rec_t value = st_rec_kink_h }
+			st_rec_try_in_lim = yes
+		}
 		# One more unit if it pays (whole-unit rounding, run 11).
 		set_variable = { name = st_rec_t value = st_rec_q_plus1 }
 		st_rec_try_better = yes
@@ -3186,6 +3205,15 @@ st_rec_try_kink = {
 			limit = { var:st_rec_d >= 0 }
 			st_rec_try_better = yes
 		}
+	}
+}
+
+# Take st_rec_t if it is within the climb's limit and earns more than q.
+st_rec_try_in_lim = {
+	set_variable = { name = st_rec_d value = st_rec_lim_room }
+	if = {
+		limit = { var:st_rec_d >= 0 }
+		st_rec_try_better = yes
 	}
 }
 

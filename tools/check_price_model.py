@@ -318,7 +318,8 @@ class Script:
     def search(self, m):
         """st_rec_try_partner's inputs (minus the scope reads) and search."""
         self.var = dict(st_rec_bh=m["bh"], st_rec_sh=m["sh"], st_rec_bp=m["bp"], st_rec_sp=m["sp"],
-                        st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"])
+                        st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"],
+                        st_rec_q0=m.get("q0", 0.0))
         for n in ("kh", "kp", "hc", "lim"):
             self.var[f"st_rec_{n}"] = self.value(f"st_rec_in_{n}")
         self.var["st_rec_t"] = 10.0
@@ -391,14 +392,17 @@ def run(n):
     print(f"[{'ok' if bad == 0 else 'FAIL'}] card shortcuts (rises, over_lim) equal gain(b) > gain(a) and p > lim: "
           f"{tried - bad} of {tried}")
 
-    # 1b. Script formulas equal the mirror.
+    # 1b. Script formulas equal the mirror; every third shape with a good
+    # already sent (q0, the joint gain: gen_st_recommender.gain).
     worst = 0.0
     rnd = random.Random(2)
     for i in range(n):
         m = shape(rnd, i % 2 == 1)
-        sc.search(m) if False else None
+        if i % 3 == 2:
+            m["q0"] = 10 ** rnd.uniform(1, 3)
         sc.var = dict(st_rec_bh=m["bh"], st_rec_sh=m["sh"], st_rec_bp=m["bp"], st_rec_sp=m["sp"],
-                      st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"])
+                      st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"],
+                      st_rec_q0=m.get("q0", 0.0))
         sc.var["st_rec_kh"] = sc.value("st_rec_in_kh")
         sc.var["st_rec_kp"] = sc.value("st_rec_in_kp")
         for _ in range(4):
@@ -406,8 +410,12 @@ def run(n):
             sc.var["st_rec_t"] = q
             ph, pp, *_ = R.sides(m, q)
             scale = max(ph, pp, 1.0)
-            worst = max(worst, abs(sc.value("st_rec_gain") - R.gain(m, q)) / q / scale,
-                        abs(sc.value("st_rec_marginal") - R.marginal(m, q)) / scale)
+            # The marginal against the larger of the price and its slope term:
+            # with q0 the slopes are multiplied by q + q0, so 4/3's 1e-5
+            # rounding grows with it (2.3e-4 of the price, 2e-5 of the term).
+            slope_term = abs(R.marginal(m, q) - (pp - ph - m["ship"]))
+            worst = max(worst, abs(sc.value("st_rec_gain") - R.gain(m, q)) / (q + m.get("q0", 0)) / scale,
+                        abs(sc.value("st_rec_marginal") - R.marginal(m, q)) / max(scale, slope_term))
     good = worst < 1e-4
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] script gain and marginal vs the mirror: worst gap {worst:.2e} of the price")
@@ -487,6 +495,34 @@ def run(n):
         ok &= good
         print(f"[{'ok' if good else 'FAIL'}] suggestion scan picks port()'s quantity, {label}: "
               f"{same_q} of {stats['suggestion scan'][0]}")
+
+    # 4. A good already sent (2026-12-02, docs/smart-treaties-next.md "a
+    # second deal on a good already sent"): the interpreted script search on
+    # the joint gain, against brute force and port(). Suggestions only: the
+    # cards and Best do not read q0 yet.
+    rnd = random.Random(5)
+    tested = short = same = 0
+    worst = 0.0
+    for i in range(n):
+        m = shape(rnd, True)
+        m["q0"] = 10 ** rnd.uniform(1, 3)
+        if R.gain(m, 10) <= 0:
+            continue
+        b = brute(m)
+        if b < 0.01:
+            continue
+        qs = sc.search(m)
+        g = R.gain(m, qs) if qs is not None else 0.0
+        tested += 1
+        gap = (b - g) / b
+        worst = max(worst, gap)
+        short += gap > 0.02
+        qp = R.port(m)
+        same += qs is not None and qp is not None and rel(R.gain(m, qs), R.gain(m, qp)) < 1e-5
+    good = short == 0 and same == tested
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] suggestion scan, a good already sent: {tested} shapes, {short} more "
+          f"than 2% below brute force, worst {100 * worst:.2f}%; picks port()'s quantity {same} of {tested}")
     return ok
 
 

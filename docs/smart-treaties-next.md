@@ -17,6 +17,43 @@ Revised 2026-11-10 after the measurement run (Damien):
 The predictor stays as it is for now. Any change to it later must keep the
 goods cards' frame rate.
 
+## Open (2026-12-02): a second deal on a good already sent
+
+xh (Workshop, 27-28 Nov): a new transfer of a good we already send a partner
+lowers the partner's price and raises ours, so the existing transfer earns
+less. The figure ignored that; with Qing, two deals often earned less than
+one. Since 0.14 the suggestions offer exactly these deals.
+
+The fix, with Q0 = what we already send that partner (summed over treaties)
+and spread(t) = partner price - our price after t more units:
+
+    joint gain(t) = (t + Q0) x spread(t) - t x shipping - Q0 x spread(0)
+
+the extra weekly profit both deals make together. It equals the best TOTAL
+searched on the market without the existing deal, minus what that deal earns
+alone (xh's "merge and recompute"), and is the old gain when Q0 = 0. The
+marginal becomes spread - shipping - (t + Q0) x slopes. Cap, kinks and the
+climb's limit stay in t (they read today's orders, which hold Q0 already).
+Left out: our other partners' transfers of the good (xh: negligible for a
+large home market; it would cost work at every step).
+
+Measured with the price model on a 36-shape grid (Spain coffee orders, partner
+and Q0 assumed): the old figure is 1.03-1.89x the real one with 22 already
+sent, 1.18-11.94x with 100, and 10 of 36 suggested deals lose money overall.
+
+Accepted when:
+1. Suggestions (Trade tab top 5, a good's top 3): for a pair with Q0 > 0 the
+   row's quantity is the top-up and its figure the joint gain; a pair whose
+   existing deal is already at or past the best total shows no row. With
+   Q0 = 0 every row is unchanged. Verdict line: `ST_REC|STACK|<good>|<partner>|q0=|q=|gain=`
+   in debug.log for every stacked pair searched, read with scan_logs.
+2. `gen_st_recommender.py --selftest`: the search on the joint gain is within
+   2% of brute force on random shapes with Q0 > 0, and the joint gain equals
+   "new deal's gain minus the existing deal's loss" to 1e-6.
+3. Goods cards, Best button, draft tooltip: not done. The GUI has no
+   variables and cannot sum a list, so a card cannot read Q0 for its own
+   good with any mechanism confirmed so far. See "Cards" below.
+
 ## Open (2026-11-19)
 
 - **Solved: coffee to the North German Federation missing from the

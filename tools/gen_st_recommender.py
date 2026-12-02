@@ -36,6 +36,11 @@ can_ratify, goods_valid_trigger, quantity_max_value) plus "not at war"
 (Damien, 2026-11-10: relations are ignored for now). A good the player
 already sends that partner is still suggested, for a new treaty (Damien,
 2026-11-19): vanilla only refuses one the partner already sends the player.
+Such a suggestion is the top-up and its figure the JOINT gain (2026-12-02,
+xh on the Workshop): what both deals earn together minus what the existing
+one earns alone, since the new deal lowers the partner's price and raises
+ours for the units already sent. See gain() below and
+docs/smart-treaties-next.md, "a second deal on a good already sent".
 """
 import argparse
 import random
@@ -75,7 +80,7 @@ FOUR_THIRDS = f"{G.FOUR_THIRDS}"
 # st_rec_try_partner and st_rec_try_partner_x so the two cannot drift.
 PAIR_INPUTS = "\n".join(
     f"\t\tset_variable = {{ name = st_rec_{n} value = st_rec_in_{n} }}"
-    for n in ("bh", "sh", "bp", "sp", "ph", "pp", "kh", "kp", "ship", "cap", "hc", "lim"))
+    for n in ("bh", "sh", "bp", "sp", "ph", "pp", "kh", "kp", "ship", "cap", "hc", "lim", "q0"))
 
 
 def goods_table():
@@ -215,6 +220,25 @@ st_rec_in_cap = {{
 # A row must earn at least 1 a week: the top 5 profitable deals show, however
 # small (Damien, 2026-11-13; the 1%-of-income bar is gone).
 st_rec_in_min = {{ value = 1 }}
+# Q0: what the player already sends this partner of this good, over every
+# treaty binding them (gain() in the mirror). every_scope_X = {{ add = ... }}
+# in a value: vanilla 00_infamy_values.txt. input_quantity on an article:
+# the observer's st_obs_q. binds / has_type / input_goods / source_country:
+# st_rec_pair_ok's own article test.
+st_rec_in_q0 = {{
+	value = 0
+	every_scope_treaty = {{
+		limit = {{ binds = scope:st_rec_c }}
+		every_scope_article = {{
+			limit = {{
+				has_type = goods_transfer
+				input_goods = scope:st_rec_g
+				source_country = root
+			}}
+			add = input_quantity
+		}}
+	}}
+}}
 
 # --- the price rule at the trial quantity ----------------------------------
 st_rec_b = {{ value = var:st_rec_bh add = var:st_rec_t }}
@@ -232,7 +256,11 @@ st_rec_rh_c = {{ value = st_rec_rh min = -1 max = 1 }}
 st_rec_ph_t = {{ value = st_rec_rh_c add = {FOUR_THIRDS} multiply = var:st_rec_kh }}
 st_rec_pp_t = {{ value = st_rec_rp min = -1 max = 1 add = {FOUR_THIRDS} multiply = var:st_rec_kp }}
 st_rec_spread = {{ value = st_rec_pp_t subtract = st_rec_ph_t }}
-st_rec_gain = {{ value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t }}
+# The joint gain (gain() in the mirror): the new deal's own gain, plus what it
+# changes on the Q0 units already sent, Q0 x (spread(t) - spread today). The
+# spread today is the real prices' difference. Zero when Q0 = 0.
+st_rec_stack = {{ value = st_rec_spread subtract = var:st_rec_pp add = var:st_rec_ph multiply = var:st_rec_q0 }}
+st_rec_gain = {{ value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t add = st_rec_stack }}
 
 # Price slopes, zero while that price sits at its cap (Market.marginal).
 # save_temporary_value_as then scope:x in a limit: vanilla
@@ -261,7 +289,8 @@ st_rec_slope_p = {{
 		min = st_rec_slope_p_b
 	}}
 }}
-st_rec_marg_q = {{ value = st_rec_slope_h add = st_rec_slope_p multiply = var:st_rec_t }}
+st_rec_t_q0 = {{ value = var:st_rec_t add = var:st_rec_q0 }}
+st_rec_marg_q = {{ value = st_rec_slope_h add = st_rec_slope_p multiply = st_rec_t_q0 }}
 st_rec_marginal = {{ value = st_rec_spread subtract = var:st_rec_ship subtract = st_rec_marg_q }}
 
 # --- search helpers ---------------------------------------------------------
@@ -322,8 +351,9 @@ def scripted_triggers():
 # refused any treaty with the partner moving the good either way, which hid
 # Damien's best deal: coffee to the North German Federation, +654 a week for
 # 66 more on top of a coffee treaty already signed (probe, 17 Nov 1861). The
-# estimate needs no change for a good already sent: the market orders and
-# treaty_imports it reads already include the existing transfer.
+# market orders and treaty_imports it reads already include the existing
+# transfer; since 2026-12-02 the figure also counts what the new deal costs
+# it (st_rec_in_q0, st_rec_stack).
 st_rec_pair_ok = {
 	NOT = { this = scope:st_rec_c }
 	NOT = { has_war_with = scope:st_rec_c }
@@ -415,6 +445,15 @@ def search_steps():
 \t\tst_rec_try_kink = yes
 \t\tset_variable = { name = st_rec_t value = st_rec_kink_h }
 \t\tst_rec_try_kink = yes
+\t\t# A good already sent: each kink wherever it lies within the limit
+\t\t# (port() in the mirror: the joint gain can peak at a kink).
+\t\tif = {
+\t\t\tlimit = { var:st_rec_q0 > 0 }
+\t\t\tset_variable = { name = st_rec_t value = st_rec_kink_p }
+\t\t\tst_rec_try_in_lim = yes
+\t\t\tset_variable = { name = st_rec_t value = st_rec_kink_h }
+\t\t\tst_rec_try_in_lim = yes
+\t\t}
 \t\t# One more unit if it pays (whole-unit rounding, run 11).
 \t\tset_variable = { name = st_rec_t value = st_rec_q_plus1 }
 \t\tst_rec_try_better = yes
@@ -562,6 +601,21 @@ def per_good_blocks(goods, one=False):
     return "\n".join("\t" + l for l in body.splitlines()) if one else body
 
 
+# The verdict for a pair whose good the player already sends that partner
+# (docs/smart-treaties-next.md, "a second deal on a good already sent"): q is
+# the top-up found and gain the joint gain; SKIP means 10 more units already
+# lose money together. debug_log only, so package_release strips it.
+# The good goes through a variable, as the ROW lines read theirs; the partner
+# through SCOPE.sC, as the probe read it (both printed in game, 2026-11-19).
+STACK_WHO = ("set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = \"ST_REC|STACK|"
+             "[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]"
+             "|q0=[THIS.Var('st_rec_q0').GetValue|2]")
+STACK_LOG = ("\t\t\tif = { limit = { var:st_rec_q0 > 0 } " + STACK_WHO
+             + "|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]\" }\n")
+STACK_SKIP = ("\t\telse_if = { limit = { var:st_rec_q0 > 0 } " + STACK_WHO
+              + "|q=0|gain10=[THIS.Var('st_rec_gq').GetValue|2]|SKIP\" }\n")
+
+
 def effects(goods):
     reset = "\n".join(
         f"\tset_variable = {{ name = st_rec_g{n} value = -1 }}\n"
@@ -586,7 +640,8 @@ def effects(goods):
              "st_rec_cap", "st_rec_t", "st_rec_q", "st_rec_m", "st_rec_gt", "st_rec_gq",
              "st_rec_d", "st_rec_tq", "st_rec_sur", "st_rec_adj", "st_rec_best", "st_rec_bestq",
              "st_rec_bc", "st_rec_bk", "st_rec_mm",
-             "st_rec_ph", "st_rec_pp", "st_rec_kh", "st_rec_kp", "st_rec_hc", "st_rec_lim"]
+             "st_rec_ph", "st_rec_pp", "st_rec_kh", "st_rec_kp", "st_rec_hc", "st_rec_lim",
+             "st_rec_q0", "st_rec_lk"]
     cleanup = "\n".join(f"\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}" for v in temps)
     return HEADER + f"""#
 # Run with the PLAYER's country as scope (root and this): monthly from
@@ -697,7 +752,7 @@ st_rec_try_partner_x = {{
 			st_rec_search = yes
 			set_variable = {{ name = st_rec_t value = var:st_rec_q }}
 			set_variable = {{ name = st_rec_gq value = st_rec_gain }}
-			set_variable = {{ name = st_rec_best value = var:st_rec_gq }}
+{STACK_LOG}			set_variable = {{ name = st_rec_best value = var:st_rec_gq }}
 			set_variable = {{ name = st_rec_bestq value = var:st_rec_q }}
 			set_variable = {{ name = st_rec_bc value = scope:st_rec_c }}
 			set_variable = {{ name = st_rec_bk value = scope:st_rec_g }}
@@ -707,7 +762,7 @@ st_rec_try_partner_x = {{
 {insert_block(prefix="st_rec_x", slots=ONE_SLOTS, indent=4)}
 			}}
 		}}
-	}}
+{STACK_SKIP}	}}
 }}
 
 st_rec_good_start = {{
@@ -735,7 +790,7 @@ st_rec_try_partner = {{
 			st_rec_search = yes
 			set_variable = {{ name = st_rec_t value = var:st_rec_q }}
 			set_variable = {{ name = st_rec_gq value = st_rec_gain }}
-			set_variable = {{ name = st_rec_d value = st_rec_vs_best }}
+{STACK_LOG}			set_variable = {{ name = st_rec_d value = st_rec_vs_best }}
 			if = {{
 				limit = {{ var:st_rec_d > 0 }}
 				set_variable = {{ name = st_rec_best value = var:st_rec_gq }}
@@ -744,7 +799,7 @@ st_rec_try_partner = {{
 				set_variable = {{ name = st_rec_bk value = scope:st_rec_g }}
 			}}
 		}}
-	}}
+{STACK_SKIP}	}}
 }}
 
 st_rec_search = {{
@@ -773,6 +828,15 @@ st_rec_try_kink = {{
 			limit = {{ var:st_rec_d >= 0 }}
 			st_rec_try_better = yes
 		}}
+	}}
+}}
+
+# Take st_rec_t if it is within the climb's limit and earns more than q.
+st_rec_try_in_lim = {{
+	set_variable = {{ name = st_rec_d value = st_rec_lim_room }}
+	if = {{
+		limit = {{ var:st_rec_d >= 0 }}
+		st_rec_try_better = yes
 	}}
 }}
 
@@ -1465,8 +1529,16 @@ def sides(m, t):
 
 
 def gain(m, t):
+    """The JOINT gain of t more units (2026-12-02, xh on the Workshop): with
+    q0 already sent to this partner, t more lower the partner's price and
+    raise ours for those q0 too, so the figure is
+        (t + q0) x spread(t) - t x shipping - q0 x spread(0)
+    i.e. both deals together minus the existing one alone. The orders the
+    model starts from hold q0 already, so spread(0) is today's real price
+    difference. q0 = 0 gives the new deal's own gain, as before."""
     ph, pp, *_ = sides(m, t)
-    return t * (pp - ph - m["ship"])
+    q0 = m.get("q0", 0)
+    return t * (pp - ph - m["ship"]) + q0 * ((pp - ph) - (m["pp"] - m["ph"]))
 
 
 def marginal(m, t):
@@ -1475,7 +1547,17 @@ def marginal(m, t):
     rh, rp = imb(b, sh), imb(bp, s)
     slope_h = max(kh / max(sh, .01), kh * sh / max(b, .01) / max(b, .01)) if -1 < rh < 1 else 0
     slope_p = max(kp * bp / max(s, .01) / max(s, .01), kp / max(bp, .01)) if -1 < rp < 1 else 0
-    return pp - ph - m["ship"] - t * (slope_h + slope_p)
+    return pp - ph - m["ship"] - (t + m.get("q0", 0)) * (slope_h + slope_p)
+
+
+def stack_identity(m, t):
+    """The joint gain written the other way, for the self-test: the new deal's
+    own gain minus what it costs the q0 units already sent (the partner's
+    price falls, ours rises)."""
+    own = dict(m, q0=0)
+    ph0, pp0, *_ = sides(m, 0)
+    ph, pp, *_ = sides(m, t)
+    return gain(own, t) - m.get("q0", 0) * ((pp0 - pp) + (ph - ph0))
 
 
 def home_ceiling(m):
@@ -1503,9 +1585,19 @@ def port(m):
     def better(t, q):
         return t if cap - t >= 0 and gain(m, t) - gain(m, q) > 0 else q
     q = better(lim, q)
-    for kink in (max(m["bp"] / 2 - m["sp"], 10), max(m["sh"] / 2 - m["bh"], 10)):
+    kinks = (max(m["bp"] / 2 - m["sp"], 10), max(m["sh"] / 2 - m["bh"], 10))
+    for kink in kinks:
         if kink - q > 0 and min(q * 1.2 + 2, cap) - kink >= 0:
             q = better(kink, q)
+    # A good already sent: the joint gain can peak AT a kink and fall, then
+    # rise again past it (the q0 units feel the price slope's jump there), so
+    # the climb may step over the peak. Each kink is tried within the limit,
+    # wherever it lies (3 of 1,630 stacked shapes up to 17% short without it).
+    # Only then, so a suggestion never finds what Best cannot.
+    if m.get("q0", 0) > 0:
+        for kink in kinks:
+            if lim - kink >= 0:
+                q = better(kink, q)
     q = better(q + 1, q)
     q = better(cap, q)
     # The start itself: a tiny partner market can reach its price floor within
@@ -1530,14 +1622,27 @@ def random_shape(rnd, deviate):
 
 def selftest(n=5000, seed=7):
     """port() against brute force over [10, min(cap, home ceiling)], with and
-    without real prices off the rule. Pass: no shape more than 2% short (the
-    shipped search had none before the model changed)."""
+    without real prices off the rule, and with a good already sent (q0 > 0,
+    the joint gain). Pass: no shape more than 2% short (the shipped search
+    had none before the model changed), and the joint gain matches
+    stack_identity() to 1e-6."""
     ok = True
-    for deviate in (False, True):
+    rnd = random.Random(seed)
+    bad = 0
+    for _ in range(n):
+        m = random_shape(rnd, rnd.random() < .5)
+        m["q0"] = rnd.uniform(1, 500)
+        t = rnd.uniform(10, 2000)
+        bad += abs(gain(m, t) - stack_identity(m, t)) > 1e-6 * max(1.0, abs(gain(m, t)))
+    print(f"self-test (joint gain = own gain - loss on the units already sent): {bad} of {n} differ")
+    ok = ok and bad == 0
+    for deviate, stacked in ((False, False), (True, False), (True, True)):
         rnd = random.Random(seed)
         short, worst, tested = 0, 0.0, 0
         for _ in range(n):
             m = random_shape(rnd, deviate)
+            if stacked:
+                m["q0"] = 10 ** rnd.uniform(1, 3)
             q = port(m)
             if q is None:
                 continue
@@ -1550,7 +1655,8 @@ def selftest(n=5000, seed=7):
                 gap = (brute - got) / brute
                 worst = max(worst, gap)
                 short += gap > 0.02
-        print(f"self-test ({'real prices off the rule' if deviate else 'real prices on the rule'}): "
+        label = 'real prices off the rule' if deviate else 'real prices on the rule'
+        print(f"self-test ({label}{', a good already sent' if stacked else ''}): "
               f"{tested} profitable shapes of {n}; {short} more than 2% below brute force "
               f"({100 * short / max(tested, 1):.2f}%); worst {100 * worst:.2f}%")
         ok = ok and short == 0
