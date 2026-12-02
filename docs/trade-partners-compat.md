@@ -112,7 +112,11 @@ Same playsets, same steps as Run A (open the market panel, then the Trade
 tab, close, reopen).
 
 - Both mods: no `ST_TP` line, and the Export and Import Partners charts list
-  partners as soon as the Trade tab opens.
+  partners as soon as the Trade tab opens. **Passed 2026-12-02 14:29**: no
+  `ST_TP` line in any rotated log, `ST_REC|OPEN_TAB` at 14:29:23, no error
+  naming Trade Partners, charts filled (screenshot 20261202142949: US 4.84K
+  exports, GB 3.11K imports), Straits tab present, Smart Treaties
+  suggestions above.
 - Smart Treaties alone: one `ST_TP|STANDIN` line per panel opening, the
   Trade tab looks as before, no `trade_partners` line in `error.log`.
 
