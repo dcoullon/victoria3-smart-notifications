@@ -19,6 +19,15 @@ instrumentation and doc-only changes get a commit but **no** version bump
 unfinished feature made the number meaningless). Not full semver; this
 mod hasn't reached a 1.0 concept of "breaking changes" yet.
 
+## [0.47] - 2026-12-02 update for game 1.15.3 (fix only, same version)
+
+No settings reset needed.
+
+### Fixed
+- Game 1.15.3 added a population figure to "X% of Y in [state] become more
+  radical / loyal". The mod's own version of those 2 lines hid it; it now
+  shows, next to the state's population.
+
 ## [0.47] - 2026-11-24
 
 No settings reset needed.
