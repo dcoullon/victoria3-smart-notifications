@@ -30,7 +30,7 @@ PACKAGED = (VIC3_USER_DIR
             / "mod" / "smart_notifications_release")
 # Workshop file ID 3799284646, Victoria 3 App ID 529340.
 PUBLISHED = Path(r"C:\Program Files (x86)\Steam\steamapps\workshop\content\529340\3799284646")
-SHIP_DIRS = [".metadata", "common", "events", "gui", "localization"]
+SHIP_DIRS = [".metadata", "common", "data_binding", "events", "gui", "localization"]
 
 
 def read(root: Path) -> tuple[str | None, str | None]:

@@ -1076,6 +1076,122 @@ def extract_type(text, name):
     raise ValueError(name)
 
 
+# ---------------------------------------------------------------------------
+# Trade Partners compatibility (docs/trade-partners-compat.md). Both mods
+# redefine market_panel and ours wins, so ours carries Trade Partners' two
+# hooks, as its own panel places them (its mod-compat branch, bd6a808):
+#   - a _show state at the top of the panel calling the macro
+#     TradePartnersRecalculate(), which refreshes its data when the panel
+#     opens (alcah: it must sit there, or the charts load late);
+#   - its chart block, trade_partners_charts, at the end of the Trade tab's
+#     CHARTS section, with the three properties alcah says must stay in the
+#     panel.
+# Without Trade Partners, both resolve to our fallbacks: an empty
+# flowcontainer type in a gui file sorting after theirs, and our own
+# definition of the macro. WHICH macro definition wins when two mods define
+# one is not known yet: the two TP_PROBE files below define it twice, sorting
+# before and after Trade Partners' file, each logging its own tag.
+# ---------------------------------------------------------------------------
+TP_MACRO = "TradePartnersRecalculate()"
+TP_TYPE = "trade_partners_charts"
+TP_TYPE_FILE = "00_trade_partners_charts.gui"     # where Trade Partners defines the type
+TP_MACRO_FILE = "trade_partners_gui_macros.txt"   # where it defines the macro
+CHARTS_ANCHOR = 'text = "CHARTS"'
+PANEL_NAME = 'name = "market_panel"'
+
+TP_SHOW = f"""
+		### Trade Partners: refresh its data when the panel opens (tp_hooks)
+		state = {{
+			name = _show
+			duration = 0
+			on_start = "[{TP_MACRO}]"
+		}}"""
+
+TP_CHARTS = f"""
+					### Trade Partners: its charts, or nothing without it (tp_hooks)
+					{TP_TYPE} = {{
+						visible = "[Not(GetVariableSystem.Exists( 'market_world_market_charts' ))]"
+						parentanchor = hcenter
+						margin_top = 5
+					}}"""
+
+
+def section_span(body, anchor):
+    """(start, end) of the flowcontainer gated on the world_market_trade tab
+    that holds `anchor`; end is its closing brace."""
+    a = body.index(anchor)
+    s = body.rindex(GUI_SECTION, 0, a)
+    start = body.rindex("flowcontainer = {", 0, s) + len("flowcontainer = ")
+    assert body[start:s].count("{") == 1, f"section around {anchor} moved"
+    depth = 0
+    for j in range(start, len(body)):
+        depth += body[j] == "{"
+        depth -= body[j] == "}"
+        if depth == 0:
+            return s, j
+    raise ValueError(anchor)
+
+
+def tp_hooks(body):
+    assert body.count(CHARTS_ANCHOR) == 1, "vanilla's CHARTS section changed"
+    _, end = section_span(body, CHARTS_ANCHOR)
+    k = body.rindex("\n", 0, end)
+    body = body[:k] + TP_CHARTS + body[k:]
+    assert body.count(PANEL_NAME) == 1, "market_panel's name line changed"
+    p = body.index(PANEL_NAME) + len(PANEL_NAME)
+    return body[:p] + TP_SHOW + body[p:]
+
+
+# The fallback type: empty, so it draws nothing. Sorts after Trade Partners'
+# file, so its definition is read first and wins when it is loaded.
+TP_FALLBACK = HEADER + f"""#
+# Trade Partners compatibility (docs/trade-partners-compat.md): our market
+# panel draws {TP_TYPE}; without Trade Partners this empty type stands in.
+# THE FILENAME IS LOAD-BEARING: it must sort after Trade Partners'
+# {TP_TYPE_FILE}, since the engine keeps the first definition it reads.
+types smart_trade_tp_fallback
+{{
+	type {TP_TYPE} = flowcontainer {{}}
+}}
+"""
+
+
+def tp_probe_macro(which):
+    return HEADER + f"""#
+# DEV PROBE (TP_PROBE, docs/trade-partners-compat.md): our stand-in for Trade
+# Partners' macro, defined twice, in a file sorting before theirs (FIRST) and
+# one sorting after (LAST). The tag that reaches debug.log names the
+# definition the engine kept. Must not ship: replace both with one no-op once
+# the run is read.
+macro = {{
+	description = "Smart Treaties stand-in for Trade Partners' refresh ({which})"
+	definition = "{TP_MACRO}"
+	replace_with = "GetScriptedGui('st_tp_probe_{which.lower()}_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)"
+}}
+"""
+
+
+TP_PROBE_SGUI = HEADER + """#
+# DEV PROBE (TP_PROBE): called by the two stand-in definitions of Trade
+# Partners' macro (data_binding/), one each. Must not ship: an effect that is
+# only a debug_log is empty once packaged (check_no_inert_scripted_gui).
+st_tp_probe_first_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = { debug_log = "ST_TP|MACRO_FIRST|[TimeKeeper.GetCurrentDate.GetString]" }
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_tp_probe_last_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = { debug_log = "ST_TP|MACRO_LAST|[TimeKeeper.GetCurrentDate.GetString]" }
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+"""
+
+
 def gui():
     src = (GAME / "gui/market_panel.gui").read_text(encoding="utf-8-sig")
     consts = "\n".join(l for l in src.splitlines() if l.startswith("@"))
@@ -1113,11 +1229,13 @@ def gui():
     forked = forked.replace(TAB_ONCLICK, TAB_ONCLICK + "\n\t\t\t\t\t### Smart Treaties: scan on opening the tab\n"
                             "\t\t\t\t\tonclick = \"[GetScriptedGui('st_rec_open_tab_sgui')"
                             ".Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]\"")
+    forked = tp_hooks(forked)
     return HEADER + f"""#
 # Redefines vanilla's market_panel type (gui/market_panel.gui:{line}), copied
-# verbatim from the installed game at generation time with three insertions:
-# the suggested goods transfers under the Trade tab's trade capacity box, and
-# a forced scan from the Trade tab button and from the Trade section. THE
+# verbatim from the installed game at generation time with five insertions:
+# the suggested goods transfers under the Trade tab's trade capacity box, a
+# forced scan from the Trade tab button and from the Trade section, and
+# Trade Partners' two hooks (tp_hooks in the generator). THE
 # FILENAME IS LOAD-BEARING: `00_` sorts before vanilla, and the engine keeps
 # the first definition it reads (engine-notes.md, "A partial .gui override
 # works"). A patch that changes the type makes --check fail until regenerated.
@@ -1321,6 +1439,10 @@ OUTPUTS = {
     "common/scripted_guis/st_rec_sgui.txt": lambda g: sgui(),
     "gui/00_smart_trade_market.gui": lambda g: gui(),
     "gui/00_smart_trade_goods.gui": lambda g: gui_goods(),
+    "gui/zz_smart_trade_tp_fallback.gui": lambda g: TP_FALLBACK,
+    "data_binding/00_st_tp_probe_first.txt": lambda g: tp_probe_macro("FIRST"),
+    "data_binding/zz_st_tp_probe_last.txt": lambda g: tp_probe_macro("LAST"),
+    "common/scripted_guis/st_tp_probe_sgui.txt": lambda g: TP_PROBE_SGUI,
 }
 
 

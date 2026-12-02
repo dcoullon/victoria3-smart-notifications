@@ -110,7 +110,7 @@ def default_out_for(mod_root: Path) -> Path:
 # README.md, LICENSE, STORE_ASSETS_GUIDE.md,
 # STEAM_WORKSHOP_DESCRIPTION.bbcode, DC-WIPthoughts.md, .gitignore) is
 # deliberately excluded.
-SHIP_DIRS = [".metadata", "common", "events", "gui", "localization"]
+SHIP_DIRS = [".metadata", "common", "data_binding", "events", "gui", "localization"]
 SHIP_FILES = ["thumbnail.png"]  # copied only if present
 
 # Files that exist ONLY to diagnose this mod during development. Every one of

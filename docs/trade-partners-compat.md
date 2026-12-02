@@ -5,75 +5,110 @@ translate Trade Partners into Spanish and run the "Dense UI" collection).
 
 ## The conflict
 
-Trade Partners (Workshop 3733651973, github.com/alcah/victoria3-tradepartners,
-13,717 subscribers on its Workshop page 2026-11-27) and Smart Treaties both
-redefine vanilla's `market_panel` type, each as a full copy with its own
-insertions. The engine keeps the first definition it reads, in filename order
-(engine-notes.md, "A partial .gui override works"). `00_smart_trade_market.gui`
-sorts before `00_trade_partners_market_panel.gui`, so Smart Treaties should win
-and Trade Partners' charts disappear without a log line. Inferred from the
-engine note, not yet observed with both mods loaded.
+Trade Partners (Workshop 3733651973, github.com/alcah/victoria3-tradepartners)
+and Smart Treaties both redefine vanilla's `market_panel` type, each as a full
+copy with its own insertions. The engine keeps the first definition it reads,
+in filename order (engine-notes.md, "A partial .gui override works").
+`00_smart_trade_market.gui` sorts before `00_trade_partners_market_panel.gui`,
+so ours wins and Trade Partners' charts disappear without a log line.
 
-Trade Partners' data refresh for a player comes only from GUI calls to
-`trade_partners_scripted_gui` (its monthly on_action runs only in observer
-mode), so Smart Treaties cannot copy their block as is: for players without
-Trade Partners, that call would target a scripted GUI that does not exist.
+## Their side: alcah's `mod-compat` branch
 
-## The fix (option 1, shared hook type)
+We proposed one shared type in
+[issue #7](https://github.com/alcah/victoria3-tradepartners/issues/7)
+(2026-11-27). alcah built a different version on the `mod-compat` branch
+(`96b1eee`, `bd6a808`, read 2026-12-02; check with
+`gh issue view 7 -R alcah/victoria3-tradepartners --comments`):
 
-Their side (proposed to them as
-[issue #7](https://github.com/alcah/victoria3-tradepartners/issues/7) by
-Damien, 2026-11-27, with the diff inline; no fork or PR unless they ask for
-one; check with `gh issue view 7 -R alcah/victoria3-tradepartners --comments`): the whole Trade tab block, meaning the
-wrapper, the 5 second `recalc_trade` state and `trade_partners_charts`, moves
-into one type, `trade_partners_world_market_block`, in
-`00_trade_partners_charts.gui`. Their panel calls it in one line. The commit is
-saved as [trade-partners-compat.patch](trade-partners-compat.patch) (apply on
-their master `bc42847` with `git am`; branch name `world-market-block-type`).
-The panel-level `_show` state stays in their
-panel.
+- `trade_partners_charts` (in `00_trade_partners_charts.gui`) is the whole
+  chart block, with its own 5 second refresh state, now
+  `trigger_on_create = no`.
+- Their panel draws it at the end of the Trade tab's CHARTS section with
+  `visible`, `parentanchor` and `margin_top`, which alcah says must stay in
+  the panel for alignment.
+- The refresh on opening is a `_show` state at the very top of
+  `market_panel`, calling the macro `TradePartnersRecalculate()` from
+  `data_binding/trade_partners_gui_macros.txt`. alcah: moving it into the
+  chart block makes the charts load late.
 
-Our side (not built yet):
+Their branch is rebased on 1.15.2. Game 1.15.3 added a Straits tab to the
+market panel, which their panel lacks. Worth telling alcah.
 
-1. `tools/gen_st_recommender.py` inserts `trade_partners_world_market_block = {}`
-   in our `market_panel` copy at the spot Trade Partners uses: inside the
-   world market imports/exports section, right after the import pie chart
-   block, before that section's closing braces.
-2. A new `smart_trade/gui/zz_smart_trade_tp_fallback.gui` declares
-   `type trade_partners_world_market_block = widget {}`. It sorts after
-   their `00_trade_partners_charts.gui`, so theirs wins when loaded.
-3. A static check in `tools/check_references.py` that the hook line is in the
-   generated panel and the fallback type exists.
+## Our side (built 2026-12-02, not yet run in game)
 
-## Acceptance criteria
+`tools/gen_st_recommender.py` (`tp_hooks` and the `TP_*` constants):
 
-- Both mods enabled (their PR branch as a local mod): the market panel's Trade
-  tab shows Trade Partners' import and export charts and the Smart Treaties
-  suggestions box; the charts update within 5 seconds of opening the tab.
-- Smart Treaties alone: the Trade tab looks as today and `error.log` has no
-  line containing `trade_partners`.
-- Trade Partners branch alone: charts show as on the current Workshop version.
+- Our `market_panel` carries both hooks exactly where theirs does (a diff of
+  the two panels, ignoring our own insertions and the 1.15.3 Straits tab,
+  shows no other difference).
+- `gui/zz_smart_trade_tp_fallback.gui`: an empty `trade_partners_charts`
+  type. It sorts after their file, so theirs wins when loaded.
+- `data_binding/`: our stand-in for `TradePartnersRecalculate()`. Which
+  definition the engine keeps when two mods define one macro is unknown, and
+  it matters: if ours wins while Trade Partners is loaded, their refresh on
+  opening becomes a no-op, and with `trigger_on_create = no` their charts
+  show stale data for 5 seconds each time.
+- **Probe (dev only, blocks release):** the stand-in is defined twice,
+  `00_st_tp_probe_first.txt` and `zz_st_tp_probe_last.txt`, sorting before
+  and after their `trade_partners_gui_macros.txt`. Each calls a scripted GUI
+  (`common/scripted_guis/st_tp_probe_sgui.txt`) that logs `ST_TP|MACRO_FIRST`
+  or `ST_TP|MACRO_LAST`. Packaging fails on these by design: once
+  `debug_log` is stripped the scripted GUIs are empty
+  (`check_no_inert_scripted_gui`).
 
-## PR text (in Damien's voice, to open from a fork of alcah/victoria3-tradepartners)
+Static checks: `check_st_tp_compat` (both hooks present, a fallback type
+sorting after theirs, a macro stand-in) and `check_mod_folders_ship` (every
+mod-root folder is in `package_release.SHIP_DIRS`; `data_binding` was
+missing, so a release would have dropped our stand-in and every player
+without Trade Partners would call an undefined macro).
 
-Title: Move the trade tab charts into one type so other market panel mods can include them
+## Run A (exploration): which macro definition wins
 
-> Hey,
->
-> I'm the author of Smart Treaties (https://steamcommunity.com/sharedfiles/filedetails/?id=3814823352). Kropotkin reported that our 2 mods conflict, and they're right. Both redefine `market_panel`, and the engine keeps the first definition it reads. `00_smart_trade_market.gui` sorts first, so your charts disappear when both mods are enabled.
->
-> This PR changes nothing on its own. It moves the chart block (the wrapper, the 5 second refresh and `trade_partners_charts`) into one new type, `trade_partners_world_market_block`, in `00_trade_partners_charts.gui`. Your market panel calls it in one line.
->
-> On my side, the Smart Treaties market panel would call `trade_partners_world_market_block = {}` at the same spot, with an empty fallback of the same name in a file that sorts after yours. With Trade Partners loaded, your type wins and the charts show. Without it, the fallback draws nothing.
->
-> 2 asks:
->
-> 1) Merge this, or the same idea your own way.
-> 2) Keep the type name stable (if it changes, Smart Treaties falls back to the empty type and your charts disappear again).
->
-> The `_show` refresh at the top of your panel stays as is. When the Smart Treaties panel is the one loaded, the charts still refresh on creation and every 5 seconds through the state inside the block.
->
-> Tested: [fill in after the playtest]
->
-> Thanks,
-> Damien
+Setup, done: alcah's branch is installed as the local mod "Trade Partners
+(mod-compat branch bd6a808)" (`mod/trade_partners_compat`, a copy, not a
+junction).
+
+1. In the launcher, a playset with Smart Treaties (dev) and "Trade Partners
+   (mod-compat branch bd6a808)", and the Workshop Trade Partners off.
+2. Load any save. Open your market panel, then its Trade tab. Close it, open
+   it again.
+3. One glance: under the Imports pie chart on the Trade tab, are Trade
+   Partners' export and import partner charts there? Is there a Straits tab
+   (5 tabs in all)?
+4. Claude runs `python tools/scan_logs.py`.
+
+| Log | Meaning | Next |
+|---|---|---|
+| `ST_TP\|MACRO_FIRST` only | first definition read wins; ours beat theirs | real stand-in goes in a `zz_` file |
+| `ST_TP\|MACRO_LAST` only | last definition read wins | real stand-in goes in a `00_` file |
+| no `ST_TP` line, no error | theirs won over both of ours: the rule is not filename order (playset order?) | no safe filename; plan B |
+| an error naming the macro | duplicate macros rejected | plan B |
+
+Plan B: drop the `_show` hook and our stand-in, and ask alcah to put
+`trigger_on_create = yes` back on the chart block's state (one redundant
+recalculation for them, charts never stale for users of both mods).
+
+`error.log` must have no line containing `TradePartners` or
+`trade_partners` in any case.
+
+## Run B (confirmation), after Run A
+
+The losing-side probe file is deleted, the other keeps its tag.
+
+- Both mods: no `ST_TP` line, and the charts show as soon as the Trade tab
+  opens.
+- Smart Treaties alone: one `ST_TP` line per panel opening (our stand-in
+  runs), the Trade tab looks as before, no `trade_partners` line in
+  `error.log`.
+
+Then the stand-in becomes a no-op without a scripted GUI, and the probe
+scripted GUI goes.
+
+## Release order
+
+Ship our update only after alcah's version is live. Their current Workshop
+version already defines `trade_partners_charts`, without the refresh inside,
+so our hook on top of it would draw charts that never update.
+
+Ask alcah to keep `trade_partners_charts` and `TradePartnersRecalculate()`
+stable: they are now the contract between the two mods.

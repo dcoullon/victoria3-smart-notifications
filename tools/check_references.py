@@ -1626,8 +1626,19 @@ def check_gui_datafunction_chains(root: Path) -> list[str]:
         return []
     if "gaps" not in _DF_CACHE:
         _DF_CACHE["gaps"] = {e.split(": ", 1)[1] for e in _df_scan(sorted(vanilla.rglob("*.gui")), lambda f: f.name)}
-    return [e for e in _df_scan(sorted(gui.rglob("*.gui")), lambda f: f.relative_to(root).as_posix())
-            if e.split(": ", 1)[1] not in _DF_CACHE["gaps"]]
+    # A data_binding macro the mod defines is a known name; its replace_with
+    # is checked instead (Smart Treaties' Trade Partners stand-in, 2026-12-02).
+    macros, errs = set(), []
+    for p in sorted((root / "data_binding").glob("*.txt")):
+        text = _read(p)
+        macros |= set(re.findall(r'definition\s*=\s*"(\w+)\(', text))
+        rel = p.relative_to(root).as_posix()
+        for body in re.findall(r'replace_with\s*=\s*"([^"]*)"', text):
+            _DfParser(body, rel, errs).expr()
+    errs += _df_scan(sorted(gui.rglob("*.gui")), lambda f: f.relative_to(root).as_posix())
+    return [e for e in errs
+            if e.split(": ", 1)[1] not in _DF_CACHE["gaps"]
+            and not any(e.endswith(f"unknown function `{m}`") for m in macros)]
 
 
 def check_st_entry_width_matches_vanilla(root: Path) -> list[str]:
@@ -2276,6 +2287,58 @@ def check_st_rec_gui_variable_names(root: Path) -> list[str]:
     return errs
 
 
+def check_st_tp_compat(root: Path) -> list[str]:
+    """Smart Treaties' market panel replaces Trade Partners' (both redefine
+    market_panel; ours sorts first), so it must carry Trade Partners' two
+    hooks, and each needs a fallback for players without Trade Partners
+    (docs/trade-partners-compat.md). Any one missing fails silently in game:
+    the charts vanish, or load late, or our panel calls a name that does
+    not exist."""
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+    import gen_st_recommender as G
+    errs = []
+    path = root / "gui" / "00_smart_trade_market.gui"
+    if not path.is_file():
+        return []
+    panel = _gui_type_body(path.read_text(encoding="utf-8-sig"), "market_panel")
+    top = panel[:panel.find('blockoverride "animation_state_block"')]
+    if f'on_start = "[{G.TP_MACRO}]"' not in top:
+        errs.append(f"{path.name}: market_panel lacks the _show state calling {G.TP_MACRO} "
+                    f"before its animation block (Trade Partners' refresh on open)")
+    charts = panel.find(G.CHARTS_ANCHOR)
+    if charts < 0 or f"{G.TP_TYPE} = {{" not in panel[charts:]:
+        errs.append(f"{path.name}: market_panel does not draw {G.TP_TYPE} after the CHARTS header")
+    fallbacks = [p.name for p in sorted((root / "gui").glob("*.gui"))
+                 if re.search(rf"^\s*type {G.TP_TYPE}\s*=", p.read_text(encoding="utf-8-sig"), re.M)]
+    if not fallbacks:
+        errs.append(f"gui: no fallback `type {G.TP_TYPE}`; without Trade Partners the panel "
+                    f"draws an undefined type")
+    errs += [f"gui/{n}: defines {G.TP_TYPE} but sorts before Trade Partners' {G.TP_TYPE_FILE}, "
+             f"so ours would replace their charts with nothing" for n in fallbacks
+             if n.lower() < G.TP_TYPE_FILE.lower()]
+    macro_files = [p.name for p in sorted((root / "data_binding").glob("*.txt"))
+                   if f'definition = "{G.TP_MACRO}"' in _read(p)]
+    if not macro_files:
+        errs.append(f"data_binding: no stand-in for {G.TP_MACRO}; without Trade Partners the "
+                    f"panel's _show state calls an undefined macro")
+    return errs
+
+
+def check_mod_folders_ship(root: Path) -> list[str]:
+    """Every folder in a mod's root that the game loads must be in
+    package_release.SHIP_DIRS, or the release silently drops it. Found
+    2026-12-02 adding Smart Treaties' data_binding/: the list held only
+    .metadata, common, events, gui, localization. store_assets/ is the one
+    folder that is meant to stay behind (Workshop images)."""
+    text = (REPO_ROOT / "tools" / "package_release.py").read_text(encoding="utf-8")
+    m = re.search(r"^SHIP_DIRS = \[(.*?)\]", text, re.M)
+    ship = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+    return [f"{d.name}/: a folder in the mod root that package_release.SHIP_DIRS does not "
+            f"list, so a release would drop it. Add it there (and to published_version.py)"
+            for d in sorted(root.iterdir())
+            if d.is_dir() and d.name not in ship and d.name != "store_assets"]
+
+
 def check_st_tna_lists_created(root: Path) -> list[str]:
     """The losing-transfer alert (scripted_effects/st_alert_effects.txt) keeps
     its state in variable lists on the player. Querying a list that was never
@@ -2453,6 +2516,7 @@ def run_all(root: Path) -> list[str]:
     errs += check_gui_datafunction_chains(root)
     errs += check_gui_text_keys_defined(root, defined_loc)
     errs += check_st_button_labels_fit(root)
+    errs += check_mod_folders_ship(root)
 
     # Smart-Notifications-only: each asserts that specific files or message
     # keys THIS mod owns are present, so against a sibling mod every one of
@@ -2490,6 +2554,7 @@ def run_all(root: Path) -> list[str]:
         errs += check_st_cards_skip_border_trigger(root)
         errs += check_st_rec_gui_variable_names(root)
         errs += check_st_tna_lists_created(root)
+        errs += check_st_tp_compat(root)
 
     # Research Queue: issues only the player's own queue commands.
     if read_mod_id(root) == RESEARCH_QUEUE_ID:
