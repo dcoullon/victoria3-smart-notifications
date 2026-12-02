@@ -54,6 +54,19 @@ Accepted when:
    variables and cannot sum a list, so a card cannot read Q0 for its own
    good with any mechanism confirmed so far. See "Cards" below.
 
+Cards: exploration probe `python tools/gen_smart_trade_gui.py --probe-q0`
+(dev only; a normal build deletes it, and `--check` calls a probe build
+stale). Four candidates in one run, each on its own line in the tooltip of a
+"dev Q0" button under the draft's quantity: A, a script value through
+GuiScope with real scopes and no .End; B, per-good variables on the partner
+read with a computed name; C, a scripted GUI's IsValid with the goods passed
+as a scope; D, the treaty list's own articles (GetQuantity). Recipe and
+details: PROBE_Q0 in the generator. Pass for a candidate: its number equals
+the q0 of the same pair's `ST_REC|STACK` line. The card fix is designed
+after the run, on the cheapest candidate that passes: A or B would make it a
+small change; C alone means a bit-by-bit read that grows the GUI file; D
+alone works only where the good sits in one treaty.
+
 ## Open (2026-11-19)
 
 - **Solved: coffee to the North German Federation missing from the

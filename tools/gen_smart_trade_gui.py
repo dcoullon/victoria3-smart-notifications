@@ -760,7 +760,7 @@ types smart_trade_types {
 			}
 		}
 	}
-
+@@Q0_PROBE_TYPE@@
 	# Best weekly gain for the good in the Goods context (see
 	# Market.chain in the generator). Used on the goods cards, and with
 	# datacontext = "[ArticleDraft.GetGoods]" for the good being drafted.
@@ -1670,7 +1670,7 @@ ROW_BEST = ROW_ANCHOR + '''
 					using = fontsize_small
 					text = "ST_ROW_D_SEA"
 					tooltipwidget = { smart_trade_draft_tooltip = {} }
-				}
+				}@@Q0_PROBE_ROW@@
 				### Goods the player sends: Best, Max, Accept
 				smart_trade_best_button = {
 					visible = "[@@D_MINE_SRC@@]"
@@ -1764,8 +1764,154 @@ def picker_block() -> str:
             + "\n".join(copy_vanilla_type(lines, n, ins) for n, ins in PICKER_TYPES)
             + "}\n")
 
+# ---------------------------------------------------------------------------
+# DEV PROBE --probe-q0 (2026-12-02). The suggestions now count what a new deal
+# costs a transfer of the same good already sent to that partner (Q0;
+# gen_st_recommender.gain). The cards, Best and the draft figure need Q0 too,
+# but the GUI has no variables and cannot sum a list, and no mechanism for a
+# draft to read Q0 for its own good is confirmed. One run, every candidate,
+# each on its own line so one that fails to parse blanks only itself (run 10):
+#   A1/A  GuiScope.SetRoot(partner).AddScope('st_pg', goods).ScriptValue(...)
+#         without .End: run 9 saw VALUE scopes arrive as none; real scope
+#         objects never tried. A1 = 10 if the root arrives, +1 if the goods.
+#   B1/B  per-good variables on the partner (st_probe_set_sgui stores them on
+#         the button's click), read with a computed name, Var(Concatenate(..)).
+#         B1 reads a literal-named one: 7 once the click ran.
+#   C     a scripted GUI's IsValid with goods passed as a scope (confirmed for
+#         countries and, in an Execute, for goods): "yes" if the player sends
+#         this good to the partner. The fallback route (bit by bit) needs it.
+#   D     the treaty list itself: GetTreatiesWith(partner), each treaty's
+#         GetAllArticles, the article of this good the player sends: its
+#         GetQuantity. Dn counts the treaties.
+# The truth for the same pair: ST_REC|STACK|<good>|<partner>|q0= in
+# debug.log, from the monthly scan or the refresh button.
+# Recipe: build with --probe-q0, load a save where the player sends a good
+# to a country, open a new treaty with that country, add a Goods Transfer
+# of that good, click "dev Q0" under the quantity, then hover it and take a
+# screenshot. A candidate passes when its number equals the STACK line's q0.
+PROBE_Q0 = "--probe-q0" in sys.argv
+PROBE_Q0_SGUI = REPO / "smart_trade" / "common" / "scripted_guis" / "st_probe_q0_sgui.txt"
+PROBE_Q0_VALUES = REPO / "smart_trade" / "common" / "script_values" / "st_probe_q0_values.txt"
+_PQ_PARTNER = "ArticleDraft.GetSecondOrTarget"
+_PQ_GOODS = "ArticleDraft.GetGoods"
+_PQ_TOP = f"GuiScope.SetRoot({_PQ_PARTNER}.MakeScope).AddScope('st_pg', {_PQ_GOODS}.MakeScope)"
+
+
+def _pq_line(text, visible=None):
+    vis = f'\n\t\t\t\t\tvisible = "[{visible}]"' if visible else ""
+    return (f"\t\t\t\ttextbox = {{{vis}\n\t\t\t\t\tautoresize = yes\n\t\t\t\t\tusing = fontsize_small\n"
+            f"\t\t\t\t\talign = nobaseline\n\t\t\t\t\traw_text = \"{text}\"\n\t\t\t\t}}\n")
+
+
+Q0_PROBE_TYPE = ("" if not PROBE_Q0 else
+    "\n\t# DEV PROBE --probe-q0: never ships (raw_text \"dev...\", package_release).\n"
+    "\ttype smart_trade_q0_probe_tooltip = RegularTooltip {\n"
+    "\t\tblockoverride \"tooltip_content\" {\n\t\t\tflowcontainer = {\n\t\t\t\tdirection = vertical\n"
+    "\t\t\t\tminimumsize = { 300 -1 }\n"
+    + _pq_line(f"dev A1=[{_PQ_TOP}.ScriptValue('st_probe_one')|0]")
+    + _pq_line(f"dev A=[{_PQ_TOP}.ScriptValue('st_probe_q0')|1]")
+    + _pq_line(f"dev B1=[{_PQ_PARTNER}.MakeScope.Var('st_q0_probe').GetValue|0]")
+    + _pq_line(f"dev B=[{_PQ_PARTNER}.MakeScope.Var(Concatenate('st_q0_', {_PQ_GOODS}.GetKey)).GetValue|1]")
+    + _pq_line("dev C=[Select_CString(GetScriptedGui('st_probe_sends_sgui').IsValid(GuiScope.SetRoot("
+               f"GetPlayer.MakeScope).AddScope('st_other', {_PQ_PARTNER}.MakeScope).AddScope('st_pg', "
+               f"{_PQ_GOODS}.MakeScope).End), 'yes', 'no')]")
+    + _pq_line(f"dev Dn=[GetDataModelSize(GetPlayer.GetTreatiesWith({_PQ_PARTNER}.Self))]")
+    + "\t\t\t\tflowcontainer = {\n\t\t\t\t\tdirection = vertical\n"
+    f"\t\t\t\t\tdatamodel = \"[GetPlayer.GetTreatiesWith({_PQ_PARTNER}.Self)]\"\n"
+    "\t\t\t\t\titem = {\n\t\t\t\t\t\tflowcontainer = {\n\t\t\t\t\t\t\tdirection = vertical\n"
+    "\t\t\t\t\t\t\tdatamodel = \"[Treaty.GetAllArticles]\"\n\t\t\t\t\t\t\titem = {\n"
+    + "".join("\t\t\t" + l + "\n" for l in _pq_line(
+        "dev D=[Article.GetQuantity|1]",
+        f"And(Article.GetSourceCountry.IsLocalPlayer, EqualTo_string(Article.GetGoods.GetKey, "
+        f"{_PQ_GOODS}.GetKey))").rstrip("\n").split("\n"))
+    + "\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n"
+    "\t\t\t}\n\t\t}\n\t}\n")
+
+Q0_PROBE_ROW = ("" if not PROBE_Q0 else
+    "\n\t\t\t\t### DEV PROBE --probe-q0: click stores B's variables, hover shows the answers.\n"
+    "\t\t\t\tbutton = {\n"
+    "\t\t\t\t\tvisible = \"[@@D_MINE_SRC@@]\"\n\t\t\t\t\tparentanchor = vcenter\n\t\t\t\t\tsize = { 44 20 }\n"
+    "\t\t\t\t\tonclick = \"[GetScriptedGui('st_probe_set_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]\"\n"
+    "\t\t\t\t\ttooltipwidget = { smart_trade_q0_probe_tooltip = {} }\n"
+    "\t\t\t\t\ttextbox = {\n\t\t\t\t\t\tautoresize = yes\n\t\t\t\t\t\tusing = fontsize_small\n"
+    "\t\t\t\t\t\talign = nobaseline\n\t\t\t\t\t\traw_text = \"dev Q0\"\n\t\t\t\t\t}\n\t\t\t\t}")
+
+
+def _pq_goods():
+    import re
+    text = (GAME / "common/goods/00_goods.txt").read_text(encoding="utf-8-sig")
+    return [m[1] for m in re.finditer(r"^(\w+)\s*=\s*\{", text, re.M)]
+
+
+PROBE_Q0_HEAD = ("# DEV-ONLY PROBE: written by tools/gen_smart_trade_gui.py --probe-q0. Never\n"
+                 "# commit, never release: rerun the generator without --probe-q0, which\n"
+                 "# deletes this file. See PROBE_Q0 in the generator.\n")
+# A: root = the partner, scope:st_pg = the goods. every_scope_X = { add }:
+# vanilla 00_infamy_values.txt; the article test is st_rec_pair_ok's.
+PROBE_Q0_VALUES_TEXT = PROBE_Q0_HEAD + """
+st_probe_one = {
+	value = 0
+	if = { limit = { exists = capital } add = 10 }
+	if = { limit = { exists = scope:st_pg } add = 1 }
+}
+
+st_probe_q0 = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = goods_transfer
+				input_goods = scope:st_pg
+				source_country = { is_player = yes }
+				target_country = root
+			}
+			add = input_quantity
+		}
+	}
+}
+"""
+# C: root = the player. B: the click stores, on every country the player sends
+# goods to, st_q0_probe = 7 and st_q0_<good> = the quantity of one article
+# (set, not summed: a probe). save_temporary_scope_value_as: vanilla
+# 00_ai_regional_objectives.txt.
+PROBE_Q0_SGUI_TEXT = PROBE_Q0_HEAD + """
+st_probe_sends_sgui = {
+	scope = country
+	saved_scopes = { st_other st_pg }
+	is_valid = {
+		any_scope_treaty = {
+			binds = scope:st_other
+			any_scope_article = {
+				has_type = goods_transfer
+				input_goods = scope:st_pg
+				source_country = root
+			}
+		}
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+
+st_probe_set_sgui = {
+	scope = country
+	effect = {
+		every_scope_treaty = {
+			every_scope_article = {
+				limit = { has_type = goods_transfer source_country = root }
+				save_temporary_scope_value_as = { name = st_pq value = input_quantity }
+				target_country = { set_variable = { name = st_q0_probe value = 7 } }
+""" + "".join(f"\t\t\t\tif = {{ limit = {{ input_goods = g:{k} }} target_country = {{ set_variable = "
+              f"{{ name = st_q0_{k} value = scope:st_pq }} }} }}\n" for k in (_pq_goods() if PROBE_Q0 else [])) + """			}
+		}
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+"""
+
 # Derived tokens used by the templates.
 TOKENS.update({
+    "Q0_PROBE_TYPE": Q0_PROBE_TYPE, "Q0_PROBE_ROW": Q0_PROBE_ROW,
     "NEG_A_BUY": neg(A_BUY), "NEG_A_SHIP": neg(A_SHIP),
     "PU_LANE": div(A_NET_LANE, A_Q), "PU_LAND": div(A_NET_LAND, A_Q),
     "NEG_D_SHIP_LO": neg(D_SHIP_LO), "NEG_D_SHIP_HI": neg(D_SHIP_HI),
@@ -1807,6 +1953,16 @@ if __name__ == "__main__":
     elif PERF_SGUI.is_file():
         PERF_SGUI.unlink()
         print(f"deleted {PERF_SGUI.relative_to(REPO)} (normal build)")
+    for path, text in ((PROBE_Q0_SGUI, PROBE_Q0_SGUI_TEXT), (PROBE_Q0_VALUES, PROBE_Q0_VALUES_TEXT)):
+        if "--check" in sys.argv:
+            if path.is_file():
+                stale.append(path.relative_to(REPO).as_posix() + " (a --probe-q0 build)")
+        elif PROBE_Q0:
+            path.write_text("﻿" + text, encoding="utf-8")
+            print(f"wrote {path.relative_to(REPO)} (--probe-q0: dev only)")
+        elif path.is_file():
+            path.unlink()
+            print(f"deleted {path.relative_to(REPO)} (normal build)")
     for path, template in OUTPUTS.items():
         want = expand(template)
         if "--check" in sys.argv:
