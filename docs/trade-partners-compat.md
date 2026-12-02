@@ -47,11 +47,8 @@ market panel, which their panel lacks. Worth telling alcah.
   `TradePartnersRecalculate()`. For macros the last definition read wins
   (Run A below), so it sorts before their `trade_partners_gui_macros.txt`
   and theirs replaces it when loaded.
-- **Probe (dev only, blocks release):** the stand-in still calls a scripted
-  GUI (`common/scripted_guis/st_tp_probe_sgui.txt`) that logs
-  `ST_TP|STANDIN`, for Run B. Packaging fails on it by design: once
-  `debug_log` is stripped the scripted GUI is empty
-  (`check_no_inert_scripted_gui`).
+  It does nothing (`GetVariableSystem.Clear('st_tp_none')`). For Runs A and
+  B it logged through a scripted GUI instead, now removed.
 
 Static checks: `check_st_tp_compat` (both hooks present, a fallback type
 sorting after theirs, a macro stand-in sorting before theirs) and `check_mod_folders_ship` (every
@@ -73,11 +70,14 @@ replaced their refresh. No error in `error.log`, so duplicate macros are
 allowed.
 
 Also seen: their 5 second loop (`recalc_trade`, now
-`trigger_on_create = no`) never ran. The panel stayed open at least 35
+`trigger_on_create = no`) did not run. The panel stayed open at least 35
 seconds (screenshot at 14:20:13), and the loop calls the same macro, yet only
 the one `_show` line appeared. Inferred: a state with a custom name only
-starts through `trigger_on_create`, so on their branch the charts refresh
-only when the panel opens. Tell alcah.
+starts through `trigger_on_create`. What still updates over time (Damien saw
+it, Run B) is the amounts: each row computes its script value live, every
+frame. The partner LIST is a stored variable list, refreshed only when the
+panel opens, so a new partner appears only on reopening. Ask alcah, as a
+question.
 
 Setup, done: alcah's branch is installed as the local mod "Trade Partners
 (mod-compat branch bd6a808)" (`mod/trade_partners_compat`, a copy, not a
@@ -119,9 +119,13 @@ tab, close, reopen).
   suggestions above.
 - Smart Treaties alone: one `ST_TP|STANDIN` line per panel opening, the
   Trade tab looks as before, no `trade_partners` line in `error.log`.
+  **Passed 2026-12-02 14:36**: one `ST_TP|STANDIN` line, no error naming
+  Trade Partners or Smart Treaties, Damien saw the Trade tab working.
 
-Then the stand-in becomes a no-op without a scripted GUI, and the probe
-scripted GUI goes.
+Then the stand-in became the silent version above. Its expression
+(`GetVariableSystem.Clear` on an unset name) has not run in game yet: the
+next ordinary launch checks it, with no `error.log` line naming
+`00_st_tp_standin` or `st_tp_none` on opening the market panel.
 
 ## Release order
 

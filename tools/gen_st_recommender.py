@@ -1158,33 +1158,20 @@ types smart_trade_tp_fallback
 
 TP_STANDIN_FILE = "00_st_tp_standin.txt"   # must sort before TP_MACRO_FILE
 
-# Still logs (Run B): with Trade Partners loaded no ST_TP line may appear;
-# alone, one per panel opening. Must not ship as is: once debug_log is
-# stripped the scripted GUI is empty (check_no_inert_scripted_gui), so after
-# Run B it becomes a no-op with no scripted GUI.
+# Run B passed both ways (2026-12-02) with a logging stand-in, so it now does
+# nothing: clearing a GUI variable nothing sets (vanilla clears possibly-unset
+# variables the same way, ship_group edit_ships).
 TP_STANDIN = HEADER + f"""#
 # Trade Partners compatibility (docs/trade-partners-compat.md): our stand-in
-# for its macro, called from our market panel's _show state. THE FILENAME IS
-# LOAD-BEARING: for macros the last definition read wins, so this file must
-# sort before Trade Partners' {TP_MACRO_FILE}, which then replaces it.
+# for its macro, called from our market panel's _show state; does nothing.
+# THE FILENAME IS LOAD-BEARING: for macros the last definition read wins, so
+# this file must sort before Trade Partners' {TP_MACRO_FILE}, which then
+# replaces it.
 macro = {{
-	description = "Smart Treaties stand-in for Trade Partners' refresh"
+	description = "Smart Treaties stand-in for Trade Partners' refresh: does nothing"
 	definition = "{TP_MACRO}"
-	replace_with = "GetScriptedGui('st_tp_probe_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)"
+	replace_with = "GetVariableSystem.Clear('st_tp_none')"
 }}
-"""
-
-
-TP_PROBE_SGUI = HEADER + """#
-# DEV PROBE (Run B, docs/trade-partners-compat.md): logs each time our
-# stand-in for Trade Partners' macro runs. Must not ship (see TP_STANDIN).
-st_tp_probe_sgui = {
-	scope = country
-	is_shown = { is_player = yes }
-	effect = { debug_log = "ST_TP|STANDIN|[TimeKeeper.GetCurrentDate.GetString]" }
-	ai_is_valid = { always = no }
-	ai_chance = { base = 0 }
-}
 """
 
 
@@ -1437,7 +1424,6 @@ OUTPUTS = {
     "gui/00_smart_trade_goods.gui": lambda g: gui_goods(),
     "gui/zz_smart_trade_tp_fallback.gui": lambda g: TP_FALLBACK,
     f"data_binding/{TP_STANDIN_FILE}": lambda g: TP_STANDIN,
-    "common/scripted_guis/st_tp_probe_sgui.txt": lambda g: TP_PROBE_SGUI,
 }
 
 
