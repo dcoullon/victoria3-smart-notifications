@@ -5,6 +5,19 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
 `.metadata/metadata.json`'s `version`, same convention as Bulk Construction:
 `+0.01` only when something genuinely new ships and is confirmed working.
 
+## [0.16] - Trade Partners compatible
+
+### Added
+- Works with the Trade Partners mod: its export and import partner charts
+  show in the market's Trade tab, under the suggested goods transfers. Both
+  mods replace the market panel, so until now Trade Partners' charts
+  disappeared. Needs Trade Partners' next update; until then its charts read
+  "None".
+
+### Fixed
+- The market panel's Straits tab, added in game 1.15.3, was missing with
+  this mod on.
+
 ## [0.15] - lighter goods cards
 
 ### Changed
