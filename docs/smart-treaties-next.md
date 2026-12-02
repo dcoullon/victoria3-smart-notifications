@@ -50,9 +50,19 @@ Accepted when:
 2. `gen_st_recommender.py --selftest`: the search on the joint gain is within
    2% of brute force on random shapes with Q0 > 0, and the joint gain equals
    "new deal's gain minus the existing deal's loss" to 1e-6.
-3. Goods cards, Best button, draft tooltip: not done. The GUI has no
-   variables and cannot sum a list, so a card cannot read Q0 for its own
-   good with any mechanism confirmed so far. See "Cards" below.
+3. Goods cards, Best button, the goods pick default, the draft's net and its
+   tooltip: the joint gain, Q0 read through `st_draft_q0` (the probe's
+   candidate A). With Q0 = 0 every figure equals the old one. A card for a
+   good not already sent pays one Q0 read (2,383 -> 2,402 steps, st_card_cost);
+   one already sent runs its own chain (tag k). check_price_model: Best 0 of
+   690 stacked shapes more than 2% short, never above the best within the
+   limit; card figure 690 of 690 stored, worst 2.63% short.
+   In game (confirmation run, human look): Spain 1894, a new treaty with
+   Hungary, Goods Transfer, tobacco (153 already sent). Pass: the tobacco
+   card reads about +90 (the scan's STACK line: 50.67 for +90.20), not +567;
+   picking it lands near 51; the net under the quantity reads about +90; its
+   tooltip has the line "Already sent to Hungary: 153 a week". The
+   `ST_REC|STACK` lines name the partner.
 
 Cards: exploration probe `python tools/gen_smart_trade_gui.py --probe-q0`
 (dev only; a normal build deletes it, and `--check` calls a probe build
@@ -62,10 +72,10 @@ GuiScope with real scopes and no .End; B, per-good variables on the partner
 read with a computed name; C, a scripted GUI's IsValid with the goods passed
 as a scope; D, the treaty list's own articles (GetQuantity). Recipe and
 details: PROBE_Q0 in the generator. Pass for a candidate: its number equals
-the q0 of the same pair's `ST_REC|STACK` line. The card fix is designed
-after the run, on the cheapest candidate that passes: A or B would make it a
-small change; C alone means a bit-by-bit read that grows the GUI file; D
-alone works only where the good sits in one treaty.
+the q0 of the same pair's `ST_REC|STACK` line. Result (2026-12-02, Spain
+1894, tobacco to Hungary, scan q0 = 153): A1 = 11, A = 153.0, B1 = 7,
+B = 153.0, C = yes, Dn = 1, D = 153.0. All four pass; A is used (live, one
+call, nothing stored). GUI file 2.83 MB -> 3.22 MB.
 
 ## Open (2026-11-19)
 

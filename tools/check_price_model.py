@@ -75,6 +75,8 @@ def chain_states():
 
 
 def card_chain(m, route, mine=True, gui_vars=None, seen=None):
+    # With m["q0"] > 0 the card takes the stacked route (st_gq, LAZY_MARKETS
+    # tag k), the route itself still stored as l/s/f.
     """Walk the goods card's generated creation chain (lazy_widgets) state by
     state, as the game would, for a card on `route` ('l' land, 's' near sea,
     'f' far sea). Returns the stored figure (whole units) or None.
@@ -83,8 +85,9 @@ def card_chain(m, route, mine=True, gui_vars=None, seen=None):
     play several cards of one list; None starts empty. seen(line) is called
     with every on_start line run, before it is evaluated."""
     states = chain_states()
-    mk = dict(G.LAZY_MARKETS)[route]
-    extra = [(G.C_MINE, "True()" if mine else "False()"), (G.ONCE_KEY, "'key'"), (G.ROUTE_KEY, "'route'")]
+    mk = dict(G.LAZY_MARKETS)["k" if m.get("q0", 0) > 0 else route]
+    extra = [(G.C_MINE, "True()" if mine else "False()"), (G.ONCE_KEY, "'key'"), (G.ROUTE_KEY, "'route'"),
+             (G.Q0_C, "@q0")]
     env = gui_env(m)
     env["mmp"] = m["ship"] / (G.ROUTE_FAR if route == "f" else G.ROUTE_NEAR)
     gv = {} if gui_vars is None else gui_vars
@@ -175,14 +178,15 @@ def gui_eval(expr, env, market=None, extra=()):
 def gui_env(m, q=10.0):
     # Shipping per unit = mmp / tq x route; route 1 (same continent), tq 1.
     return dict(bh=m["bh"], sh=m["sh"], bp=m["bp"], sp=m["sp"], ph=m["ph"], pp=m["pp"],
-                base=m["base"], tq=1.0, mmp=m["ship"], q=q)
+                base=m["base"], tq=1.0, mmp=m["ship"], q=q, q0=m.get("q0", 0.0))
 
 
 def gui_market(m):
     """The GUI's Market for a shape: overland when shipping is 0, else by sea."""
+    q0 = "@q0" if "q0" in m else None   # the env's q0 (gui_env), a good already sent
     if m["ship"] == 0:
-        return G.Market("G", home=H, partner=P, adj=True, far=False)
-    return G.Market("G", home=H, partner=P, adj=False, far=False)
+        return G.Market("G", home=H, partner=P, adj=True, far=False, q0=q0)
+    return G.Market("G", home=H, partner=P, adj=False, far=False, q0=q0)
 
 
 def shape(rnd, deviate):
@@ -342,11 +346,14 @@ def run(n):
     ok = True
     sc = Script()
 
-    # 1. GUI formulas equal the mirror.
+    # 1. GUI formulas equal the mirror; every third shape with a good already
+    # sent (q0: the joint gain).
     worst = 0.0
     rnd = random.Random(1)
     for i in range(n):
         m = shape(rnd, i % 2 == 1)
+        if i % 3 == 2:
+            m["q0"] = 10 ** rnd.uniform(1, 3)
         mk = gui_market(m)
         for _ in range(4):
             q = 10 ** rnd.uniform(1, 4)
@@ -356,12 +363,14 @@ def run(n):
             # Gain and marginal compared per unit, against the price level: 4/3
             # is written 1.33333, a 1e-5 relative difference that a large q
             # turns into whole pounds on a gain near zero.
+            held = q + m.get("q0", 0)
+            slope = max(scale, abs(R.marginal(m, q) - (pp - ph - m["ship"])))
             for got, want in ((gui_eval(mk.ph1("ArticleDraft.GetQuantity"), env) / scale, ph / scale),
                               (gui_eval(mk.pp1("ArticleDraft.GetQuantity"), env) / scale, pp / scale),
-                              (gui_eval(mk.gain("ArticleDraft.GetQuantity"), env) / q / scale,
-                               R.gain(m, q) / q / scale),
-                              (gui_eval(mk.marginal("ArticleDraft.GetQuantity"), env) / scale,
-                               R.marginal(m, q) / scale)):
+                              (gui_eval(mk.gain("ArticleDraft.GetQuantity"), env) / held / scale,
+                               R.gain(m, q) / held / scale),
+                              (gui_eval(mk.marginal("ArticleDraft.GetQuantity"), env) / slope,
+                               R.marginal(m, q) / slope)):
                 worst = max(worst, abs(got - want))
     good = worst < 1e-4
     ok &= good
@@ -376,6 +385,8 @@ def run(n):
         m = shape(rnd, i % 2 == 1)
         if i % 4 == 0:
             m["sh"] = rnd.uniform(1, 12)
+        if i % 3 == 2:
+            m["q0"] = 10 ** rnd.uniform(1, 3)
         mk, env = gui_market(m), gui_env(m)
         lim = gui_eval(mk.lim, env)
         for _ in range(4):
@@ -503,6 +514,8 @@ def run(n):
     rnd = random.Random(5)
     tested = short = same = 0
     worst = 0.0
+    best_worst = best_over = card_worst = card_over = 0.0
+    best_short = card_n = card_bad = 0
     for i in range(n):
         m = shape(rnd, True)
         m["q0"] = 10 ** rnd.uniform(1, 3)
@@ -519,10 +532,39 @@ def run(n):
         short += gap > 0.02
         qp = R.port(m)
         same += qs is not None and qp is not None and rel(R.gain(m, qs), R.gain(m, qp)) < 1e-5
+        # The Best button (Market.register with q0), quantity carried click to click.
+        mk = gui_market(m)
+        q = 10.0
+        for stmt in mk.register():
+            q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], gui_env(m, q))
+        gb = R.gain(m, q)
+        best_worst = max(best_worst, (b - gb) / b)
+        best_short += (b - gb) / b > 0.02
+        best_over = max(best_over, (gb - brute_top(m, unit=True)) / brute_top(m, unit=True))
+        # The card: the stacked chain as generated (st_gq, tag k), per route.
+        route = "l" if m["ship"] == 0 else ("f" if i % 2 else "s")
+        fig = card_chain(m, route)
+        top = brute_top(m)
+        card_n += 1
+        if fig is None:
+            card_bad += 1
+        else:
+            # Whole units rounded down: one unit of slack (a 1.9 gain stores 1).
+            card_worst = max(card_worst, max(0.0, b - fig - 1) / b)
+            card_over = max(card_over, (fig - top) / top)
     good = short == 0 and same == tested
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] suggestion scan, a good already sent: {tested} shapes, {short} more "
           f"than 2% below brute force, worst {100 * worst:.2f}%; picks port()'s quantity {same} of {tested}")
+    good = best_short == 0 and best_over <= 1e-4
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] Best button, a good already sent: {best_short} of {tested} more than 2% "
+          f"below brute force, worst {100 * best_worst:.2f}%; worst {100 * max(best_over, 0):.3f}% above")
+    # The card stores whole units rounded down: 1 unit of slack above.
+    good = card_bad == 0 and card_worst <= 0.03 and card_over <= 1e-4 + 1 / max(b, 1)
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] card figure, a good already sent (stacked chain): {card_n - card_bad} of "
+          f"{card_n} stored, worst {100 * card_worst:.2f}% below brute force, {100 * max(card_over, 0):.3f}% above")
     return ok
 
 

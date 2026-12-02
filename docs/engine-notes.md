@@ -1677,6 +1677,29 @@ answer lies in, and, in an onclick, the draft's own quantity used as the one
 variable the GUI has, climbed step by step. `check_no_gui_value_passing`
 blocks `MakeScopeValue(` and `.End.ScriptValue(`.
 
+**Real scopes DO reach a script value (confirmed 2026-12-02, Smart
+Treaties `--probe-q0`, Spain 1894, tobacco to Hungary):**
+`GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope).AddScope('st_pg',
+ArticleDraft.GetGoods.MakeScope).ScriptValue('st_draft_q0')`, with no
+`.End`, evaluated the script value with root = the country and
+`scope:st_pg` = the goods, and returned 153, the scan's own figure. Run 9's
+"inputs arrive as none" was about VALUE scopes (`MakeScopeValue`), not
+scope objects. So the GUI can hand script a pair of real scopes and get a
+number back; it still cannot hand it a number. Same run, also confirmed:
+`Scope.Var(Concatenate('st_q0_', Goods.GetKey)).GetValue` (a computed
+variable name) works; a scripted GUI's `IsValid` takes a goods scope through
+`AddScope`; and `GetDataModelSize(GetPlayer.GetTreatiesWith(X.Self))` with a
+nested `Treaty.GetAllArticles` datamodel lists the player's articles
+(`Article.GetQuantity` 153.0). Smart Treaties' cards use the script value
+(`gen_smart_trade_gui.q0_expr`).
+
+Same run, a script-side gotcha: in `st_rec_try_partner`,
+`[SCOPE.sC('st_rec_c').GetNameNoFormatting]` in a `debug_log` printed EMPTY,
+no error, while the same scope copied into a variable printed through
+`THIS.Var('x').GetCountry.GetNameNoFormatting`. The observer hit the same
+thing (smart_trade_observer/common/scripted_effects/st_obs_effects.txt): in
+a `debug_log`, read a saved scope through a variable.
+
 **Confirmed run 11 (2026-10-05):** several `onclick` lines on one button
 run in order, and `ArticleDraft.GetQuantity` reads back a `SetQuantity` made
 by an earlier line of the same click (the Best button and the card click

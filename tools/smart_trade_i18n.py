@@ -128,7 +128,9 @@ for key, net, pu in (("ST_A_NET_LANE", "A_NET_LANE", "PU_LANE"), ("ST_A_NET_LAND
         x = f"@money![@@{net}@@|D+=]"
         y = f"@money![@@{pu}@@|2+=]"
         S[key][lang] = f"#bold {label}{sep}{week.format(X=x)}#! ({unit.format(Y=y)})"
-for key, x in (("ST_D_NET_LAND", "@money![@@D_MARGIN@@|D+=]"), ("ST_D_NET_SEA", "~@money![@@D_NET_MID@@|D+=]")):
+# The net includes what the draft changes on units already sent (D_STACK, 0
+# when none), so it reads as the joint gain the suggestions use (2026-12-02).
+for key, x in (("ST_D_NET_LAND", "@money![@@D_NET_LAND@@|D+=]"), ("ST_D_NET_SEA", "~@money![@@D_NET_MID@@|D+=]")):
     S[key] = {}
     for lang, (label, week, unit) in _NET_WEEK_UNIT.items():
         sep = "" if lang in ("simp_chinese", "japanese") else " "
@@ -253,6 +255,35 @@ S["ST_C_TIP"] = {
     "korean": f"{_CC}에게 {_CG}을(를) 보내 주당 벌 수 있는 최대 금액입니다. 상대가 받아들이는 가장 이익이 큰 수량 기준(추정). 선택하면 그 수량으로 시작합니다.",
     "turkish": f"{_CC} ülkesine {_CG} göndererek haftada kazanabileceğiniz en yüksek tutar, kabul edilen en kârlı miktarda (tahmin). Seçince bu miktarla başlar.",
 }
+# A good the player already sends this partner (2026-12-02, xh on the
+# Workshop): the draft's tooltip line and the card's, shown only then.
+_Q0D, _Q0C, _DY = "[@@Q0_D@@|0]", "[@@Q0_C@@|0]", "@money![@@D_STACK@@|D+=]"
+S["ST_D_STACK"] = {
+    "english": f"Already sent to {_D_C}: {_Q0D} a week. This deal changes what that transfer earns by {_DY}.",
+    "french": f"Déjà envoyé à {_D_C} : {_Q0D} par semaine. Cet accord change ce que ce transfert rapporte de {_DY}.",
+    "german": f"Bereits an {_D_C} gesendet: {_Q0D} pro Woche. Dieses Abkommen ändert den Ertrag dieser Übereignung um {_DY}.",
+    "spanish": f"Ya enviado a {_D_C}: {_Q0D} por semana. Este acuerdo cambia lo que rinde esa transferencia en {_DY}.",
+    "braz_por": f"Já enviado para {_D_C}: {_Q0D} por semana. Este acordo altera o que essa transferência rende em {_DY}.",
+    "polish": f"Już wysyłane do: {_D_C}: {_Q0D} na tydzień. Ta umowa zmienia zysk z tego transferu o {_DY}.",
+    "russian": f"Уже отправляется получателю {_D_C}: {_Q0D} в неделю. Эта сделка меняет доход от той передачи на {_DY}.",
+    "simp_chinese": f"已向{_D_C}输送：每周{_Q0D}。本协议使那项输送的收益变化{_DY}。",
+    "japanese": f"{_D_C}へ送付済み：週{_Q0D}。この取り決めにより、その譲渡の収益が{_DY}変わります。",
+    "korean": f"{_D_C}에게 이미 보내는 양: 주당 {_Q0D}. 이 협정으로 그 양도의 수익이 {_DY}만큼 바뀝니다.",
+    "turkish": f"{_D_C} ülkesine zaten gönderilen: haftada {_Q0D}. Bu anlaşma o transferin kazancını {_DY} değiştirir.",
+}
+S["ST_C_STACK"] = {
+    "english": f"You already send them {_Q0C} a week. The figure is what both transfers earn together beyond that one alone.",
+    "french": f"Vous leur en envoyez déjà {_Q0C} par semaine. Le montant est ce que les deux transferts rapportent ensemble en plus du premier seul.",
+    "german": f"Sie senden bereits {_Q0C} pro Woche. Der Betrag ist, was beide Übereignungen zusammen mehr einbringen als die erste allein.",
+    "spanish": f"Ya les envías {_Q0C} por semana. La cifra es lo que ambas transferencias ganan juntas por encima de la primera sola.",
+    "braz_por": f"Você já envia {_Q0C} por semana. O valor é o que as duas transferências rendem juntas além da primeira sozinha.",
+    "polish": f"Już wysyłasz im {_Q0C} na tydzień. Kwota to tyle, ile oba transfery dają razem ponad pierwszy sam.",
+    "russian": f"Вы уже отправляете им {_Q0C} в неделю. Сумма показывает, сколько обе передачи вместе дают сверх первой.",
+    "simp_chinese": f"你已每周向对方输送{_Q0C}。此数额是两项输送合计比原有一项多赚的金额。",
+    "japanese": f"すでに週{_Q0C}を送っています。この額は、2つの譲渡を合わせて元の1つより多く稼げる分です。",
+    "korean": f"이미 주당 {_Q0C}을(를) 보내고 있습니다. 이 금액은 두 양도를 합쳐 기존 하나보다 더 버는 몫입니다.",
+    "turkish": f"Onlara zaten haftada {_Q0C} gönderiyorsunuz. Tutar, iki transferin birlikte ilkinden fazla kazandırdığı kısımdır.",
+}
 S["ST_BEST_TIP"] = {
     "english": "Set the quantity to the most profitable volume.",
     "french": "Règle la quantité sur le volume le plus rentable.",
@@ -294,7 +325,7 @@ _NET_SHORT = {"english": "Net", "french": "Net", "german": "Netto", "spanish": "
               "korean": "수지", "turkish": "Net"}
 for key, x in (("ST_ROW_A_LANE", "@money![@@A_NET_LANE@@|D+=]"), ("ST_ROW_A_LAND", "@money![@@A_NET_LAND@@|D+=]"),
                ("ST_ROW_T_LANE", "@money![@@T_NET_LANE@@|D+=]"), ("ST_ROW_T_LAND", "@money![@@T_NET_LAND@@|D+=]"),
-               ("ST_ROW_D_LAND", "@money![@@D_MARGIN@@|D+=]"), ("ST_ROW_D_SEA", "~@money![@@D_NET_MID@@|D+=]")):
+               ("ST_ROW_D_LAND", "@money![@@D_NET_LAND@@|D+=]"), ("ST_ROW_D_SEA", "~@money![@@D_NET_MID@@|D+=]")):
     S[key] = {lang: f"{label} {x}" for lang, label in _NET_SHORT.items()}
 S["ST_NO_SHIPPING"] = {
     "english": "No shipping", "french": "Sans transport", "german": "Kein Transport", "spanish": "Sin transporte",

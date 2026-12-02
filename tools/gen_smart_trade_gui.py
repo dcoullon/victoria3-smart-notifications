@@ -149,12 +149,15 @@ class Market:
 
     def __init__(self, g, home="ArticleDraft.GetFirstOrSource.GetMarket.Self",
                  partner="ArticleDraft.GetSecondOrTarget.GetMarket.Self",
-                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS):
+                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS, q0=None):
         """adj: the "markets border" test, or True/False when the caller has
         already settled it (the goods cards: one branch per answer, so no
         formula inside repeats the check). far: the "other continent" test
-        for the route factor, settled the same way."""
+        for the route factor, settled the same way. q0: what the player
+        already sends the partner of this good (q0_expr), for the JOINT gain
+        (gen_st_recommender.gain); None leaves every formula as it was."""
         self.points = points
+        self.q0 = q0
         gh = f"{g}.WithMarketContext({home})"
         gp = f"{g}.WithMarketContext({partner})"
         self.bh, self.sh = f"{gh}.GetMarketBuyOrders", f"{gh}.GetMarketSellOrders"
@@ -169,6 +172,9 @@ class Market:
         self.ship_unit = fx(0) if adj is True else sea if adj is False else sel(adj, fx(0), sea)
         # First-unit margin after shipping: the deal pays only if this is > 0.
         self.edge = sub(sub(self.pp, self.ph), self.ship_unit)
+        # Today's spread, the real prices' difference: the joint gain takes
+        # q0 x (spread(q) - this) for the units already sent.
+        self.spread0 = sub(self.pp, self.ph)
         # "h" is always the SENDER's market, "p" the receiver's (the article's
         # source and target), whichever side the player is on.
         #
@@ -209,6 +215,11 @@ class Market:
         # margin per unit only falls as quantity grows, so if 10 units lose,
         # so does every larger quantity (and 10 is vanilla's minimum).
         self.pays10 = gt(self.gain(fx(10)), fx(0))
+        if q0 is not None:
+            # No first-unit shortcut with q0: the joint gain can pay at 10
+            # units with a first unit that does not (5 of 690 shapes stored
+            # nothing, check_price_model 2026-12-02). The 10-unit test decides.
+            self.edge = fx(1)
 
     # Best quantity, GUI only (run 10 proved the GUI cannot hand values to a
     # script value: docs/engine-notes.md). Two methods, both checked in
@@ -237,7 +248,14 @@ class Market:
         return sub(self.pp1(q), self.ph1(q))
 
     def gain(self, q):
-        return mul(q, sub(self.spread(q), self.ship_unit))
+        if self.q0 is None:
+            return mul(q, sub(self.spread(q), self.ship_unit))
+        # (q + q0) x spread(q) - q x shipping - q0 x spread(0): the spread
+        # written once, so a formula grows by the q0 read only.
+        out = mul(add(q, self.q0), self.spread(q))
+        if self.ship_unit != fx(0):
+            out = sub(out, mul(q, self.ship_unit))
+        return sub(out, mul(self.q0, self.spread0))
 
     def marginal(self, q):
         """d gain / d q: spread - shipping - q x (price slopes). A slope is
@@ -249,7 +267,8 @@ class Market:
                                           div(div(mul(self.kh, self.sh), safe(b)), safe(b))), fx(0))
         slope_p = sel(free(self.rp(q)), mx(div(div(mul(self.kp, self.bp), safe(s)), safe(s)),
                                           div(self.kp, safe(self.bp))), fx(0))
-        return sub(sub(self.spread(q), self.ship_unit), mul(q, add(slope_h, slope_p)))
+        held = q if self.q0 is None else add(q, self.q0)
+        return sub(sub(self.spread(q), self.ship_unit), mul(held, add(slope_h, slope_p)))
 
     def over_lim(self, p):
         """p > lim, for a literal quantity p >= 10, without building lim (49
@@ -270,7 +289,10 @@ class Market:
         x (b - a). About half the steps of the marginal it replaced
         (2026-11-20), and it answers the same question at grid resolution."""
         k43 = fx(round(FOUR_THIRDS * (b - a), 5))
-        side = lambda k, c: mul(k, add(sub(mul(fx(b), c(fx(b))), mul(fx(a), c(fx(a)))), k43))
+        # With q0 each side weighs (b + q0) c(b) - (a + q0) c(a): the joint
+        # gain's difference (its q0 x spread(0) cancels).
+        w = (lambda x: fx(x)) if self.q0 is None else (lambda x: add(fx(x), self.q0))
+        side = lambda k, c: mul(k, add(sub(mul(w(b), c(fx(b))), mul(w(a), c(fx(a)))), k43))
         diff = sub(side(self.kp, lambda q: clamp1(self.rp(q))), side(self.kh, lambda q: clamp1(self.rh(q))))
         ship = fx(0) if self.ship_unit == fx(0) else mul(self.ship_unit, fx(round(b - a, 3)))
         return gt(diff, ship)
@@ -298,7 +320,11 @@ class Market:
                              lambda x: sub(sub(mul(self.kp, top), self.ph1(x)), self.ship_unit)),
                             (self.kinks[1], self.cap,
                              lambda x: sub(sub(self.pp1(x), mul(self.kh, low)), self.ship_unit))):
-            out.append(sel(f"Or({gt(x, past)}, {lt(x, fx(10))})", fx(-10000000), mul(x, at(x))))
+            # With q0: (x + q0) x at(x) - q0 x (spread(0) - shipping), the
+            # joint gain at the kink (at(x) is spread(x) - shipping).
+            g = (mul(x, at(x)) if self.q0 is None else
+                 sub(mul(add(x, self.q0), at(x)), mul(self.q0, sub(self.spread0, self.ship_unit))))
+            out.append(sel(f"Or({gt(x, past)}, {lt(x, fx(10))})", fx(-10000000), g))
         return out
 
     def half_up(self, lo):
@@ -414,8 +440,18 @@ class Market:
         out.append(f"ArticleDraft.SetQuantity({sel(g(gt(self.gain(self.lim), self.gain(q))), self.lim, q)})")
         for kk in self.kinks:
             near = f"And({gt(kk, q)}, Not({gt(kk, mn(self.cap, add(mul(q, fx(1.2)), fx(2))))}))"
+            if self.q0 is not None:
+                # within the limit too (port() in gen_st_recommender)
+                near = f"And({near}, Not({gt(kk, self.lim)}))"
             ok = f"And({near}, {gt(self.gain(kk), self.gain(q))})"
             out.append(f"ArticleDraft.SetQuantity({sel(g(ok), kk, q)})")
+        # A good already sent: each kink within the limit, wherever it lies
+        # (port() in gen_st_recommender: the joint gain can peak at a kink).
+        if self.q0 is not None:
+            for kk in self.kinks:
+                ok = (f"And(And(Not({lt(kk, fx(10))}), Not({gt(kk, self.lim)})), "
+                      f"{gt(self.gain(kk), self.gain(q))})")
+                out.append(f"ArticleDraft.SetQuantity({sel(g(ok), kk, q)})")
         # One more unit if it pays: whole-unit rounding left tobacco at 19
         # where 20 earned a little more (run 11).
         up = add(q, fx(1))
@@ -508,18 +544,36 @@ class Market:
 
 
 
-D = Market("ArticleDraft.GetGoods")
+def q0_expr(goods):
+    """What the player already sends the draft's partner of `goods`, summed
+    over every treaty (st_draft_q0, gen_st_recommender.script_values): a
+    script value through GuiScope with real scopes and no .End, confirmed by
+    the --probe-q0 run (2026-12-02: 153 against the scan's 153; docs/engine-
+    notes.md, "The GUI cannot pass a number to a script value")."""
+    return (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
+            f".AddScope('st_pg', {goods}.MakeScope).ScriptValue('st_draft_q0')")
+
+
+Q0_D = q0_expr("ArticleDraft.GetGoods")
+Q0_C = q0_expr("Goods")
+D = Market("ArticleDraft.GetGoods", q0=Q0_D)
 C = Market("Goods")
 D_Q = "ArticleDraft.GetQuantity"
 D_PH1, D_PP1 = D.ph1(D_Q), D.pp1(D_Q)
 D_MARGIN = D.margin(D_Q)
+# What this draft changes on the units already sent (0 when none): the
+# joint gain minus the draft's own.
+D_STACK = mul(Q0_D, sub(D.spread(D_Q), D.spread0))
+D_HAS_Q0 = gt(Q0_D, fx(0))
+C_HAS_Q0 = gt(Q0_C, fx(0))
 D_TQ = D.tq
 D_SHIP_LO = mul(div(D_Q, D_TQ), MMP)
 D_SHIP_HI = mul(D_SHIP_LO, fx(ROUTE_HI))
 D_SHIP_MID = mul(D_SHIP_LO, sel(D_FAR, fx(ROUTE_FAR), fx(ROUTE_NEAR)))
 D_NET_LO = sub(D_MARGIN, D_SHIP_HI)
 D_NET_HI = sub(D_MARGIN, D_SHIP_LO)
-D_NET_MID = sub(D_MARGIN, D_SHIP_MID)
+D_NET_MID = add(sub(D_MARGIN, D_SHIP_MID), D_STACK)
+D_NET_LAND = add(D_MARGIN, D_STACK)
 D_QAI = D.q_ai
 D_QMAX_SEND, D_QACC_SEND = D.q_max_send, D.q_accept_send
 D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
@@ -581,8 +635,15 @@ LAZY_STEP1 = f"PdxGuiWidget.FindChild('st_mine').TriggerAnimation(Select_CString
 # that changes is picked up the next day at the latest.
 ROUTE_KEY = ("Concatenate4('st_rt_', ArticleDraft.GetSecondOrTarget.GetIDString, '_', "
              "TimeKeeper.GetCurrentDate.GetString)")
-LAZY_GO = (f"PdxGuiWidget.FindChild('st_way').TriggerAnimation(Select_CString("
-           f"GetVariableSystem.Exists({ROUTE_KEY}), 'st_wc', 'st_wx'))")
+# A good the player already sends this partner (2026-12-02) takes its own
+# route: st_wcq / st_wxq, then the joint gain (Market q0), one chain for land
+# and both seas (tag k in LAZY_MARKETS). Every other card the player sends
+# pays one st_draft_q0 read here and runs the chain it always ran; a card the
+# player receives stopped at st_mine and pays nothing.
+LAZY_GO = (f"PdxGuiWidget.FindChild('st_way').TriggerAnimation(Select_CString({gt(Q0_C, fx(0))}, "
+           f"Select_CString(GetVariableSystem.Exists({ROUTE_KEY}), 'st_wcq', 'st_wxq'), "
+           f"Select_CString(GetVariableSystem.Exists({ROUTE_KEY}), 'st_wc', 'st_wx')))")
+LAZY_WAY_Q = "PdxGuiWidget.FindChild('st_route').TriggerAnimation('st_rk')"
 LAZY_WAY_SET = (f"GetVariableSystem.Set({ROUTE_KEY}, Select_CString({D_ADJ}, 'l', "
                 f"Select_CString({D_FAR}, 'f', 's')))")
 LAZY_WAY = (f"PdxGuiWidget.FindChild('st_route').TriggerAnimation(Select_CString("
@@ -595,7 +656,11 @@ LAZY_WAY = (f"PdxGuiWidget.FindChild('st_route').TriggerAnimation(Select_CString
 # is GetPlayer's.
 LAZY_MARKETS = (("l", Market("Goods", adj=True, **CHAIN_CTX)),
                 ("s", Market("Goods", adj=False, far=False, **CHAIN_CTX)),
-                ("f", Market("Goods", adj=False, far=True, **CHAIN_CTX)))
+                ("f", Market("Goods", adj=False, far=True, **CHAIN_CTX)),
+                # k: a good already sent, the route read from the stored l/f/s
+                # (GUI variable reads, no border test inside).
+                ("k", Market("Goods", adj=f"GetVariableSystem.HasValue({ROUTE_KEY}, 'l')",
+                             far=f"GetVariableSystem.HasValue({ROUTE_KEY}, 'f')", q0=Q0_C, **CHAIN_CTX)))
 # The first unit's margin after shipping (Market.edge): the margin per unit
 # only falls as quantity grows, so a card at or below 0 here cannot pay at 10
 # units either, and skips the 10-unit test (139 steps against 22).
@@ -610,10 +675,11 @@ C_CHAIN_FAR = Market("Goods", adj=False, far=True, **CHAIN_CTX).chain()
 
 # Picking a good lands where Best would (Damien: the default IS Best),
 # including past the cap while acceptance stays positive.
-C_PICK_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in C.register(C_MINE) + C.past_cap(C_MINE))
+CP = Market("Goods", q0=Q0_C)
+C_PICK_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in CP.register(C_MINE) + CP.past_cap(C_MINE))
 # Best and thumbs-up only show when the player sends, and both buttons carry
 # datacontext = the partner's market: short names again.
-DB = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self")
+DB = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self", q0=Q0_D)
 D_BEST_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.register() + DB.past_cap())
 D_ACCEPT_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.accept_search())
 
@@ -732,6 +798,10 @@ types smart_trade_types {
 					text = "ST_D_SHIP_SEA"
 				}
 				custom_tooltip_textbox = {
+					visible = "[@@D_HAS_Q0@@]"
+					text = "ST_D_STACK"
+				}
+				custom_tooltip_textbox = {
 					visible = "[@@D_ADJ@@]"
 					text = "ST_D_NET_LAND"
 				}
@@ -757,6 +827,10 @@ types smart_trade_types {
 				direction = vertical
 				minimumsize = { 300 -1 }
 				custom_tooltip_textbox = { text = "ST_C_TIP" }
+				custom_tooltip_textbox = {
+					visible = "[@@C_HAS_Q0@@]"
+					text = "ST_C_STACK"
+				}
 			}
 		}
 	}
@@ -1457,7 +1531,9 @@ def lazy_widgets():
                                                 f"'st_{tag}b{d}', 'st_{tag}a{d}')")
     head = {"st_mine": [none, state("st_go", f"\ton_start = \"[{LAZY_GO}]\"\n")],
             "st_way": [none, state("st_wc", f"\ton_start = \"[{LAZY_WAY}]\"\n"),
-                       state("st_wx", f"\ton_start = \"[{LAZY_WAY_SET}]\"\n\ton_start = \"[{LAZY_WAY}]\"\n")],
+                       state("st_wx", f"\ton_start = \"[{LAZY_WAY_SET}]\"\n\ton_start = \"[{LAZY_WAY}]\"\n"),
+                       state("st_wcq", f"\ton_start = \"[{LAZY_WAY_Q}]\"\n"),
+                       state("st_wxq", f"\ton_start = \"[{LAZY_WAY_SET}]\"\n\ton_start = \"[{LAZY_WAY_Q}]\"\n")],
             "st_route": [none], "st_edge": [none], "st_pick": [none]}
     levels = {d: [none] for d in range(1, last + 1)}      # st_e<d>
     halves = {d: [none] for d in range(1, last + 1)}      # st_h<d>
@@ -1765,7 +1841,9 @@ def picker_block() -> str:
             + "}\n")
 
 # ---------------------------------------------------------------------------
-# DEV PROBE --probe-q0 (2026-12-02). The suggestions now count what a new deal
+# DEV PROBE --probe-q0 (2026-12-02), ANSWERED the same day: all four passed
+# (A = 153.0 against the scan's 153); A is q0_expr. Kept as the worked example
+# and for a patch that might break A. The suggestions now count what a new deal
 # costs a transfer of the same good already sent to that partner (Q0;
 # gen_st_recommender.gain). The cards, Best and the draft figure need Q0 too,
 # but the GUI has no variables and cannot sum a list, and no mechanism for a

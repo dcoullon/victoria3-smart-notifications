@@ -5,6 +5,17 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
 `.metadata/metadata.json`'s `version`, same convention as Bulk Construction:
 `+0.01` only when something genuinely new ships and is confirmed working.
 
+## [Unreleased] - a second deal on a good you already send
+
+### Fixed
+- A new goods transfer of a good you already send to that country lowers
+  their price and raises yours, so the transfer you already have earns
+  less. The figures ignored that: two deals could earn less than one
+  (thanks xh). Now the suggestions, the goods cards, Best and the net under
+  the quantity show what both deals earn together beyond the first one
+  alone, and suggest only the amount worth adding. The tooltips say how much
+  you already send. Goods you do not send yet are unchanged.
+
 ## [0.16] - Trade Partners compatible
 
 ### Added

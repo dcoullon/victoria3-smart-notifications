@@ -239,6 +239,25 @@ st_rec_in_q0 = {{
 		}}
 	}}
 }}
+# The same Q0 for a treaty draft, read by the GUI (gen_smart_trade_gui.q0_expr:
+# cards, Best, the draft's net) through GuiScope.SetRoot(partner).AddScope(
+# 'st_pg', goods).ScriptValue: root = the PARTNER, scope:st_pg = the goods.
+# The form the --probe-q0 run confirmed (2026-12-02: 153, the scan's 153).
+# is_player: single player, like st_rec_acc's proposer.
+st_draft_q0 = {{
+	value = 0
+	every_scope_treaty = {{
+		every_scope_article = {{
+			limit = {{
+				has_type = goods_transfer
+				input_goods = scope:st_pg
+				source_country = {{ is_player = yes }}
+				target_country = root
+			}}
+			add = input_quantity
+		}}
+	}}
+}}
 
 # --- the price rule at the trial quantity ----------------------------------
 st_rec_b = {{ value = var:st_rec_bh add = var:st_rec_t }}
@@ -297,6 +316,14 @@ st_rec_marginal = {{ value = st_rec_spread subtract = var:st_rec_ship subtract =
 st_rec_q_plus1 = {{ value = var:st_rec_q add = 1 }}
 st_rec_room = {{ value = var:st_rec_cap subtract = var:st_rec_t }}
 st_rec_lim_room = {{ value = var:st_rec_lim subtract = var:st_rec_t }}
+# The same, but 0 (always within) when nothing of the good is already sent.
+st_rec_lim_room_q0 = {{
+	value = 0
+	if = {{
+		limit = {{ var:st_rec_q0 > 0 }}
+		value = st_rec_lim_room
+	}}
+}}
 st_rec_t_minus_q = {{ value = var:st_rec_t subtract = var:st_rec_q }}
 # The kinks (Market.kinks): partner price leaves its ceiling, ours its floor.
 st_rec_kink_p = {{ value = var:st_rec_bp divide = 2 subtract = var:st_rec_sp min = 10 }}
@@ -605,10 +632,12 @@ def per_good_blocks(goods, one=False):
 # (docs/smart-treaties-next.md, "a second deal on a good already sent"): q is
 # the top-up found and gain the joint gain; SKIP means 10 more units already
 # lose money together. debug_log only, so package_release strips it.
-# The good goes through a variable, as the ROW lines read theirs; the partner
-# through SCOPE.sC, as the probe read it (both printed in game, 2026-11-19).
-STACK_WHO = ("set_variable = { name = st_rec_lk value = scope:st_rec_g } debug_log = \"ST_REC|STACK|"
-             "[THIS.Var('st_rec_lk').GetGoods.GetKey]|[SCOPE.sC('st_rec_c').GetNameNoFormatting]"
+# The good and the partner go through variables, as the ROW lines read
+# theirs. SCOPE.sC('st_rec_c') printed blank here (run of 2026-12-02), as the
+# observer found for saved scopes inside an effect.
+STACK_WHO = ("set_variable = { name = st_rec_lk value = scope:st_rec_g } "
+             "set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = \"ST_REC|STACK|"
+             "[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]"
              "|q0=[THIS.Var('st_rec_q0').GetValue|2]")
 STACK_LOG = ("\t\t\tif = { limit = { var:st_rec_q0 > 0 } " + STACK_WHO
              + "|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]\" }\n")
@@ -641,7 +670,7 @@ def effects(goods):
              "st_rec_d", "st_rec_tq", "st_rec_sur", "st_rec_adj", "st_rec_best", "st_rec_bestq",
              "st_rec_bc", "st_rec_bk", "st_rec_mm",
              "st_rec_ph", "st_rec_pp", "st_rec_kh", "st_rec_kp", "st_rec_hc", "st_rec_lim",
-             "st_rec_q0", "st_rec_lk"]
+             "st_rec_q0", "st_rec_lk", "st_rec_lc"]
     cleanup = "\n".join(f"\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}" for v in temps)
     return HEADER + f"""#
 # Run with the PLAYER's country as scope (root and this): monthly from
@@ -826,7 +855,12 @@ st_rec_try_kink = {{
 		set_variable = {{ name = st_rec_d value = st_rec_near_room }}
 		if = {{
 			limit = {{ var:st_rec_d >= 0 }}
-			st_rec_try_better = yes
+			# A good already sent: within the climb's limit too (port()).
+			set_variable = {{ name = st_rec_d value = st_rec_lim_room_q0 }}
+			if = {{
+				limit = {{ var:st_rec_d >= 0 }}
+				st_rec_try_better = yes
+			}}
 		}}
 	}}
 }}
@@ -1587,7 +1621,11 @@ def port(m):
     q = better(lim, q)
     kinks = (max(m["bp"] / 2 - m["sp"], 10), max(m["sh"] / 2 - m["bh"], 10))
     for kink in kinks:
-        if kink - q > 0 and min(q * 1.2 + 2, cap) - kink >= 0:
+        # With q0 also within the limit: past our price ceiling the joint gain
+        # can still rise, and the near-kink step went there (Best up to 12%
+        # above the best within the limit, check_price_model 2026-12-02).
+        if (kink - q > 0 and min(q * 1.2 + 2, cap) - kink >= 0
+                and (m.get("q0", 0) <= 0 or lim - kink >= 0)):
             q = better(kink, q)
     # A good already sent: the joint gain can peak AT a kink and fall, then
     # rise again past it (the q0 units feel the price slope's jump there), so
