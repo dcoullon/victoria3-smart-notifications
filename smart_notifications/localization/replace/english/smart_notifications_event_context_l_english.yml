@@ -76,9 +76,14 @@
  # They are not polymorphic, which is the whole test for whether a scope
  # can be touched (see docs/engine-notes.md).
  #
+ # Game 1.15.3 added $AFFECTED_DESC$ right after the value in vanilla
+ # (POP_LOYALTY_EFFECT_AFFECTED: " (@population!$AMOUNT|Kv$)"), the count
+ # of pops the effect hits; carried over here unchanged. Not yet seen in game:
+ # if it is the intersection above, the two bounds may now be redundant.
+ #
  # Vanilla ships both without a version suffix; matched here.
- ADD_RADICALS_IN_STATE_THIRD: "$VALUE|-=1%$ of $FILTER_DESC$ in [STATE.GetName] (#b [STATE.GetPopulationSize|K]#! inhabitants) become more [concept_radical]"
- ADD_LOYALISTS_IN_STATE_THIRD: "$VALUE|+=1%$ of $FILTER_DESC$ in [STATE.GetName] (#b [STATE.GetPopulationSize|K]#! inhabitants) become more [concept_loyalist]"
+ ADD_RADICALS_IN_STATE_THIRD: "$VALUE|-=1%$$AFFECTED_DESC$ of $FILTER_DESC$ in [STATE.GetName] (#b [STATE.GetPopulationSize|K]#! inhabitants) become more [concept_radical]"
+ ADD_LOYALISTS_IN_STATE_THIRD: "$VALUE|+=1%$$AFFECTED_DESC$ of $FILTER_DESC$ in [STATE.GetName] (#b [STATE.GetPopulationSize|K]#! inhabitants) become more [concept_loyalist]"
 
  # Vanilla bodies, unchanged -- listed because overriding the parent above
  # means these must exist in the same file.

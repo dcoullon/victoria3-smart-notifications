@@ -953,15 +953,16 @@ def check_loc_lines_are_well_formed(root: Path) -> list[str]:
 # TO UPDATE after reviewing a patch's changes: re-run the hash for the key
 # (sha256 of the raw string between the quotes, first 16 hex chars) and paste
 # it here, having merged the vanilla change into our override.
-REPLACED_LOC_BASELINE_GAME_VERSION = "1.15.0"
+REPLACED_LOC_BASELINE_GAME_VERSION = "1.15.3"
 REPLACED_LOC_BASELINE = {
     "POP_EFFECT_FILTER": "14e49a26535b9773",
     "POP_EFFECT_FILTER_INTEREST_GROUP": "174908cfa3301662",
     "POP_EFFECT_FILTER_CULTURE": "20c3a7dbef52a7a9",
     "POP_EFFECT_FILTER_RELIGION": "5201ef34656d95cc",
     "POP_EFFECT_FILTER_POP_TYPE": "2389a7c580434297",
-    "ADD_RADICALS_IN_STATE_THIRD": "a234c3847df477e8",
-    "ADD_LOYALISTS_IN_STATE_THIRD": "3576276f3952fa7f",
+    # 1.15.3 added $AFFECTED_DESC$ (the affected pop count) after the value.
+    "ADD_RADICALS_IN_STATE_THIRD": "b4e0f8015ce41188",
+    "ADD_LOYALISTS_IN_STATE_THIRD": "0b474222ed829543",
     # Smart Trade prepends its "Net treaty income" line to these (2026-10-05).
     "FIXED_EXPENSES_BREAKDOWN": "5d735b175307f973",
     "EXPENSES_BREAKDOWN": "b5a24de94d3fea5c",
