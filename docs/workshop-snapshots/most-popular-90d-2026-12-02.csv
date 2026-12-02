@@ -1,0 +1,301 @@
+rank,id,title,age_days,upd_age_days,subs,lifesubs,views,votes,stars,fav,comments,tags
+1,3814823352,Smart Treaties: what each goods trade earns you,57.2,0.0,5536,5859,10268,95,4,225,24,User Interface|Utilities|Economy and Buildings
+2,3831434383,Speculative Markets,31.7,0.8,5868,6446,21263,205,5,628,126,Events|Journal Entries|Economy and Buildings
+3,3837512555,Lastbil's Russian Uniform Pack,22.1,12.3,1615,1714,5772,74,4,188,18,Graphics|Historical
+4,3799636904,天朝維新 — Celestial Reformation,82.4,0.8,3104,3892,9823,92,4,285,47,Alternative History|Politics|Gameplay|Events
+5,3835064935,[1.15] Art of War,25.9,23.8,2489,2804,15205,89,4,343,39,Balance|Gameplay|Warfare|1.15
+6,3819399957,Production Method Rework,50.0,26.4,2791,3295,12289,132,4,333,124,Gameplay|Economy and Buildings
+7,3830376006,Tank Designer,33.1,17.3,978,1142,6575,39,4,130,15,Military|Gameplay
+8,3842033275,Jurassic Period,14.2,6.0,2445,2912,14915,189,4,403,83,Alternative History|Historical|Map|Translation
+9,3842935371,Vote! Submod for BPM,12.4,1.0,1409,1477,4515,52,4,165,39,Gameplay
+10,3808901701,[BETA 1.15*]The New Order Victoria 3 Remastered,66.7,5.4,2490,3160,15753,114,4,408,59,Historical|Gameplay|Events|New Nations|Sound|Map|Graphics|Flags|Technologies
+11,3817126038,Custom Subjects,53.3,44.2,4107,4541,10735,51,4,212,13,Gameplay
+12,3815961384,Aircraft Designer,55.2,55.2,1005,1235,5195,52,4,144,24,Utilities|Warfare
+13,3839812054,Educational Institutions,18.2,18.2,1707,2034,7605,47,4,180,21,Historical|Gameplay
+14,3798508151,[1.15] Make Borders Great Again,84.5,18.0,4517,5149,20870,140,4,415,80,Diplomacy|Gameplay|Map|Utilities|Warfare|1.15
+15,3845005191,[1.15.3] Tech & Res - 3D Model Extension (Work in Progress),9.0,3.0,1030,1102,4621,47,4,136,15,Graphics|Warfare|1.15
+16,3839609803,Historical Siam Flavor - Clothing,18.4,10.8,412,445,1444,28,4,46,7,Graphics|Historical
+17,3827473890,Map Mode Hotbar,37.8,8.4,662,778,2469,28,4,80,12,Utilities|Map|Graphics
+18,3830899909,[1.15] Order and Progress - Brazil & Latin America,32.4,25.1,797,930,4155,41,4,124,22,Historical|Gameplay|Economy and Buildings|Events|Journal Entries|Map
+19,3817142743,[1.13] Environmental Engineering,53.3,53.3,1495,1846,5228,29,4,111,19,Gameplay|Utilities
+20,3845547370,Cute Interest Groups,7.9,7.8,910,970,6240,82,4,131,11,Graphics|Interest Groups
+21,3794532922,Dissolve Power Bloc War,91.3,91.3,1149,1326,3549,26,4,82,5,Warfare|Gameplay
+22,3803950977,"Build All: Bulk Construction, One Click",75.1,20.1,1016,1124,2519,35,4,57,14,User Interface|Utilities|Economy and Buildings
+23,3836833862,Peace Conference: Postwar Negotiations,23.2,23.2,1205,1346,3153,26,4,101,18,Utilities|Diplomacy|Warfare
+24,3826189873,Declare War on Multiple Countries,39.4,39.4,829,972,3041,24,-1,54,4,Warfare|Gameplay
+25,3794258043,[1.13] Custom Series Compilation,91.9,73.4,1882,2539,5139,38,4,153,23,Utilities
+26,3804218529,Modern Map by Heims,74.6,27.2,1781,2255,7923,46,4,148,71,Map|Flags|New Nations|Historical
+27,3832906811,Yonnana Todofuken (Japan 2026),29.5,6.6,254,323,2139,24,-1,45,7,Map|Alternative History
+28,3806246202,义务批量交易（卖钩） / Obligation Batch,71.4,9.5,1021,1346,4519,25,3,62,10,Gameplay|Diplomacy
+29,3812292509,Warhammer Fantasy Overhaul,60.9,1.9,177,230,4153,28,4,80,4,
+30,3780935876,Age of revolution /Fork,114.7,22.0,568,718,3386,31,4,81,33,Historical|Total Conversion|Diplomacy|Technologies|Pops|Map|Flags
+31,3834108605,Kikko's Parties and Governments,24.4,8.4,847,930,3108,19,-1,58,14,1.15|Utilities|Map|Interest Groups|Graphics|Expansion|Alternative History|Fixes|Gameplay|Historical
+32,3828849807,River Navigation,35.4,35.4,656,881,4022,26,4,87,9,Map
+33,3809067490,Marked Resource Adder,66.4,11.2,1096,1315,3792,29,3,70,26,Cheat|utility|Gameplay
+34,3835527688,Spread The Revolution,25.2,23.0,910,1028,3294,29,4,83,19,Balance|Gameplay|Fixes
+35,3825933628,BPM/Hail Columbia! Compatch,39.7,14.5,665,728,1563,18,-1,50,21,1.15|Gameplay|Historical|Fixes
+36,3808930281,More amazing architectural wonders of China,66.6,64.2,961,1330,3064,21,-1,68,2,
+37,3792844979,[1.13] Special Economic Zone,94.3,91.3,4671,5548,21120,97,4,345,62,Diplomacy|Economy and Buildings
+38,3829692484,[1.15] No Free Upgrades: An industrial realism overhaul. Version 1.1.2,34.2,13.3,541,657,4964,47,4,102,47,Gameplay|Economy|Balance|buildings|Technologies
+39,3721261891,Vic3TimelineExtended,210.0,5.9,1298,1590,5121,72,4,202,185,Diplomacy|Expansion|Economy and Buildings|Gameplay|Journal Entries|Technologies
+40,3837986152,Field Warfare — WWII to Cold War,21.2,11.4,684,902,4714,30,4,191,19,Gameplay|Graphics|Historical|Economy and Buildings|Technologies|Warfare
+41,3841721873,Reorder Research Queue: drag & drop techs,14.9,14.9,405,427,893,18,-1,37,3,User Interface|Utilities|Fixes
+42,3837831783,Construction Queue: Multi-Select & Drag,21.5,7.5,347,380,1029,18,-1,33,16,Utilities
+43,3803422310,"Longshoremen, Sailors, & Maritime",76.1,10.2,117,141,921,16,-1,38,21,Balance|Events|Fixes|Gameplay|Historical|Journal Entries|New Nations|Pops|Map|Economy and Buildings
+44,3840623773,New Daoyu Cheat -test version,17.0,7.7,1444,1703,4235,25,3,70,24,Events
+45,3835936288,[1.15] 官方简中大修,24.6,6.7,595,688,2165,23,-1,34,6,Fixes|Translation
+46,3830971947,[1.13] Acquisition,32.3,32.3,543,657,2310,19,-1,51,5,Warfare|Economy and Buildings
+47,3840738263,The Reversed Divergence,16.8,3.1,540,630,4111,27,3,80,31,Alternative History|Total Conversion
+48,3837790544,Earth (Globe Map) — Realistic Earth,21.5,3.0,605,786,3482,30,4,91,43,Map|Graphics
+49,3845677160,Descriptions for Everything,7.5,0.2,322,337,875,18,-1,23,8,Historical|Cultures and Religions|Utilities|1.15
+50,3835264233,O‘jang Waxed Lightly Weathered Cut Copper Stairs Productions,25.5,25.5,39,47,1361,17,-1,10,8,Expansion|Economy and Buildings
+51,3803026099,Financial Districts & Household Economy — 金融街と家計経済,76.8,25.0,442,523,2096,14,-1,48,6,Economy|Gameplay
+52,3802964676,Death Notices,76.9,76.9,509,631,1604,16,-1,38,3,Gameplay
+53,3802133443,freshwater fish,78.4,25.4,495,616,2181,16,-1,51,17,Gameplay|Historical
+54,3800671968,Buildings Rebalanced 建筑产值调整,80.9,77.9,749,954,2289,18,-1,71,10,Balance|Economy and Buildings
+55,3845629539,Interest Group Girls,7.6,7.5,214,254,2338,33,3,47,3,Interest Groups|Graphics
+56,3799284646,Smart Notifications,83.1,0.0,666,764,2299,31,4,81,13,User Interface|Utilities|Fixes
+57,3800564083,Retroactive Amendments,81.0,80.9,1632,1913,5255,46,4,123,12,1.13|Balance|Utilities|Fixes|Economy and Buildings|Cultures and Religions|Historical|Gameplay
+58,3816980513,Globle,53.5,47.3,1418,1836,5591,65,4,180,28,Graphics
+59,3830353393,Russia Flag Overhaul,33.2,7.0,296,311,1156,13,-1,27,2,Flags
+60,3829235107,性能优化 (Performance Boost),34.9,8.7,1074,1201,3355,15,-1,72,8,Fixes|Utilities
+61,3819394417,Open Beta Disappearing War Goal and Infamy Fix,50.0,50.0,208,329,1183,14,-1,12,5,Fixes
+62,3709216882,大清公司与资源扩展 / Qing Companies and Resources,228.4,22.7,1041,1364,3014,20,-1,68,19,Economy and Buildings|Historical
+63,3803470414,Rural Economy Overhaul (REO),76.0,74.3,546,769,4659,22,-1,88,16,Economy and Buildings
+64,3840532125,World Map Editor,17.1,17.1,1104,1354,3663,24,-1,107,15,Map|Utilities
+65,3818137265,临高启明：澳宋与大明天下,46.8,24.8,965,1312,3999,25,3,86,31,Historical|Alternative History|Fixes|Gameplay|Asia
+66,3804314326,Custom Religion,74.5,74.3,488,758,2761,16,-1,57,7,Cultures and Religions|Utilities|Gameplay
+67,3800731964,Inland Navigation,80.7,25.4,436,545,1639,13,-1,51,12,Gameplay|Historical
+68,3820896952,Secret Treaties,47.3,47.3,267,319,2292,20,-1,43,4,Utilities|Gameplay|Diplomacy
+69,3807747813,Grombennar: An Anbennar Submod,68.5,46.6,358,480,4473,22,-1,80,17,overhaul|Economy and Buildings|Expansion|Map|Pops|Technologies|Fixes|Balance|Total Conversion|Gameplay
+70,3837648628,No Assimilation Across Heritage Groups,21.9,21.9,1645,1797,2460,12,-1,40,5,Pops
+71,3802020241,[1.13] Industry Concession,78.6,78.6,408,541,2140,13,-1,36,5,Diplomacy|Economy and Buildings
+72,3799106458,Control Cultural Obsessions,83.4,26.4,797,911,2213,16,-1,49,9,Gameplay|Cultures and Religions|Journal Entries
+73,3795903129,Assassination and Kidnapping Characters,88.8,88.8,401,543,1827,12,-1,39,2,Gameplay|Diplomacy
+74,3792536325,Sea Planes: Model Pack,94.8,94.8,935,1046,3896,45,4,124,6,Historical|Graphics|Map|Warfare
+75,3795271910,Maid Society | 女仆社会 V2.4.1,89.9,17.7,1650,1962,8103,75,4,247,78,Gameplay|Politics|Economy
+76,3795383169,Interwar timeline 1935-2026,89.7,4.4,2215,2904,9761,60,4,267,45,Historical|Expansion|Gameplay|Warfare|Map|Total Conversion|1.15
+77,3835211545,Daoyu Cheat (local fixed),25.6,18.5,1949,2403,4672,23,-1,63,47,Cheats
+78,3823813399,世界遗产与奇观 / World Heritage and Wonders,42.9,26.4,1232,1488,2852,24,-1,68,17,Economy and Buildings|Journal Entries
+79,3843134572,[1.15.2] Private Sector Construction Continued,12.1,12.1,250,279,1215,11,-1,21,1,Balance|Economy and Buildings|Expansion|Fixes|Gameplay|1.15
+80,3841565657,[1.15.1] Maritime Sovereignty: High Seas and Territorial Waters,15.2,15.2,213,285,1981,10,-1,48,3,Gameplay|Trade|Diplomacy|Warfare
+81,3815841501,[1.13] Achievement Guide,55.4,55.4,422,532,1360,13,-1,36,4,Balance|Utilities
+82,3810809300,Regional Infamy,63.3,63.3,465,582,2000,13,-1,36,3,Diplomacy|Expansion|Balance|Gameplay
+83,3807209131,Visible Pop Qualifications,69.5,69.5,219,273,1176,10,-1,30,4,Utilities|Pops
+84,3805402953,National Budget Charts — 国家予算グラフ,73.0,21.3,610,699,1853,11,-1,40,6,Utilities|Economy
+85,3805180298,Productive Economy — 生産経済改革,73.3,25.0,416,491,2204,10,-1,32,0,Economy|Gameplay
+86,3799771441,No 3D Models,82.2,6.5,988,1112,2102,18,-1,74,12,Utilities|Fixes|Gameplay
+87,3794243321,Wartime Defection or Recruitment,92.0,92.0,570,682,1922,13,-1,52,5,Diplomacy|Warfare
+88,3839275348,Speculative Markets - CMF Compatibility,19.0,10.4,993,1069,1657,15,-1,29,1,Utilities
+89,3833507054,Explorable Real-World Resources x States Merging,28.5,15.0,511,648,3185,20,-1,45,12,Historical|Gameplay|Map
+90,3830308381,[1.13] Sandtable,33.2,31.4,175,226,1824,9,-1,24,7,Alternative History|Gameplay|Map|Translation|Graphics
+91,3827627693,Victorian Century Company & Interest Group,37.5,6.5,261,330,2028,12,-1,30,8,Historical|Gameplay|Interest Groups
+92,3825368010,[1.13] Joseon 1836,40.3,38.4,259,447,2175,12,-1,25,7,Map|Translation
+93,3818570265,[1.13] Train Commanders,51.3,51.3,334,437,1001,10,-1,33,7,Gameplay|Journal Entries|Events
+94,3795885283,Religion Merge,88.8,88.8,305,418,1911,11,-1,30,2,Cultures and Religions|Pops
+95,3794645277,Culture Merge,91.2,91.2,555,740,3041,13,-1,55,3,Cultures and Religions|Pops
+96,3793466877,钟楼与三色旗：意大利的城市与地中海 / Belltowers & Tricolour: Italian Cities and the Mediterranean,93.3,22.7,558,775,1543,17,-1,48,26,Events|Historical|Journal Entries
+97,3802061581,Desktop Pet System: Meguru / 桌宠系统：美咕噜,78.5,24.3,493,720,3404,38,4,94,23,Utilities|Flavor
+98,3834689425,Newspaper World News [BETA 0.5.0],26.4,26.4,416,555,1806,23,-1,63,8,Historical|Events|Gameplay|Graphics|1.15
+99,3796261978,中国重置,88.2,13.5,1080,1596,5627,38,4,136,93,Events|Journal Entries
+100,3847428733,Local Laws,4.3,4.3,217,244,1644,15,-1,51,4,Gameplay
+101,3811427510,Crop Land Adder,62.2,11.2,522,629,1998,17,-1,31,17,Cheat|utility|Gameplay
+102,3798082544,Advanced legal variations,85.3,8.2,697,863,2374,18,-1,63,28,
+103,3834142907,Mechanized Mines,27.4,27.4,275,307,1423,8,-1,22,0,Economy|Gameplay|Balance
+104,3834114306,Productive Automation,27.4,27.4,231,253,792,9,-1,27,0,Economy
+105,3834102663,Choose Subject Type When Releasing a Subject,27.5,27.5,555,624,1519,9,-1,43,2,Warfare|Gameplay
+106,3831644861,VC + TGR + Morgenroete + MUC + BPM + Tech&Res + TCO Compatch,31.4,24.4,187,258,835,10,-1,22,4,Gameplay|Interest Groups|Events|Journal Entries|Fixes
+107,3848866952,SW:The Republic We Inherit - Classic v0.53.0,2.0,0.4,83,92,661,12,-1,29,9,Total Conversion|Map|Gameplay|Events|Alternative History|Economy and Buildings|Journal Entries|New Nations|Flags|Technologies
+108,3841713072,Speculative Markets - Tech & Res Compatibility,14.9,0.8,568,612,1777,14,-1,28,3,Utilities
+109,3808453088,证券交易[stockExchange],67.4,57.9,731,1001,2553,18,-1,91,53,Balance|Events|Gameplay|Trade|Economy and Buildings
+110,3843435682,"[1.15.2] Historical City Illustrations – Americas, Oceania and Sub-Saharan Africa | 美洲、大洋洲与撒哈拉以南非洲",11.5,11.3,322,345,1678,17,-1,32,9,Graphics
+111,3848495737,More Random Treaty Names,2.6,2.6,133,136,339,8,-1,12,0,Diplomacy
+112,3842846757,Officer Class: Admiralty Sub Mod,12.5,5.6,152,163,534,7,-1,27,10,Military|Historical|Warfare|Balance
+113,3839964501,Improved Ship Icons,18.0,17.9,151,161,613,7,-1,13,1,
+114,3836266653,Character Names,24.2,24.2,315,347,955,7,-1,28,3,Utilities
+115,3835915316,Parliament - Community Edition,24.6,5.6,601,664,1487,11,-1,47,10,Fixes|Graphics|Utilities
+116,3822538803,[1.13] Character Money,45.1,45.1,301,426,2226,9,-1,44,6,Gameplay
+117,3819568004,Русификатор [RUS] — Gates of the Bosphorus,49.6,25.9,75,85,307,8,-1,3,0,Translation|1.15
+118,3815309994,Liberation War for Decentralized Nations,56.3,56.3,172,215,884,7,-1,20,1,Warfare|Gameplay
+119,3810684558,Русификатор [RUS] — Demography,63.5,59.2,113,139,429,8,-1,6,0,Translation
+120,3809910512,Русификатор [RUS] — Economic and Financial Mod (E&F) V4,65.1,59.2,119,147,305,8,-1,6,1,Translation
+121,3804217726,Custom Culture,74.6,73.4,438,688,1990,11,-1,44,22,Utilities|Gameplay|Cultures and Religions
+122,3797573935,Longer Historical Character Careers,86.2,86.2,103,123,699,8,-1,17,0,Fixes
+123,3797035964,Roma Renascens - 罗马复兴,87.2,24.7,569,766,2105,13,-1,43,9,Historical|Alternative History|Map|Balance|Culture And Religion|Gameplay|Flags
+124,3793905211,Portrait Turntable,92.5,78.9,80,131,843,7,-1,11,0,Utilities
+125,3846996908,My Friends Won't Play Vic 3 - AI Great Powers,5.0,2.0,349,399,3920,57,4,131,48,Gameplay|Events|Utilities|Alternative History
+126,3831484793,Moetoria: UGOKU! LIve 2D Anime MOD,31.6,31.6,204,322,1633,24,-1,62,16,Graphics
+127,3842413228,Drawing Board (Full Edition),13.4,13.4,120,135,1040,11,-1,21,3,Graphics|Utilities
+128,3820376055,Morden Japan City,48.2,45.7,252,322,1829,16,-1,55,4,Historical|Graphics|Economy and Buildings
+129,3818290807,Delete Iceland,51.9,49.8,8,10,1485,13,-1,6,10,Alternate History|Cultures and Religions|Alternative History|Map|Gameplay
+130,3810333783,More Brutal Slavery | 更残酷的奴隶制,64.2,64.2,275,336,1606,12,-1,24,11,Gameplay|Economy and Buildings|1.13|Balance
+131,3805394014,National Economy Statistics — 国民経済統計,73.0,25.0,561,658,1491,14,-1,37,3,Utilities|Economy
+132,3836071602,"[1.15] Migration Rework – Emigrant Ships, Treaties & Identity",24.4,14.6,472,531,1875,17,-1,68,15,Diplomacy|Pops
+133,3800587735,No tropical Southcone,81.0,77.4,88,110,1084,15,-1,14,12,Graphics|Map
+134,3813090034,天命与新潮：中国与现代政治 / Mandate and Modernity: China and Modern Politics,59.8,5.3,1067,1400,3489,28,3,114,38,Historical|Politics|Alternate History
+135,3834437116,Hardened AI 1.15,27.0,0.5,545,611,1756,27,3,51,25,Historical|Economy|Balance|Gameplay|Military
+136,3842284132,Markets & Tariffs: Competition Overhaul Beta (v0.2),13.8,10.7,271,340,1250,14,-1,39,9,Gameplay|Balance|Economy|overhaul|Historical|Trade
+137,3800224604,Grant Territory to a Company,81.4,79.0,610,715,1593,12,-1,30,3,Balance
+138,3800202883,Military Formation Groups,81.4,81.4,96,129,682,11,-1,20,10,Military|gui|Utilities
+139,3837320340,Plan a Coup in Another Country,22.4,22.4,331,363,949,8,-1,31,0,Diplomacy|Gameplay|Warfare
+140,3835126085,[1.15.0] World Military Settlements,25.7,25.7,302,363,1000,8,-1,35,2,Economy and Buildings|Gameplay
+141,3834709493,More Individual Map Modes,26.4,26.4,212,254,681,9,-1,17,0,Map|Graphics
+142,3834405203,Faster Incorporation Speed (Updated),27.0,27.0,286,305,557,7,-1,14,1,Gameplay
+143,3831686777,[1.13] Tethys Sea,31.4,31.4,63,89,1957,6,-1,20,4,Map|Translation
+144,3830155645,Browse Save Information,33.4,33.4,48,61,501,6,-1,16,0,Utilities
+145,3824474208,[1.15] Русификатор [RUS] — Tech & Res,41.5,2.8,142,178,504,7,-1,11,4,Translation|1.15
+146,3822511585,[1.13] Diaries,45.2,45.2,214,289,1244,7,-1,24,2,Utilities|Gameplay
+147,3822474424,[1.13] Character Stress,45.2,45.2,51,81,647,8,-1,13,3,Gameplay
+148,3820367247,Slow Bull Exchange 慢牛交易所,48.2,33.7,117,190,690,8,-1,24,20,Economy and Buildings|Gameplay|Trade|Pops
+149,3818689344,[1.13] Heir Education,51.2,51.2,349,424,1036,7,-1,25,5,Gameplay|Journal Entries|Events
+150,3816413463,Change Interest Group Traits,54.4,54.4,289,365,989,9,-1,25,3,Gameplay|Utilities
+151,3815348390,[1.13] Add/Remove Cultural Obsession/Taboo Wars,56.3,56.3,171,220,919,8,-1,17,1,Warfare|Gameplay
+152,3812572010,Discoverable Surface Deposits,60.4,0.7,276,347,849,14,-1,24,4,Balance|Historical
+153,3810093110,兰芳十三州【1.13】,64.7,51.3,284,438,1821,9,-1,29,12,Alternative History|Expansion|Events|Historical|Journal Entries|New Nations|Map|Pops|Interest Groups|Gameplay
+154,3808889928,Taxation mod,66.7,17.8,59,79,1007,8,-1,16,4,Gameplay|Journal Entries|Balance
+155,3807230731,Transfer Subject Fix (1.15),69.4,27.4,110,149,458,8,-1,12,0,Gameplay
+156,3802521248,文化癡迷任務 Culture Obsession Task,77.7,77.4,190,261,865,6,-1,11,3,Cultures and Religions|Events|Journal Entries|Trade|Expansion
+157,3799915459,更多就業移民 More Employment Migration,82.0,82.0,320,406,907,7,-1,18,3,Balance
+158,3798885907,[korean] Make Borders Great Again,83.9,72.0,80,95,347,6,-1,3,0,Translation
+159,3798837135,State-Only Construction / 完全禁止私人建设（仅玩家）,84.0,5.9,235,303,567,11,-1,27,60,Gameplay|Economy
+160,3797070159,[RU] Divergences of Darkness,87.1,46.6,93,114,469,7,-1,5,1,
+161,3793990067,Change Character Hairstyles and Actions,92.4,92.4,247,333,1012,6,-1,31,2,Utilities
+162,3752536109,Control the Battle指挥战局 CN中文翻译,158.8,125.6,357,479,1317,7,-1,35,2,Cultures and Religions
+163,3790567715,Daoyu Cheat — Continued (BtKing),98.2,98.2,3978,4961,8616,60,4,157,25,Events
+164,3793654980,Chain Reaction,93.1,87.3,696,863,2982,10,-1,53,6,Diplomacy|Events|Gameplay|Utilities|Warfare
+165,3792501785,State Fiscal Charts,94.9,94.9,941,1163,2466,12,-1,72,3,Utilities
+166,3818070380,Touhou Military 3D Model,52.2,52.2,72,89,960,12,-1,24,2,Graphics
+167,3816831239,2233 财政面板增强（2233 Budget Panel Enhancement）,53.8,51.4,332,439,1197,11,-1,32,11,Gameplay|Economy|UI|Expansion
+168,3807371083,Smart Housing / 智能住房与房地产 - v1.7.14,69.2,24.3,462,628,1773,10,-1,51,28,Economy and Buildings|Gameplay|1.15
+169,3804123803,Mexico-US Border (1.15),74.8,24.4,183,221,693,10,-1,12,8,Map|Historical
+170,3803802590,USA Grand Design - 美利坚的宏图,75.3,20.8,283,367,1482,11,-1,27,7,Gameplay|Balance|Expansion|Events
+171,3799938637,Construction + Ship Construction Transfer Treaty,81.9,81.9,296,393,1221,10,-1,25,9,Diplomacy
+172,3843779577,Lines of Empire,11.1,9.9,253,333,3333,21,-1,54,9,
+173,3846706082,Autopilot Mode,5.4,5.4,171,187,781,5,-1,25,3,Utilities
+174,3839442410,Subject Production Method Control,18.6,18.6,241,264,625,7,-1,21,2,Utilities|Gameplay|Economy and Buildings
+175,3836765288,Ideology and Regime maps,23.3,2.5,183,199,612,6,-1,17,2,Diplomacy|Utilities|Map
+176,3835530170,Diplomatic Monitor,25.2,25.2,67,87,439,5,-1,17,1,Utilities|Diplomacy
+177,3835120651,More Country Map Modes,25.8,25.8,110,131,346,7,-1,12,0,Map|Graphics
+178,3835086099,全世界都能用哥萨克 (The Cossack Legion can be used worldwide),25.8,20.4,314,406,850,12,-1,23,2,
+179,3834488034,State and Revolution Music Fix 国家与革命音乐修复,26.8,26.8,157,199,524,6,-1,3,1,Fixes|Sound
+180,3825283390,Arcadia Endures,40.4,27.4,52,57,801,6,-1,9,5,Economy|Gameplay
+181,3824114535,移民修复＆拯救你的CPU。Immigration Fix & Save Your CPU,42.2,6.5,325,458,1395,8,-1,18,3,Fixes|Pops
+182,3823492139,更干净的非洲（A cleaner Africa）,43.4,25.7,156,172,437,6,-1,10,4,Balance|Fixes|Gameplay|Utilities|Pops
+183,3820873542,Change Subject Capital,47.3,47.3,282,315,661,7,-1,19,1,Diplomacy
+184,3818689888,[1.13] Treat Illness,51.2,51.2,165,213,728,5,-1,20,5,Gameplay|Journal Entries|Events
+185,3815830396,Territorial Dispute Arbitration,55.4,55.4,298,367,1624,7,-1,38,3,Utilities|Gameplay|Diplomacy
+186,3813897309,Daoyu Cheat - Achievement Available Cheat Tool (1.13 Updated),58.7,55.5,1050,1486,2837,8,-1,31,4,Gameplay|Cheat
+187,3810729095,Advance Cheat Menu & Morgenrote,63.5,48.8,165,218,841,6,-1,9,4,Utilities
+188,3805594452,取消游说团和恶名提高的独立倾向,72.6,72.6,95,114,259,5,-1,8,1,Diplomacy|Events|Gameplay
+189,3802280632,Preset Template Laws,78.2,75.4,114,175,1517,6,-1,15,1,Balance|Gameplay
+190,3801902908,[1.13] Character DIY Integration Pack,78.9,78.9,239,318,833,7,-1,20,2,Utilities|Graphics
+191,3795458618,Victoria 3 1.14 Open Beta 中文补全,89.5,63.3,147,266,380,7,-1,7,0,
+192,3780255121,[1.15] One-Click Obligation-for-Money,115.7,24.6,1026,1220,1904,12,-1,28,4,Gameplay|Diplomacy
+193,3778117150,Austro-Hungarian unique prestige goods,119.3,119.3,56,69,322,5,-1,8,2,Historical|Economy and Buildings
+194,3691287548,Touhou Universalis - Victoria Edition,253.5,0.1,50,50,187,5,-1,8,0,Alternative History|Cultures and Religions|Expansion|Flags|Gameplay|Journal Entries|Map|New Nations|Pops
+195,3790546664,DIY Skin Modifier/ DIY皮肤修改器 - v1.14.10,98.2,16.2,824,1061,2192,24,-1,58,22,Utilities|Gameplay
+196,3773581063,Austrian Neo-Absolutist Tweaks and Fixes,127.0,126.0,39,55,499,8,-1,9,2,Balance|Fixes|Journal Entries|Gameplay
+197,3847145950,Red Landmarks,4.7,4.7,181,195,939,11,-1,38,0,Economy and Buildings
+198,3823690841,Tour,43.1,43.1,104,144,855,8,-1,16,1,Gameplay|Utilities
+199,3822770389,鸣潮先约电台 | Wuthering Waves Pioneer Radio,44.7,44.7,259,319,1087,11,-1,15,2,Sound|Music
+200,3815097391,Resource Prospecting & Land Reclamation,56.7,27.4,472,583,1849,12,-1,30,20,Gameplay|Economy and Buildings|1.15
+201,3811367544,Hetmanate of Ukraine,62.3,15.6,174,206,1498,29,3,38,27,Alternative History|Historical|Events|Map
+202,3778129206,Economy Advisor,119.3,3.1,388,479,1587,14,-1,32,29,1.15|Economy|Utilities|UI
+203,3818206726,Shyizer Arabic,52.0,48.1,135,146,236,15,-1,11,5,Translation|Utilities
+204,3786340653,Victorian Century Masic Pack,105.4,9.6,1984,2290,3005,33,4,65,5,Sound
+205,3793264587,塑造国民口味 / Shaping the National Taste,93.8,26.4,385,512,1023,10,-1,24,10,Gameplay|Utilities
+206,3844833691,Bolster and Suppress Tiers,9.3,9.3,229,243,567,9,-1,16,2,Gameplay|Utilities
+207,3842919407,[1.15.2] Historical City Illustrations – Europe | 历史城市插画（欧洲部分）,12.4,11.3,287,301,588,9,-1,18,5,Graphics
+208,3841416183,Natives Interaction,15.4,15.4,198,224,1082,8,-1,26,2,Warfare|Diplomacy
+209,3840995143,More Straits and Canals,16.3,16.3,480,528,1744,12,-1,43,2,Economy and Buildings|Map|Expansion
+210,3826357427,[1.13] Custom Major Unification,39.2,39.2,380,477,1957,10,-1,41,3,Gameplay|Diplomacy|Utilities
+211,3799928477,Authority + Bureaucracy + Influence Treaty Articles,82.0,82.0,188,266,832,7,-1,17,1,Diplomacy
+212,3794226652,Enslave & sell - Traditionalist decrees,92.0,91.6,126,160,985,7,-1,27,7,Gameplay|Politics
+213,3847092561,Latin America Better Vegetation,4.8,3.9,48,49,232,5,-1,11,1,Graphics
+214,3840698285,哈哈鸡的TCO改进,16.9,3.9,153,176,727,7,-1,16,5,
+215,3837296997,Adjustable Private Construction Allocation,22.5,22.5,355,422,894,8,-1,28,5,Economy and Buildings
+216,3836622691,Dynamic Political Movement Names,23.6,23.6,288,329,1015,7,-1,23,0,Historical|Expansion
+217,3836390898,Satisfying Mapmode,24.1,24.0,97,122,391,5,-1,15,4,
+218,3836338298,[1.15] List of Wars,24.1,24.1,214,235,389,6,-1,16,5,Warfare|Diplomacy
+219,3835451451,大力丸V3 蓝宫药6厂生产,25.3,24.7,172,193,557,7,-1,12,1,
+220,3835437357,Arms Limitation Clauses,25.3,25.3,147,172,364,6,-1,19,0,Diplomacy
+221,3835426805,Establish Puppet Regimes and Territories,25.3,25.3,496,549,922,6,-1,33,1,Diplomacy|Gameplay|Warfare
+222,3834396709,More copper mines,27.0,27.0,304,362,890,6,-1,8,0,Balance
+223,3833486607,SM x TR x GORA UI+ compat mod,28.6,28.5,70,92,484,5,-1,13,3,Fixes|Economy|UI
+224,3831633792,TransRevo,31.4,25.7,13,19,66,5,-1,6,13,Economy|Balance|Gameplay|Economy and Buildings
+225,3831613275,[1.13] Ocean World,31.4,31.4,48,71,979,6,-1,19,2,Map|Translation
+226,3826312855,The Iron Law of Wages,39.3,27.4,54,60,322,4,-1,1,2,Economy|Gameplay
+227,3824276154,电子厂改良 | Electronics Manufacturing Rework,42.0,22.5,128,152,417,6,-1,9,1,Balance|Economy|buildings
+228,3818677349,Productive Automation,51.2,50.6,45,57,257,4,-1,4,1,Economy|Balance
+229,3816399614,Oppose Independence,54.4,54.4,127,166,546,5,-1,15,1,Diplomacy
+230,3815256465,Wasteland,56.4,56.4,83,108,1544,5,-1,13,0,Warfare|Gameplay
+231,3813762469,[1.15] Русификатор [RUS] — The New Order [TNO] Remastered [BETA 1.15],59.0,2.9,104,134,408,5,-1,10,3,Translation|1.15
+232,3813051946,Русификатор [RUS] — The Great Revision (TGR),59.9,41.1,99,117,283,5,-1,6,0,Translation|1.13
+233,3811910188,撕毁停战协议 / Break Truce,61.4,61.4,129,160,230,5,-1,12,2,Gameplay|Utilities
+234,3811082278,[1.15] Русификатор [RUS] — Viva V.E.R.D.I.,62.9,3.2,63,74,310,5,-1,2,4,Translation|1.15
+235,3802249518,Colonization Speed 10x (Player Only),78.2,16.3,508,605,816,8,-1,21,2,Gameplay|Balance
+236,3801950486,More Treaty Binding Periods,78.8,78.8,133,183,1046,5,-1,21,2,Utilities|Diplomacy
+237,3799631017,附属无视恶名 (Subject Ignores Infamy),82.4,82.4,304,377,587,4,-1,14,0,Gameplay|Balance
+238,3795902418,Comprador Interest Groups,88.8,88.8,311,413,1289,6,-1,28,1,Diplomacy|Interest Groups|Gameplay
+239,3794647208,Culture Merge (Radical Edition),91.2,91.2,227,335,1841,8,-1,25,2,Cultures and Religions|Pops
+240,3790590434,Addon: LLWA x MegaComPatch,98.2,84.7,156,238,356,4,-1,7,0,Fixes|Utilities|1.13
+241,3790465340,ComPatch HC + GoB + MoH + The Great Revision + Victorian Century,98.3,98.3,71,125,412,4,-1,17,7,Fixes|Utilities|1.13
+242,3790184703,More Reasonable Infamy,98.9,98.9,2748,3226,7665,39,4,122,4,Balance
+243,3845584132,Navigable Horizons,7.8,0.3,89,100,695,9,-1,23,16,Map
+244,3839705018,Speculative Markets - Morgenroete Compatibility,18.3,0.8,345,378,625,9,-1,10,0,Utilities
+245,3816962343,The Long Century: Vic2 Reborn,53.6,13.0,124,162,2442,11,-1,40,16,Gameplay|Economy|Military|Historical
+246,3797062600,Modern World Economy,87.1,70.5,391,543,3370,18,-1,75,8,Economy and Buildings|Technologies
+247,3795181353,Too Much Persian Flavor,90.1,16.2,314,386,1386,20,-1,42,96,Historical|Alternative History|Events|Decisions|Gameplay|culture|Fixes
+248,3792287650,Shared Infamy,95.2,95.2,458,595,1375,7,-1,32,3,Balance
+249,3847308076,Guerrillas: Resistance Behind Enemy Lines,4.4,4.4,131,138,620,8,-1,25,0,Warfare
+250,3844392018,Speculative Markets - Better Politics Mod Compatibility,10.1,0.8,297,323,572,7,-1,9,1,Utilities
+251,3836126063,ComPatch: Morgenroete + Better Politics (Victoria 3 1.15),24.4,23.3,136,149,350,8,-1,11,1,
+252,3834588953,More Combined Map Modes,26.6,26.6,96,120,391,9,-1,15,0,Map|Graphics
+253,3817875675,[1.13] Switch Country Tier,52.4,28.5,117,166,699,8,-1,12,0,Utilities|Balance
+254,3814539921,Reborn in the Papal States: Rebuilding the Roman Empire,57.6,47.5,146,198,776,8,-1,19,6,Alternative History|New Nations|Gameplay|Journal Entries|Events
+255,3813807686,自请分封 (Devolve Realm),58.9,58.9,185,263,1084,8,-1,31,3,Decisions|Gameplay|Military|Economy|Diplomacy|Warfare
+256,3797030900,[1.13] National Autonomy,87.2,87.2,409,539,1907,13,-1,41,3,Warfare|Gameplay
+257,3787211173,Oops! Victoria Reincarnated in Another World,103.9,13.9,1766,2118,28335,130,4,320,39,Total Conversion
+258,3792483278,More Law Events,94.9,94.3,1045,1402,3339,13,-1,68,9,Events
+259,3786286962,E&F Hotfix,105.4,70.1,1063,1391,1723,12,-1,32,8,Fixes|1.13
+260,3840905336,ExtremeLaw,16.4,3.6,403,500,1885,12,-1,27,14,
+261,3789722488,BPM+COI+E&F+PEC+MR+T&R+TGR+DEMO+TCO Compatch,99.7,70.5,294,420,2343,18,-1,85,27,
+262,3783675625,Auto Adjustment Tariff,109.7,26.3,3797,4586,10353,64,4,180,21,Events
+263,3781207954,Remove All Ship and Army Models,114.2,110.5,1228,1410,2172,30,4,59,1,Flags|Fixes|Utilities
+264,3788782482,Strategic Reserves / 战略储备系统 - v1.5.3,101.3,25.3,327,437,1276,14,-1,42,40,Economy and Buildings|1.13
+265,3802537910,Yuzusoft Music Pack,77.6,76.6,211,275,966,8,-1,8,1,Sound
+266,3848797320,Small Pucio Mod,2.1,1.1,7,8,97,3,-1,4,0,Balance
+267,3848242749,Discharge Wastewater,3.1,3.1,24,28,350,3,-1,7,1,Gameplay
+268,3847441303,Victorian Charts,4.3,4.3,70,75,465,3,-1,11,1,Graphics|Interface|1.15
+269,3844727594,Enforce Law Treaty Article,9.4,9.4,58,62,171,4,-1,8,0,Diplomacy
+270,3844205067,0% Interest rate,10.3,10.3,8,9,166,3,-1,1,3,Graphics
+271,3844065865,Mexico: Destiny of a Nation,10.5,9.9,44,46,162,4,-1,6,0,
+272,3843173584,[1.15.2] Private Sector Construction Continued - Tech & Res,12.0,12.0,117,130,377,4,-1,8,1,Balance|Economy and Buildings|Expansion|Fixes|Gameplay|Technologies|1.15
+273,3842486202,Invincible units (only player),13.3,13.3,39,42,254,3,-1,3,0,Gameplay|Balance|Utilities
+274,3840534118,微观世界·Micro World,17.1,17.1,40,48,214,3,-1,8,0,Graphics|Warfare|Utilities|Technologies|Map|Expansion|Economy and Buildings|Gameplay
+275,3840451024,More Faiths & Cultures,17.2,17.2,93,108,297,5,-1,11,4,Cultures and Religions
+276,3840451003,Terrain Map Mode,17.2,17.2,24,26,144,3,-1,5,1,Map
+277,3839605827,[1.15] Age of Piracy,18.4,18.4,64,73,523,3,-1,14,5,Gameplay|Naval Combat|Piracy|Sea|Events|1.15|Historical|Warfare|Trade|Journal Entries
+278,3838440822,Always Show Armies,20.3,20.3,36,41,106,4,-1,8,1,Gameplay|Warfare|Map
+279,3838256494,Power Bloc expanded v1,20.7,20.7,49,63,202,5,-1,5,0,Gameplay|Diplomacy
+280,3837984596,More Dynamic Party Names,21.2,21.2,359,399,700,7,-1,28,3,Interest Groups|Historical
+281,3837341929,Dynamic Power Bloc Names,22.4,22.4,248,282,770,6,-1,18,0,Historical
+282,3836816201,Character Face Editor,23.3,23.3,100,115,417,5,-1,15,0,Utilities
+283,3835999393,简单股市 Simple Stock Market,24.5,24.5,78,112,514,3,-1,8,1,1.15|Economy|Economy and Buildings|Gameplay
+284,3835968762,Total war,24.5,24.5,219,242,744,4,-1,16,2,Gameplay|Warfare
+285,3835283595,迦太基重生 Carthage Reborn,25.5,15.5,103,136,583,6,-1,22,2,Alternative History|Cultures and Religions|Flags|New Nations|Events|Expansion
+286,3835226996,[1.15] Qualification Marker,25.5,25.5,43,52,246,3,-1,10,0,Utilities|Economy and Buildings
+287,3835197150,Merge subjects[1.15],25.6,25.6,59,63,206,5,-1,9,0,Gameplay|Balance|Diplomacy
+288,3835011505,军事改革 (Military Reform),25.9,25.9,69,94,517,4,-1,10,0,Gameplay|Military|Journal Entries
+289,3831897054,[1.13] Atlantis + Mu + Lemuria,31.2,31.2,93,128,695,5,-1,20,4,Map|Translation
+290,3831067488,[1.13] Austral Rome,32.2,32.2,30,46,922,4,-1,9,0,Map
+291,3830949110,Actual Speed,32.3,32.3,201,257,833,4,-1,14,2,Utilities|Balance
+292,3830934864,Visual Keybindings,32.3,32.3,49,59,307,4,-1,11,0,Utilities|Graphics
+293,3829610743,"Realism, AI & Market UI",34.3,31.3,71,86,931,3,-1,18,4,Balance|Map
+294,3829586861,Customize Outliner Order,34.3,34.3,31,39,232,3,-1,8,0,Utilities
+295,3829551929,[1.13] Pangaea,34.3,34.3,108,167,1124,4,-1,28,2,Map|Translation
+296,3828869329,[1.13] Custom Company Order,35.4,35.4,61,93,554,6,-1,17,1,Utilities
+297,3827861492,[1.13] Luxembourg 1836,37.2,37.2,74,126,902,3,-1,9,0,Map|Translation
+298,3826738120,The Beautiful Decay- Realistic Wealth & Population Dynamics Mod,38.8,22.1,7,9,81,4,-1,3,0,Pops
+299,3825392954,Aircraft Designer - Russian Localization,40.3,40.3,17,21,270,3,-1,5,0,Translation
+300,3825257476,Music Toolbox,40.4,39.6,68,87,185,5,-1,8,0,Utilities|Sound

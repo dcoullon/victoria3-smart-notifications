@@ -70,6 +70,36 @@ treaties 11/24" below means that tab, the row dated 11/24.
   their own history. Source: sheet, Reorder research 11/19 (comment "enters the
   top weekly (rank 18)") and 11/24; carousel check 2026-11-18 in memory
   `v3-workshop-growth-facts`.
+- **Inferred, strong. The Most Popular (3 months) list counts only votes cast
+  in the last 90 days, so launch votes expire 90 days after launch.** There is
+  no creation-date gate (an item 210 days old sits at rank 39), but at equal
+  lifetime votes, items over 90 days old rank far lower: with 20 to 39 votes,
+  median rank 47.5 under 60 days old and 195 over 90; with 10 to 19 votes, 106.5
+  against 197. Only 5 of the top 60 are over 90 days old. Our launch bursts
+  expire on these dates: Smart Notifications 12/9 to 12/20, Build All 12/17 to
+  12/24, Smart Treaties 2027-01-04 to 01-15. **Test:** Smart Notifications'
+  column K from 12/9; a fall past 100 with no change on our side confirms it.
+  Source: the list's first 300 items with their embedded `time_created` and
+  `total_votes`, fetched 2026-12-02,
+  [workshop-snapshots/most-popular-90d-2026-12-02.csv](workshop-snapshots/most-popular-90d-2026-12-02.csv).
+- **Measured. Rank to daily visitors, all four mods, 11/16 to 12/2:**
+  visitors ≈ 481 × rank^-0.78 (n=54, R² 0.92; Reorder Research Queue only from
+  11/30, after its weekly-list boost). That predicts about 81 a day at rank 10,
+  34 at rank 30, 14 at rank 100. The top is flatter than the fit: Smart Treaties
+  averaged 242 a day on its 12 days at rank 3 and 302 on its 2 days at rank 1
+  (+25%, the fit says +136%). Smart Notifications runs 1.23x the fit and Build
+  All 0.87x, so some traffic comes from elsewhere. Source: sheet, each mod tab,
+  columns G and K, 11/16 to 12/2.
+- **Measured.** On 11/30 three of our mods jumped at once (Build All 35 to 23,
+  Smart Notifications 91 to 61, Reorder 71 to 46) with no change on our side,
+  consistent with other items' votes expiring. Visitors moved less than the fit
+  predicts: Build All 27.6 to 31.0 a day, Smart Notifications 18.9 to 23.3
+  (7 days before against 3 after). Source: sheet, columns G and K.
+- **Inferred, weak (3 weeks).** Smart Treaties' visitors run above the weekly
+  mean in the readings dated Saturday (1.21x) and Sunday (1.11x), below on
+  Tuesday (0.84x). A reading covers noon to noon, so "Saturday" is Friday
+  afternoon to Saturday noon. Source: sheet, Smart treaties, column G, 11/9 to
+  11/28, each day against its centred 7-day mean.
 - **Measured. A Reddit launch post brings about 100 to 130 visitors on the day.**
   Smart Treaties 10/6 to 10/7: 130; Build All 9/19: 104. Its larger value is the
   subscribers and ratings that then lift the ranking. Source: sheet, column G of
@@ -90,7 +120,34 @@ treaties 11/24" below means that tab, the row dated 11/24.
 - **Hypothesis.** The gap tracks how concrete the promise is in the title and
   first line (a money figure or a click saved, versus "smart" filtering).
   Untested; a title or first-line change on Smart Notifications with the
-  others as controls would test it.
+  others as controls would test it. **Weakened 2026-12-02:** most of the gap is
+  launch traffic, see the next entry.
+- **Measured. Reddit and launch traffic converts worse than browse traffic,
+  so lifetime conversion understates a page.** Net subs per visitor, launch
+  window against 11/1 to 12/2: Smart Notifications 26% (viral post, 9/14 to
+  9/21) against 39%; Build All 35% against 45%; Smart Treaties 49% against 56%;
+  Reorder 41% in its weekly-list week against 59% after. Smart Notifications'
+  27% lifetime made its page look weak; its last 7 days read 50%. Compare pages
+  on trailing-7-day conversion, not lifetime. Source: sheet, columns G and H.
+- **Measured. Against the 276 Most Popular items with 300+ views**, lifetime
+  subs per visitor: median 30%, top decile from 48%. Smart Treaties 57% (95th
+  percentile), Reorder 48% (89th), Build All 45% (85th), Smart Notifications
+  33% (63rd). Unsubscribed share: median 19%; ours 5% to 13%. Source:
+  [workshop-snapshots/most-popular-90d-2026-12-02.csv](workshop-snapshots/most-popular-90d-2026-12-02.csv).
+- **Measured. Votes per 100 subscribers fall with size and vary 3x among big
+  mods.** Median 2.47 for items with 300 to 1,000 lifetime subs, 1.98 for 1,000
+  to 3,000, 1.75 for 3,000+. Among the 11 items with 3,000+ subs it runs 1.12 to
+  4.01; Smart Treaties is at 1.62, typical for its size (an earlier reading
+  against all sizes put it at the 12th percentile, which overstated the gap).
+  Same source.
+- **Inferred, confounded. A visible rating ask seems to get more votes.**
+  Votes per 100 net new subs, 11/18 to 12/2: Reorder 4.09 (bold bullet near the
+  top), Smart Notifications 2.24, Smart Treaties 1.28 (ask at the end, inside a
+  bug-report sentence), Build All 0.91. No Chinese page has an ask. Reorder is
+  also the newest, which inflates its rate. **Test:** move Smart Treaties' ask
+  up as its own line, English and Chinese, and compare votes per 100 new subs
+  with 1.28. At the 90-day window above, these votes are what holds its rank in
+  January. Source: sheet, columns D and L; the `.bbcode` descriptions in the repo.
 - **Measured. Stars appear only from 25 total ratings.** Across the top 180
   past-week Victoria 3 items on 2026-11-18, every item with 24 or fewer ratings
   showed no stars and every item with 25 or more did. Source: memory
@@ -159,6 +216,9 @@ mod links every other one.
   0 subscriptions on 2026-11-25. Source: Web API GetPublishedFileDetails and
   GetCollectionDetails, 2026-11-25. Whether "Subscribe to all" counts toward a
   collection's `subscriptions` is unknown.
+- **Measured.** 11/26 to 12/2 the collection drew 216 visitors (31 a day, more
+  than Smart Notifications' whole traffic) and still 0 subscriptions. Source:
+  sheet, QoL collection, column G.
 
 ## Translated Workshop pages
 
@@ -203,4 +263,6 @@ one). Source: live item pages, checked 2026-11-16 and 2026-11-25.
 |---|---|---|---|---|
 | Russian title and description on Smart Treaties | paste date, in the sheet's Events tab | Build All, Smart Notifications, Reorder Research Queue | "Chinese test" tab method: 7 and 14 days before vs after, plus the placebo rows. The Chinese page's first line changed on 11/25 (Events), so start the before window after 11/25 | description ready in `smart_trade/STEAM_WORKSHOP_DESCRIPTION.russian.bbcode`, not pasted |
 | Cross-links between the mods ("My other mods") | 2026-11-16 to 11-20 | none clean (all four changed together) | "Cross-links test" tab: at most 4% of Smart Treaties' visitors, not separable from the 11/16 Reddit post | read 2026-11-25 |
+| Launch votes expire from Most Popular after 90 days | 2026-12-09 (Smart Notifications' launch + 90) | Build All (expires 12/17), Smart Treaties (01-04) | each tab's column K; a Smart Notifications fall past 100 by 12/20 with no change on our side confirms it | watching |
+| Rating ask moved up on Smart Treaties | paste date, in the sheet's Events tab | the other three mods | votes per 100 net new subs (columns L and D) against 1.28 for 11/18 to 12/2 | not done |
 | QoL Essentials collection link at the bottom of each mod | paste date, in the sheet's Events tab | the collection's own views before the paste | collection visitors per day, tab "QoL collection" (daily routine from 11/26; 11/22 to 11/24 from the stats page chart in the Comment column) | not pasted; wait for a few days of baseline |
