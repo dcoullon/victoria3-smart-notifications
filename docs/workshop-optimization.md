@@ -141,13 +141,36 @@ treaties 11/24" below means that tab, the row dated 11/24.
   against all sizes put it at the 12th percentile, which overstated the gap).
   Same source.
 - **Inferred, confounded. A visible rating ask seems to get more votes.**
-  Votes per 100 net new subs, 11/18 to 12/2: Reorder 4.09 (bold bullet near the
-  top), Smart Notifications 2.24, Smart Treaties 1.28 (ask at the end, inside a
-  bug-report sentence), Build All 0.91. No Chinese page has an ask. Reorder is
-  also the newest, which inflates its rate. **Test:** move Smart Treaties' ask
-  up as its own line, English and Chinese, and compare votes per 100 new subs
-  with 1.28. At the 90-day window above, these votes are what holds its rank in
-  January. Source: sheet, columns D and L; the `.bbcode` descriptions in the repo.
+  Votes per 100 net new subs, 11/18 to 12/2: Reorder 4.09 (its own "Feedback &
+  love" section, the ask a bold bullet; the page is short, so it sits close to
+  the screenshots), Smart Notifications 2.24 (a plain closing sentence), Smart
+  Treaties 1.28 (a clause inside a bug-report sentence), Build All 0.91 (a
+  plain closing sentence). Each Chinese page carries the same form as its
+  English one (corrected 12/2: a first reading searched English words only
+  and missed them). Reorder is also the newest, which inflates its rate; Build
+  All and Smart Notifications rest on 2 and 3 votes. **Test running:**
+  Reorder's section copied to the other three mods (English, Chinese, the
+  unpasted Russian), 2026-12-02; compare votes per 100 net new subs with the
+  rates above. Only Smart Treaties has the volume to read it. At the 90-day
+  window above, these votes are what holds its rank in January. Source: sheet,
+  columns D and L; the `.bbcode` descriptions in the repo.
+- **Measured, not attributable. Smart Notifications' conversion rose by about
+  15 points in November, but it started before the 11/16 rewrite.** Weekly net
+  subs per visitor: 22%, 19%, 23% (readings 10/20 to 11/9), then 38% (11/10 to
+  11/16), 38%, 51%. 30 days before the rewrite against the 16 days after: 28.6%
+  to 44.6% (z=4.0, real). Build All rose 7.3 points over the same windows, so
+  the gap beyond Build All is 5 to 9 points, and at the rewrite date it is
+  +5.4 points, which 12 of 37 other cut dates match or beat (placebo). The jump
+  fits the week of 11/10 better. Candidates: Damien's earlier live edits (the
+  population and mobilized-army bullets went in between 10/6 and 11/16, day
+  unknown), the 0.44 update (11/13), and traffic mix as Smart Notifications'
+  visitors went from 12.5 to 19.4 a day. Build All's 11/12 re-sync (42.8% to
+  47.6%) and Smart Treaties' 11/15 text (53.2% to 58.5%) sit inside the same
+  November drift. **Lesson:** a page edit with no logged paste date, on a mod
+  with 15 visitors a day, cannot be read; log the day in Events, and read
+  against a control mod. Source: sheet, columns G and H; git log of each
+  `STEAM_WORKSHOP_DESCRIPTION.bbcode` (rewrite 2b736dd 11/16 13:34, live sync
+  c1355b2 14:30; b94b432 11:23 shows the earlier live edits).
 - **Measured. Stars appear only from 25 total ratings.** Across the top 180
   past-week Victoria 3 items on 2026-11-18, every item with 24 or fewer ratings
   showed no stars and every item with 25 or more did. Source: memory
@@ -264,5 +287,5 @@ one). Source: live item pages, checked 2026-11-16 and 2026-11-25.
 | Russian title and description on Smart Treaties | paste date, in the sheet's Events tab | Build All, Smart Notifications, Reorder Research Queue | "Chinese test" tab method: 7 and 14 days before vs after, plus the placebo rows. The Chinese page's first line changed on 11/25 (Events), so start the before window after 11/25 | description ready in `smart_trade/STEAM_WORKSHOP_DESCRIPTION.russian.bbcode`, not pasted |
 | Cross-links between the mods ("My other mods") | 2026-11-16 to 11-20 | none clean (all four changed together) | "Cross-links test" tab: at most 4% of Smart Treaties' visitors, not separable from the 11/16 Reddit post | read 2026-11-25 |
 | Launch votes expire from Most Popular after 90 days | 2026-12-09 (Smart Notifications' launch + 90) | Build All (expires 12/17), Smart Treaties (01-04) | each tab's column K; a Smart Notifications fall past 100 by 12/20 with no change on our side confirms it | watching |
-| Rating ask moved up on Smart Treaties | paste date, in the sheet's Events tab | the other three mods | votes per 100 net new subs (columns L and D) against 1.28 for 11/18 to 12/2 | not done |
+| Reorder's "Feedback & love" rating ask on all mods | paste date, in the sheet's Events tab | none (all change); each mod against its own 11/18 to 12/2 rate | votes per 100 net new subs (columns L and D): Smart Treaties 1.28, Smart Notifications 2.24, Build All 0.91; only Smart Treaties has the volume | drafted 12/2 in each mod's `.bbcode`, not pasted |
 | QoL Essentials collection link at the bottom of each mod | paste date, in the sheet's Events tab | the collection's own views before the paste | collection visitors per day, tab "QoL collection" (daily routine from 11/26; 11/22 to 11/24 from the stats page chart in the Comment column) | not pasted; wait for a few days of baseline |
