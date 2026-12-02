@@ -1088,9 +1088,9 @@ def extract_type(text, name):
 #     panel.
 # Without Trade Partners, both resolve to our fallbacks: an empty
 # flowcontainer type in a gui file sorting after theirs, and our own
-# definition of the macro. WHICH macro definition wins when two mods define
-# one is not known yet: the two TP_PROBE files below define it twice, sorting
-# before and after Trade Partners' file, each logging its own tag.
+# definition of the macro. For macros the LAST definition read wins, in
+# filename order across mods (the opposite of gui types): Run A, 2026-12-02,
+# docs/trade-partners-compat.md. So our stand-in sorts BEFORE theirs.
 # ---------------------------------------------------------------------------
 TP_MACRO = "TradePartnersRecalculate()"
 TP_TYPE = "trade_partners_charts"
@@ -1156,36 +1156,32 @@ types smart_trade_tp_fallback
 """
 
 
-def tp_probe_macro(which):
-    return HEADER + f"""#
-# DEV PROBE (TP_PROBE, docs/trade-partners-compat.md): our stand-in for Trade
-# Partners' macro, defined twice, in a file sorting before theirs (FIRST) and
-# one sorting after (LAST). The tag that reaches debug.log names the
-# definition the engine kept. Must not ship: replace both with one no-op once
-# the run is read.
+TP_STANDIN_FILE = "00_st_tp_standin.txt"   # must sort before TP_MACRO_FILE
+
+# Still logs (Run B): with Trade Partners loaded no ST_TP line may appear;
+# alone, one per panel opening. Must not ship as is: once debug_log is
+# stripped the scripted GUI is empty (check_no_inert_scripted_gui), so after
+# Run B it becomes a no-op with no scripted GUI.
+TP_STANDIN = HEADER + f"""#
+# Trade Partners compatibility (docs/trade-partners-compat.md): our stand-in
+# for its macro, called from our market panel's _show state. THE FILENAME IS
+# LOAD-BEARING: for macros the last definition read wins, so this file must
+# sort before Trade Partners' {TP_MACRO_FILE}, which then replaces it.
 macro = {{
-	description = "Smart Treaties stand-in for Trade Partners' refresh ({which})"
+	description = "Smart Treaties stand-in for Trade Partners' refresh"
 	definition = "{TP_MACRO}"
-	replace_with = "GetScriptedGui('st_tp_probe_{which.lower()}_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)"
+	replace_with = "GetScriptedGui('st_tp_probe_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)"
 }}
 """
 
 
 TP_PROBE_SGUI = HEADER + """#
-# DEV PROBE (TP_PROBE): called by the two stand-in definitions of Trade
-# Partners' macro (data_binding/), one each. Must not ship: an effect that is
-# only a debug_log is empty once packaged (check_no_inert_scripted_gui).
-st_tp_probe_first_sgui = {
+# DEV PROBE (Run B, docs/trade-partners-compat.md): logs each time our
+# stand-in for Trade Partners' macro runs. Must not ship (see TP_STANDIN).
+st_tp_probe_sgui = {
 	scope = country
 	is_shown = { is_player = yes }
-	effect = { debug_log = "ST_TP|MACRO_FIRST|[TimeKeeper.GetCurrentDate.GetString]" }
-	ai_is_valid = { always = no }
-	ai_chance = { base = 0 }
-}
-st_tp_probe_last_sgui = {
-	scope = country
-	is_shown = { is_player = yes }
-	effect = { debug_log = "ST_TP|MACRO_LAST|[TimeKeeper.GetCurrentDate.GetString]" }
+	effect = { debug_log = "ST_TP|STANDIN|[TimeKeeper.GetCurrentDate.GetString]" }
 	ai_is_valid = { always = no }
 	ai_chance = { base = 0 }
 }
@@ -1440,8 +1436,7 @@ OUTPUTS = {
     "gui/00_smart_trade_market.gui": lambda g: gui(),
     "gui/00_smart_trade_goods.gui": lambda g: gui_goods(),
     "gui/zz_smart_trade_tp_fallback.gui": lambda g: TP_FALLBACK,
-    "data_binding/00_st_tp_probe_first.txt": lambda g: tp_probe_macro("FIRST"),
-    "data_binding/zz_st_tp_probe_last.txt": lambda g: tp_probe_macro("LAST"),
+    f"data_binding/{TP_STANDIN_FILE}": lambda g: TP_STANDIN,
     "common/scripted_guis/st_tp_probe_sgui.txt": lambda g: TP_PROBE_SGUI,
 }
 

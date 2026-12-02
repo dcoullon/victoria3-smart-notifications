@@ -43,26 +43,41 @@ market panel, which their panel lacks. Worth telling alcah.
   shows no other difference).
 - `gui/zz_smart_trade_tp_fallback.gui`: an empty `trade_partners_charts`
   type. It sorts after their file, so theirs wins when loaded.
-- `data_binding/`: our stand-in for `TradePartnersRecalculate()`. Which
-  definition the engine keeps when two mods define one macro is unknown, and
-  it matters: if ours wins while Trade Partners is loaded, their refresh on
-  opening becomes a no-op, and with `trigger_on_create = no` their charts
-  show stale data for 5 seconds each time.
-- **Probe (dev only, blocks release):** the stand-in is defined twice,
-  `00_st_tp_probe_first.txt` and `zz_st_tp_probe_last.txt`, sorting before
-  and after their `trade_partners_gui_macros.txt`. Each calls a scripted GUI
-  (`common/scripted_guis/st_tp_probe_sgui.txt`) that logs `ST_TP|MACRO_FIRST`
-  or `ST_TP|MACRO_LAST`. Packaging fails on these by design: once
-  `debug_log` is stripped the scripted GUIs are empty
+- `data_binding/00_st_tp_standin.txt`: our stand-in for
+  `TradePartnersRecalculate()`. For macros the last definition read wins
+  (Run A below), so it sorts before their `trade_partners_gui_macros.txt`
+  and theirs replaces it when loaded.
+- **Probe (dev only, blocks release):** the stand-in still calls a scripted
+  GUI (`common/scripted_guis/st_tp_probe_sgui.txt`) that logs
+  `ST_TP|STANDIN`, for Run B. Packaging fails on it by design: once
+  `debug_log` is stripped the scripted GUI is empty
   (`check_no_inert_scripted_gui`).
 
 Static checks: `check_st_tp_compat` (both hooks present, a fallback type
-sorting after theirs, a macro stand-in) and `check_mod_folders_ship` (every
+sorting after theirs, a macro stand-in sorting before theirs) and `check_mod_folders_ship` (every
 mod-root folder is in `package_release.SHIP_DIRS`; `data_binding` was
 missing, so a release would have dropped our stand-in and every player
 without Trade Partners would call an undefined macro).
 
 ## Run A (exploration): which macro definition wins
+
+**Result, 2026-12-02 14:19:** the last definition wins, in filename order
+across mods. The stand-in was then defined twice, in `00_st_tp_probe_first.txt`
+and `zz_st_tp_probe_last.txt`. All rotated logs held exactly one
+`ST_TP|MACRO_LAST` line, logged in the same second as `ST_REC|OPEN_TAB`, and no
+`MACRO_FIRST` line. Our `zz_` file beat both our `00_` file and Trade Partners'
+file, although Trade Partners came last in the playset (`content_load.json`).
+So the rule follows filenames, not playset order. The charts were drawn (their
+type beat our fallback, as expected) but read "None": our stand-in had
+replaced their refresh. No error in `error.log`, so duplicate macros are
+allowed.
+
+Also seen: their 5 second loop (`recalc_trade`, now
+`trigger_on_create = no`) never ran. The panel stayed open at least 35
+seconds (screenshot at 14:20:13), and the loop calls the same macro, yet only
+the one `_show` line appeared. Inferred: a state with a custom name only
+starts through `trigger_on_create`, so on their branch the charts refresh
+only when the panel opens. Tell alcah.
 
 Setup, done: alcah's branch is installed as the local mod "Trade Partners
 (mod-compat branch bd6a808)" (`mod/trade_partners_compat`, a copy, not a
@@ -91,15 +106,15 @@ recalculation for them, charts never stale for users of both mods).
 `error.log` must have no line containing `TradePartners` or
 `trade_partners` in any case.
 
-## Run B (confirmation), after Run A
+## Run B (confirmation)
 
-The losing-side probe file is deleted, the other keeps its tag.
+Same playsets, same steps as Run A (open the market panel, then the Trade
+tab, close, reopen).
 
-- Both mods: no `ST_TP` line, and the charts show as soon as the Trade tab
-  opens.
-- Smart Treaties alone: one `ST_TP` line per panel opening (our stand-in
-  runs), the Trade tab looks as before, no `trade_partners` line in
-  `error.log`.
+- Both mods: no `ST_TP` line, and the Export and Import Partners charts list
+  partners as soon as the Trade tab opens.
+- Smart Treaties alone: one `ST_TP|STANDIN` line per panel opening, the
+  Trade tab looks as before, no `trade_partners` line in `error.log`.
 
 Then the stand-in becomes a no-op without a scripted GUI, and the probe
 scripted GUI goes.

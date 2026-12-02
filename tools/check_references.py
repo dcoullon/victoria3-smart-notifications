@@ -2321,6 +2321,11 @@ def check_st_tp_compat(root: Path) -> list[str]:
     if not macro_files:
         errs.append(f"data_binding: no stand-in for {G.TP_MACRO}; without Trade Partners the "
                     f"panel's _show state calls an undefined macro")
+    # For macros the LAST definition read wins (Run A, 2026-12-02), so a
+    # stand-in sorting after theirs replaces their refresh: charts stay empty.
+    errs += [f"data_binding/{n}: defines {G.TP_MACRO} but sorts after Trade Partners' "
+             f"{G.TP_MACRO_FILE}; the last definition wins, so ours would replace their refresh"
+             for n in macro_files if n.lower() > G.TP_MACRO_FILE.lower()]
     return errs
 
 
