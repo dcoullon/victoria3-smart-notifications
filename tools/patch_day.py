@@ -46,6 +46,7 @@ SNAPSHOT_DIRS = ("common", "events", "gui", "localization")
 MODS = ("smart_notifications", "bulk_construction", "smart_trade", "research_queue")
 SN = REPO / "smart_notifications"
 CONFLICTS = Path(tempfile.gettempdir()) / "v3-patch-day-conflicts"
+PORTED = REPO / "reference" / "vanilla" / "PORTED_VERSION"  # read by patch_watch.py
 # Every generator that copies vanilla text. gen_st_recommender.py (market and
 # goods panels) and gen_research_queue_probe.py (tech panel; no flag = the
 # release build) were missing until game 1.15.2 (2026-11-19).
@@ -282,6 +283,10 @@ def main() -> int:
     if missed:
         print(f"  version text not found in: {', '.join(missed)}")
     ok = run("validate_syntax.py", "--strict") and ok and not missed
+    if ok:
+        # patch_watch.py alerts on any game version newer than this one
+        PORTED.write_text(version + "\n", encoding="utf-8")
+        print(f"  {PORTED.relative_to(REPO).as_posix()} now {version}")
 
     print("\nDone with no failures." if ok else "\nDone, but see the failures above.")
     print("Still yours: port any GUI type listed above, re-derive any replaced loc key the\n"
