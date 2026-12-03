@@ -33,32 +33,119 @@ lists no market-panel hook). Page stats read 2026-12-02. Smart Treaties then:
 weeks. A large ecosystem around E&F: dozens of compatches, Russian, Chinese
 and Korean versions.
 
-Likely cause (not confirmed, E&F's files not read): Smart Treaties redefines
-vanilla's whole `market_panel` type in `00_smart_trade_market.gui`, and the
-engine keeps the first definition it reads; if E&F adds its Global tab by
-redefining the same type, ours wins and E&F's tab never shows. Trade Partners
-hit the same (fixed in 0.16 with its two hooks plus a stand-in file).
-Candidates if not the market panel: the goods panel, the treaty panel types,
-the treasury tooltip, the outliner's treaty rows (every vanilla type the mod
-redefines).
+### What E&F does (read 2026-12-02, its Workshop copy updated 27 Nov 2026)
 
-Fix options, decided once E&F's GUI is read:
-1. Carry E&F's tab inside our market_panel, visible only when E&F is loaded,
-   with a stand-in for players without it (the Trade Partners pattern). Quick;
-   breaks again whenever E&F changes its tab.
-2. Stop redefining the whole market_panel: redefine only the Trade tab's
-   inner type where the suggestions sit. Every mod adding market-panel tabs
-   (E&F, Trade Partners, future ones) keeps working, provided their panel
-   reuses that vanilla type. Bigger change, best long-term.
+Line numbers below are in that copy
+(`steamapps/workshop/content/529340/3143591632/`), and in vanilla 1.15.3 for
+`vanilla`.
 
-Needed first: E&F's GUI files. No public repository (GitHub search, 0
-results), so a download: subscribe to E&F (2.0 GB) and its two frameworks,
-then `grep -l market_panel` in its folder. Damien's call (2026-12-02: "look
-into a fix for later this week").
+- E&F replaces vanilla's whole `gui/market_panel.gui` by filename (its own
+  `gui/market_panel.gui`, 3,008 lines). It does not go through Community Mod
+  Framework or Expanded Topbar Framework: neither has `market_panel` in any
+  .gui file.
+- Its `market_panel` type (`market_panel.gui:14`) is vanilla 1.15's with three
+  additions. Found by diffing the two types with comments and whitespace
+  stripped: 881 vs 882 lines, 72 diff lines, nothing else changed.
+  1. Two states, `update_cache` and `build_list` (:49-56), calling the scripted
+     GUI `market_gui_market_financial_product_list`. No other E&F .gui file
+     names either state or reads the list they fill: they look unused.
+  2. The tab button: `fifth_button`, loc key `global`, tab id `msa`
+     (:206-219).
+  3. The tab's content: `market_global_panel_content`, gated on `msa`
+     (:1130-1133). The type is in `00_ef_deported_gui_1.gui:37` (a
+     228,464-line file) and reads the panel's `Market` datacontext.
+- To make room it deletes vanilla's Straits tab (button and
+  `market_panel_straits_content`) and moves Food Security and States up a
+  slot. The tab bar has five slots (`tab_buttons`, vanilla
+  `gui/shared/tab_bars.gui:47`, blocks up to `fifth_button`, no sixth) and
+  vanilla 1.15 uses all five. So E&F on its own hides vanilla's Straits tab.
+- The same file carries E&F's versions of vanilla's other types there:
+  `goods_filters` (10 extra onclicks), `goods_entry_button` (hides 103 E&F
+  financial goods from the list), `market_panel_details_content` (19 extra
+  lines). Those keep working with Smart Treaties loaded, since we redefine
+  only `market_panel`.
+- Cause confirmed from the files (not run in game): `00_smart_trade_market.gui`
+  sorts before `market_panel.gui`, so our `market_panel` is read first and
+  kept. E&F's tab button and content are never drawn; the player sees
+  vanilla's five tabs, Straits included, plus our suggestions.
+- No other overlap. None of the other vanilla types Smart Treaties redefines
+  (`goods_panel`, `goods_transfer_article`, `total_influence_cost`,
+  `article_draft_influence_cost`, `outliner_treaties`,
+  `outliner_compact_treaty_item`, `article_input_goods_list`,
+  `selected_goods_and_amount`) is defined by E&F or its two frameworks.
 
-Accepted when: with E&F and Smart Treaties both loaded, E&F's Global tab
-shows and works, and Smart Treaties' suggestions still show in the Trade tab;
-without E&F, nothing changes (the market panel identical to today's).
+### Verdict on the options
+
+The rule underneath: a GUI type has one owner. When two mods both edit
+`market_panel`, both edits survive only if the winner carries the loser's.
+No file name or load order gives both. There is no generic fix.
+
+**(b) Redefine a smaller type: not possible.** Vanilla's `market_panel`
+(vanilla `market_panel.gui:14-1072`) holds the whole Trade tab inline: the
+trade capacity box (:229-335), filters (:336-560), charts (:561-748), then the
+goods list header. Only the other tabs have their content in types of their
+own (`market_panel_details_content` :945, Food Security, States, Straits
+:1012-1040). Inside the Trade section every named widget is a shared type
+used across the game (`section_header_button`, `compact_chart`, `search_bar`,
+`building_browser_filter_line`), except `goods_filters` (:401), which sits in
+the collapsible Filters block shown on both the Market and Trade tabs, and
+which E&F redefines too. The Trade tab button's onclick and both Trade
+Partners hooks also sit in `market_panel` itself. So none of our five
+insertions has a smaller vanilla type to hang on. The only generic variant
+left is to leave the market panel entirely and show the suggestions
+somewhere else: a product change for all 5,587 subscribers (it would also
+retire the Trade Partners hooks). Not worth it for one report.
+
+**(a) Carry E&F's tab in our panel: feasible, not recommended.** On top of
+the Trade Partners pattern (a fallback `market_global_panel_content` in a
+`zz_` file covers the content), it needs two things vanilla does not give:
+- A tab slot. All five are taken: drop Straits when E&F is loaded, as E&F
+  does, or add a sixth button outside the tab bar.
+- An E&F-present switch for the button. Nothing E&F defines can be tested
+  from the GUI without errors when E&F is absent. The closest is stand-ins
+  for its scripted GUIs `ef_msa_own_market` / `ef_msa_foreign_market`
+  (`common/scripted_guis/zz_ef_mp_market.txt:2,9`), which depends on a
+  precedence rule for duplicate scripted GUIs that nobody has measured (Trade
+  Partners' Run A measured macros).
+
+It would tie the main mod to four E&F names (`msa`, the content type, two
+scripted GUIs) and to E&F's Straits choice, ship to every player, and need an
+exploration run for the switch plus a both-ways confirmation run. Against
+Damien's stance and the evidence both.
+
+**(c) A separate compatibility patch (new option).** A small mod requiring
+both, loaded after Smart Treaties, whose `gui/00_smart_trade_market.gui`
+replaces ours by filename (same-path files: the later mod in the playset
+wins; not yet tested in this repo). It holds our generated panel with E&F's
+three additions applied E&F's way (Straits out, global in). No presence
+switch and no stand-in, since only players with both mods subscribe, and
+nothing changes for anyone else. `gen_st_recommender.py` would write it as a
+second output. This is how the E&F ecosystem already handles conflicts
+(dozens of compatches). Cost: a second Workshop item to keep in step with
+every Smart Treaties and E&F update, which players have to find and order.
+
+### Recommendation
+
+No code now. One report in about five weeks, overlap between the two
+audiences unknown, does not pay for (a) or (c). Next step: Damien replies on
+the thread (the reporter wrote in Chinese), along these lines: "Both mods
+replace the market panel and the game keeps only one copy. Smart Treaties'
+copy wins, so E&F's global tab disappears, and load order cannot change
+that. To use the global tab, disable Smart Treaties for now. If more E&F
+players ask, I will publish a small compatibility patch." Build (c) when a
+second, independent E&F report arrives (threshold is my assumption).
+
+Accepted when, for (c) if built:
+- Smart Treaties, the patch and E&F loaded: the market panel's tab bar shows
+  Market, Trade, Food Security, States and E&F's `global` tab. Clicking it on
+  a foreign market shows E&F's comparison of countries; on our own market,
+  E&F's `select_a_foreign_market` text. The Trade tab still shows Smart
+  Treaties' suggestions.
+- Without the patch, Smart Treaties' own generated files are byte-identical
+  to today's (`gen_st_recommender.py --check` passes unchanged).
+- Static: generation asserts that E&F's `market_panel` differs from vanilla's
+  by exactly the additions above plus the Straits removal, so an E&F update
+  that changes its panel fails generation instead of shipping a stale tab.
 
 ## Open (2026-12-02): a second deal on a good already sent
 
