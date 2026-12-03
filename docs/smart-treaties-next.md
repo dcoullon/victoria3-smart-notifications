@@ -218,6 +218,24 @@ Accepted when:
    error in error.log (scope:st_pp in a value is new: st_rec_in_vmax_p is
    the precedent).
 
+Confirmation run, 2026-12-03 12:22-12:28 (Spain 1904 save). The save sends
+no meat by then: the Convention of Toledo (Germany, signed 10 September 1904)
+sends clothes 1,546, luxury furniture 124 and paper 606. Paper to France at
+117 (17 September): the net's tooltip reads "Already sent to other
+countries: 606 a week. This deal changes what those transfers earn by -118",
+sale minus purchase +266, net +147 (266 - 118 = 148, display rounding). Meat
+to France (sent nowhere): no such line. After the Llanes Agreement (France,
+paper 117, signed 19 September) the scan reads paper|German Empire|q0=606|
+qx=117 and every other partner qx=723 (606 + 117); clothes qx=1546 and
+luxury furniture qx=124 for every partner but Germany. error.1.log
+(12:22:28-12:27:49, covering every draft): nothing from st_draft_qx,
+st_draft_qsent or scope:st_pp; one startup notice, "st_rec_k used but never
+set" (the cleanup of a retired variable). Not seen: the card's ST_C_CROSS
+line (no shot of a card hover) and a receive draft's net tooltip (the coal
+shot hovers the vanilla article tooltip). Both hold by construction: the
+card reads the same value, and a received good's GetSecondOrTarget is the
+player, so st_draft_qx is 0.
+
 Measured: the full check passes 30 of 31. The one failure is the card on a
 shape where Q0 is the partner's whole supply (162.6 a week possible, card
 145): HEAD shows the same 145, and QX = 0 gives the same, so it is the card's
