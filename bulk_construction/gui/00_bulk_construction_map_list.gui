@@ -47,6 +47,26 @@ types map_list_panel_types {
 			# The earlier trigger_on_create version fired 777 times unprompted
 			# across four panel rebuilds; see docs/engine-notes.md
 			# "visible does not gate widget creation".
+			# Second refresh path for the rows' stored filter verdicts (spec
+			# section 5b). Each row recomputes on its own creation, but the
+			# list reuses row widgets (datamodel_reuse_widgets), and whether a
+			# reused row re-runs trigger_on_create is unconfirmed: if it does
+			# not, switching building would keep the previous building's
+			# penalty verdicts. This widget is created with the panel, so it
+			# recomputes every row then too. Harmless if both paths fire: the
+			# verdict is idempotent. Triggered states run in tree order, and
+			# the rows come after the headers.
+			widget = {
+				size = { 1 1 }
+				state = {
+					name = bc_eval_all
+					trigger_on_create = yes
+					on_start = "[PdxGuiTriggerAllAnimations('bc_eval')]"
+					duration = 0
+					alpha = 1
+				}
+			}
+
 			# Our own collapsible section, built from vanilla's section header
 			# exactly as construction_filters builds "Filters" (map_list_panel.gui
 			# :2436). Collapsed by default ('bc_open' unset): Build All is not the

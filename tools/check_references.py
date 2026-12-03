@@ -2229,6 +2229,10 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
     if item and "GetConstructionEfficiencyForBuildingType" in re.sub(r"on_start = \"[^\"]*\"", "", item.group(1)):
         errs.append(f"{rel}: a list row evaluates the efficiency condition outside `bc_eval`, "
                     f"i.e. every frame")
+    if not re.search(r"name = bc_eval_all\s*\n\s*trigger_on_create = yes\s*\n\s*"
+                     r"on_start = \"\[PdxGuiTriggerAllAnimations\('bc_eval'\)\]\"", text):
+        errs.append(f"{rel}: the panel-level `bc_eval_all` refresh is missing; reused rows may keep "
+                    f"the previous building's verdicts")
     for var in ("bc_inc_on", "bc_pen_on"):
         if not re.search(rf"onclick = \"\[GetVariableSystem\.Toggle\('{var}'\)\]\"\s*\n\s*"
                          rf"onclick = \"\[PdxGuiTriggerAllAnimations\('bc_eval'\)\]\"", text):

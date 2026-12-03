@@ -387,6 +387,14 @@ rejected `GetIDString` on it, and every row disappeared while the press still
 built in the right states (playtest 2026-12-03; engine-notes "GetIDString
 needs a non-const object").
 
+**Unconfirmed: reused rows.** The list sets `datamodel_reuse_widgets`, and
+whether a reused row re-runs `trigger_on_create` is not known (Smart
+Treaties' evidence that it re-fires came from a list without reuse). If it
+does not, switching building keeps the previous building's penalty verdicts.
+A second path covers it: `bc_eval_all`, a 1x1 widget in the headers with its
+own `trigger_on_create`, recomputes every row whenever the panel is built.
+The 2026-12-03 run tells which path works (recipe in the commit).
+
 The press stays live: `bc_build_N` re-evaluates the same condition, so the
 stored verdict can only drift from it if a state's efficiency changes while
 the list stays open with the game running. Then a shown row may be skipped,
