@@ -291,8 +291,9 @@ efficiency penalty for this building is that or less, inclusive (user
 decisions 2026-11-12). Worded as a penalty because that is how the game
 describes it ("-30% Construction Efficiency"); an earlier "min. efficiency
 70%" wording needed a tooltip to translate it. Unticked, it has no effect. It compares `State.GetConstructionEfficiencyForBuildingType`:
-a state value plus building-group modifiers (unincorporated is -50% for heavy
-industry, -20% for extraction), so it is the figure that applies to this
+a state value plus building-group modifiers (unincorporated: -50% heavy and
+military industry, -30% light industry and government, -20% infrastructure
+and extraction; `00_code_static_modifiers.txt:262-267`), so it is the figure that applies to this
 building. It does not change as levels are queued, so every level of one
 press gets the same verdict. No arithmetic exists in the variable system, so
 the stepper walks a fixed ladder of strings and the comparison maps the
@@ -340,12 +341,16 @@ level: 580 lines in the first run. Every row-worker state now carries
 
 ## 5b. Incorporated states only (added 2026-12-03, unconfirmed in game)
 
-**Why the efficiency filter does not cover it.** The unincorporated penalty
-applies only to two building groups: -50% for heavy industry, -20% for
-extraction. At the default 30% limit, unincorporated states still pass for
-extraction, and for farms, plantations, light industry, railways and ports
-there is no penalty at all. A player who wants no investment in colonies had
-no way to say so.
+**Why the efficiency filter does not cover it.** The unincorporated modifier
+(`common/static_modifiers/00_code_static_modifiers.txt:262-267`) penalises
+six building groups: -50% heavy and military industry, -30% light industry
+and government, -20% infrastructure and extraction. Agriculture and power
+(`bg_power`, Power Plants) get nothing. So at the default 30% limit,
+unincorporated states still pass for railways, ports, mines and logging
+camps (-20%), and for farms and Power Plants nothing marks them at all. A
+player who wants no investment in colonies had no way to say so. (The first
+version of this section said only heavy industry and extraction were hit;
+corrected 2026-12-03 from the file.)
 
 **What it does.** A tickbox in the Build All section, "Incorporated states
 only" ('bc_inc_on'). Ticked, a row is skipped unless
