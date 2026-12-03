@@ -167,6 +167,7 @@ types map_list_panel_types {
 						size = { 24 24 }
 						parentanchor = vcenter
 						onclick = "[GetVariableSystem.Toggle('bc_inc_on')]"
+						onclick = "[PdxGuiTriggerAllAnimations('bc_eval')]"
 						checked = "[GetVariableSystem.Exists('bc_inc_on')]"
 						tooltip = "BC_INC_TOOLTIP"
 					}
@@ -197,6 +198,7 @@ types map_list_panel_types {
 						size = { 24 24 }
 						parentanchor = vcenter
 						onclick = "[GetVariableSystem.Toggle('bc_pen_on')]"
+						onclick = "[PdxGuiTriggerAllAnimations('bc_eval')]"
 						checked = "[GetVariableSystem.Exists('bc_pen_on')]"
 						tooltip = "BC_EFF_TOOLTIP"
 					}
@@ -215,6 +217,7 @@ types map_list_panel_types {
 						raw_text = "-"
 						enabled = "[And(GetVariableSystem.Exists('bc_pen_on'), Not(GetVariableSystem.HasValue('bc_pen', '0')))]"
 						onclick = "[GetVariableSystem.Set('bc_pen', Select_CString(GetVariableSystem.HasValue('bc_pen', '90'), '80', Select_CString(GetVariableSystem.HasValue('bc_pen', '80'), '70', Select_CString(GetVariableSystem.HasValue('bc_pen', '70'), '60', Select_CString(GetVariableSystem.HasValue('bc_pen', '60'), '50', Select_CString(GetVariableSystem.HasValue('bc_pen', '50'), '40', Select_CString(GetVariableSystem.HasValue('bc_pen', '40'), '30', Select_CString(GetVariableSystem.HasValue('bc_pen', '20'), '10', Select_CString(GetVariableSystem.HasValue('bc_pen', '10'), '0', Select_CString(GetVariableSystem.HasValue('bc_pen', '0'), '0', '20'))))))))))]"
+						onclick = "[PdxGuiTriggerAllAnimations('bc_eval')]"
 					}
 
 					textbox = {
@@ -230,6 +233,7 @@ types map_list_panel_types {
 						raw_text = "+"
 						enabled = "[And(GetVariableSystem.Exists('bc_pen_on'), Not(GetVariableSystem.HasValue('bc_pen', '90')))]"
 						onclick = "[GetVariableSystem.Set('bc_pen', Select_CString(GetVariableSystem.HasValue('bc_pen', '0'), '10', Select_CString(GetVariableSystem.HasValue('bc_pen', '10'), '20', Select_CString(GetVariableSystem.HasValue('bc_pen', '20'), '30', Select_CString(GetVariableSystem.HasValue('bc_pen', '40'), '50', Select_CString(GetVariableSystem.HasValue('bc_pen', '50'), '60', Select_CString(GetVariableSystem.HasValue('bc_pen', '60'), '70', Select_CString(GetVariableSystem.HasValue('bc_pen', '70'), '80', Select_CString(GetVariableSystem.HasValue('bc_pen', '80'), '90', Select_CString(GetVariableSystem.HasValue('bc_pen', '90'), '90', '40'))))))))))]"
+						onclick = "[PdxGuiTriggerAllAnimations('bc_eval')]"
 					}
 				}
 
@@ -491,24 +495,49 @@ types map_list_panel_types {
 			}
 		}
 
-		# The incorporated filter (spec section 5b) hides rows as well as
-		# skipping them: the first build only skipped them on a press, and in
-		# the 2026-12-03 playtest Fez and Darfur still sat in the list with the
-		# box ticked, which reads as a broken filter. A hidden child takes no
-		# space in vanilla's vertical flowcontainer, so the list closes up.
-		# Must match the clause opening every bc_build_N (check_bc_efficiency_ladder).
+		# Both filters hide the rows they would skip (spec section 5b). The
+		# first build only skipped them on a press, and in the 2026-12-03
+		# playtest Fez and Darfur still sat in the list with the box ticked,
+		# which reads as a broken filter. A hidden child takes no space in
+		# vanilla's vertical flowcontainer, so the list closes up.
+		#
+		# The verdict is computed ONCE per row and stored, never in `visible`.
+		# The full condition is 49 data-function steps; as a `visible` binding
+		# it would re-run every frame on every row, ticked or not (all
+		# arguments of Or/Select are evaluated): 16,513 steps per frame on a
+		# 337-state list, the same trap as Smart Treaties' 6 fps goods picker
+		# (engine-notes "GUI expressions run every frame"). `bc_eval` runs on
+		# creation (every list rebuild, so a new building or Location filter
+		# recomputes) and whenever a tickbox or the stepper changes them
+		# (PdxGuiTriggerAllAnimations in their onclick). It stores
+		# 'bc_h_<state id>' = '1' to hide, '0' to show; `visible` only reads
+		# it back (8 steps). It sits on the outer container, which stays
+		# visible, so a hidden row can still be re-evaluated and come back.
+		#
+		# The condition must equal the one in every bc_build_N, which stays
+		# live at press time (check_bc_efficiency_ladder asserts they match).
 		blockoverride "item" {
 			item = {
 				container = {
-					visible = "[Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated)]"
-					min_width = @bc_panel_width
-
-					construction_interaction_item_condensed = {
-						visible = "[Not(GetVariableSystem.Exists('construction_list_toggle_full_or_condensed'))]"
+					state = {
+						name = bc_eval
+						trigger_on_create = yes
+						on_start = "[GetVariableSystem.Set(Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString), Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), '0', '1'))]"
+						duration = 0
+						alpha = 1
 					}
 
-					construction_interaction_item_full = {
-						visible = "[GetVariableSystem.Exists('construction_list_toggle_full_or_condensed')]"
+					container = {
+						visible = "[Not(GetVariableSystem.HasValue(Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString), '1'))]"
+						min_width = @bc_panel_width
+
+						construction_interaction_item_condensed = {
+							visible = "[Not(GetVariableSystem.Exists('construction_list_toggle_full_or_condensed'))]"
+						}
+
+						construction_interaction_item_full = {
+							visible = "[GetVariableSystem.Exists('construction_list_toggle_full_or_condensed')]"
+						}
 					}
 				}
 			}

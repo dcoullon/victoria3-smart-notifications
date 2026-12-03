@@ -24,6 +24,9 @@ and doc-only changes get a commit but no bump.
 
 ### Changed
 
+- **The penalty filter now hides the states it skips**, the same way the
+  incorporated filter does, so the list shows exactly where Build All will
+  build.
 - The Build All options now line up on the left.
 
 ## [0.06] - 2026-11-12

@@ -358,16 +358,37 @@ filters combine. For an abroad row it reads the foreign state's own status.
 The header's right side lists it ("Incorporated only, Max. penalty 30%"), and
 the build tooltip adds a line.
 
-**It also hides the rows (2026-12-03, after the first playtest).** The first
-build only skipped rows on a press. With the box ticked, Fez (incorporating,
-84%) and Darfur (not incorporating) still sat in the list, and the player read
-that as the filter not working. Our `blockoverride "item"` container now
-carries the same condition as `visible`; vanilla's valid-options list is a
-vertical flowcontainer (`map_list_panel.gui:628`), where a hidden child takes
-no space. The press still skips through the gate, so hidden rows are never
-clicked. What stays wrong: the build button's "up to N states" counts the
-whole datamodel, hidden rows included, because the GUI cannot count a
-filtered list. The penalty filter still only skips on a press.
+**Both filters also hide the rows (2026-12-03, after the first playtest).**
+The first build only skipped rows on a press. With the box ticked, Fez
+(incorporating, 84%) and Darfur (not incorporating) still sat in the list, and
+the player read that as the filter not working. The penalty filter now hides
+its rows too (user call, same day), so the two behave alike. Vanilla's
+valid-options list is a vertical flowcontainer (`map_list_panel.gui:628`),
+where a hidden child takes no space.
+
+**Computed once per row, not per frame.** The full condition is 49
+data-function steps (counted by script: identifiers outside string literals).
+As a `visible` binding it would run every frame on every row, ticked or not,
+since every argument of `Or`/`Select` is evaluated: 1,274 steps per frame at
+26 rows, 6,272 at 128, 16,513 at 337, or 16.5 to 99 ms per frame at 337
+rows using the 1 to 6 µs per step fitted on Smart Treaties (engine-notes "GUI
+expressions run every frame"). Instead each row carries a `bc_eval` state on
+its outer container (always visible, so a hidden row can come back). It runs
+on creation, so every list rebuild recomputes it (a new building, a vanilla
+filter change), and from the two tickboxes' and the stepper's onclick
+(`PdxGuiTriggerAllAnimations('bc_eval')`, after their `Set`, which takes
+effect at once). It stores `bc_h_<state id>` = '1' to hide or '0' to show,
+and the inner container's `visible` reads that back in 8 steps (9 for the
+incorporated-only binding it replaced).
+
+The press stays live: `bc_build_N` re-evaluates the same condition, so the
+stored verdict can only drift from it if a state's efficiency changes while
+the list stays open with the game running. Then a shown row may be skipped,
+or a hidden one built in, until the list rebuilds. Accepted.
+
+What stays wrong: the build button's "up to N states" counts the whole
+datamodel, hidden rows included, because the GUI cannot count a filtered
+list.
 
 **Layout.** The three rows (levels, incorporated, penalty) sit on the block's
 left edge, flush with the build button, rather than each being centred on its
@@ -381,7 +402,10 @@ stayed on screen.
 
 **Acceptance criteria.** Ticked, unincorporated and incorporating states
 disappear from the list, and a press queues one level in every remaining
-state and none in the hidden ones; the header reads "Incorporated only". Unticked, a press queues in every listed state, as
+state and none in the hidden ones; the header reads "Incorporated only".
+With the penalty limit on, states over the limit disappear too, and moving
+the stepper shows or hides rows at once. Unticking both brings every row
+back. Unticked, a press queues in every listed state, as
 before. Ticked together with the penalty filter, a state must pass both.
 `check_bc_efficiency_ladder` asserts the clause is in all ten row workers and
 the tooltip line in every language.

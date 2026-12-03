@@ -2186,12 +2186,33 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
     if len(bodies) > 1:
         errs.append(f"{rel}: the ten bc_build_N filters differ beyond their level number")
     # The same condition hides the row in the list (section 5b): a list that
-    # shows a state the press then skips reads as a broken filter.
-    inc_cond = BC_INC_CLAUSE.split("And(", 1)[1].rstrip(", ")
-    item = re.search(r'blockoverride "item" \{\s*item = \{\s*container = \{\s*visible = "\[(.*)\]"', text)
-    if not item or item.group(1) != inc_cond:
-        errs.append(f"{rel}: the list item container does not hide rows with the incorporated "
-                    f"condition {inc_cond!r}")
+    # shows a state the press then skips reads as a broken filter. It is
+    # computed once per row by `bc_eval` and only read back in `visible`;
+    # the full condition in a `visible` binding would run every frame on
+    # every row (engine-notes "GUI expressions run every frame").
+    key = "Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString)"
+    ev = re.search(r"name = bc_eval\s*\n\s*trigger_on_create = yes\s*\n\s*on_start = \"\[GetVariableSystem\.Set\("
+                   + re.escape(key) + r", Select_CString\((.*), '0', '1'\)\)\]\"", text)
+    worker = starts[0][1].split("Select_CString(", 1)[1].rsplit(", 'bc_do_", 1)[0] if starts else None
+    if not ev:
+        errs.append(f"{rel}: the list item has no trigger_on_create `bc_eval` state storing 'bc_h_<state id>'")
+    elif ev.group(1) != worker:
+        errs.append(f"{rel}: `bc_eval`'s condition differs from bc_build_N's: the list would show "
+                    f"states the press skips, or hide states it builds in")
+    vis = f'visible = "[Not(GetVariableSystem.HasValue({key}, \'1\'))]"'
+    if vis not in text:
+        errs.append(f"{rel}: no list row container hides itself with {vis}")
+    item = re.search(r'blockoverride "item" \{(.*?)\n\t\t\}\n', text, re.S)
+    if item and "GetConstructionEfficiencyForBuildingType" in re.sub(r"on_start = \"[^\"]*\"", "", item.group(1)):
+        errs.append(f"{rel}: a list row evaluates the efficiency condition outside `bc_eval`, "
+                    f"i.e. every frame")
+    for var in ("bc_inc_on", "bc_pen_on"):
+        if not re.search(rf"onclick = \"\[GetVariableSystem\.Toggle\('{var}'\)\]\"\s*\n\s*"
+                         rf"onclick = \"\[PdxGuiTriggerAllAnimations\('bc_eval'\)\]\"", text):
+            errs.append(f"{rel}: the {var} tickbox does not re-run bc_eval, so the list keeps the old verdict")
+    if len(re.findall(r"onclick = \"\[GetVariableSystem\.Set\('bc_pen'.*\]\"\s*\n\s*"
+                      r"onclick = \"\[PdxGuiTriggerAllAnimations\('bc_eval'\)\]\"", text)) != 2:
+        errs.append(f"{rel}: the penalty stepper's -/+ do not both re-run bc_eval")
     def _mod(step: int) -> str:
         return "(CFixedPoint)0" if step == 0 else f"(CFixedPoint){-step / 100:.2f}"
     if starts:
