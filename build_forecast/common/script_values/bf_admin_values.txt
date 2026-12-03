@@ -1,5 +1,5 @@
 ﻿# Build Forecast: what one more Government Administration level would be worth.
-# Read by gui/00_build_forecast_admin.gui as State.MakeScope.ScriptValue
+# Read by gui/00_build_forecast_list.gui and _panel.gui as ...MakeScope.ScriptValue
 # and GetPlayer.MakeScope.ScriptValue. Display only: nothing here changes the
 # game. Formulas and in-game evidence: docs/admin-roi-investigation.md.
 #
@@ -137,6 +137,11 @@ bf_admin_capital_levels = {
 
 # Country scope. Tax and dividends waste from the bureaucracy deficit:
 # (usage - production) / production, capped at 1 (confirmed 2026-11-29).
+# Country scope. Bureaucracy produced and used, for the building panel's
+# "with and without this building" waste rate (gui/00_build_forecast_panel.gui).
+bf_admin_bur_prod = { value = produced_bureaucracy }
+bf_admin_bur_usage = { value = bureaucracy_usage }
+
 bf_admin_waste_now = {
 	value = 0
 	if = {
