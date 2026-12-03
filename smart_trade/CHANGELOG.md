@@ -12,8 +12,9 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
   on top of themselves: a transfer earning about 1,700 a week showed +669,
   and Best could cut it to a quantity that earns less. The net, its
   tooltip, Best and the thumbs-up now treat the quantity as replacing what
-  the treaty sends today, and Best keeps today's quantity when the partner
-  would not accept a better one.
+  the treaty sends today. Best never cuts it to a quantity that earns
+  less: the partner may score today's quantity below zero in a
+  renegotiation, and the thumbs-up still finds what it accepts.
 - Best, past the quantity the partner fully wants, could step beyond the
   most profitable volume; it now only takes a step that earns more.
 - A good you add while renegotiating counts what you already send that

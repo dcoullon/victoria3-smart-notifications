@@ -166,7 +166,7 @@ class Market:
         draft priced the 153 already sent as 153 more)."""
         self.points = points
         self.q0 = q0
-        self.base = base
+        self.qa = base   # not self.base: that is the good's base price (below)
         gh = f"{g}.WithMarketContext({home})"
         gp = f"{g}.WithMarketContext({partner})"
         self.bh, self.sh = f"{gh}.GetMarketBuyOrders", f"{gh}.GetMarketSellOrders"
@@ -656,6 +656,7 @@ D_NET_LAND = add(D_MARGIN, D_STACK)
 # (Q0R). Shown only in a renegotiation (TreatyDraft.IsRenegotiation), and
 # the normal lines only outside one: qa_expr says why.
 QA_D = qa_expr("ArticleDraft.GetGoods")
+QA_HAS = gt(QA_D, fx(0))
 Q0R_D = sub(Q0_D, QA_D)
 DR = Market("ArticleDraft.GetGoods", q0=Q0R_D, base=QA_D)
 R_PH1, R_PP1 = DR.ph1(D_Q), DR.pp1(D_Q)
@@ -785,7 +786,10 @@ DBR = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="
 # scores a renegotiated quantity on today's orders, which already hold it,
 # so the acceptance climb can stop well below it (the 0.17 run: tobacco
 # accepted to about 72, earning 1,119 against the 1,698 the 153 earn now).
-_KEEP_QA = f"ArticleDraft.SetQuantity({sel(gt(DBR.gain(QA_D), DBR.gain(D_Q)), QA_D, D_Q)})"
+# Only when the amended treaty sends 10 or more (vanilla's minimum): a good it
+# does not send has QA 0 and a gain of 0 there, and when every quantity loses
+# this set the quantity to 0 (code review 2026-12-02).
+_KEEP_QA = (f"ArticleDraft.SetQuantity({sel(f'And({gt(QA_D, fx(9.9))}, {gt(DBR.gain(QA_D), DBR.gain(D_Q))})', QA_D, D_Q)})")
 D_BEST_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.register() + DBR.past_cap() + [_KEEP_QA])
 D_ACCEPT_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.accept_search())
 
@@ -903,9 +907,19 @@ types smart_trade_types {
 					visible = "[Not(@@RENEG@@)]"
 					text = "ST_D_MARGIN"
 				}
-				custom_tooltip_textbox = {
+				# Under a hidden ancestor, not its own visible: a hidden
+				# ancestor's descendants are not evaluated (measured: the
+				# cards' hidden live chain, 74 fps against 6 computed, the
+				# 0.11 run of 2026-10-16), so the _R text never reads the
+				# amended treaty outside a renegotiation.
+				flowcontainer = {
+					direction = vertical
 					visible = "[@@RENEG@@]"
-					text = "ST_D_MARGIN_R"
+					custom_tooltip_textbox = {
+						visible = "[@@QA_HAS@@]"
+						text = "ST_D_RENEG_NOW_R"
+					}
+					custom_tooltip_textbox = { text = "ST_D_MARGIN_R" }
 				}
 				custom_tooltip_textbox = {
 					visible = "[@@D_ADJ@@]"
@@ -1263,23 +1277,29 @@ types treaty_draft_panel_types {
 			text = "ST_ROW_D_SEA"
 			tooltipwidget = { smart_trade_draft_tooltip = {} }
 		}
-		textbox = {
-			visible = "[And(And(@@D_SHOW@@, @@RENEG@@), @@D_ADJ@@)]"
-			autoresize = yes
-			align = right|nobaseline
-			using = fontsize_small
-			margin_bottom = 4
-			text = "ST_ROW_D_LAND_R"
-			tooltipwidget = { smart_trade_draft_tooltip = {} }
-		}
-		textbox = {
-			visible = "[And(And(@@D_SHOW@@, @@RENEG@@), Not(@@D_ADJ@@))]"
-			autoresize = yes
-			align = right|nobaseline
-			using = fontsize_small
-			margin_bottom = 4
-			text = "ST_ROW_D_SEA_R"
-			tooltipwidget = { smart_trade_draft_tooltip = {} }
+		# A renegotiation's nets, under a hidden ancestor (see the draft
+		# tooltip's ST_D_MARGIN_R for why).
+		flowcontainer = {
+			direction = vertical
+			visible = "[And(@@D_SHOW@@, @@RENEG@@)]"
+			textbox = {
+				visible = "[@@D_ADJ@@]"
+				autoresize = yes
+				align = right|nobaseline
+				using = fontsize_small
+				margin_bottom = 4
+				text = "ST_ROW_D_LAND_R"
+				tooltipwidget = { smart_trade_draft_tooltip = {} }
+			}
+			textbox = {
+				visible = "[Not(@@D_ADJ@@)]"
+				autoresize = yes
+				align = right|nobaseline
+				using = fontsize_small
+				margin_bottom = 4
+				text = "ST_ROW_D_SEA_R"
+				tooltipwidget = { smart_trade_draft_tooltip = {} }
+			}
 		}
 	}
 }
@@ -1903,23 +1923,29 @@ ROW_BEST = ROW_ANCHOR + '''
 					text = "ST_ROW_D_SEA"
 					tooltipwidget = { smart_trade_draft_tooltip = {} }
 				}
-				textbox = {
-					visible = "[And(And(@@D_MINE_SRC@@, @@RENEG@@), @@D_ADJ@@)]"
+				# A renegotiation's nets, under a hidden ancestor (see the
+				# draft tooltip's ST_D_MARGIN_R for why).
+				flowcontainer = {
+					visible = "[And(@@D_MINE_SRC@@, @@RENEG@@)]"
 					parentanchor = vcenter
-					autoresize = yes
-					align = nobaseline
-					using = fontsize_small
-					text = "ST_ROW_D_LAND_R"
-					tooltipwidget = { smart_trade_draft_tooltip = {} }
-				}
-				textbox = {
-					visible = "[And(And(@@D_MINE_SRC@@, @@RENEG@@), Not(@@D_ADJ@@))]"
-					parentanchor = vcenter
-					autoresize = yes
-					align = nobaseline
-					using = fontsize_small
-					text = "ST_ROW_D_SEA_R"
-					tooltipwidget = { smart_trade_draft_tooltip = {} }
+					textbox = {
+						visible = "[@@D_ADJ@@]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						using = fontsize_small
+						text = "ST_ROW_D_LAND_R"
+						tooltipwidget = { smart_trade_draft_tooltip = {} }
+					}
+					textbox = {
+						visible = "[Not(@@D_ADJ@@)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						using = fontsize_small
+						text = "ST_ROW_D_SEA_R"
+						tooltipwidget = { smart_trade_draft_tooltip = {} }
+					}
 				}@@Q0_PROBE_ROW@@
 				### Goods the player sends: Best, Max, Accept
 				smart_trade_best_button = {

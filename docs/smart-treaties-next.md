@@ -87,8 +87,25 @@ transfers stay q0. Renegotiation-only twins: the margin, stack and net lines
 more") and Accept; the normal ones get `Not(IsRenegotiation)`. Cards and
 the pick are NOT renegotiation-aware on purpose: a good picked there is a new
 article beside the amended one, so it stacks on everything already sent
-(q0 = all treaties; 0.17 read 0 there). Not handled: a second article of a
-good the amended treaty already sends (both rows would take QA as base).
+(q0 = all treaties; 0.17 read 0 there). Known limitation: vanilla refuses
+to ratify a second article of the same good from the same sender in one
+treaty (13_goods_transfer.txt, DUPLICATE_ARTICLE_SAME_INPUTS), so a card for
+a good the amended treaty already sends describes an article that cannot
+ratify; deleting the row and picking the good again lands on the stacked
+top-up, and the row's Best then corrects it.
+
+Evidence from the 0.17 run's screenshots for the acceptance stand-in (+5 at
+the cap, -0.3 a unit past it, scored on today's orders): the renegotiated
+tobacco article read +1 at 72 and -23 at 153, both exactly as predicted
+(cap 58). Best keeps 153 anyway (a design call, 2026-12-02): it never cuts
+income, the -23 chip shows the AI's objection, and the thumbs-up still finds
+what the AI accepts.
+
+Static guard: check_references.check_st_amended_read_only_in_renegotiation
+(every amended-treaty read under a renegotiation-only ancestor, or in a
+renegotiation-only button's onclick; it fails on the layout of 7dd8fc7).
+Per frame in a renegotiation: a row's net is 210 calls with 9 amended-treaty
+reads and 1 already-sent read (a normal row: 165 and 1).
 
 Found on the way, fixed in the same change: Best's climb past the cap
 (past_cap) stepped on a positive slope alone and could climb past a sharp
@@ -100,17 +117,24 @@ holds Best to 5% (Damien's bar, 2026-12-02) of the best it can reach.
 
 Accepted when (confirmation run, Spain 1894, renegotiate the Hungary treaty
 holding 153 tobacco):
-1. The tobacco row's net reads about +1.70K (the 153 now), not +669; its
-   tooltip's sale-minus-purchase line uses today's prices (about 42.0 vs
-   20.2 a unit).
-2. Set the quantity to 203: the net reads about +1.79K. Set 72: about +1.12K.
-3. Best keeps 153 (the AI accepts only to about 72, which earns less).
-4. A new treaty with Hungary: the tobacco card still reads about +88 and
-   picking it still lands near 50 (unchanged).
-5. `python tools/scan_logs.py` shows no new engine error after opening a new
-   treaty, picking a good and clicking Best: the amended-treaty read must not
-   run outside a renegotiation (invisible widgets are assumed not to
-   evaluate their text; not measured before).
+(expected figures computed from the generated expressions on the market
+rebuilt from the run's tooltip, inputs rounded to 3 figures, so within ~1%)
+1. The tobacco row's net reads about +1.70K, not +669. Its tooltip's first
+   line reads "This treaty sends 153 a week today." (if that line is
+   missing, the amended treaty is not being read: stop there); then
+   sale minus purchase about +3.34K at 42.00 vs 20.20, shipping about
+   -1.64K, net about +1.70K.
+2. Type 203: net about +1.79K (39.87 vs 20.37). Type 72: about +1.12K
+   (46.17 vs 19.93).
+3. Best returns to 153 (the AI scores 72 at +1 and 153 at -23; nothing it
+   accepts earns more than the 153).
+4. A new treaty with Hungary: the tobacco card still reads about +88,
+   picking it lands near 50, its tooltip says 153 already sent (unchanged
+   from 0.17).
+5. error.log after the whole run: only "Animation triggered has no valid
+   state properties" lines, in bursts at goods-list openings (tonight's
+   baseline: 48 at one opening), and nothing else. Any other line, above
+   all one naming GetAmendedTreaty, st_draft_qa or a treaty scope, fails.
 
 **Found in that run (the fix is built, see above): renegotiation priced the
 existing transfer as new.** Older than Q0, so 0.17 did not cause it. The draft starts from today's

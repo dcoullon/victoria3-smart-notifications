@@ -715,19 +715,21 @@ def renegotiation_checks(n):
     shapes = [(tob, 153.0, 0.0)]
     while len(shapes) < max(n // 4, 50):
         m = shape(rnd, True)
-        qa = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+        # A quarter with qa 0: a good the amended treaty does not send (Best
+        # once set those to 0 when every quantity lost, code review 2026-12-02)
+        qa = 0.0 if rnd.random() < .25 else min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
         room = min(m["bh"], m["sp"]) - qa
         qo = 0.0 if rnd.random() < .6 or room < 1 else rnd.uniform(0, room)
         if 2 * m["sh"] - (m["bh"] - qa) <= 10 + 1:
             continue   # Best's climb has no ceiling then; covered by section 4's shapes
         shapes.append((m, qa, qo))
-    net_gap = best_short = 0
+    net_gap = best_short = below10 = 0
     worst_net = worst_best = 0.0
     tob_seen = None
     for m, qa, qo in shapes:
         env0 = dict(gui_env(m), qa=qa, q0all=qa + qo)
         ex = reneg_extra(m)
-        for T in (10.0, qa, qa * 1.3 + 5, 10 ** rnd.uniform(1, 3.5)):
+        for T in (10.0, max(qa, 10.0), qa * 1.3 + 10, 10 ** rnd.uniform(1, 3.5)):
             env = dict(env0, q=T)
             got = gui_eval(G.R_NET_LAND if m["ship"] == 0 else G.R_NET_MID, env, G.DR, ex)
             want = reneg_total(m, qa, qo, T)
@@ -740,7 +742,9 @@ def renegotiation_checks(n):
             q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(env0, q=q, acc=acc_at(m, q)), G.DBR, ex)
         hc = 2 * m["sh"] - (m["bh"] - qa)
         hi = accepted_top(m, hc)
-        xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"] + qa, m["sh"] / 2 - m["bh"] + qa]) + [qa]
+        below10 += q < 9.999
+        xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"] + qa, m["sh"] / 2 - m["bh"] + qa])
+        xs += [qa] if qa >= 10 else []
         b = max(reneg_total(m, qa, qo, x) for x in xs)
         g = reneg_total(m, qa, qo, q)
         if b > 0.01:
@@ -755,10 +759,11 @@ def renegotiation_checks(n):
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] renegotiation net as generated vs the mirror: {len(shapes) * 4} points, "
           f"worst gap {worst_net:.2e} of the price")
-    good = best_short == 0
+    good = best_short == 0 and below10 == 0
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] renegotiation Best as generated (acceptance as past_cap_checks): "
-          f"{best_short} of {len(shapes)} more than 5% below brute force, worst {100 * worst_best:.2f}%")
+          f"{best_short} of {len(shapes)} more than 5% below brute force, worst {100 * worst_best:.2f}%; "
+          f"{below10} ending below vanilla's minimum of 10")
     q, g, now, at72 = tob_seen
     # The AI accepts to about 74 (cap 58), which earns less than the 153
     # already sent, so Best keeps 153; without the acceptance limit the best

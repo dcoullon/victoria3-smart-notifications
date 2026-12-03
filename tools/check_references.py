@@ -2271,6 +2271,70 @@ def check_st_cards_skip_border_trigger(root: Path) -> list[str]:
     return errs
 
 
+def check_st_amended_read_only_in_renegotiation(root: Path) -> list[str]:
+    """The amended treaty (TreatyDraft.GetAmendedTreaty, read by script value
+    st_draft_qa) exists only in a renegotiation draft, so nothing outside one
+    may evaluate it (2026-12-02). GUI expressions have no short-circuit and
+    every visible widget's bindings run every frame; a hidden ANCESTOR's
+    descendants do not run (measured: the cards' hidden live chain, 74 fps
+    against 6, the 0.11 run). So:
+      - a `visible` test or a text/loc key that contains it needs an
+        ancestor (not its own block) whose visible requires
+        TreatyDraft.IsRenegotiation;
+      - an onclick that contains it needs that on its own block or above
+        (a click only reaches a visible button);
+      - in the loc, only keys ending _R may contain it."""
+    path = root / "gui" / "00_smart_trade.gui"
+    if not path.is_file():
+        return []
+    read, reneg = "st_draft_qa", "TreatyDraft.IsRenegotiation"
+    loc = root / "localization" / "english" / "smart_trade_l_english.yml"
+    loc_text = _read(loc) if loc.is_file() else ""
+    keys_with_read = {m[1] for m in re.finditer(r"^\s*(\w+):\d*\s+\"(.*)\"\s*$", loc_text, re.M) if read in m[2]}
+    errs = [f"{loc.name}: loc key {k} reads the amended treaty but is not a renegotiation-only _R key"
+            for k in sorted(keys_with_read) if not k.endswith("_R")]
+    only_reneg = lambda v: v is not None and reneg in v and f"Not({reneg}" not in v
+    frames, stack, uses = [], [], []    # frames[i] = own visible text; stack = open frame ids
+    for no, line in enumerate(_read(path).split("\n"), 1):
+        s = line.strip()
+        vis = re.match(r'visible\s*=\s*"\[(.*)\]"', s)
+        if vis and stack:
+            frames[stack[-1]] = vis[1]
+            if read in vis[1]:
+                # its own block is the one it shows or hides: the guard must
+                # be a strict ancestor (the cards' pays tests sit under their
+                # hidden container the same way)
+                uses.append((no, "visible", list(stack)))
+        opens = s.count("{")
+        # a one-line block (x = { text = "..." }) is its own frame for the text inside it
+        if opens and s.count("}") >= opens:
+            frames.append(None)
+            path_ids = stack + [len(frames) - 1]
+        else:
+            path_ids = list(stack)
+        text_key = re.search(r'\btext\s*=\s*"(\w+)"', s)
+        if text_key and text_key[1] in keys_with_read:
+            uses.append((no, "text", path_ids))
+        elif read in s and not vis:
+            uses.append((no, "onclick" if "onclick" in s or "on_start" in s else "text", path_ids))
+        for _ in range(opens - s.count("}") if opens > s.count("}") else 0):
+            frames.append(None)
+            stack.append(len(frames) - 1)
+        for _ in range(s.count("}") - opens if s.count("}") > opens else 0):
+            if stack:
+                stack.pop()
+    for no, kind, ids in uses:
+        guards = ids if kind == "onclick" else ids[:-1]
+        if not any(only_reneg(frames[i]) for i in guards):
+            errs.append(f"{path.name}:{no}: {kind} reads the amended treaty without a "
+                        f"{'renegotiation-only block' if kind == 'onclick' else 'hidden renegotiation-only ancestor'}"
+                        f" (see check_st_amended_read_only_in_renegotiation)")
+    if not uses:
+        errs.append(f"{path.name}: no use of {read} found; the renegotiation rows are gone or this check "
+                    f"no longer recognises them")
+    return errs
+
+
 def check_st_rec_gui_variable_names(root: Path) -> list[str]:
     """Smart Treaties' GUI variables named st_rec_* (today the suggestions
     section's collapse toggle) must be both written and read. A name
@@ -2558,6 +2622,7 @@ def run_all(root: Path) -> list[str]:
         errs += check_st_price_model(root)
         errs += check_st_entry_width_matches_vanilla(root)
         errs += check_st_cards_skip_border_trigger(root)
+        errs += check_st_amended_read_only_in_renegotiation(root)
         errs += check_st_rec_gui_variable_names(root)
         errs += check_st_tna_lists_created(root)
         errs += check_st_tp_compat(root)

@@ -649,6 +649,23 @@ NET_TREATY_INCOME = {
     "japanese": "(ST) 条約の純収入：", "korean": "(ST) 조약 순수입:", "turkish": "(ST) Net antlaşma geliri:",
 }
 
+# A renegotiation draft: what the treaty being renegotiated sends of this good
+# today (QA). First line of the draft tooltip's renegotiation group; also the
+# run's check that the amended treaty is read at all (2026-12-02).
+_QA = "[@@QA_D@@|0]"
+S["ST_D_RENEG_NOW_R"] = {
+    "english": f"This treaty sends {_QA} a week today.",
+    "french": f"Ce traité envoie aujourd'hui {_QA} par semaine.",
+    "german": f"Dieser Vertrag sendet derzeit {_QA} pro Woche.",
+    "spanish": f"Este tratado envía hoy {_QA} por semana.",
+    "braz_por": f"Este tratado envia hoje {_QA} por semana.",
+    "polish": f"Ten traktat wysyła obecnie {_QA} na tydzień.",
+    "russian": f"Сейчас этот договор отправляет {_QA} в неделю.",
+    "simp_chinese": f"该条约目前每周输送{_QA}。",
+    "japanese": f"この条約は現在、週{_QA}を送っています。",
+    "korean": f"이 조약은 현재 주당 {_QA}을(를) 보냅니다.",
+    "turkish": f"Bu antlaşma şu anda haftada {_QA} gönderiyor.",
+}
 # A renegotiation draft's lines (gen_smart_trade_gui DR, 2026-12-02): the
 # same words, the draft market's figures swapped for the renegotiation ones
 # (the article replaces what the amended treaty sends; "already sent" is
