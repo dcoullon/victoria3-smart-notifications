@@ -6,6 +6,29 @@ Construction, on vanilla's existing "Tax" cell in the "where to build" list
 (see Spec v1). A standalone mod would have to override the same list and
 would conflict with Build All.
 
+## Demand check (2026-12-02)
+
+The closest comparable is Essential UI (Workshop 3019598652), a UI-only
+economy mod. Among other things it put a tax capacity prognosis for Government
+Administration, and infrastructure and labor prognoses, in this same build
+list.
+
+- Steam API, 2026-12-02: 3,609 current subscribers, 10,550 lifetime. For
+  scale, Build All has 1,024.
+- Its description supports game 1.6.2. The last update was 2025-09-12, which
+  the author said was in-progress work saved before leaving the game, with no
+  plans to resume.
+- Comments are still asking for it: "Is there an alternative to this
+  beautiful mod?" (2025-06-24), "Is it working?" (2026-03-20), "UPDATE PLS"
+  (2026-05-31). The June 2025 one asked specifically for infrastructure after
+  queued builds.
+- One search found no maintained 1.15 replacement covering the build list.
+  That search was not exhaustive.
+
+Its subscriber count covers the whole package (market panel, state buildings
+tab, alerts), so it shows demand for the theme, not for the admin figure
+alone.
+
 ## Confirmed formulas
 
 **Tax capacity penalty** (confirmed 2026-11-29, Korea 1851, game 1.15.2):
