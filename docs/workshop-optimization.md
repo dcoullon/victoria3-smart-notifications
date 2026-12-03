@@ -180,6 +180,19 @@ treaties 11/24" below means that tab, the row dated 11/24.
   votes for 5 stars. No counter-example among 617 Victoria 3 items on
   2026-11-18; the formula comes from an unofficial Steam guide. Source:
   [workshop-stats.md](workshop-stats.md), [marketing-plan.md](marketing-plan.md).
+- **Measured, too early to read. Smart Notifications went from 3 to 4 stars
+  between the 11/30 and 12/1 readings, at its 30th rating** (consistent with
+  28 up / 2 down = 0.600). Conversion: 53% ± 9 (11/24 to 11/29, 3 stars) against
+  47% ± 14 (12/1 to 12/2, 4 stars), no readable change. Visitors rose 18.3 to
+  25.5 a day, but its rank jumped 91 to 61 a day before the stars changed.
+  Seeing a 10-point conversion change needs about 390 visitors a side, 18 days
+  at its traffic, and launch-vote expiry and the rating-ask paste fall inside
+  that window. At 29 up / 2 down (the likely split, it was 26 / 2 on 11/16)
+  one more down vote puts it back at 3 stars. **Better test:** the Most
+  Popular list carries stars, views and subscribers for 300 items; saved daily,
+  every item crossing a star threshold becomes an event (on 12/2, 17 items sat
+  at 20 to 24 ratings, about to get stars). Source: sheet, Smart notifs,
+  columns G, H, K, L, M; snapshot CSV above.
 - **Measured. The browse grid cuts titles above about 438 px wide at 1920
   pixels.** Smart Treaties' title needs 457 px and is cut. Damien kept it
   (2026-11-16). Source: memory `v3-workshop-growth-facts`.
