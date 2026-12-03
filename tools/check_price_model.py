@@ -19,6 +19,7 @@ real prices on and off vanilla's price rule:
 Added 2026-11-19 with the price model (rollback tag st-before-price-ratio):
 before it, nothing tested the GUI's searches against brute force.
 """
+import math
 import random
 import re
 import sys
@@ -57,6 +58,9 @@ FUNCS = {
     "Or": lambda a, b: a or b,
     "Not": lambda a: not a,
     "FixedPointToInt": lambda a: int(round(a)),
+    "GreaterThan_int32": lambda a, b: _i32(a) > _i32(b),
+    "LessThan_int32": lambda a, b: _i32(a) < _i32(b),
+    "EqualTo_int32": lambda a, b: _i32(a) == _i32(b),
     "ToString_int32": str,
     "True": lambda: True,
     "False": lambda: False,
@@ -64,6 +68,10 @@ FUNCS = {
 
 
 _STATES = {}
+
+
+def _i32(x):
+    return int(x[len('(int32)'):]) if isinstance(x, str) else int(x)
 
 
 def chain_states():
@@ -610,19 +618,155 @@ def run(n):
           f"{card_n} stored, worst {100 * card_worst:.2f}% below brute force ({card_grid} over 3% by under 5 a week, "
           f"{card_far} by more), {100 * max(card_over, 0):.3f}% above")
 
-    # 4a. A renegotiation draft reads q0 as 0 (gen_smart_trade_gui.q0_expr):
-    # the treaty being amended stays in force, so its transfer would count
-    # once as q0 and again as the draft's quantity.
-    head = f"Select_CFixedPoint(TreatyDraft.IsRenegotiation, {G.fx(0)}, "
-    got = []
-    for q0 in (G.Q0_D, G.Q0_C):
-        assert q0.startswith(head) and q0.endswith(")"), q0[:80]
-        read = q0[len(head):-1]
-        for reneg in ("True()", "False()"):
-            got.append(gui_eval(q0, dict(q0=153.0), extra=[(read, "@q0"), ("TreatyDraft.IsRenegotiation", reneg)]))
-    good = got == [0.0, 153.0, 0.0, 153.0]
+    # 5. A renegotiation draft (2026-12-02, after the 0.17 run): the row's
+    # article replaces what the amended treaty sends (qa), so the draft
+    # market DR / DBR prices it from today's orders minus qa. The net as
+    # generated equals the mirror's joint gain moved by qa, and Best as
+    # generated (register, then past_cap with the game's acceptance taken as
+    # positive) lands within 2% of brute force over [10, our price ceiling].
+    ok &= renegotiation_checks(n)
+    ok &= past_cap_checks(n)
+    return ok
+
+
+def reneg_total(m, qa, qo, T):
+    """What a renegotiated article of T earns a week, plus what it changes
+    on the qo other treaties send: the joint gain of moving T - qa with qa +
+    qo already sent, plus what the qa earn today (gen_smart_trade_gui DR)."""
+    return R.gain(dict(m, q0=qa + qo), T - qa) + qa * (m["pp"] - m["ph"] - m["ship"])
+
+
+ACC_EXPR = "ArticleDraft.GetAcceptance(TreatyDraft.GetRightCountry.Self)"
+
+
+def acc_at(m, q):
+    """The AI's acceptance of q, as a stand-in for the game's: +5 at the cap
+    (shortage + 10), -0.3 a unit past it (13_goods_transfer.txt, receiver
+    block). The 0.17 run fits it: tobacco renegotiated at 72, cap 58, +1."""
+    return 5 - math.floor(0.3 * max(0.0, q - m["cap"]))
+
+
+def reachable(cap, hi, kinks):
+    """What Best can land on in [10, hi]: any quantity up to the AI's cap
+    (register climbs by ratios and tries the kinks there), whole units past
+    it (past_cap steps in whole units from the cap). A brute force over every
+    real quantity past the cap counted a peak at 12.79 that no whole unit
+    reaches (2026-12-02)."""
+    top = min(cap, hi)
+    xs = [10 + k * (top - 10) / 2000 for k in range(2001)] if top > 10 else [10.0]
+    xs += [x for x in kinks if 10 <= x <= top]
+    xs += [float(x) for x in range(int(cap) + 1, int(hi) + 1)]
+    return xs
+
+
+def accepted_top(m, hi):
+    """The largest quantity up to hi the stand-in still accepts (> 0)."""
+    return min(hi, max(x for x in range(int(m["cap"]), int(m["cap"]) + 60) if acc_at(m, x) > 0))
+
+
+def reneg_extra(m):
+    return [(G.QA_D, "@qa"), (G.Q0_D, "@q0all"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"),
+            (G.D_FAR, "False()"), (ACC_EXPR, "@acc")]
+
+
+def past_cap_checks(n):
+    """Best as generated (register, then past_cap) on plain shapes, the
+    game's acceptance stood in by acc_at: within 5% of brute force over what
+    the AI accepts, and never ending where it refuses. Before 2026-12-02
+    past_cap stepped on a positive slope alone and could climb past a sharp
+    peak: 2 of 734 shapes more than 90% short (now 0; one shape stays 3.9%
+    short either way)."""
+    rnd = random.Random(6)
+    tested = bad = refused = 0
+    worst = 0.0
+    for i in range(n):
+        m = shape(rnd, i % 2 == 1)
+        hc = 2 * m["sh"] - m["bh"]
+        if hc <= 11 or R.gain(m, 10) <= 0:
+            continue
+        tested += 1
+        ex = [(G.Q0_D, "@q0"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"), (G.D_FAR, "False()"),
+              (ACC_EXPR, "@acc")]
+        q = 10.0
+        for stmt in G.DB.register() + G.DB.past_cap():
+            q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(gui_env(m, q), q0=0.0, acc=acc_at(m, q)),
+                         G.DB, ex)
+        refused += acc_at(m, q) <= 0 and q > m["cap"] + 0.5
+        hi = accepted_top(m, hc)
+        xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"], m["sh"] / 2 - m["bh"]])
+        b, g = max(R.gain(m, x) for x in xs), R.gain(m, q)
+        if b > 0.01 and b - g > 0.5:
+            worst = max(worst, (b - g) / b)
+            bad += (b - g) / b > 0.05
+    good = bad == 0 and refused == 0
+    print(f"[{'ok' if good else 'FAIL'}] Best past the cap as generated (acceptance -0.3 a unit past it): "
+          f"{tested} shapes, {bad} more than 5% below brute force, worst {100 * worst:.2f}%; "
+          f"{refused} ending where the AI refuses")
+    return good
+
+
+def renegotiation_checks(n):
+    ok = True
+    # The 0.17 run's tobacco (Spain to Hungary, April 1894), rebuilt from its
+    # tooltip: 153 sent by the treaty being renegotiated.
+    tob = dict(bh=14800.0, sh=24500.0, ph=20.2, bp=751.0, sp=703.0, pp=42.0, base=40.0, ship=10.70)
+    tob["cap"] = max(10.0, tob["bp"] - tob["sp"] + 10)
+    rnd = random.Random(8)
+    shapes = [(tob, 153.0, 0.0)]
+    while len(shapes) < max(n // 4, 50):
+        m = shape(rnd, True)
+        qa = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+        room = min(m["bh"], m["sp"]) - qa
+        qo = 0.0 if rnd.random() < .6 or room < 1 else rnd.uniform(0, room)
+        if 2 * m["sh"] - (m["bh"] - qa) <= 10 + 1:
+            continue   # Best's climb has no ceiling then; covered by section 4's shapes
+        shapes.append((m, qa, qo))
+    net_gap = best_short = 0
+    worst_net = worst_best = 0.0
+    tob_seen = None
+    for m, qa, qo in shapes:
+        env0 = dict(gui_env(m), qa=qa, q0all=qa + qo)
+        ex = reneg_extra(m)
+        for T in (10.0, qa, qa * 1.3 + 5, 10 ** rnd.uniform(1, 3.5)):
+            env = dict(env0, q=T)
+            got = gui_eval(G.R_NET_LAND if m["ship"] == 0 else G.R_NET_MID, env, G.DR, ex)
+            want = reneg_total(m, qa, qo, T)
+            ph, pp, *_ = R.sides(dict(m, q0=qa + qo), T - qa)
+            gap = abs(got - want) / (T + qo) / max(ph, pp, 1.0)
+            worst_net = max(worst_net, gap)
+            net_gap += gap > 1e-4
+        q = 10.0
+        for stmt in G.DBR.register() + G.DBR.past_cap() + [G._KEEP_QA]:
+            q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(env0, q=q, acc=acc_at(m, q)), G.DBR, ex)
+        hc = 2 * m["sh"] - (m["bh"] - qa)
+        hi = accepted_top(m, hc)
+        xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"] + qa, m["sh"] / 2 - m["bh"] + qa]) + [qa]
+        b = max(reneg_total(m, qa, qo, x) for x in xs)
+        g = reneg_total(m, qa, qo, q)
+        if b > 0.01:
+            short = (b - g) / b
+            worst_best = max(worst_best, short)
+            # 5%: Damien's bar for Best (2026-12-02), against what Best can
+            # reach (reachable: whole units past the cap)
+            best_short += short > 0.05 and b - g > 0.5
+        if m is tob:
+            tob_seen = (q, g, reneg_total(m, qa, qo, 153), reneg_total(m, qa, qo, 72))
+    good = net_gap == 0
     ok &= good
-    print(f"[{'ok' if good else 'FAIL'}] q0 reads 0 on a renegotiation draft, 153 otherwise: {got}")
+    print(f"[{'ok' if good else 'FAIL'}] renegotiation net as generated vs the mirror: {len(shapes) * 4} points, "
+          f"worst gap {worst_net:.2e} of the price")
+    good = best_short == 0
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] renegotiation Best as generated (acceptance as past_cap_checks): "
+          f"{best_short} of {len(shapes)} more than 5% below brute force, worst {100 * worst_best:.2f}%")
+    q, g, now, at72 = tob_seen
+    # The AI accepts to about 74 (cap 58), which earns less than the 153
+    # already sent, so Best keeps 153; without the acceptance limit the best
+    # would be about 203 (+90, the stacked top-up's answer).
+    good = abs(q - 153) < 0.5 and abs(now - 1698) < 20 and abs(at72 - 1119) < 20
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] the 0.17 run's tobacco renegotiated: Best keeps {q:.0f} earning {g:.0f} "
+          f"(the 153 earn about 1,698; 72, where the AI still accepts, {at72:.0f})")
     return ok
 
 

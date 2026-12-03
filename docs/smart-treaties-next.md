@@ -75,8 +75,45 @@ Hungary: 153 a week. This deal changes what that transfer earns by -351"
 Renegotiating that treaty: no stack line, the old figure (+669 at 153), and
 Best went to 72, not 51. All pass.
 
-**Open (found in that run): renegotiation prices the existing transfer as
-new.** Older than Q0, so 0.17 did not cause it. The draft starts from today's
+**Built 2026-12-02 (after the 0.17 run), not yet run in game: a renegotiation
+draft's rows.** The Market takes a base (QA, `qa_expr`: what the amended
+treaty sends of the good, `st_draft_qa` with the treaty passed as a scope
+from `TreatyDraft.GetAmendedTreaty.MakeScope`). The row's quantity moves
+prices by (quantity - QA) from today's orders; K stays on today's real
+prices, the AI's cap on today's orders (vanilla scores acceptance from them:
+the run's +1 at 72 with cap 58 fits -0.3 a unit past it). Other treaties'
+transfers stay q0. Renegotiation-only twins: the margin, stack and net lines
+(`_R` loc keys), both row nets, Best (ending with "keep QA if that earns
+more") and Accept; the normal ones get `Not(IsRenegotiation)`. Cards and
+the pick are NOT renegotiation-aware on purpose: a good picked there is a new
+article beside the amended one, so it stacks on everything already sent
+(q0 = all treaties; 0.17 read 0 there). Not handled: a second article of a
+good the amended treaty already sends (both rows would take QA as base).
+
+Found on the way, fixed in the same change: Best's climb past the cap
+(past_cap) stepped on a positive slope alone and could climb past a sharp
+peak, 2 of 734 plain shapes more than 90% short with the AI accepting past
+the cap; it now also needs the step to earn more, and ends with "one more
+unit if it pays" (then back if the AI refuses). check_price_model section 5
+stands in the AI's acceptance as +5 at the cap, -0.3 a unit past it, and
+holds Best to 5% (Damien's bar, 2026-12-02) of the best it can reach.
+
+Accepted when (confirmation run, Spain 1894, renegotiate the Hungary treaty
+holding 153 tobacco):
+1. The tobacco row's net reads about +1.70K (the 153 now), not +669; its
+   tooltip's sale-minus-purchase line uses today's prices (about 42.0 vs
+   20.2 a unit).
+2. Set the quantity to 203: the net reads about +1.79K. Set 72: about +1.12K.
+3. Best keeps 153 (the AI accepts only to about 72, which earns less).
+4. A new treaty with Hungary: the tobacco card still reads about +88 and
+   picking it still lands near 50 (unchanged).
+5. `python tools/scan_logs.py` shows no new engine error after opening a new
+   treaty, picking a good and clicking Best: the amended-treaty read must not
+   run outside a renegotiation (invisible widgets are assumed not to
+   evaluate their text; not measured before).
+
+**Found in that run (the fix is built, see above): renegotiation priced the
+existing transfer as new.** Older than Q0, so 0.17 did not cause it. The draft starts from today's
 orders, which already hold the 153, and adds the article's quantity on top.
 Rebuilt from the run's tooltip (the model reproduces its 39.93/20.40 to
 0.2%): the 153 earn about 1,698 a week now, the draft says +669; Best's 72

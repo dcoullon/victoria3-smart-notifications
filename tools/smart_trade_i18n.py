@@ -649,6 +649,21 @@ NET_TREATY_INCOME = {
     "japanese": "(ST) 条約の純収入：", "korean": "(ST) 조약 순수입:", "turkish": "(ST) Net antlaşma geliri:",
 }
 
+# A renegotiation draft's lines (gen_smart_trade_gui DR, 2026-12-02): the
+# same words, the draft market's figures swapped for the renegotiation ones
+# (the article replaces what the amended treaty sends; "already sent" is
+# then what OTHER treaties send).
+_R_TOKENS = {"@@D_PP1@@": "@@R_PP1@@", "@@D_PH1@@": "@@R_PH1@@", "@@D_MARGIN@@": "@@R_MARGIN@@",
+             "@@D_NET_MID@@": "@@R_NET_MID@@", "@@D_NET_LAND@@": "@@R_NET_LAND@@",
+             "@@D_STACK@@": "@@R_STACK@@", "@@Q0_D@@": "@@Q0R_D@@"}
+for _k in ("ST_D_MARGIN", "ST_D_STACK", "ST_D_NET_LAND", "ST_D_NET_SEA", "ST_ROW_D_LAND", "ST_ROW_D_SEA"):
+    S[_k + "_R"] = {}
+    for _l, _t in S[_k].items():
+        for _a, _b in _R_TOKENS.items():
+            _t = _t.replace(_a, _b)
+        assert _t != S[_k][_l] and not any(_a in _t for _a in _R_TOKENS), (_k, _l)
+        S[_k + "_R"][_l] = _t
+
 for _k, _v in S.items():
     assert set(_v) == set(LANGS), (_k, set(LANGS) ^ set(_v))
 assert set(NET_TREATY_INCOME) == set(LANGS)

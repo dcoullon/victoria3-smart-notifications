@@ -124,6 +124,28 @@ st_draft_q0 = {
 		}
 	}
 }
+# The part of it the treaty being renegotiated sends (2026-12-02, after the
+# 0.17 run): scope:st_pt = that treaty (TreatyDraft.GetAmendedTreaty through
+# GuiScope, gen_smart_trade_gui.qa_expr, only ever passed in a
+# renegotiation). The same walk as st_draft_q0, kept to that one treaty.
+st_draft_qa = {
+	value = 0
+	every_scope_treaty = {
+		limit = {
+			exists = scope:st_pt
+			this = scope:st_pt
+		}
+		every_scope_article = {
+			limit = {
+				has_type = goods_transfer
+				input_goods = scope:st_pg
+				source_country = { is_player = yes }
+				target_country = root
+			}
+			add = input_quantity
+		}
+	}
+}
 
 # --- the price rule at the trial quantity ----------------------------------
 st_rec_b = { value = var:st_rec_bh add = var:st_rec_t }

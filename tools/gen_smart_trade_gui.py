@@ -149,19 +149,30 @@ class Market:
 
     def __init__(self, g, home="ArticleDraft.GetFirstOrSource.GetMarket.Self",
                  partner="ArticleDraft.GetSecondOrTarget.GetMarket.Self",
-                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS, q0=None):
+                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS, q0=None, base=None):
         """adj: the "markets border" test, or True/False when the caller has
         already settled it (the goods cards: one branch per answer, so no
         formula inside repeats the check). far: the "other continent" test
         for the route factor, settled the same way. q0: what the player
         already sends the partner of this good (q0_expr), for the JOINT gain
-        (gen_st_recommender.gain); None leaves every formula as it was."""
+        (gen_st_recommender.gain); None leaves every formula as it was.
+        base: what the treaty being renegotiated already sends of this good
+        (qa_expr). The draft's quantity q replaces it, so prices move by
+        q - base from today's orders: our buy orders and the partner's sell
+        orders are taken without it (bhx, spx) everywhere except each side's
+        price scale K, which stays anchored on today's real prices, and the
+        AI's cap. The climb's limit and the kinks move up by base.
+        None leaves every formula as it was (2026-12-02: a renegotiation
+        draft priced the 153 already sent as 153 more)."""
         self.points = points
         self.q0 = q0
+        self.base = base
         gh = f"{g}.WithMarketContext({home})"
         gp = f"{g}.WithMarketContext({partner})"
         self.bh, self.sh = f"{gh}.GetMarketBuyOrders", f"{gh}.GetMarketSellOrders"
         self.bp, self.sp = f"{gp}.GetMarketBuyOrders", f"{gp}.GetMarketSellOrders"
+        self.bhx, self.spx = ((self.bh, self.sp) if base is None
+                              else (sub(self.bh, base), sub(self.sp, base)))
         self.ph, self.pp = f"{gh}.GetMarketPrice", f"{gp}.GetMarketPrice"
         self.base, self.tq = f"{g}.GetBasePrice", f"{g}.GetTradedQuantity"
         # Shipping per unit by sea, by continent (ROUTE_NEAR / ROUTE_FAR);
@@ -187,6 +198,9 @@ class Market:
         # fully values. "Max" = Accept, capped by what the player's own market
         # can spare (sending) or use (receiving): Damien's min(their need, our
         # side), 2026-10-05. Both floored at vanilla's minimum of 10.
+        # Today's orders, base or not: vanilla scores the AI's acceptance
+        # from them, and Best climbs past this cap only while the game's own
+        # acceptance figure stays positive (past_cap).
         self.q_accept_send = mx(fx(10), add(sub(self.bp, self.sp), fx(10)))
         self.q_max_send = mx(fx(10), mn(self.q_accept_send, sub(self.sh, self.bh)))
         self.q_accept_recv = mx(fx(10), add(mul(fx(0.3), sub(self.sh, self.bh)), fx(10)))
@@ -204,13 +218,13 @@ class Market:
         # 2 sh - bh (home_ceiling in the mirror); only above 10, never above the
         # cap, floor 10. The mirror's max(10, ...) is left out: the cap is
         # already at least 10, and the ceiling is used only above 10.
-        self.hc = sub(mul(self.sh, fx(2)), self.bh)
+        self.hc = sub(mul(self.sh, fx(2)), self.bhx)
         self.lim = sel(gt(self.hc, fx(10)), mn(self.cap, self.hc), self.cap)
         # Where the marginal gain JUMPS down: the partner's price leaves its
         # ceiling (supply passes half its demand) or ours leaves its floor
         # (demand passes half our supply). The best quantity often sits
         # exactly there, so these are always tried as candidates.
-        self.kinks = [sub(div(self.bp, fx(2)), self.sp), sub(div(self.sh, fx(2)), self.bh)]
+        self.kinks = [sub(div(self.bp, fx(2)), self.spx), sub(div(self.sh, fx(2)), self.bhx)]
         # Profitable at its own best quantity <=> profitable at 10 units: the
         # margin per unit only falls as quantity grows, so if 10 units lose,
         # so does every larger quantity (and 10 is vanilla's minimum).
@@ -234,6 +248,11 @@ class Market:
             # units with a first unit that does not (5 of 690 shapes stored
             # nothing, check_price_model 2026-12-02). The 10-unit test decides.
             self.edge = fx(1)
+        if base is not None:
+            # No first-unit shortcut either: below base units the prices sit
+            # better than today's, so a first unit at today's prices that
+            # loses says nothing about q.
+            self.edge = fx(1)
 
     # Best quantity, GUI only (run 10 proved the GUI cannot hand values to a
     # script value: docs/engine-notes.md). Two methods, both checked in
@@ -252,10 +271,10 @@ class Market:
     #               where whole units cost a few pounds. Relies on GetQuantity
     #               reading back a SetQuantity from the same click (run 11).
     def rh(self, q):
-        return ratio(add(self.bh, q), self.sh)
+        return ratio(add(self.bhx, q), self.sh)
 
     def rp(self, q):
-        return ratio(self.bp, add(self.sp, q))
+        return ratio(self.bp, add(self.spx, q))
 
     def spread(self, q):
         """Partner price minus home price after q units move (the price model)."""
@@ -275,7 +294,7 @@ class Market:
         """d gain / d q: spread - shipping - q x (price slopes). A slope is
         zero while that price sits at its cap. K first, then divide, so
         small slopes keep their precision."""
-        b, s = add(self.bh, q), add(self.sp, q)
+        b, s = add(self.bhx, q), add(self.spx, q)
         free = lambda r: lt(f"Abs_CFixedPoint({r})", fx(1))
         slope_h = sel(free(self.rh(q)), mx(div(self.kh, safe(self.sh)),
                                           div(div(mul(self.kh, self.sh), safe(b)), safe(b))), fx(0))
@@ -500,8 +519,24 @@ class Market:
         for e in range(ACCEPT_STEPS - 1, -1, -1):
             d = fx(2 ** e)
             up = add(q, d)
-            out.append(f"ArticleDraft.SetQuantity({sel(g(f'And({in_range(up)}, {gt(self.marginal(up), fx(0))})'), up, q)})")
+            # A step needs the slope at its far end still positive (so it
+            # stays before the peak) AND to earn more: past a sharp peak (a
+            # kink) the slope can turn positive again, and Best went from
+            # 1,224 to 3,856 earning 5,727 where 1,324 earned 83,274
+            # (check_price_model section 5, 2026-12-02; 3 of 172 plain shapes
+            # more than 2% short with the AI accepting past the cap). The
+            # gain test alone was worse, 13 of 172: it steps over the peak.
+            ok = f"And(And({in_range(up)}, {gt(self.marginal(up), fx(0))}), {gt(self.gain(up), self.gain(q))})"
+            out.append(f"ArticleDraft.SetQuantity({sel(g(ok), up, q)})")
             out.append(f"ArticleDraft.SetQuantity({sel(g(f'And(Not(GreaterThan_int32({acc}, {chr(39)}(int32)0{chr(39)})), {above})'), sub(q, d), q)})")
+        # One more unit if it pays, as register() ends: the climb stops once
+        # the slope one step ahead turns negative, so a peak at 13.75 ended
+        # at 13 (262) where 14 earned 270 (check_price_model, 2026-12-02).
+        # Then back again if the AI refuses that unit.
+        up = add(q, fx(1))
+        ok = f"And({in_range(up)}, {gt(self.gain(up), self.gain(q))})"
+        out.append(f"ArticleDraft.SetQuantity({sel(g(ok), up, q)})")
+        out.append(f"ArticleDraft.SetQuantity({sel(g(f'And(Not(GreaterThan_int32({acc}, {chr(39)}(int32)0{chr(39)})), {above})'), sub(q, fx(1)), q)})")
         return out
 
     def accept_search(self):
@@ -570,15 +605,28 @@ def q0_expr(goods):
     the --probe-q0 run (2026-12-02: 153 against the scan's 153; docs/engine-
     notes.md, "The GUI cannot pass a number to a script value").
 
-    0 on a renegotiation draft: the treaty being amended stays in force
-    while its articles sit in the draft, so its own transfer would count
-    twice, once as q0 and once as the draft's quantity (code review
-    2026-12-02: Best would cut a 153 transfer to about 51). Such a draft
-    shows the figure it showed before q0 existed. TreatyDraft is in context
-    wherever this is used (past_cap reads TreatyDraft.GetRightCountry)."""
-    read = (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
+    The same in a renegotiation draft, for the cards and the pick: a good
+    picked there is a NEW article, and the amended treaty's own transfer
+    keeps running beside it, so it stacks on everything already sent. The
+    draft's existing rows are another matter: their article REPLACES what
+    the amended treaty sends, so a renegotiation shows them through DR
+    (base = qa_expr). 0.17 read 0 here in a renegotiation, which showed the
+    old figure (the 0.17 run: +669 for a 153 that earns about 1,698)."""
+    return (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
             f".AddScope('st_pg', {goods}.MakeScope).ScriptValue('st_draft_q0')")
-    return sel("TreatyDraft.IsRenegotiation", fx(0), read)
+
+
+def qa_expr(goods):
+    """What the treaty being renegotiated already sends the draft's partner
+    of `goods` (st_draft_qa): the amended treaty passed as a scope.
+    TreatyDraft.GetAmendedTreaty is in the engine's function list but no
+    vanilla file calls it, and on a draft that amends nothing it has no
+    treaty to return, so this is only ever evaluated where the draft is a
+    renegotiation: renegotiation-only widgets (visible containers), the
+    buttons shown only then (a click). 2026-12-02, after the 0.17 run."""
+    return (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
+            f".AddScope('st_pg', {goods}.MakeScope)"
+            f".AddScope('st_pt', TreatyDraft.GetAmendedTreaty.MakeScope).ScriptValue('st_draft_qa')")
 
 
 Q0_D = q0_expr("ArticleDraft.GetGoods")
@@ -601,6 +649,22 @@ D_NET_LO = sub(D_MARGIN, D_SHIP_HI)
 D_NET_HI = sub(D_MARGIN, D_SHIP_LO)
 D_NET_MID = add(sub(D_MARGIN, D_SHIP_MID), D_STACK)
 D_NET_LAND = add(D_MARGIN, D_STACK)
+# A renegotiation draft (2026-12-02, after the 0.17 run): the article's
+# quantity replaces what the amended treaty already sends (QA, the market's
+# base), so the net is what the article earns at that quantity, priced from
+# today's orders minus QA; other treaties' transfers of the good stay q0
+# (Q0R). Shown only in a renegotiation (TreatyDraft.IsRenegotiation), and
+# the normal lines only outside one: qa_expr says why.
+QA_D = qa_expr("ArticleDraft.GetGoods")
+Q0R_D = sub(Q0_D, QA_D)
+DR = Market("ArticleDraft.GetGoods", q0=Q0R_D, base=QA_D)
+R_PH1, R_PP1 = DR.ph1(D_Q), DR.pp1(D_Q)
+R_MARGIN = DR.margin(D_Q)
+R_STACK = mul(Q0R_D, sub(DR.spread(D_Q), DR.spread0))
+R_HAS_Q0 = gt(Q0R_D, fx(0))
+R_NET_MID = add(sub(R_MARGIN, D_SHIP_MID), R_STACK)
+R_NET_LAND = add(R_MARGIN, R_STACK)
+RENEG = "TreatyDraft.IsRenegotiation"
 D_QAI = D.q_ai
 D_QMAX_SEND, D_QACC_SEND = D.q_max_send, D.q_accept_send
 D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
@@ -610,7 +674,8 @@ D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
 # the kinks) is 933 calls, too many for a binding that runs every frame, so
 # such a draft just never shows the "no quantity pays" hint; the net under
 # the quantity still shows a loss (2026-12-02).
-D_PAYS = f"Or({D.pays10_only}, {D_HAS_Q0})"
+# Hidden in a renegotiation too: its own test would read QA every frame.
+D_PAYS = f"Or(Or({D.pays10_only}, {D_HAS_Q0}), {RENEG})"
 D_SHOW = "And(ArticleDraft.HasType('goods_transfer'), Country.IsLocalPlayer)"
 # Same tests without relying on the widget's Country context (the goods
 # popup), and only once a good is picked (run 11: the row showed "Net -80.1"
@@ -713,6 +778,16 @@ C_PICK_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in CP.register(C_MINE) + 
 DB = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self", q0=Q0_D)
 D_BEST_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.register() + DB.past_cap())
 D_ACCEPT_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.accept_search())
+# The same two buttons for a renegotiation draft, shown only then.
+DBR = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self",
+             q0=Q0R_D, base=QA_D)
+# Last, keep what the amended treaty sends if that earns more: the AI
+# scores a renegotiated quantity on today's orders, which already hold it,
+# so the acceptance climb can stop well below it (the 0.17 run: tobacco
+# accepted to about 72, earning 1,119 against the 1,698 the 153 earn now).
+_KEEP_QA = f"ArticleDraft.SetQuantity({sel(gt(DBR.gain(QA_D), DBR.gain(D_Q)), QA_D, D_Q)})"
+D_BEST_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.register() + DBR.past_cap() + [_KEEP_QA])
+D_ACCEPT_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.accept_search())
 
 # Draft header: does the partner's market border ours? (Context: Country is
 # one side of the header, TreatyDraft present.)
@@ -819,7 +894,19 @@ types smart_trade_types {
 				minimumsize = { 380 -1 }
 
 				custom_tooltip_textbox = { text = "ST_D_HEADER" }
-				custom_tooltip_textbox = { text = "ST_D_MARGIN" }
+				# A renegotiation draft has its own lines (_R: the article
+				# replaces what the amended treaty sends, gen_smart_trade_gui
+				# DR); the normal ones are hidden then, and the _R ones
+				# otherwise, so the amended treaty is never read for a draft
+				# that amends nothing (qa_expr).
+				custom_tooltip_textbox = {
+					visible = "[Not(@@RENEG@@)]"
+					text = "ST_D_MARGIN"
+				}
+				custom_tooltip_textbox = {
+					visible = "[@@RENEG@@]"
+					text = "ST_D_MARGIN_R"
+				}
 				custom_tooltip_textbox = {
 					visible = "[@@D_ADJ@@]"
 					text = "ST_SHIP_NONE"
@@ -828,17 +915,37 @@ types smart_trade_types {
 					visible = "[Not(@@D_ADJ@@)]"
 					text = "ST_D_SHIP_SEA"
 				}
-				custom_tooltip_textbox = {
-					visible = "[@@D_HAS_Q0@@]"
-					text = "ST_D_STACK"
+				flowcontainer = {
+					direction = vertical
+					visible = "[Not(@@RENEG@@)]"
+					custom_tooltip_textbox = {
+						visible = "[@@D_HAS_Q0@@]"
+						text = "ST_D_STACK"
+					}
+					custom_tooltip_textbox = {
+						visible = "[@@D_ADJ@@]"
+						text = "ST_D_NET_LAND"
+					}
+					custom_tooltip_textbox = {
+						visible = "[Not(@@D_ADJ@@)]"
+						text = "ST_D_NET_SEA"
+					}
 				}
-				custom_tooltip_textbox = {
-					visible = "[@@D_ADJ@@]"
-					text = "ST_D_NET_LAND"
-				}
-				custom_tooltip_textbox = {
-					visible = "[Not(@@D_ADJ@@)]"
-					text = "ST_D_NET_SEA"
+				flowcontainer = {
+					direction = vertical
+					visible = "[@@RENEG@@]"
+					custom_tooltip_textbox = {
+						visible = "[@@R_HAS_Q0@@]"
+						text = "ST_D_STACK_R"
+					}
+					custom_tooltip_textbox = {
+						visible = "[@@D_ADJ@@]"
+						text = "ST_D_NET_LAND_R"
+					}
+					custom_tooltip_textbox = {
+						visible = "[Not(@@D_ADJ@@)]"
+						text = "ST_D_NET_SEA_R"
+					}
 				}
 				custom_tooltip_textbox = {
 					visible = "[Not(@@D_PAYS@@)]"
@@ -1139,7 +1246,7 @@ types treaty_draft_panel_types {
 		}
 
 		textbox = {
-			visible = "[And(@@D_SHOW@@, @@D_ADJ@@)]"
+			visible = "[And(And(@@D_SHOW@@, Not(@@RENEG@@)), @@D_ADJ@@)]"
 			autoresize = yes
 			align = right|nobaseline
 			using = fontsize_small
@@ -1148,12 +1255,30 @@ types treaty_draft_panel_types {
 			tooltipwidget = { smart_trade_draft_tooltip = {} }
 		}
 		textbox = {
-			visible = "[And(@@D_SHOW@@, Not(@@D_ADJ@@))]"
+			visible = "[And(And(@@D_SHOW@@, Not(@@RENEG@@)), Not(@@D_ADJ@@))]"
 			autoresize = yes
 			align = right|nobaseline
 			using = fontsize_small
 			margin_bottom = 4
 			text = "ST_ROW_D_SEA"
+			tooltipwidget = { smart_trade_draft_tooltip = {} }
+		}
+		textbox = {
+			visible = "[And(And(@@D_SHOW@@, @@RENEG@@), @@D_ADJ@@)]"
+			autoresize = yes
+			align = right|nobaseline
+			using = fontsize_small
+			margin_bottom = 4
+			text = "ST_ROW_D_LAND_R"
+			tooltipwidget = { smart_trade_draft_tooltip = {} }
+		}
+		textbox = {
+			visible = "[And(And(@@D_SHOW@@, @@RENEG@@), Not(@@D_ADJ@@))]"
+			autoresize = yes
+			align = right|nobaseline
+			using = fontsize_small
+			margin_bottom = 4
+			text = "ST_ROW_D_SEA_R"
 			tooltipwidget = { smart_trade_draft_tooltip = {} }
 		}
 	}
@@ -1761,7 +1886,7 @@ ROW_BEST = ROW_ANCHOR + '''
 				### profitable or not (Damien: consistent UX; the player may
 				### take a loss on purpose).
 				textbox = {
-					visible = "[And(@@D_MINE_SRC@@, @@D_ADJ@@)]"
+					visible = "[And(And(@@D_MINE_SRC@@, Not(@@RENEG@@)), @@D_ADJ@@)]"
 					parentanchor = vcenter
 					autoresize = yes
 					align = nobaseline
@@ -1770,19 +1895,48 @@ ROW_BEST = ROW_ANCHOR + '''
 					tooltipwidget = { smart_trade_draft_tooltip = {} }
 				}
 				textbox = {
-					visible = "[And(@@D_MINE_SRC@@, Not(@@D_ADJ@@))]"
+					visible = "[And(And(@@D_MINE_SRC@@, Not(@@RENEG@@)), Not(@@D_ADJ@@))]"
 					parentanchor = vcenter
 					autoresize = yes
 					align = nobaseline
 					using = fontsize_small
 					text = "ST_ROW_D_SEA"
 					tooltipwidget = { smart_trade_draft_tooltip = {} }
+				}
+				textbox = {
+					visible = "[And(And(@@D_MINE_SRC@@, @@RENEG@@), @@D_ADJ@@)]"
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					using = fontsize_small
+					text = "ST_ROW_D_LAND_R"
+					tooltipwidget = { smart_trade_draft_tooltip = {} }
+				}
+				textbox = {
+					visible = "[And(And(@@D_MINE_SRC@@, @@RENEG@@), Not(@@D_ADJ@@))]"
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					using = fontsize_small
+					text = "ST_ROW_D_SEA_R"
+					tooltipwidget = { smart_trade_draft_tooltip = {} }
 				}@@Q0_PROBE_ROW@@
 				### Goods the player sends: Best, Max, Accept
 				smart_trade_best_button = {
-					visible = "[@@D_MINE_SRC@@]"
+					visible = "[And(@@D_MINE_SRC@@, Not(@@RENEG@@))]"
 					parentanchor = vcenter
 					datacontext = "[ArticleDraft.GetSecondOrTarget.GetMarket]"
+				}
+				# A renegotiation draft's Best: the renegotiation market (DBR),
+				# no figure in its tooltip (the figure's chain has no base).
+				smart_trade_best_button = {
+					visible = "[And(@@D_MINE_SRC@@, @@RENEG@@)]"
+					parentanchor = vcenter
+					datacontext = "[ArticleDraft.GetSecondOrTarget.GetMarket]"
+					blockoverride "action" {
+						@@D_BEST_ONCLICKS_R@@
+					}
+					blockoverride "tip" { tooltip = "ST_BEST_TIP" }
 				}
 				smart_trade_best_button = {
 					visible = "[@@D_MINE_SRC@@]"
@@ -1792,11 +1946,22 @@ ROW_BEST = ROW_ANCHOR + '''
 					blockoverride "tip" { tooltip = "SMART_TRADE_MAX_SEND_TT" }
 				}
 				smart_trade_best_button = {
-					visible = "[@@D_MINE_SRC@@]"
+					visible = "[And(@@D_MINE_SRC@@, Not(@@RENEG@@))]"
 					parentanchor = vcenter
 					datacontext = "[ArticleDraft.GetSecondOrTarget.GetMarket]"
 					blockoverride "action" {
 						@@D_ACCEPT_ONCLICKS@@
+					}
+					blockoverride "label" { raw_text = "" }
+					blockoverride "thumb" { visible = yes }
+					blockoverride "tip" { tooltip = "SMART_TRADE_ACCEPT_SEND_TT" }
+				}
+				smart_trade_best_button = {
+					visible = "[And(@@D_MINE_SRC@@, @@RENEG@@)]"
+					parentanchor = vcenter
+					datacontext = "[ArticleDraft.GetSecondOrTarget.GetMarket]"
+					blockoverride "action" {
+						@@D_ACCEPT_ONCLICKS_R@@
 					}
 					blockoverride "label" { raw_text = "" }
 					blockoverride "thumb" { visible = yes }

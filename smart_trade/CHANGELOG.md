@@ -5,6 +5,20 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
 `.metadata/metadata.json`'s `version`, same convention as Bulk Construction:
 `+0.01` only when something genuinely new ships and is confirmed working.
 
+## [Unreleased] - renegotiating a treaty
+
+### Fixed
+- Renegotiating a treaty priced its goods transfers as if they were new,
+  on top of themselves: a transfer earning about 1,700 a week showed +669,
+  and Best could cut it to a quantity that earns less. The net, its
+  tooltip, Best and the thumbs-up now treat the quantity as replacing what
+  the treaty sends today, and Best keeps today's quantity when the partner
+  would not accept a better one.
+- Best, past the quantity the partner fully wants, could step beyond the
+  most profitable volume; it now only takes a step that earns more.
+- A good you add while renegotiating counts what you already send that
+  country, as in a new treaty.
+
 ## [0.17] - a second deal on a good you already send
 
 ### Fixed
