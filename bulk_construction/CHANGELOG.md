@@ -12,15 +12,14 @@ increment by `0.01` when something genuinely new ships **and is confirmed
 working**; bug fixes, fix-attempts on an unfinished feature, instrumentation
 and doc-only changes get a commit but no bump.
 
-## [Unreleased]
+## [0.07] - 2026-12-03
 
 ### Added
 
 - **Incorporated states only.** Tick the box and states that are not
   incorporated, including states still being incorporated, disappear from
   the list and Build All skips them. It works with the penalty filter, and
-  the section header shows it while on. Pending an in-game check; the
-  version bumps once it is confirmed.
+  the section header shows it while on.
 
 ### Changed
 

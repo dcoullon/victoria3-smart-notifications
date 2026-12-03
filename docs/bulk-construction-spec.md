@@ -339,7 +339,13 @@ triggered has no valid state properties or sound effects" once per row per
 level: 580 lines in the first run. Every row-worker state now carries
 `duration = 0  alpha = 1`, a no-op on a 1x1 widget.
 
-## 5b. Incorporated states only (added 2026-12-03, unconfirmed in game)
+## 5b. Incorporated states only (shipped 0.07, 2026-12-03)
+
+Confirmed in game 2026-12-03 (Spain 1910): ticked, Darfur and Equatoria
+leave the Power Plants list; Iron Mine at 0% then Power Plants shows each
+building's own rows, so reused rows do get fresh verdicts; presses queued
+only in listed states; error.log clean. Which of the two refresh paths does
+the work on a building switch was not isolated: both stay.
 
 **Why the efficiency filter does not cover it.** The unincorporated modifier
 (`common/static_modifiers/00_code_static_modifiers.txt:262-267`) penalises
@@ -392,13 +398,20 @@ rejected `GetIDString` on it, and every row disappeared while the press still
 built in the right states (playtest 2026-12-03; engine-notes "GetIDString
 needs a non-const object").
 
-**Unconfirmed: reused rows.** The list sets `datamodel_reuse_widgets`, and
-whether a reused row re-runs `trigger_on_create` is not known (Smart
-Treaties' evidence that it re-fires came from a list without reuse). If it
-does not, switching building keeps the previous building's penalty verdicts.
-A second path covers it: `bc_eval_all`, a 1x1 widget in the headers with its
+**Reused rows.** The list sets `datamodel_reuse_widgets`, and whether a
+reused row re-runs `trigger_on_create` was not known (Smart Treaties'
+evidence that it re-fires came from a list without reuse). If it did not,
+switching building would keep the previous building's penalty verdicts. A
+second path covers it: `bc_eval_all`, a 1x1 widget in the headers with its
 own `trigger_on_create`, recomputes every row whenever the panel is built.
-The 2026-12-03 run tells which path works (recipe in the commit).
+The 2026-12-03 run showed fresh verdicts after Iron Mine to Power Plants;
+it did not isolate which path did it, so both stay.
+
+**Not ours: one Location filter flip.** In one of several fast-clicked
+runs the vanilla Location filter changed by itself, and it did not recur.
+Nothing in our file calls `MapListBuildingPanel.SetFilter` or triggers a
+vanilla state, and no log line was written. Taken as a double-registered
+click under lag.
 
 The press stays live: `bc_build_N` re-evaluates the same condition, so the
 stored verdict can only drift from it if a state's efficiency changes while
