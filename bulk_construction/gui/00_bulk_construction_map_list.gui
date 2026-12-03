@@ -63,12 +63,12 @@ types map_list_panel_types {
 				}
 
 				blockoverride "right_text" {
-					# Only the penalty limit, and only when it is on: it is the
-					# one setting that silently changes what a press does. The
+					# Only the two filters, and only while on: they are the
+					# settings that silently change what a press does. The
 					# level count is left out (user call 2026-11-12): nothing
 					# can be pressed until the section is open anyway.
 					section_header_right_text = {
-						text = "[AddLocalizationIf(GetVariableSystem.Exists('bc_pen_on'), 'BC_SUMMARY_EFF')]"
+						text = "[AddLocalizationIf(GetVariableSystem.Exists('bc_inc_on'), 'BC_SUMMARY_INC')][AddLocalizationIf(And(GetVariableSystem.Exists('bc_inc_on'), GetVariableSystem.Exists('bc_pen_on')), 'BC_SUMMARY_SEP')][AddLocalizationIf(GetVariableSystem.Exists('bc_pen_on'), 'BC_SUMMARY_EFF')]"
 					}
 				}
 
@@ -145,6 +145,37 @@ types map_list_panel_types {
 							visible = "[GetVariableSystem.HasValue('bc_levels', '10')]"
 							using = highlighted_square_selection
 						}
+					}
+				}
+
+				# Incorporated filter (docs/bulk-construction-spec.md section 5b).
+				# Tickbox: 'bc_inc_on' exists = ticked. Skips every row whose
+				# state is not incorporated, including one still incorporating
+				# (State.IsIncorporated, the test vanilla's state popup uses,
+				# gui/popups.gui:1323). It belongs here and not in vanilla's
+				# Location row: that row is an engine filter
+				# (MapListBuildingPanel.SetFilter) that hides rows, and a button
+				# of ours there could only change which rows we click.
+				flowcontainer = {
+					direction = horizontal
+					parentanchor = hcenter
+					spacing = 6
+
+					checkbutton = {
+						using = check_button
+						size = { 24 24 }
+						parentanchor = vcenter
+						onclick = "[GetVariableSystem.Toggle('bc_inc_on')]"
+						checked = "[GetVariableSystem.Exists('bc_inc_on')]"
+						tooltip = "BC_INC_TOOLTIP"
+					}
+
+					textbox = {
+						autoresize = yes
+						align = nobaseline
+						parentanchor = vcenter
+						text = "BC_INC_LABEL"
+						tooltip = "BC_INC_TOOLTIP"
 					}
 				}
 
@@ -273,7 +304,8 @@ types map_list_panel_types {
 			# Select_CString -- the same computed-name trigger Smart Treaties
 			# uses (engine-notes "Branches must be separate states"); a widget
 			# state has no condition field of its own. Unticked, the condition
-			# is always true and this is the old behaviour.
+			# is always true and this is the old behaviour. The incorporated
+			# filter (section 5b) is ANDed in front of it the same way.
 			#
 			# GetConstructionEfficiencyForBuildingType is a SIGNED MODIFIER, not
 			# a multiplier: 0 is normal, -0.30 is a 30% penalty, -0.95 the
@@ -303,70 +335,70 @@ types map_list_panel_types {
 
 							state = {
 								name = bc_build_1
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_1', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_1', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_2
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_2', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_2', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_3
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_3', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_3', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_4
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_4', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_4', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_5
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_5', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_5', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_6
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_6', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_6', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_7
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_7', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_7', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_8
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_8', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_8', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_9
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_9', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_9', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}
 
 							state = {
 								name = bc_build_10
-								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30'))))))))))), 'bc_do_10', 'bc_skip'))]"
+								on_start = "[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), 'bc_do_10', 'bc_skip'))]"
 								duration = 0
 								alpha = 1
 							}

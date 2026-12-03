@@ -259,7 +259,8 @@ All verified by the user in a live game, against a real construction queue.
 - Any new filter of our own (the "Incorporated only" toggle, a nice-to-have) —
   the panel's existing Location filter comes for free, ours would not.
   **Superseded 2026-11-12 by §5a** (the efficiency filter), once the
-  computed-name trigger made a per-row condition possible.
+  computed-name trigger made a per-row condition possible. The toggle itself
+  was then added on 2026-12-03 (§5b).
 - **A "Max" level option.** Deferred 2026-09-16 by the user: wait until the
   mod has been used in a real game and players have asked for it after public
   launch, rather than guess at the right ceiling now. There is also no GUI
@@ -336,6 +337,40 @@ edge case it is (user decision, no cooldown).
 triggered has no valid state properties or sound effects" once per row per
 level: 580 lines in the first run. Every row-worker state now carries
 `duration = 0  alpha = 1`, a no-op on a 1x1 widget.
+
+## 5b. Incorporated states only (added 2026-12-03, unconfirmed in game)
+
+**Why the efficiency filter does not cover it.** The unincorporated penalty
+applies only to two building groups: -50% for heavy industry, -20% for
+extraction. At the default 30% limit, unincorporated states still pass for
+extraction, and for farms, plantations, light industry, railways and ports
+there is no penalty at all. A player who wants no investment in colonies had
+no way to say so.
+
+**What it does.** A tickbox in the Build All section, "Incorporated states
+only" ('bc_inc_on'). Ticked, a row is skipped unless
+`State.IsIncorporated` (vanilla's own test, `gui/popups.gui:1323`). A state
+mid-incorporation is skipped, because the label says incorporated (assumed:
+`IsIncorporated` is false while incorporating, since vanilla tests
+`IsIncorporating` separately; the playtest confirms it). The clause is
+ANDed in front of the efficiency condition in every `bc_build_N`, so the two
+filters combine. For an abroad row it reads the foreign state's own status.
+The header's right side lists it ("Incorporated only, Max. penalty 30%"), and
+the build tooltip adds a line.
+
+**Why not in vanilla's Location row** (the user's first idea). That row is
+an engine filter, `MapListBuildingPanel.SetFilter('all'|'domestic'|'abroad')`,
+which decides which rows are listed. We cannot add a value to it; a button of
+ours there could only change which rows we click, while unincorporated states
+stayed on screen.
+
+**Acceptance criteria.** Ticked, a press on a building whose list includes
+unincorporated states queues one level in every listed incorporated state and
+none in any unincorporated or incorporating state; the header reads
+"Incorporated only". Unticked, a press queues in every listed state, as
+before. Ticked together with the penalty filter, a state must pass both.
+`check_bc_efficiency_ladder` asserts the clause is in all ten row workers and
+the tooltip line in every language.
 
 **The cap.** The build buttons are disabled at 10,000 or more government
 constructions (`GetPlayer.GetNumGovernmentConstructionsInQueue`), with a

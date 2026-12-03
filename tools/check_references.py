@@ -2113,6 +2113,10 @@ BC_QUEUE_CAP = 10000
 # 44px value: about 350px left, ~46 columns at the build button's measured
 # 7.5px per column. 40 leaves headroom, like BC_BUTTON_MAX_COLS does.
 BC_EFF_LABEL_MAX_COLS = 40
+# The incorporated filter (spec section 5b) opens every row worker's condition.
+BC_INC_CLAUSE = ("[PdxGuiWidget.FindChild('bc_gate').TriggerAnimation(Select_CString(And("
+                 "Or(Not(GetVariableSystem.Exists('bc_inc_on')), "
+                 "MapListOption.GetBuildingData.GetState.IsIncorporated), ")
 
 
 def _bc_select_chain(expr: str) -> tuple[dict, str]:
@@ -2170,6 +2174,12 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
     for n, body in starts:
         if f"'bc_do_{n}', 'bc_skip'" not in body:
             errs.append(f"{rel}: bc_build_{n} does not route to bc_do_{n} / bc_skip")
+        # Incorporated filter (spec section 5b), ANDed in front of the
+        # efficiency one. Dropping it from a row would let that level build
+        # in colonies with the box ticked, silently.
+        if not body.startswith(BC_INC_CLAUSE):
+            errs.append(f"{rel}: bc_build_{n} does not open with the incorporated filter "
+                        f"{BC_INC_CLAUSE!r}")
         bodies.add(body.replace(f"'bc_do_{n}'", "'bc_do_N'"))
         if "MapListOption.OnClick" in body:
             errs.append(f"{rel}: bc_build_{n} calls OnClick directly, bypassing the efficiency filter")
@@ -2223,9 +2233,10 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
                 if cols > BC_EFF_LABEL_MAX_COLS:
                     errs.append(f"{p.relative_to(root).as_posix()}:{n}: BC_EFF_LABEL is {cols} display "
                                 f"columns, over the {BC_EFF_LABEL_MAX_COLS} that fit beside the stepper")
-            elif tip_cap not in m.group(2) or "'BC_TOOLTIP_EFF'" not in m.group(2):
-                errs.append(f"{p.relative_to(root).as_posix()}:{n}: {m.group(1)} lacks the efficiency "
-                            f"or {BC_QUEUE_CAP} queue-cap tooltip line")
+            elif (tip_cap not in m.group(2) or "'BC_TOOLTIP_EFF'" not in m.group(2)
+                  or "[AddLocalizationIf(GetVariableSystem.Exists('bc_inc_on'), 'BC_TOOLTIP_INC')]" not in m.group(2)):
+                errs.append(f"{p.relative_to(root).as_posix()}:{n}: {m.group(1)} lacks the incorporated, "
+                            f"efficiency or {BC_QUEUE_CAP} queue-cap tooltip line")
     return errs
 
 
