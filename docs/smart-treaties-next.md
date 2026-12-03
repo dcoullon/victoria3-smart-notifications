@@ -80,6 +80,28 @@ climb's limit stay in t (they read today's orders, which hold Q0 already).
 Left out: our other partners' transfers of the good (xh: negligible for a
 large home market; it would cost work at every step).
 
+Measured 2026-12-02 (scratchpad cross_partner.py, the mod's price model,
+before shipping). A deal to B raises our price, so deals of the same good to
+other partners earn Q_other x (our price after t - today's) less; only our
+side moves, unlike the same-partner case. Spain, every month in the observer
+archives (1841-1867) where it sent one good to 2+ partners, each deal taken in
+turn as the new one with its own effect on the orders undone: 776
+deal-months, 12 pairs. Where the deal showed a profit (570), the missed cost
+was a median 22% of the shown figure (p90 158%), and 78 would lose money.
+By pair, at its median month: 1-4% for coffee and tobacco to Hungary (our
+sell orders 973-2,607), 11-21% for meat to France, silk and the other tobacco
+pairs, 63% for meat to Prussia (40 units beside 84 to France) and hardwood to
+Qing (sell orders 139); hardwood to France and silk to France (1846-55, sell
+orders 77) already showed a loss. Signings only: 3 of 34 Spain deals had the good
+already going elsewhere (silk 18%, coffee 4%, hardwood already negative).
+xh's "negligible for a large home market" holds; small home markets and a
+small deal beside a large one do not. Caveat: the price rule overstates the
+spread's fall (median real change 0.78-0.93 of predicted, see "Observed
+stacked deals"), so these figures lean high. Random shapes (selftest
+distribution, our price off the rule's floor and ceiling): median 82%, too
+extreme to quote as typical. A fix: the Q0 walk without the partner filter
+gives Q_other, and the cost is our side only.
+
 Measured with the price model on a 36-shape grid (Spain coffee orders, partner
 and Q0 assumed): the old figure is 1.03-1.89x the real one with 22 already
 sent, 1.18-11.94x with 100, and 10 of 36 suggested deals lose money overall.
