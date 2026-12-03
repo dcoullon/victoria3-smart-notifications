@@ -85,6 +85,9 @@ types map_list_panel_types {
 				}
 			}
 
+			# The block is centred; the rows inside it sit on its left edge,
+			# flush with the build button below (user call 2026-12-03: two
+			# tickbox rows centred on their own widths looked ragged).
 			flowcontainer = {
 				visible = "[GetVariableSystem.Exists('bc_open')]"
 				direction = vertical
@@ -94,7 +97,6 @@ types map_list_panel_types {
 
 				flowcontainer = {
 					direction = horizontal
-					parentanchor = hcenter
 					spacing = 6
 					# The selected level is marked with vanilla's own
 					# `highlighted_square_selection` template (gui/shared/selections.gui),
@@ -158,7 +160,6 @@ types map_list_panel_types {
 				# of ours there could only change which rows we click.
 				flowcontainer = {
 					direction = horizontal
-					parentanchor = hcenter
 					spacing = 6
 
 					checkbutton = {
@@ -189,7 +190,6 @@ types map_list_panel_types {
 				# workers below must agree; check_bc_efficiency_ladder asserts it.
 				flowcontainer = {
 					direction = horizontal
-					parentanchor = hcenter
 					spacing = 6
 
 					checkbutton = {
@@ -491,9 +491,16 @@ types map_list_panel_types {
 			}
 		}
 
+		# The incorporated filter (spec section 5b) hides rows as well as
+		# skipping them: the first build only skipped them on a press, and in
+		# the 2026-12-03 playtest Fez and Darfur still sat in the list with the
+		# box ticked, which reads as a broken filter. A hidden child takes no
+		# space in vanilla's vertical flowcontainer, so the list closes up.
+		# Must match the clause opening every bc_build_N (check_bc_efficiency_ladder).
 		blockoverride "item" {
 			item = {
 				container = {
+					visible = "[Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated)]"
 					min_width = @bc_panel_width
 
 					construction_interaction_item_condensed = {

@@ -2185,6 +2185,13 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
             errs.append(f"{rel}: bc_build_{n} calls OnClick directly, bypassing the efficiency filter")
     if len(bodies) > 1:
         errs.append(f"{rel}: the ten bc_build_N filters differ beyond their level number")
+    # The same condition hides the row in the list (section 5b): a list that
+    # shows a state the press then skips reads as a broken filter.
+    inc_cond = BC_INC_CLAUSE.split("And(", 1)[1].rstrip(", ")
+    item = re.search(r'blockoverride "item" \{\s*item = \{\s*container = \{\s*visible = "\[(.*)\]"', text)
+    if not item or item.group(1) != inc_cond:
+        errs.append(f"{rel}: the list item container does not hide rows with the incorporated "
+                    f"condition {inc_cond!r}")
     def _mod(step: int) -> str:
         return "(CFixedPoint)0" if step == 0 else f"(CFixedPoint){-step / 100:.2f}"
     if starts:

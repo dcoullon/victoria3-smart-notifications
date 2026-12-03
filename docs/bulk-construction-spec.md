@@ -358,16 +358,30 @@ filters combine. For an abroad row it reads the foreign state's own status.
 The header's right side lists it ("Incorporated only, Max. penalty 30%"), and
 the build tooltip adds a line.
 
+**It also hides the rows (2026-12-03, after the first playtest).** The first
+build only skipped rows on a press. With the box ticked, Fez (incorporating,
+84%) and Darfur (not incorporating) still sat in the list, and the player read
+that as the filter not working. Our `blockoverride "item"` container now
+carries the same condition as `visible`; vanilla's valid-options list is a
+vertical flowcontainer (`map_list_panel.gui:628`), where a hidden child takes
+no space. The press still skips through the gate, so hidden rows are never
+clicked. What stays wrong: the build button's "up to N states" counts the
+whole datamodel, hidden rows included, because the GUI cannot count a
+filtered list. The penalty filter still only skips on a press.
+
+**Layout.** The three rows (levels, incorporated, penalty) sit on the block's
+left edge, flush with the build button, rather than each being centred on its
+own width (user call 2026-12-03).
+
 **Why not in vanilla's Location row** (the user's first idea). That row is
 an engine filter, `MapListBuildingPanel.SetFilter('all'|'domestic'|'abroad')`,
 which decides which rows are listed. We cannot add a value to it; a button of
 ours there could only change which rows we click, while unincorporated states
 stayed on screen.
 
-**Acceptance criteria.** Ticked, a press on a building whose list includes
-unincorporated states queues one level in every listed incorporated state and
-none in any unincorporated or incorporating state; the header reads
-"Incorporated only". Unticked, a press queues in every listed state, as
+**Acceptance criteria.** Ticked, unincorporated and incorporating states
+disappear from the list, and a press queues one level in every remaining
+state and none in the hidden ones; the header reads "Incorporated only". Unticked, a press queues in every listed state, as
 before. Ticked together with the penalty filter, a state must pass both.
 `check_bc_efficiency_ladder` asserts the clause is in all ten row workers and
 the tooltip line in every language.

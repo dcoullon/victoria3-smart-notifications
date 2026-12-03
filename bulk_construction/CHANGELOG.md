@@ -16,10 +16,15 @@ and doc-only changes get a commit but no bump.
 
 ### Added
 
-- **Incorporated states only.** Tick the box and Build All skips every state
-  that is not incorporated, including states still being incorporated. It
-  works with the penalty filter, and the section header shows it while on.
-  Pending an in-game check; the version bumps once it is confirmed.
+- **Incorporated states only.** Tick the box and states that are not
+  incorporated, including states still being incorporated, disappear from
+  the list and Build All skips them. It works with the penalty filter, and
+  the section header shows it while on. Pending an in-game check; the
+  version bumps once it is confirmed.
+
+### Changed
+
+- The Build All options now line up on the left.
 
 ## [0.06] - 2026-11-12
 
