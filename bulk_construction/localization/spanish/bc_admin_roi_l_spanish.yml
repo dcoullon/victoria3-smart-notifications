@@ -1,9 +1,0 @@
-﻿l_spanish:
- BC_ROI_HEADER:0 "#tooltip_header (Build All) Un nivel más aquí#!"
- BC_ROI_BALANCE:0 "Capacidad tributaria: usando [State.CalcTaxCapacityUsage|0] de [State.CalcTaxCapacity|0]. Un nivel más añade [State.MakeScope.ScriptValue('bc_admin_dc')|1]."
- BC_ROI_TAX:0 "Impuestos que ya no se pierden por falta de capacidad tributaria"
- BC_ROI_WASTE:0 "Impuestos que ya no se desperdician por el déficit de burocracia"
- BC_ROI_COST:0 "Coste de funcionamiento (salarios y papel)"
- BC_ROI_PAPER:0 "Subida del precio de todo el papel del gobierno"
- BC_ROI_NET:0 "#bold Neto por semana#!"
- BC_ROI_NOTE:0 "#i Supone el nivel con plantilla completa. Ordenar por esta columna sigue ordenando por el saldo de capacidad tributaria.#!"

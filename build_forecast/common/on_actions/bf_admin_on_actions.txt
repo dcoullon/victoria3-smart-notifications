@@ -1,0 +1,25 @@
+﻿# Build Forecast: stores the paper the player's administrations buy, once a
+# month, so the "where to build" list can price one more level without summing
+# every state on every frame (common/script_values/bf_admin_values.txt).
+# Display only: it sets a variable and nothing else.
+#
+# Append-only, like every on_action hook in this repo: on_monthly_pulse_country
+# is rooted on a country (vanilla 00_code_on_actions.txt), filtered to the player.
+on_monthly_pulse_country = {
+	on_actions = { bf_admin_monthly }
+}
+bf_admin_monthly = {
+	trigger = { is_player = yes }
+	effect = {
+		set_variable = {
+			name = bf_gov_paper
+			value = bf_admin_gov_paper
+		}
+		# Dev only (package_release.py strips debug_log): the script-side
+		# figures behind the Tax cell, so a run prints its own verdict.
+		debug_log = "BF_ADMIN|COUNTRY|[TimeKeeper.GetCurrentDate.GetString]|waste_now=[THIS.ScriptValue('bf_admin_waste_now')|3]|gov_paper=[THIS.ScriptValue('bf_admin_gov_paper')|1]|paper_factor_now=[THIS.ScriptValue('bf_admin_paper_factor_now')|4]|capital_levels=[THIS.ScriptValue('bf_admin_capital_levels')|0]"
+		every_scope_state = {
+			debug_log = "BF_ADMIN|STATE|[THIS.GetState.GetNameNoFormatting]|dc=[THIS.ScriptValue('bf_admin_dc')|2]|cap_pm=[THIS.ScriptValue('bf_admin_pm_capacity')|0]|levels=[THIS.ScriptValue('bf_admin_levels')|0]|bur_pm=[THIS.ScriptValue('bf_admin_pm_bureaucracy')|0]|paper_pm=[THIS.ScriptValue('bf_admin_pm_paper')|0]|waste_after=[THIS.ScriptValue('bf_admin_waste_after')|4]|waste_drop=[THIS.ScriptValue('bf_admin_waste_drop')|4]|paper_factor_after=[THIS.ScriptValue('bf_admin_paper_factor_after')|4]|paper_rise=[THIS.ScriptValue('bf_admin_paper_rise')|1]"
+		}
+	}
+}

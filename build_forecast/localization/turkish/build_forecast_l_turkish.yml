@@ -1,0 +1,9 @@
+﻿l_turkish:
+ BF_ROI_HEADER:0 "#tooltip_header (Forecast) Burada bir seviye daha#!"
+ BF_ROI_BALANCE:0 "Vergilendirme Kapasitesi: [State.CalcTaxCapacityUsage|0] / [State.CalcTaxCapacity|0] kullanılıyor. Bir seviye daha [State.MakeScope.ScriptValue('bf_admin_dc')|1] ekler."
+ BF_ROI_TAX:0 "Vergilendirme kapasitesi eksikliği yüzünden artık kaybedilmeyen vergiler"
+ BF_ROI_WASTE:0 "Bürokrasi açığı yüzünden artık israf edilmeyen vergiler"
+ BF_ROI_COST:0 "İşletme maliyeti (ücretler ve kâğıt)"
+ BF_ROI_PAPER:0 "Devletin aldığı tüm kâğıtta fiyat artışı"
+ BF_ROI_NET:0 "#bold Haftalık net#!"
+ BF_ROI_NOTE:0 "#i Seviyenin tam kadrolu olduğunu varsayar. Bu sütuna göre sıralama hâlâ vergilendirme kapasitesi bakiyesine göredir.#!"

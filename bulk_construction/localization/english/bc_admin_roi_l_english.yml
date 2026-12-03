@@ -1,9 +1,0 @@
-﻿l_english:
- BC_ROI_HEADER:0 "#tooltip_header (Build All) One more level here#!"
- BC_ROI_BALANCE:0 "Taxation Capacity: using [State.CalcTaxCapacityUsage|0] of [State.CalcTaxCapacity|0]. One more level adds [State.MakeScope.ScriptValue('bc_admin_dc')|1]."
- BC_ROI_TAX:0 "Taxes no longer lost to low taxation capacity"
- BC_ROI_WASTE:0 "Taxes no longer wasted by the bureaucracy deficit"
- BC_ROI_COST:0 "Running cost (wages and paper)"
- BC_ROI_PAPER:0 "Paper price rise on all government paper"
- BC_ROI_NET:0 "#bold Net per week#!"
- BC_ROI_NOTE:0 "#i Assumes the level is fully staffed. Sorting by this column still orders states by taxation capacity balance.#!"

@@ -1,9 +1,0 @@
-﻿l_german:
- BC_ROI_HEADER:0 "#tooltip_header (Build All) Eine Stufe mehr hier#!"
- BC_ROI_BALANCE:0 "Besteuerungskapazität: [State.CalcTaxCapacityUsage|0] von [State.CalcTaxCapacity|0] genutzt. Eine Stufe mehr bringt [State.MakeScope.ScriptValue('bc_admin_dc')|1]."
- BC_ROI_TAX:0 "Steuern, die nicht mehr an fehlender Besteuerungskapazität verloren gehen"
- BC_ROI_WASTE:0 "Steuern, die nicht mehr durch das Bürokratiedefizit verschwendet werden"
- BC_ROI_COST:0 "Laufende Kosten (Löhne und Papier)"
- BC_ROI_PAPER:0 "Höherer Preis für alles Papier der Regierung"
- BC_ROI_NET:0 "#bold Netto pro Woche#!"
- BC_ROI_NOTE:0 "#i Setzt eine voll besetzte Stufe voraus. Die Sortierung dieser Spalte folgt weiter dem Saldo der Besteuerungskapazität.#!"

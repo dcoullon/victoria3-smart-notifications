@@ -1,0 +1,9 @@
+﻿l_english:
+ BF_ROI_HEADER:0 "#tooltip_header (Forecast) One more level here#!"
+ BF_ROI_BALANCE:0 "Taxation Capacity: using [State.CalcTaxCapacityUsage|0] of [State.CalcTaxCapacity|0]. One more level adds [State.MakeScope.ScriptValue('bf_admin_dc')|1]."
+ BF_ROI_TAX:0 "Taxes no longer lost to low taxation capacity"
+ BF_ROI_WASTE:0 "Taxes no longer wasted by the bureaucracy deficit"
+ BF_ROI_COST:0 "Running cost (wages and paper)"
+ BF_ROI_PAPER:0 "Paper price rise on all government paper"
+ BF_ROI_NET:0 "#bold Net per week#!"
+ BF_ROI_NOTE:0 "#i Assumes the level is fully staffed. Sorting by this column still orders states by taxation capacity balance.#!"

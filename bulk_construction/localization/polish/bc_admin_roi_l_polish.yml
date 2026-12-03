@@ -1,9 +1,0 @@
-﻿l_polish:
- BC_ROI_HEADER:0 "#tooltip_header (Build All) Jeszcze jeden poziom tutaj#!"
- BC_ROI_BALANCE:0 "Kompetencja podatkowa: wykorzystano [State.CalcTaxCapacityUsage|0] z [State.CalcTaxCapacity|0]. Kolejny poziom dodaje [State.MakeScope.ScriptValue('bc_admin_dc')|1]."
- BC_ROI_TAX:0 "Podatki, których nie traci się już przez brak kompetencji podatkowej"
- BC_ROI_WASTE:0 "Podatki, których nie marnuje się już przez deficyt biurokracji"
- BC_ROI_COST:0 "Koszt utrzymania (płace i papier)"
- BC_ROI_PAPER:0 "Wzrost ceny całego papieru rządu"
- BC_ROI_NET:0 "#bold Netto na tydzień#!"
- BC_ROI_NOTE:0 "#i Zakłada pełną obsadę poziomu. Sortowanie tej kolumny nadal porządkuje według salda kompetencji podatkowej.#!"

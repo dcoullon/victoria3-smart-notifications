@@ -1,0 +1,9 @@
+﻿l_french:
+ BF_ROI_HEADER:0 "#tooltip_header (Forecast) Un niveau de plus ici#!"
+ BF_ROI_BALANCE:0 "Capacité d’imposition : [State.CalcTaxCapacityUsage|0] utilisés sur [State.CalcTaxCapacity|0]. Un niveau de plus ajoute [State.MakeScope.ScriptValue('bf_admin_dc')|1]."
+ BF_ROI_TAX:0 "Impôts qui ne sont plus perdus faute de capacité d’imposition"
+ BF_ROI_WASTE:0 "Impôts qui ne sont plus gaspillés par le déficit de bureaucratie"
+ BF_ROI_COST:0 "Coût de fonctionnement (salaires et papier)"
+ BF_ROI_PAPER:0 "Hausse du prix sur tout le papier de l’État"
+ BF_ROI_NET:0 "#bold Net par semaine#!"
+ BF_ROI_NOTE:0 "#i Suppose le niveau entièrement pourvu. Le tri de cette colonne suit toujours le solde de capacité d’imposition.#!"

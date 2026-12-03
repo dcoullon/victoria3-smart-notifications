@@ -89,7 +89,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # Lowercase smart_notifications_ added 2026-10-06: a Russian launch logged
 # "Unknown loc key smart_notifications_law_entry_law_*" for every law, and
 # most of this mod's loc keys are lowercase.
-LOC_KEY_PREFIXES = ("SNW_", "BC_", "SMART_NOTIFICATIONS_", "smart_notifications_")
+LOC_KEY_PREFIXES = ("SNW_", "BC_", "BF_", "SMART_NOTIFICATIONS_", "smart_notifications_")
 
 
 def shipped_file_names() -> set[str]:
@@ -111,7 +111,8 @@ def shipped_file_names() -> set[str]:
 # tools/treaty_obs_report.py). A new sibling mod adds its prefix here, or its
 # debug_log output is silently invisible to every tool and slash command that
 # reads logs through this module.
-MOD_TAG_PATTERN = r"(?:SNW|BC|ST|RQ)_[A-Z_]+\|"
+# BF_ is Build Forecast (WIP, split from Build All 2026-12-02).
+MOD_TAG_PATTERN = r"(?:SNW|BC|BF|ST|RQ)_[A-Z_]+\|"
 
 FILES_TO_SCAN = ["error.log", "debug.log"]
 

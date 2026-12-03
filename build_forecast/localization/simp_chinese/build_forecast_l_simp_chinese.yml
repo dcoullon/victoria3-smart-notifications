@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ BF_ROI_HEADER:0 "#tooltip_header (Forecast) 在此再建一级#!"
+ BF_ROI_BALANCE:0 "征税能力：已用 [State.CalcTaxCapacityUsage|0] / [State.CalcTaxCapacity|0]。再建一级增加 [State.MakeScope.ScriptValue('bf_admin_dc')|1]。"
+ BF_ROI_TAX:0 "不再因征税能力不足而损失的税收"
+ BF_ROI_WASTE:0 "不再因行政力赤字而浪费的税收"
+ BF_ROI_COST:0 "运营成本（工资和纸张）"
+ BF_ROI_PAPER:0 "政府所购全部纸张的涨价"
+ BF_ROI_NET:0 "#bold 每周净额#!"
+ BF_ROI_NOTE:0 "#i 假设新等级满员。按此列排序仍按征税能力余额排序。#!"

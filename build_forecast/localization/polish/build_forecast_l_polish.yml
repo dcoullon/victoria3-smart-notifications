@@ -1,0 +1,9 @@
+﻿l_polish:
+ BF_ROI_HEADER:0 "#tooltip_header (Forecast) Jeszcze jeden poziom tutaj#!"
+ BF_ROI_BALANCE:0 "Kompetencja podatkowa: wykorzystano [State.CalcTaxCapacityUsage|0] z [State.CalcTaxCapacity|0]. Kolejny poziom dodaje [State.MakeScope.ScriptValue('bf_admin_dc')|1]."
+ BF_ROI_TAX:0 "Podatki, których nie traci się już przez brak kompetencji podatkowej"
+ BF_ROI_WASTE:0 "Podatki, których nie marnuje się już przez deficyt biurokracji"
+ BF_ROI_COST:0 "Koszt utrzymania (płace i papier)"
+ BF_ROI_PAPER:0 "Wzrost ceny całego papieru rządu"
+ BF_ROI_NET:0 "#bold Netto na tydzień#!"
+ BF_ROI_NOTE:0 "#i Zakłada pełną obsadę poziomu. Sortowanie tej kolumny nadal porządkuje według salda kompetencji podatkowej.#!"
