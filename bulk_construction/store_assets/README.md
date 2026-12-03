@@ -23,9 +23,13 @@ first paragraph leaks into the hover preview (see below).
 | `06-japanese.png` | the eleven-language claim, in one glance | fifth |
 | `02-tooltip.png` | the mod says out loud which states it will skip | optional |
 | `03-location-filter.png` | the Location selector itself, Abroad active | optional, alternative to 04 |
-| `07-incorporated-off.png` | 0.07, box unticked: Darfur and Equatoria (not incorporated) in the list | pair with 08, before |
-| `08-incorporated-on.png` | 0.07, box ticked: the same list closes up around them | pair with 07, after |
-| `09-both-filters.png` | 0.07, both filters on; the header sums them up | optional |
+| `07-incorporated-off.png` | 0.07, the new tickboxes in the panel | **live** in the gallery (uploaded 2026-12-03) |
+| `08-incorporated-on.png` | 0.07, box ticked: the same list closes up around them | not uploaded |
+| `09-both-filters.png` | 0.07, both filters on; the header sums them up | not uploaded |
+
+08 and 09 were left out on purpose (user call, 2026-12-03): a tickbox needs no
+before/after shot to be understood. Keep them for a Reddit post if one is ever
+written.
 
 07 to 09 were cropped (566x414) from the user's 2026-12-03 captures of the dev
 build, Spain 1910, Power Plants, Domestic. The build list's own button still
