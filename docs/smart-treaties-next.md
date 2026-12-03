@@ -67,6 +67,28 @@ Accepted when:
    figure it showed before Q0 existed, the stack tooltip line is absent, and
    Best does not cut the 153 to about 51.
 
+Confirmation run, 2026-12-02 evening (Spain 1894; shipped as 0.17): the
+tobacco card +88 (scan +90.20, 2.4% low: whole units and the card's grid);
+picking it landed on 50; net +90.2; the tooltip reads "Already sent to
+Hungary: 153 a week. This deal changes what that transfer earns by -351"
+(976 - 535 - 351 = 90); `ST_REC|STACK|tobacco|Hungary|q0=153.00|q=50.67|gain=90.20`.
+Renegotiating that treaty: no stack line, the old figure (+669 at 153), and
+Best went to 72, not 51. All pass.
+
+**Open (found in that run): renegotiation prices the existing transfer as
+new.** Older than Q0, so 0.17 did not cause it. The draft starts from today's
+orders, which already hold the 153, and adds the article's quantity on top.
+Rebuilt from the run's tooltip (the model reproduces its 39.93/20.40 to
+0.2%): the 153 earn about 1,698 a week now, the draft says +669; Best's 72
+would really earn 1,119 (-579 a week against now); the real best is a total
+of about 203 (+90, the same answer as the stacked top-up of 50). Fix: in a
+renegotiation, a good the amended treaty already sends moves prices by
+(quantity - what that treaty sends), not by the quantity. Needs that
+treaty's own amount (TreatyDraft.GetAmendedTreaty, untested as a scope).
+Smaller, also older: Best's tooltip figure is the best within the AI's
+acceptance cap (491 at 58 here), while Best itself climbs past the cap while
+acceptance stays positive (72), so the two can differ.
+
 Code review (independent agent, 2026-12-02), all fixed the same day:
 - A renegotiation draft counted the amended treaty's own transfer twice
   (once as Q0, once as the draft's quantity), so Best would cut 153 to about
