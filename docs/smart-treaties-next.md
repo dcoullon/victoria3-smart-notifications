@@ -119,7 +119,17 @@ step shipped in 06958eb (Best back to 153 in the run) and was dropped the
 same evening; the generated GUI differs from the tested build by that one
 line, inside the renegotiation-only Best button. check_price_model: no
 renegotiation Best ending where the stand-in refuses; tobacco lands at 70 to
-75 with acceptance above 0. Not run in game since.
+75 with acceptance above 0.
+
+Confirmed in game 2026-12-02, 22:42 (bc6efdf): renegotiated tobacco, Best to
+72 at +1, net +1.12K (the game refused 73: the stand-in's rounding put the
+limit at 74); 72 typed: +1.89K at 46.24 vs 19.96, shipping -770, net +1.12K
+(predicted 1,889 / -770 / 1,119); thumbs-up 58 at +5, net +954 (predicted
+952). Tea, which the treaty does not send: card +106, pick 20, net +107 at
+52.92 vs 36.82, no "This treaty sends" line, identical in a new treaty with
+Hungary (sugar +95, tobacco +88 too). error.log: nothing from the mod in play
+(load noise of a save made with the Workshop copies; 24 vanilla errors from
+00_ai_triggers.txt:165, law against law_type, once time ran).
 
 Static guard: check_references.check_st_amended_read_only_in_renegotiation
 (every amended-treaty read under a renegotiation-only ancestor, or in a
