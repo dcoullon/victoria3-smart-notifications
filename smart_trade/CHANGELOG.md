@@ -5,7 +5,7 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
 `.metadata/metadata.json`'s `version`, same convention as Bulk Construction:
 `+0.01` only when something genuinely new ships and is confirmed working.
 
-## [Unreleased] - a deal on a good you already send elsewhere
+## [0.18] - a deal on a good you already send elsewhere
 
 ### Fixed
 - A new goods transfer raises your price for that good, so the transfers
