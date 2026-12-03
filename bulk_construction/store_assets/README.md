@@ -23,6 +23,14 @@ first paragraph leaks into the hover preview (see below).
 | `06-japanese.png` | the eleven-language claim, in one glance | fifth |
 | `02-tooltip.png` | the mod says out loud which states it will skip | optional |
 | `03-location-filter.png` | the Location selector itself, Abroad active | optional, alternative to 04 |
+| `07-incorporated-off.png` | 0.07, box unticked: Darfur and Equatoria (not incorporated) in the list | pair with 08, before |
+| `08-incorporated-on.png` | 0.07, box ticked: the same list closes up around them | pair with 07, after |
+| `09-both-filters.png` | 0.07, both filters on; the header sums them up | optional |
+
+07 to 09 were cropped (566x414) from the user's 2026-12-03 captures of the dev
+build, Spain 1910, Power Plants, Domestic. The build list's own button still
+reads "up to 26 states" with rows hidden: the GUI cannot count a filtered
+list (bulk-construction-spec.md section 5b).
 
 ## The first 230 characters are the hover preview
 
