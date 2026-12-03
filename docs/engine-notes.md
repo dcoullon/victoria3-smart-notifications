@@ -52,6 +52,7 @@ in new code; `CLAUDE.md` only states the rule, not the reasoning.
 - [visible does not gate widget creation, so it cannot guard an action](#visible-does-not-gate-widget-creation-so-it-cannot-guard-an-action)
 - [GUI expressions run every frame: compute once on creation, store text](#gui-expressions-run-every-frame-compute-once-on-creation-store-text)
 - [Triggered GUI states run in widget-tree order, not call order](#triggered-gui-states-run-in-widget-tree-order-not-call-order)
+- [GetIDString needs a non-const object](#getidstring-needs-a-non-const-object)
 
 <!-- /TOC -->
 
@@ -1907,3 +1908,25 @@ How to work with it:
 Also confirmed in the same run, though it is a game rule rather than a GUI
 one: `Technology.RemoveFromQueue` also removes every queued tech that depends
 on the removed one.
+
+## GetIDString needs a non-const object
+
+Confirmed 2026-12-03 in error.log, Build All's list rows:
+
+    Invalid promote 'GetState'(1) for 'MapListOption.GetBuildingData.GetState.GetIDString', requires non const promote
+    failed reading callback, at gui/00_bulk_construction_map_list.gui:525
+
+`MapListOption.GetBuildingData.GetState` returns a const State, and
+`State.GetIDString` refuses one. The engine drops the whole binding at load:
+an `on_start` never runs, and a `visible` that fails to parse hides its
+widget, so every row of the list vanished while the press (which never asked
+for the ID) still worked. The non-const route is the `Access` pair,
+`MapListOption.AccessBuildingData.AccessState`, which vanilla uses as a
+datacontext (`gui/map_list_panel.gui:1143`).
+
+The data_types dump lists both `GetState` and `AccessState` as plain
+"Promote", so the chain type-check in `check_references.py` cannot see the
+difference. `check_no_const_promote_to_idstring` flags the confirmed shape,
+`MapListOption.Get...Data.Get....GetIDString`. Other functions may need a
+non-const object too; only this one is confirmed. When a binding silently
+does nothing, grep error.log for "non const promote" first.

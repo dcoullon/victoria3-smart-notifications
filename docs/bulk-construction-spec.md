@@ -381,6 +381,12 @@ effect at once). It stores `bc_h_<state id>` = '1' to hide or '0' to show,
 and the inner container's `visible` reads that back in 8 steps (9 for the
 incorporated-only binding it replaced).
 
+The key reads the state through `MapListOption.AccessBuildingData.AccessState`:
+the first build used `GetBuildingData.GetState`, which is const, the engine
+rejected `GetIDString` on it, and every row disappeared while the press still
+built in the right states (playtest 2026-12-03; engine-notes "GetIDString
+needs a non-const object").
+
 The press stays live: `bc_build_N` re-evaluates the same condition, so the
 stored verdict can only drift from it if a state's efficiency changes while
 the list stays open with the game running. Then a shown row may be skipped,

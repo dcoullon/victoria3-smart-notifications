@@ -511,7 +511,12 @@ types map_list_panel_types {
 		# recomputes) and whenever a tickbox or the stepper changes them
 		# (PdxGuiTriggerAllAnimations in their onclick). It stores
 		# 'bc_h_<state id>' = '1' to hide, '0' to show; `visible` only reads
-		# it back (8 steps). It sits on the outer container, which stays
+		# it back (8 steps). The key goes through AccessBuildingData.AccessState:
+		# GetIDString needs a non-const State, and GetBuildingData.GetState is
+		# const, so the first build's key failed to parse ("Invalid promote
+		# 'GetState' ... requires non const promote") and hid every row
+		# (playtest 2026-12-03). Vanilla reaches it the same way,
+		# map_list_panel.gui:1143. It sits on the outer container, which stays
 		# visible, so a hidden row can still be re-evaluated and come back.
 		#
 		# The condition must equal the one in every bc_build_N, which stays
@@ -522,13 +527,13 @@ types map_list_panel_types {
 					state = {
 						name = bc_eval
 						trigger_on_create = yes
-						on_start = "[GetVariableSystem.Set(Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString), Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), '0', '1'))]"
+						on_start = "[GetVariableSystem.Set(Concatenate('bc_h_', MapListOption.AccessBuildingData.AccessState.GetIDString), Select_CString(And(Or(Not(GetVariableSystem.Exists('bc_inc_on')), MapListOption.GetBuildingData.GetState.IsIncorporated), Or(Not(GetVariableSystem.Exists('bc_pen_on')), GreaterThanOrEqualTo_CFixedPoint(MapListOption.GetBuildingData.GetState.GetConstructionEfficiencyForBuildingType(MapListOption.GetBuildingData.GetBuilding.GetBuildingType), Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '0'), '(CFixedPoint)0', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '10'), '(CFixedPoint)-0.10', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '20'), '(CFixedPoint)-0.20', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '40'), '(CFixedPoint)-0.40', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '50'), '(CFixedPoint)-0.50', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '60'), '(CFixedPoint)-0.60', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '70'), '(CFixedPoint)-0.70', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '80'), '(CFixedPoint)-0.80', Select_CFixedPoint(GetVariableSystem.HasValue('bc_pen', '90'), '(CFixedPoint)-0.90', '(CFixedPoint)-0.30')))))))))))), '0', '1'))]"
 						duration = 0
 						alpha = 1
 					}
 
 					container = {
-						visible = "[Not(GetVariableSystem.HasValue(Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString), '1'))]"
+						visible = "[Not(GetVariableSystem.HasValue(Concatenate('bc_h_', MapListOption.AccessBuildingData.AccessState.GetIDString), '1'))]"
 						min_width = @bc_panel_width
 
 						construction_interaction_item_condensed = {

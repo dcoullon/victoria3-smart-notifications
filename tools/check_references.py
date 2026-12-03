@@ -1615,6 +1615,29 @@ def _df_scan(files, label) -> list[str]:
     return errs
 
 
+def check_no_const_promote_to_idstring(root: Path) -> list[str]:
+    """`GetIDString` on an object reached through a map-list option's
+    `Get...Data.Get...` promotes, which are const.
+
+    The engine refuses the whole binding at load ("Invalid promote 'GetState'
+    ... requires non const promote", then "failed reading callback"), and a
+    `visible` that fails to parse hides its widget. Build All's list went
+    blank this way (playtest 2026-12-03). The dump in reference/data_types
+    lists both promotes as plain "Promote", so the chain type-check cannot
+    see it. Use the `Access...Data.Access...` pair, as vanilla does
+    (map_list_panel.gui:1143). Only the case confirmed in error.log is
+    flagged; see engine-notes "GetIDString needs a non-const object"."""
+    gui = root / "gui"
+    errs = []
+    for p in sorted(gui.rglob("*.gui")) if gui.is_dir() else []:
+        for n, line in enumerate(_read(p).split(chr(10)), 1):
+            for m in re.finditer(r"MapListOption\.Get\w+Data\.Get\w+\.GetIDString", line):
+                errs.append(f"{p.relative_to(root).as_posix()}:{n}: `{m.group(0)}` goes through a const "
+                            f"promote; the engine rejects it and the binding fails. Use "
+                            f"MapListOption.Access...Data.Access... instead")
+    return errs
+
+
 def check_gui_datafunction_chains(root: Path) -> list[str]:
     """Every `[...]` chain in this mod's .gui files, type-checked link by
     link against reference/data_types (see the block comment above)."""
@@ -2190,7 +2213,7 @@ def check_bc_efficiency_ladder(root: Path) -> list[str]:
     # computed once per row by `bc_eval` and only read back in `visible`;
     # the full condition in a `visible` binding would run every frame on
     # every row (engine-notes "GUI expressions run every frame").
-    key = "Concatenate('bc_h_', MapListOption.GetBuildingData.GetState.GetIDString)"
+    key = "Concatenate('bc_h_', MapListOption.AccessBuildingData.AccessState.GetIDString)"
     ev = re.search(r"name = bc_eval\s*\n\s*trigger_on_create = yes\s*\n\s*on_start = \"\[GetVariableSystem\.Set\("
                    + re.escape(key) + r", Select_CString\((.*), '0', '1'\)\)\]\"", text)
     worker = starts[0][1].split("Select_CString(", 1)[1].rsplit(", 'bc_do_", 1)[0] if starts else None
@@ -2626,6 +2649,7 @@ def run_all(root: Path) -> list[str]:
     errs += check_no_nested_int_to_fixed_point(root)
     errs += check_no_gui_value_passing(root)
     errs += check_gui_datafunction_chains(root)
+    errs += check_no_const_promote_to_idstring(root)
     errs += check_gui_text_keys_defined(root, defined_loc)
     errs += check_st_button_labels_fit(root)
     errs += check_mod_folders_ship(root)
