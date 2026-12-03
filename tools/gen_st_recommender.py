@@ -80,7 +80,7 @@ FOUR_THIRDS = f"{G.FOUR_THIRDS}"
 # st_rec_try_partner and st_rec_try_partner_x so the two cannot drift.
 PAIR_INPUTS = "\n".join(
     f"\t\tset_variable = {{ name = st_rec_{n} value = st_rec_in_{n} }}"
-    for n in ("bh", "sh", "bp", "sp", "ph", "pp", "kh", "kp", "ship", "cap", "hc", "lim", "q0"))
+    for n in ("bh", "sh", "bp", "sp", "ph", "pp", "kh", "kp", "ship", "cap", "hc", "lim", "q0", "qx", "qs"))
 
 
 def goods_table():
@@ -239,6 +239,27 @@ st_rec_in_q0 = {{
 		}}
 	}}
 }}
+# What the player sends of the good to anyone, read once per good into
+# var:st_rec_qall (per_good_blocks); the same walk as st_rec_in_q0 without the
+# partner. QX, what goes to OTHER partners, is that minus Q0 (gain() in the
+# mirror: a new deal raises our price for those units too).
+st_rec_in_qall = {{
+	value = 0
+	every_scope_treaty = {{
+		every_scope_article = {{
+			limit = {{
+				has_type = goods_transfer
+				input_goods = scope:st_rec_g
+				source_country = root
+			}}
+			add = input_quantity
+		}}
+	}}
+}}
+st_rec_in_qx = {{ value = var:st_rec_qall subtract = var:st_rec_q0 min = 0 }}
+# Anything already sent, here or elsewhere: the gates that st_rec_q0 > 0 used
+# to open (stacked() in the mirror).
+st_rec_in_qs = {{ value = var:st_rec_q0 add = var:st_rec_qx }}
 # The same Q0 for a treaty draft, read by the GUI (gen_smart_trade_gui.q0_expr:
 # cards, Best, the draft's net) through GuiScope.SetRoot(partner).AddScope(
 # 'st_pg', goods).ScriptValue: root = the PARTNER, scope:st_pg = the goods.
@@ -280,6 +301,49 @@ st_draft_qa = {{
 		}}
 	}}
 }}
+# QX for a treaty draft (gen_smart_trade_gui.qx_expr): what the player sends
+# of the good to countries OTHER than the draft's partner. root = the partner,
+# scope:st_pg = the goods, scope:st_pp = the player (GetPlayer), whose
+# treaties are walked: the partner's own treaties do not hold those articles.
+# scope:x = {{ add = ... }} in a value: st_rec_in_vmax_p. 0 when the partner
+# is the player (the player receives; the cards and Best only ever ask when
+# the player sends).
+st_draft_qx = {{
+	value = 0
+	scope:st_pp = {{
+		every_scope_treaty = {{
+			every_scope_article = {{
+				limit = {{
+					has_type = goods_transfer
+					input_goods = scope:st_pg
+					source_country = {{ is_player = yes }}
+					NOT = {{ target_country = root }}
+					root = {{ is_player = no }}
+				}}
+				add = input_quantity
+			}}
+		}}
+	}}
+}}
+# Q0 + QX in one walk, for the goods cards' gate (gen_smart_trade_gui
+# LAZY_GO): a card for a good the player sends nowhere pays this one read,
+# as it paid st_draft_q0 before.
+st_draft_qsent = {{
+	value = 0
+	scope:st_pp = {{
+		every_scope_treaty = {{
+			every_scope_article = {{
+				limit = {{
+					has_type = goods_transfer
+					input_goods = scope:st_pg
+					source_country = {{ is_player = yes }}
+					root = {{ is_player = no }}
+				}}
+				add = input_quantity
+			}}
+		}}
+	}}
+}}
 
 # --- the price rule at the trial quantity ----------------------------------
 st_rec_b = {{ value = var:st_rec_bh add = var:st_rec_t }}
@@ -301,7 +365,10 @@ st_rec_spread = {{ value = st_rec_pp_t subtract = st_rec_ph_t }}
 # changes on the Q0 units already sent, Q0 x (spread(t) - spread today). The
 # spread today is the real prices' difference. Zero when Q0 = 0.
 st_rec_stack = {{ value = st_rec_spread subtract = var:st_rec_pp add = var:st_rec_ph multiply = var:st_rec_q0 }}
-st_rec_gain = {{ value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t add = st_rec_stack }}
+# What it costs the QX units sent to other partners: our price rises for them
+# too, QX x (our price after t - today's). Zero when QX = 0.
+st_rec_cross = {{ value = st_rec_ph_t subtract = var:st_rec_ph multiply = var:st_rec_qx }}
+st_rec_gain = {{ value = st_rec_spread subtract = var:st_rec_ship multiply = var:st_rec_t add = st_rec_stack subtract = st_rec_cross }}
 
 # Price slopes, zero while that price sits at its cap (Market.marginal).
 # save_temporary_value_as then scope:x in a limit: vanilla
@@ -331,7 +398,8 @@ st_rec_slope_p = {{
 	}}
 }}
 st_rec_t_q0 = {{ value = var:st_rec_t add = var:st_rec_q0 }}
-st_rec_marg_q = {{ value = st_rec_slope_h add = st_rec_slope_p multiply = st_rec_t_q0 }}
+st_rec_marg_qx = {{ value = st_rec_slope_h multiply = var:st_rec_qx }}
+st_rec_marg_q = {{ value = st_rec_slope_h add = st_rec_slope_p multiply = st_rec_t_q0 add = st_rec_marg_qx }}
 st_rec_marginal = {{ value = st_rec_spread subtract = var:st_rec_ship subtract = st_rec_marg_q }}
 
 # --- search helpers ---------------------------------------------------------
@@ -342,7 +410,7 @@ st_rec_lim_room = {{ value = var:st_rec_lim subtract = var:st_rec_t }}
 st_rec_lim_room_q0 = {{
 	value = 0
 	if = {{
-		limit = {{ var:st_rec_q0 > 0 }}
+		limit = {{ var:st_rec_qs > 0 }}
 		value = st_rec_lim_room
 	}}
 }}
@@ -497,7 +565,7 @@ def search_steps():
 \t\t# A good already sent: each kink wherever it lies within the limit
 \t\t# (port() in the mirror: the joint gain can peak at a kink).
 \t\tif = {
-\t\t\tlimit = { var:st_rec_q0 > 0 }
+\t\t\tlimit = { var:st_rec_qs > 0 }
 \t\t\tset_variable = { name = st_rec_t value = st_rec_kink_p }
 \t\t\tst_rec_try_in_lim = yes
 \t\t\tset_variable = { name = st_rec_t value = st_rec_kink_h }
@@ -627,6 +695,7 @@ def per_good_blocks(goods, one=False):
 {p_good}\t\tif = {{
 \t\t\tlimit = {{ var:st_rec_sur >= {MIN_SURPLUS} scope:st_rec_h = {{ is_tradeable = yes }} }}
 \t\t\tset_variable = {{ name = st_rec_tq value = {fnum(tq)} }}
+\t\t\tset_variable = {{ name = st_rec_qall value = st_rec_in_qall }}
 {start}\t\t\tevery_market = {{
 \t\t\t\tlimit = {{
 \t\t\t\t\tNOT = {{ this = scope:st_rec_home }}
@@ -660,10 +729,10 @@ def per_good_blocks(goods, one=False):
 STACK_WHO = ("set_variable = { name = st_rec_lk value = scope:st_rec_g } "
              "set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = \"ST_REC|STACK|"
              "[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]"
-             "|q0=[THIS.Var('st_rec_q0').GetValue|2]")
-STACK_LOG = ("\t\t\tif = { limit = { var:st_rec_q0 > 0 } " + STACK_WHO
+             "|q0=[THIS.Var('st_rec_q0').GetValue|2]|qx=[THIS.Var('st_rec_qx').GetValue|2]")
+STACK_LOG = ("\t\t\tif = { limit = { var:st_rec_qs > 0 } " + STACK_WHO
              + "|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]\" }\n")
-STACK_SKIP = ("\t\telse_if = { limit = { var:st_rec_q0 > 0 } " + STACK_WHO
+STACK_SKIP = ("\t\telse_if = { limit = { var:st_rec_qs > 0 } " + STACK_WHO
               + "|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP\" }\n")
 
 
@@ -692,7 +761,7 @@ def effects(goods):
              "st_rec_d", "st_rec_tq", "st_rec_sur", "st_rec_adj", "st_rec_best", "st_rec_bestq",
              "st_rec_bc", "st_rec_bk", "st_rec_mm",
              "st_rec_ph", "st_rec_pp", "st_rec_kh", "st_rec_kp", "st_rec_hc", "st_rec_lim",
-             "st_rec_q0", "st_rec_lk", "st_rec_lc"]
+             "st_rec_q0", "st_rec_qx", "st_rec_qs", "st_rec_qall", "st_rec_lk", "st_rec_lc"]
     cleanup = "\n".join(f"\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}" for v in temps)
     return HEADER + f"""#
 # Run with the PLAYER's country as scope (root and this): monthly from
@@ -864,7 +933,7 @@ st_rec_gate = {{
 	set_variable = {{ name = st_rec_t value = 10 }}
 	set_variable = {{ name = st_rec_gq value = st_rec_gain }}
 	if = {{
-		limit = {{ var:st_rec_gq <= 0 var:st_rec_q0 > 0 }}
+		limit = {{ var:st_rec_gq <= 0 var:st_rec_qs > 0 }}
 		set_variable = {{ name = st_rec_t value = var:st_rec_lim }}
 		st_rec_gate_pt = yes
 		set_variable = {{ name = st_rec_t value = var:st_rec_cap }}
@@ -1622,10 +1691,23 @@ def gain(m, t):
         (t + q0) x spread(t) - t x shipping - q0 x spread(0)
     i.e. both deals together minus the existing one alone. The orders the
     model starts from hold q0 already, so spread(0) is today's real price
-    difference. q0 = 0 gives the new deal's own gain, as before."""
+    difference. q0 = 0 gives the new deal's own gain, as before.
+
+    qx (2026-12-02, measured on Spain's archives): what the player sends of
+    the good to OTHER partners. t more raise our price for those units too,
+    so they earn qx x (ph(t) - ph today) less; their partners' prices do not
+    move. docs/smart-treaties-next.md, "a second deal on a good already sent"."""
     ph, pp, *_ = sides(m, t)
     q0 = m.get("q0", 0)
-    return t * (pp - ph - m["ship"]) + q0 * ((pp - ph) - (m["pp"] - m["ph"]))
+    return (t * (pp - ph - m["ship"]) + q0 * ((pp - ph) - (m["pp"] - m["ph"]))
+            - m.get("qx", 0) * (ph - m["ph"]))
+
+
+def stacked(m):
+    """Anything of the good already sent, to this partner or another: the
+    joint gain can then dip in the first units and pay later, and peak at a
+    kink (port(), stack_pays())."""
+    return m.get("q0", 0) + m.get("qx", 0) > 0
 
 
 def marginal(m, t):
@@ -1634,17 +1716,19 @@ def marginal(m, t):
     rh, rp = imb(b, sh), imb(bp, s)
     slope_h = max(kh / max(sh, .01), kh * sh / max(b, .01) / max(b, .01)) if -1 < rh < 1 else 0
     slope_p = max(kp * bp / max(s, .01) / max(s, .01), kp / max(bp, .01)) if -1 < rp < 1 else 0
-    return pp - ph - m["ship"] - (t + m.get("q0", 0)) * (slope_h + slope_p)
+    return (pp - ph - m["ship"] - (t + m.get("q0", 0)) * (slope_h + slope_p)
+            - m.get("qx", 0) * slope_h)
 
 
 def stack_identity(m, t):
     """The joint gain written the other way, for the self-test: the new deal's
     own gain minus what it costs the q0 units already sent (the partner's
-    price falls, ours rises)."""
-    own = dict(m, q0=0)
+    price falls, ours rises) and the qx sent elsewhere (ours rises)."""
+    own = dict(m, q0=0, qx=0)
     ph0, pp0, *_ = sides(m, 0)
     ph, pp, *_ = sides(m, t)
-    return gain(own, t) - m.get("q0", 0) * ((pp0 - pp) + (ph - ph0))
+    return (gain(own, t) - m.get("q0", 0) * ((pp0 - pp) + (ph - ph0))
+            - m.get("qx", 0) * (ph - ph0))
 
 
 def home_ceiling(m):
@@ -1675,7 +1759,7 @@ def stack_pays(m):
 def port(m):
     """st_rec_search, line for line."""
     cap = m["cap"]
-    if gain(m, 10) <= 0 and not (m.get("q0", 0) > 0 and stack_pays(m)):
+    if gain(m, 10) <= 0 and not (stacked(m) and stack_pays(m)):
         return None
     lim = max(10.0, min(cap, home_ceiling(m)))
     q = 10.0
@@ -1693,14 +1777,14 @@ def port(m):
         # can still rise, and the near-kink step went there (Best up to 12%
         # above the best within the limit, check_price_model 2026-12-02).
         if (kink - q > 0 and min(q * 1.2 + 2, cap) - kink >= 0
-                and (m.get("q0", 0) <= 0 or lim - kink >= 0)):
+                and (not stacked(m) or lim - kink >= 0)):
             q = better(kink, q)
     # A good already sent: the joint gain can peak AT a kink and fall, then
     # rise again past it (the q0 units feel the price slope's jump there), so
     # the climb may step over the peak. Each kink is tried within the limit,
     # wherever it lies (3 of 1,630 stacked shapes up to 17% short without it).
     # Only then, so a suggestion never finds what Best cannot.
-    if m.get("q0", 0) > 0:
+    if stacked(m):
         for kink in kinks:
             if lim - kink >= 0:
                 q = better(kink, q)
@@ -1738,11 +1822,12 @@ def selftest(n=5000, seed=7):
     for _ in range(n):
         m = random_shape(rnd, rnd.random() < .5)
         m["q0"] = rnd.uniform(1, 500)
+        m["qx"] = rnd.choice([0.0, rnd.uniform(1, 500)])
         t = rnd.uniform(10, 2000)
         bad += abs(gain(m, t) - stack_identity(m, t)) > 1e-6 * max(1.0, abs(gain(m, t)))
     print(f"self-test (joint gain = own gain - loss on the units already sent): {bad} of {n} differ")
     ok = ok and bad == 0
-    for deviate, stacked in ((False, False), (True, False), (True, True)):
+    for deviate, stacked in ((False, False), (True, False), (True, "q0"), (True, "qx"), (True, "both")):
         rnd = random.Random(seed)
         short, worst, tested, missed = 0, 0.0, 0, 0
         for _ in range(n):
@@ -1750,8 +1835,12 @@ def selftest(n=5000, seed=7):
             if stacked:
                 # The orders hold what is already sent (the observer: sender
                 # buy +1.00 per unit sent, receiver sell +1.00), so q0 never
-                # exceeds our buy orders or the partner's sell orders.
-                m["q0"] = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+                # exceeds our buy orders or the partner's sell orders, and
+                # q0 + qx never exceeds our buy orders.
+                if stacked in ("q0", "both"):
+                    m["q0"] = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+                if stacked in ("qx", "both"):
+                    m["qx"] = min(10 ** rnd.uniform(1, 3), m["bh"] - m.get("q0", 0))
             q = port(m)
             hi = max(10.0, min(m["cap"], home_ceiling(m)))
             xs = [10 + i * (hi - 10) / 4000 for i in range(4001)]
@@ -1772,7 +1861,9 @@ def selftest(n=5000, seed=7):
                 # price cliff (realistic stacked shapes, 2026-12-02)
                 short += gap > 0.02 and brute - got > 0.5
         label = 'real prices off the rule' if deviate else 'real prices on the rule'
-        print(f"self-test ({label}{', a good already sent' if stacked else ''}): "
+        what = {"q0": ", a good already sent to this partner", "qx": ", a good already sent to others",
+                "both": ", a good already sent to this partner and others"}.get(stacked, "")
+        print(f"self-test ({label}{what}): "
               f"{tested} profitable shapes of {n}; {short} more than 2% below brute force "
               f"({100 * short / max(tested, 1):.2f}%); worst {100 * worst:.2f}%"
               + (f"; {missed} skipped that pay more than 1 a week" if stacked else ""))

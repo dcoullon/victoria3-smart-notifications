@@ -92,6 +92,9 @@ st_rec_scan = {
 	if = { limit = { has_variable = st_rec_hc } remove_variable = st_rec_hc }
 	if = { limit = { has_variable = st_rec_lim } remove_variable = st_rec_lim }
 	if = { limit = { has_variable = st_rec_q0 } remove_variable = st_rec_q0 }
+	if = { limit = { has_variable = st_rec_qx } remove_variable = st_rec_qx }
+	if = { limit = { has_variable = st_rec_qs } remove_variable = st_rec_qs }
+	if = { limit = { has_variable = st_rec_qall } remove_variable = st_rec_qall }
 	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 	if = { limit = { has_variable = st_rec_lc } remove_variable = st_rec_lc }
 }
@@ -130,6 +133,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -159,6 +163,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -188,6 +193,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -217,6 +223,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -246,6 +253,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -275,6 +283,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -304,6 +313,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -333,6 +343,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 12 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -362,6 +373,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 12 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -391,6 +403,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 10 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -420,6 +433,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 10 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -449,6 +463,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 9 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -478,6 +493,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -507,6 +523,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -536,6 +553,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 7 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -565,6 +583,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -594,6 +613,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -623,6 +643,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -652,6 +673,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -681,6 +703,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -710,6 +733,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -739,6 +763,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 7 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -768,6 +793,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -797,6 +823,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -826,6 +853,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -855,6 +883,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -884,6 +913,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -913,6 +943,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 6 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -942,6 +973,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -971,6 +1003,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1000,6 +1033,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1029,6 +1063,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 7 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1058,6 +1093,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1087,6 +1123,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1116,6 +1153,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1145,6 +1183,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1174,6 +1213,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1203,6 +1243,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1232,6 +1273,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1261,6 +1303,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1290,6 +1333,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1319,6 +1363,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 8 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1348,6 +1393,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1377,6 +1423,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1406,6 +1453,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1435,6 +1483,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1464,6 +1513,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 3.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1493,6 +1543,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1522,6 +1573,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 4 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1551,6 +1603,7 @@ st_rec_scan_goods = {
 		if = {
 			limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 			set_variable = { name = st_rec_tq value = 1.5 }
+			set_variable = { name = st_rec_qall value = st_rec_in_qall }
 			st_rec_good_start = yes
 			every_market = {
 				limit = {
@@ -1610,6 +1663,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1637,6 +1691,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1664,6 +1719,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1691,6 +1747,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1718,6 +1775,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1745,6 +1803,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1772,6 +1831,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1799,6 +1859,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 12 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1826,6 +1887,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 12 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1853,6 +1915,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 10 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1880,6 +1943,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 10 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1907,6 +1971,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 9 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1934,6 +1999,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1961,6 +2027,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -1988,6 +2055,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 7 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2015,6 +2083,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2042,6 +2111,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2069,6 +2139,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2096,6 +2167,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2123,6 +2195,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2150,6 +2223,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2177,6 +2251,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 7 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2204,6 +2279,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2231,6 +2307,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2258,6 +2335,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2285,6 +2363,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2312,6 +2391,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2339,6 +2419,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 6 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2366,6 +2447,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2393,6 +2475,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2420,6 +2503,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2447,6 +2531,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 7 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2474,6 +2559,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2501,6 +2587,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2528,6 +2615,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2555,6 +2643,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2582,6 +2671,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2609,6 +2699,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2636,6 +2727,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2663,6 +2755,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2690,6 +2783,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2717,6 +2811,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 8 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2744,6 +2839,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2771,6 +2867,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2798,6 +2895,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2825,6 +2923,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2852,6 +2951,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 3.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2879,6 +2979,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2906,6 +3007,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 4 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2933,6 +3035,7 @@ st_rec_scan_one = {
 			if = {
 				limit = { var:st_rec_sur >= 10 scope:st_rec_h = { is_tradeable = yes } }
 				set_variable = { name = st_rec_tq value = 1.5 }
+				set_variable = { name = st_rec_qall value = st_rec_in_qall }
 				every_market = {
 					limit = {
 						NOT = { this = scope:st_rec_home }
@@ -2982,6 +3085,9 @@ st_rec_scan_one = {
 	if = { limit = { has_variable = st_rec_hc } remove_variable = st_rec_hc }
 	if = { limit = { has_variable = st_rec_lim } remove_variable = st_rec_lim }
 	if = { limit = { has_variable = st_rec_q0 } remove_variable = st_rec_q0 }
+	if = { limit = { has_variable = st_rec_qx } remove_variable = st_rec_qx }
+	if = { limit = { has_variable = st_rec_qs } remove_variable = st_rec_qs }
+	if = { limit = { has_variable = st_rec_qall } remove_variable = st_rec_qall }
 	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 	if = { limit = { has_variable = st_rec_lc } remove_variable = st_rec_lc }
 }
@@ -3009,6 +3115,8 @@ st_rec_try_partner_x = {
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
 		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
+		set_variable = { name = st_rec_qx value = st_rec_in_qx }
+		set_variable = { name = st_rec_qs value = st_rec_in_qs }
 		st_rec_gate = yes
 		if = {
 			limit = { var:st_rec_gq > 0 }
@@ -3016,7 +3124,7 @@ st_rec_try_partner_x = {
 			st_rec_search = yes
 			set_variable = { name = st_rec_t value = var:st_rec_q }
 			set_variable = { name = st_rec_gq value = st_rec_gain }
-			if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
+			if = { limit = { var:st_rec_qs > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|qx=[THIS.Var('st_rec_qx').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
 			set_variable = { name = st_rec_best value = var:st_rec_gq }
 			set_variable = { name = st_rec_bestq value = var:st_rec_q }
 			set_variable = { name = st_rec_bc value = scope:st_rec_c }
@@ -3066,7 +3174,7 @@ st_rec_try_partner_x = {
 						}
 			}
 		}
-		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
+		else_if = { limit = { var:st_rec_qs > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|qx=[THIS.Var('st_rec_qx').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3097,6 +3205,8 @@ st_rec_try_partner = {
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
 		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
+		set_variable = { name = st_rec_qx value = st_rec_in_qx }
+		set_variable = { name = st_rec_qs value = st_rec_in_qs }
 		# Worth a search? (st_rec_gate)
 		st_rec_gate = yes
 		if = {
@@ -3105,7 +3215,7 @@ st_rec_try_partner = {
 			st_rec_search = yes
 			set_variable = { name = st_rec_t value = var:st_rec_q }
 			set_variable = { name = st_rec_gq value = st_rec_gain }
-			if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
+			if = { limit = { var:st_rec_qs > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|qx=[THIS.Var('st_rec_qx').GetValue|2]|q=[THIS.Var('st_rec_q').GetValue|2]|gain=[THIS.Var('st_rec_gq').GetValue|2]" }
 			set_variable = { name = st_rec_d value = st_rec_vs_best }
 			if = {
 				limit = { var:st_rec_d > 0 }
@@ -3115,7 +3225,7 @@ st_rec_try_partner = {
 				set_variable = { name = st_rec_bk value = scope:st_rec_g }
 			}
 		}
-		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
+		else_if = { limit = { var:st_rec_qs > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|qx=[THIS.Var('st_rec_qx').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3166,7 +3276,7 @@ st_rec_search = {
 		# A good already sent: each kink wherever it lies within the limit
 		# (port() in the mirror: the joint gain can peak at a kink).
 		if = {
-			limit = { var:st_rec_q0 > 0 }
+			limit = { var:st_rec_qs > 0 }
 			set_variable = { name = st_rec_t value = st_rec_kink_p }
 			st_rec_try_in_lim = yes
 			set_variable = { name = st_rec_t value = st_rec_kink_h }
@@ -3192,7 +3302,7 @@ st_rec_gate = {
 	set_variable = { name = st_rec_t value = 10 }
 	set_variable = { name = st_rec_gq value = st_rec_gain }
 	if = {
-		limit = { var:st_rec_gq <= 0 var:st_rec_q0 > 0 }
+		limit = { var:st_rec_gq <= 0 var:st_rec_qs > 0 }
 		set_variable = { name = st_rec_t value = var:st_rec_lim }
 		st_rec_gate_pt = yes
 		set_variable = { name = st_rec_t value = var:st_rec_cap }

@@ -149,7 +149,7 @@ class Market:
 
     def __init__(self, g, home="ArticleDraft.GetFirstOrSource.GetMarket.Self",
                  partner="ArticleDraft.GetSecondOrTarget.GetMarket.Self",
-                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS, q0=None, base=None):
+                 adj=D_ADJ, far=D_FAR, points=CHAIN_POINTS, q0=None, base=None, qx=None):
         """adj: the "markets border" test, or True/False when the caller has
         already settled it (the goods cards: one branch per answer, so no
         formula inside repeats the check). far: the "other continent" test
@@ -163,9 +163,18 @@ class Market:
         price scale K, which stays anchored on today's real prices, and the
         AI's cap. The climb's limit and the kinks move up by base.
         None leaves every formula as it was (2026-12-02: a renegotiation
-        draft priced the 153 already sent as 153 more)."""
+        draft priced the 153 already sent as 153 more).
+        qx: what the player sends of this good to OTHER partners (qx_expr).
+        The deal raises our price for those units too, so the gain loses
+        qx x (our price after q - today's), and our price slope weighs
+        q + q0 + qx (gen_st_recommender.gain, 2026-12-02). None leaves every
+        formula as it was."""
         self.points = points
         self.q0 = q0
+        self.qx = qx
+        # Anything already sent, to this partner or others (stacked() in the
+        # mirror): what the q0 > 0 gates test.
+        self.q_any = q0 if qx is None else qx if q0 is None else add(q0, qx)
         self.qa = base   # not self.base: that is the good's base price (below)
         gh = f"{g}.WithMarketContext({home})"
         gp = f"{g}.WithMarketContext({partner})"
@@ -230,7 +239,7 @@ class Market:
         # so does every larger quantity (and 10 is vanilla's minimum).
         self.pays10 = gt(self.gain(fx(10)), fx(0))
         self.pays10_only = self.pays10
-        if q0 is not None:
+        if self.q_any is not None:
             # Not with a good already sent: the joint gain can dip below zero
             # in the first units and pay later (st_rec_gate, stack_pays in
             # gen_st_recommender; code review 2026-12-02). Then the limit, the
@@ -243,7 +252,7 @@ class Market:
             any_later = later[0]
             for c in later[1:]:
                 any_later = f"Or({any_later}, {c})"
-            self.pays10 = f"Or({self.pays10}, And({gt(q0, fx(0))}, {any_later}))"
+            self.pays10 = f"Or({self.pays10}, And({gt(self.q_any, fx(0))}, {any_later}))"
             # No first-unit shortcut with q0: the joint gain can pay at 10
             # units with a first unit that does not (5 of 690 shapes stored
             # nothing, check_price_model 2026-12-02). The 10-unit test decides.
@@ -282,13 +291,21 @@ class Market:
 
     def gain(self, q):
         if self.q0 is None:
-            return mul(q, sub(self.spread(q), self.ship_unit))
-        # (q + q0) x spread(q) - q x shipping - q0 x spread(0): the spread
-        # written once, so a formula grows by the q0 read only.
-        out = mul(add(q, self.q0), self.spread(q))
-        if self.ship_unit != fx(0):
-            out = sub(out, mul(q, self.ship_unit))
-        return sub(out, mul(self.q0, self.spread0))
+            out = mul(q, sub(self.spread(q), self.ship_unit))
+        else:
+            # (q + q0) x spread(q) - q x shipping - q0 x spread(0): the spread
+            # written once, so a formula grows by the q0 read only.
+            out = mul(add(q, self.q0), self.spread(q))
+            if self.ship_unit != fx(0):
+                out = sub(out, mul(q, self.ship_unit))
+            out = sub(out, mul(self.q0, self.spread0))
+        return out if self.qx is None else sub(out, self.cross(q))
+
+    def cross(self, q):
+        """What q units cost the qx sent to other partners: qx x (our price
+        after q - today's). In a renegotiation ph1(base) is today's price,
+        so this is the move from today's quantity, as the stack is."""
+        return mul(self.qx, sub(self.ph1(q), self.ph))
 
     def marginal(self, q):
         """d gain / d q: spread - shipping - q x (price slopes). A slope is
@@ -301,7 +318,8 @@ class Market:
         slope_p = sel(free(self.rp(q)), mx(div(div(mul(self.kp, self.bp), safe(s)), safe(s)),
                                           div(self.kp, safe(self.bp))), fx(0))
         held = q if self.q0 is None else add(q, self.q0)
-        return sub(sub(self.spread(q), self.ship_unit), mul(held, add(slope_h, slope_p)))
+        out = sub(sub(self.spread(q), self.ship_unit), mul(held, add(slope_h, slope_p)))
+        return out if self.qx is None else sub(out, mul(self.qx, slope_h))
 
     def over_lim(self, p):
         """p > lim, for a literal quantity p >= 10, without building lim (49
@@ -325,8 +343,12 @@ class Market:
         # With q0 each side weighs (b + q0) c(b) - (a + q0) c(a): the joint
         # gain's difference (its q0 x spread(0) cancels).
         w = (lambda x: fx(x)) if self.q0 is None else (lambda x: add(fx(x), self.q0))
-        side = lambda k, c: mul(k, add(sub(mul(w(b), c(fx(b))), mul(w(a), c(fx(a)))), k43))
-        diff = sub(side(self.kp, lambda q: clamp1(self.rp(q))), side(self.kh, lambda q: clamp1(self.rh(q))))
+        # With qx our side also weighs qx (c(b) - c(a)): qx x (ph1(b) -
+        # ph1(a)), the cross cost's difference (today's price cancels).
+        wh = w if self.qx is None else (lambda x: add(w(x), self.qx))
+        side = lambda k, c, w: mul(k, add(sub(mul(w(b), c(fx(b))), mul(w(a), c(fx(a)))), k43))
+        diff = sub(side(self.kp, lambda q: clamp1(self.rp(q)), w),
+                   side(self.kh, lambda q: clamp1(self.rh(q)), wh))
         ship = fx(0) if self.ship_unit == fx(0) else mul(self.ship_unit, fx(round(b - a, 3)))
         return gt(diff, ship)
 
@@ -349,14 +371,19 @@ class Market:
         out = []
         top = fx(round(FOUR_THIRDS + 1, 5))
         low = fx(round(FOUR_THIRDS - 1, 5))
-        for x, past, at in ((self.kinks[0], self.lim,
-                             lambda x: sub(sub(mul(self.kp, top), self.ph1(x)), self.ship_unit)),
-                            (self.kinks[1], self.cap,
-                             lambda x: sub(sub(self.pp1(x), mul(self.kh, low)), self.ship_unit))):
+        for x, past, at, home in ((self.kinks[0], self.lim,
+                                   lambda x: sub(sub(mul(self.kp, top), self.ph1(x)), self.ship_unit),
+                                   self.ph1),
+                                  (self.kinks[1], self.cap,
+                                   lambda x: sub(sub(self.pp1(x), mul(self.kh, low)), self.ship_unit),
+                                   lambda x: mul(self.kh, low))):
             # With q0: (x + q0) x at(x) - q0 x (spread(0) - shipping), the
             # joint gain at the kink (at(x) is spread(x) - shipping).
             g = (mul(x, at(x)) if self.q0 is None else
                  sub(mul(add(x, self.q0), at(x)), mul(self.q0, sub(self.spread0, self.ship_unit))))
+            # With qx: minus qx x (our price there - today's).
+            if self.qx is not None:
+                g = sub(g, mul(self.qx, sub(home(x), self.ph)))
             out.append(sel(f"Or({gt(x, past)}, {lt(x, fx(10))})", fx(-10000000), g))
         return out
 
@@ -473,21 +500,22 @@ class Market:
         out.append(f"ArticleDraft.SetQuantity({sel(g(gt(self.gain(self.lim), self.gain(q))), self.lim, q)})")
         for kk in self.kinks:
             near = f"And({gt(kk, q)}, Not({gt(kk, mn(self.cap, add(mul(q, fx(1.2)), fx(2))))}))"
-            if self.q0 is not None:
+            if self.q_any is not None:
                 # within the limit too, only when q0 > 0 (port() in
                 # gen_st_recommender): q0 is an expression even when it reads
                 # 0, and an ungated limit moved Best off the scan's quantity
                 # for goods not sent (code review 2026-12-02: 692 -> 656).
-                near = f"And({near}, Or(Not({gt(self.q0, fx(0))}), Not({gt(kk, self.lim)})))"
+                # q0 + qx since qx exists (stacked() in the mirror).
+                near = f"And({near}, Or(Not({gt(self.q_any, fx(0))}), Not({gt(kk, self.lim)})))"
             ok = f"And({near}, {gt(self.gain(kk), self.gain(q))})"
             out.append(f"ArticleDraft.SetQuantity({sel(g(ok), kk, q)})")
         # A good already sent: each kink within the limit, wherever it lies
         # (port() in gen_st_recommender: the joint gain can peak at a kink),
         # floored at 10 as port() does.
-        if self.q0 is not None:
+        if self.q_any is not None:
             for kk in self.kinks:
                 k10 = mx(kk, fx(10))
-                ok = (f"And(And({gt(self.q0, fx(0))}, Not({gt(k10, self.lim)})), "
+                ok = (f"And(And({gt(self.q_any, fx(0))}, Not({gt(k10, self.lim)})), "
                       f"{gt(self.gain(k10), self.gain(q))})")
                 out.append(f"ArticleDraft.SetQuantity({sel(g(ok), k10, q)})")
         # One more unit if it pays: whole-unit rounding left tobacco at 19
@@ -629,9 +657,24 @@ def qa_expr(goods):
             f".AddScope('st_pt', TreatyDraft.GetAmendedTreaty.MakeScope).ScriptValue('st_draft_qa')")
 
 
+def qx_expr(goods, value="st_draft_qx"):
+    """What the player sends of `goods` to countries OTHER than the draft's
+    partner (st_draft_qx, gen_st_recommender.script_values): a new deal
+    raises our price for those units too (2026-12-02, measured on Spain's
+    archives: a median 22% of the figure shown). The player passed as a
+    scope, whose treaties the value walks. value="st_draft_qsent": q0 + qx
+    in one walk, for the goods cards' gate."""
+    return (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
+            f".AddScope('st_pg', {goods}.MakeScope)"
+            f".AddScope('st_pp', GetPlayer.MakeScope).ScriptValue('{value}')")
+
+
 Q0_D = q0_expr("ArticleDraft.GetGoods")
 Q0_C = q0_expr("Goods")
-D = Market("ArticleDraft.GetGoods", q0=Q0_D)
+QX_D = qx_expr("ArticleDraft.GetGoods")
+QX_C = qx_expr("Goods")
+QANY_C = qx_expr("Goods", "st_draft_qsent")
+D = Market("ArticleDraft.GetGoods", q0=Q0_D, qx=QX_D)
 C = Market("Goods")
 D_Q = "ArticleDraft.GetQuantity"
 D_PH1, D_PP1 = D.ph1(D_Q), D.pp1(D_Q)
@@ -641,14 +684,19 @@ D_MARGIN = D.margin(D_Q)
 D_STACK = mul(Q0_D, sub(D.spread(D_Q), D.spread0))
 D_HAS_Q0 = gt(Q0_D, fx(0))
 C_HAS_Q0 = gt(Q0_C, fx(0))
+# What this draft changes on the units sent to other partners (0 when none),
+# shown as a change, so negative: minus the cost (Market.cross).
+D_CROSS = sub(fx(0), D.cross(D_Q))
+D_HAS_QX = gt(QX_D, fx(0))
+C_HAS_QX = gt(QX_C, fx(0))
 D_TQ = D.tq
 D_SHIP_LO = mul(div(D_Q, D_TQ), MMP)
 D_SHIP_HI = mul(D_SHIP_LO, fx(ROUTE_HI))
 D_SHIP_MID = mul(D_SHIP_LO, sel(D_FAR, fx(ROUTE_FAR), fx(ROUTE_NEAR)))
 D_NET_LO = sub(D_MARGIN, D_SHIP_HI)
 D_NET_HI = sub(D_MARGIN, D_SHIP_LO)
-D_NET_MID = add(sub(D_MARGIN, D_SHIP_MID), D_STACK)
-D_NET_LAND = add(D_MARGIN, D_STACK)
+D_NET_MID = add(add(sub(D_MARGIN, D_SHIP_MID), D_STACK), D_CROSS)
+D_NET_LAND = add(add(D_MARGIN, D_STACK), D_CROSS)
 # A renegotiation draft (2026-12-02, after the 0.17 run): the article's
 # quantity replaces what the amended treaty already sends (QA, the market's
 # base), so the net is what the article earns at that quantity, priced from
@@ -658,13 +706,14 @@ D_NET_LAND = add(D_MARGIN, D_STACK)
 QA_D = qa_expr("ArticleDraft.GetGoods")
 QA_HAS = gt(QA_D, fx(0))
 Q0R_D = sub(Q0_D, QA_D)
-DR = Market("ArticleDraft.GetGoods", q0=Q0R_D, base=QA_D)
+DR = Market("ArticleDraft.GetGoods", q0=Q0R_D, base=QA_D, qx=QX_D)
 R_PH1, R_PP1 = DR.ph1(D_Q), DR.pp1(D_Q)
 R_MARGIN = DR.margin(D_Q)
 R_STACK = mul(Q0R_D, sub(DR.spread(D_Q), DR.spread0))
 R_HAS_Q0 = gt(Q0R_D, fx(0))
-R_NET_MID = add(sub(R_MARGIN, D_SHIP_MID), R_STACK)
-R_NET_LAND = add(R_MARGIN, R_STACK)
+R_CROSS = sub(fx(0), DR.cross(D_Q))
+R_NET_MID = add(add(sub(R_MARGIN, D_SHIP_MID), R_STACK), R_CROSS)
+R_NET_LAND = add(add(R_MARGIN, R_STACK), R_CROSS)
 RENEG = "TreatyDraft.IsRenegotiation"
 D_QAI = D.q_ai
 D_QMAX_SEND, D_QACC_SEND = D.q_max_send, D.q_accept_send
@@ -676,7 +725,7 @@ D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
 # such a draft just never shows the "no quantity pays" hint; the net under
 # the quantity still shows a loss (2026-12-02).
 # Hidden in a renegotiation too: its own test would read QA every frame.
-D_PAYS = f"Or(Or({D.pays10_only}, {D_HAS_Q0}), {RENEG})"
+D_PAYS = f"Or(Or({D.pays10_only}, {gt(QX_D, fx(0))}), Or({D_HAS_Q0}, {RENEG}))"
 D_SHOW = "And(ArticleDraft.HasType('goods_transfer'), Country.IsLocalPlayer)"
 # Same tests without relying on the widget's Country context (the goods
 # popup), and only once a good is picked (run 11: the row showed "Net -80.1"
@@ -737,7 +786,7 @@ ROUTE_KEY = ("Concatenate4('st_rt_', ArticleDraft.GetSecondOrTarget.GetIDString,
 # and both seas (tag k in LAZY_MARKETS). Every other card the player sends
 # pays one st_draft_q0 read here and runs the chain it always ran; a card the
 # player receives stopped at st_mine and pays nothing.
-LAZY_GO = (f"PdxGuiWidget.FindChild('st_way').TriggerAnimation(Select_CString({gt(Q0_C, fx(0))}, "
+LAZY_GO = (f"PdxGuiWidget.FindChild('st_way').TriggerAnimation(Select_CString({gt(QANY_C, fx(0))}, "
            f"Select_CString(GetVariableSystem.Exists({ROUTE_KEY}), 'st_wcq', 'st_wxq'), "
            f"Select_CString(GetVariableSystem.Exists({ROUTE_KEY}), 'st_wc', 'st_wx')))")
 LAZY_WAY_Q = "PdxGuiWidget.FindChild('st_route').TriggerAnimation('st_rk')"
@@ -757,7 +806,8 @@ LAZY_MARKETS = (("l", Market("Goods", adj=True, **CHAIN_CTX)),
                 # k: a good already sent, the route read from the stored l/f/s
                 # (GUI variable reads, no border test inside).
                 ("k", Market("Goods", adj=f"GetVariableSystem.HasValue({ROUTE_KEY}, 'l')",
-                             far=f"GetVariableSystem.HasValue({ROUTE_KEY}, 'f')", q0=Q0_C, **CHAIN_CTX)))
+                             far=f"GetVariableSystem.HasValue({ROUTE_KEY}, 'f')", q0=Q0_C, qx=QX_C,
+                             **CHAIN_CTX)))
 # The first unit's margin after shipping (Market.edge): the margin per unit
 # only falls as quantity grows, so a card at or below 0 here cannot pay at 10
 # units either, and skips the 10-unit test (139 steps against 22).
@@ -772,16 +822,16 @@ C_CHAIN_FAR = Market("Goods", adj=False, far=True, **CHAIN_CTX).chain()
 
 # Picking a good lands where Best would (Damien: the default IS Best),
 # including past the cap while acceptance stays positive.
-CP = Market("Goods", q0=Q0_C)
+CP = Market("Goods", q0=Q0_C, qx=QX_C)
 C_PICK_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in CP.register(C_MINE) + CP.past_cap(C_MINE))
 # Best and thumbs-up only show when the player sends, and both buttons carry
 # datacontext = the partner's market: short names again.
-DB = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self", q0=Q0_D)
+DB = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self", q0=Q0_D, qx=QX_D)
 D_BEST_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.register() + DB.past_cap())
 D_ACCEPT_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.accept_search())
 # The same two buttons for a renegotiation draft, shown only then.
 DBR = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self",
-             q0=Q0R_D, base=QA_D)
+             q0=Q0R_D, base=QA_D, qx=QX_D)
 # Best always lands on a quantity the AI accepts, in a renegotiation too
 # (Damien, 2026-12-02): the AI scores a renegotiated quantity on today's
 # orders, which already hold it, so Best can land well below what the treaty
@@ -935,6 +985,10 @@ types smart_trade_types {
 						text = "ST_D_STACK"
 					}
 					custom_tooltip_textbox = {
+						visible = "[@@D_HAS_QX@@]"
+						text = "ST_D_CROSS"
+					}
+					custom_tooltip_textbox = {
 						visible = "[@@D_ADJ@@]"
 						text = "ST_D_NET_LAND"
 					}
@@ -949,6 +1003,10 @@ types smart_trade_types {
 					custom_tooltip_textbox = {
 						visible = "[@@R_HAS_Q0@@]"
 						text = "ST_D_STACK_R"
+					}
+					custom_tooltip_textbox = {
+						visible = "[@@D_HAS_QX@@]"
+						text = "ST_D_CROSS_R"
 					}
 					custom_tooltip_textbox = {
 						visible = "[@@D_ADJ@@]"
@@ -980,6 +1038,10 @@ types smart_trade_types {
 				custom_tooltip_textbox = {
 					visible = "[@@C_HAS_Q0@@]"
 					text = "ST_C_STACK"
+				}
+				custom_tooltip_textbox = {
+					visible = "[@@C_HAS_QX@@]"
+					text = "ST_C_CROSS"
 				}
 			}
 		}

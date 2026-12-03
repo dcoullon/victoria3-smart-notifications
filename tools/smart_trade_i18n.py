@@ -284,6 +284,35 @@ S["ST_C_STACK"] = {
     "korean": f"이미 주당 {_Q0C}을(를) 보내고 있습니다. 이 금액은 두 양도를 합쳐 기존 하나보다 더 버는 몫입니다.",
     "turkish": f"Onlara zaten haftada {_Q0C} gönderiyorsunuz. Tutar, iki transferin birlikte ilkinden fazla kazandırdığı kısımdır.",
 }
+# The same good sent to OTHER countries (2026-12-02, measured on Spain's
+# archives): the deal raises our price for those units too.
+_QXD, _QXC, _DX = "[@@QX_D@@|0]", "[@@QX_C@@|0]", "@money![@@D_CROSS@@|D+=]"
+S["ST_D_CROSS"] = {
+    "english": f"Already sent to other countries: {_QXD} a week. This deal changes what those transfers earn by {_DX}.",
+    "french": f"Déjà envoyé à d'autres pays : {_QXD} par semaine. Cet accord change ce que ces transferts rapportent de {_DX}.",
+    "german": f"Bereits an andere Länder gesendet: {_QXD} pro Woche. Dieses Abkommen ändert den Ertrag dieser Übereignungen um {_DX}.",
+    "spanish": f"Ya enviado a otros países: {_QXD} por semana. Este acuerdo cambia lo que rinden esas transferencias en {_DX}.",
+    "braz_por": f"Já enviado para outros países: {_QXD} por semana. Este acordo altera o que essas transferências rendem em {_DX}.",
+    "polish": f"Już wysyłane do innych krajów: {_QXD} na tydzień. Ta umowa zmienia zysk z tych transferów o {_DX}.",
+    "russian": f"Уже отправляется в другие страны: {_QXD} в неделю. Эта сделка меняет доход от тех передач на {_DX}.",
+    "simp_chinese": f"已向其他国家输送：每周{_QXD}。本协议使那些输送的收益变化{_DX}。",
+    "japanese": f"他国へ送付済み：週{_QXD}。この取り決めにより、それらの譲渡の収益が{_DX}変わります。",
+    "korean": f"다른 나라에 이미 보내는 양: 주당 {_QXD}. 이 협정으로 그 양도들의 수익이 {_DX}만큼 바뀝니다.",
+    "turkish": f"Diğer ülkelere zaten gönderilen: haftada {_QXD}. Bu anlaşma o transferlerin kazancını {_DX} değiştirir.",
+}
+S["ST_C_CROSS"] = {
+    "english": f"You already send {_QXC} a week to other countries. The figure takes off what this deal costs those transfers.",
+    "french": f"Vous en envoyez déjà {_QXC} par semaine à d'autres pays. Le montant déduit ce que cet accord coûte à ces transferts.",
+    "german": f"Sie senden bereits {_QXC} pro Woche an andere Länder. Der Betrag zieht ab, was dieses Abkommen jene Übereignungen kostet.",
+    "spanish": f"Ya envías {_QXC} por semana a otros países. La cifra descuenta lo que este acuerdo cuesta a esas transferencias.",
+    "braz_por": f"Você já envia {_QXC} por semana para outros países. O valor desconta o que este acordo custa a essas transferências.",
+    "polish": f"Już wysyłasz {_QXC} na tydzień do innych krajów. Kwota uwzględnia, ile ta umowa kosztuje te transfery.",
+    "russian": f"Вы уже отправляете {_QXC} в неделю в другие страны. Из суммы вычтено, во что эта сделка обходится тем передачам.",
+    "simp_chinese": f"你已每周向其他国家输送{_QXC}。此数额已扣除本协议给那些输送带来的损失。",
+    "japanese": f"すでに他国へ週{_QXC}を送っています。この額は、この取り決めがそれらの譲渡に与える損失を差し引いたものです。",
+    "korean": f"이미 다른 나라에 주당 {_QXC}을(를) 보내고 있습니다. 이 금액은 이 협정이 그 양도들에 주는 손실을 뺀 값입니다.",
+    "turkish": f"Diğer ülkelere zaten haftada {_QXC} gönderiyorsunuz. Tutar, bu anlaşmanın o transferlere maliyeti düşülerek hesaplanır.",
+}
 S["ST_BEST_TIP"] = {
     "english": "Set the quantity to the most profitable volume.",
     "french": "Règle la quantité sur le volume le plus rentable.",
@@ -672,8 +701,8 @@ S["ST_D_RENEG_NOW_R"] = {
 # then what OTHER treaties send).
 _R_TOKENS = {"@@D_PP1@@": "@@R_PP1@@", "@@D_PH1@@": "@@R_PH1@@", "@@D_MARGIN@@": "@@R_MARGIN@@",
              "@@D_NET_MID@@": "@@R_NET_MID@@", "@@D_NET_LAND@@": "@@R_NET_LAND@@",
-             "@@D_STACK@@": "@@R_STACK@@", "@@Q0_D@@": "@@Q0R_D@@"}
-for _k in ("ST_D_MARGIN", "ST_D_STACK", "ST_D_NET_LAND", "ST_D_NET_SEA", "ST_ROW_D_LAND", "ST_ROW_D_SEA"):
+             "@@D_STACK@@": "@@R_STACK@@", "@@Q0_D@@": "@@Q0R_D@@", "@@D_CROSS@@": "@@R_CROSS@@"}
+for _k in ("ST_D_MARGIN", "ST_D_STACK", "ST_D_CROSS", "ST_D_NET_LAND", "ST_D_NET_SEA", "ST_ROW_D_LAND", "ST_ROW_D_SEA"):
     S[_k + "_R"] = {}
     for _l, _t in S[_k].items():
         for _a, _b in _R_TOKENS.items():

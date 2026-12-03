@@ -102,6 +102,46 @@ distribution, our price off the rule's floor and ceiling): median 82%, too
 extreme to quote as typical. A fix: the Q0 walk without the partner filter
 gives Q_other, and the cost is our side only.
 
+Built 2026-12-02 (Damien: "build it"), as QX. Joint gain now
+(t + Q0) x spread(t) - t x shipping - Q0 x spread(0) - QX x (ph(t) - ph today);
+marginal adds -QX x our slope. Every gate that opened on Q0 > 0 opens on
+Q0 + QX > 0 (stacked() in the mirror). Scan: st_rec_in_qall once per good,
+QX = that minus Q0. GUI: st_draft_qx walks the player's treaties (scope:st_pp
+= GetPlayer), not the partner's; 0 when the partner is the player. The
+goods cards gate on st_draft_qsent (Q0 + QX, one walk, replacing the Q0
+read). Tooltip lines ST_D_CROSS (+_R) and ST_C_CROSS, 11 languages.
+ST_REC|STACK lines gain |qx= and fire when Q0 + QX > 0.
+
+Accepted when:
+1. Mirror (--selftest): joint gain = own gain - both losses, 0 of 5000
+   differ; port() 0 shapes more than 2% short with QX only, Q0 only, both.
+2. check_price_model: script and GUI gain, marginal, card shortcuts and the
+   draft net under the quantity equal the mirror with QX (section 1c is new:
+   nothing checked the draft net before; without the QX term it misses by
+   0.37 of the price, so the check can fail); suggestions, Best, card and
+   renegotiation within their usual bars on stacked shapes, a third each Q0
+   only, QX only, both. QX = 0 leaves every figure unchanged.
+3. In game (confirmation run, human look): the Spain 1904 save, which sends
+   Germany meat (533), clothes (1,549) and luxury furniture (125). Draft a
+   Goods Transfer of meat to another country. Pass: the tooltip has "Already
+   sent to other countries: 533 a week" (or whatever the treaty sends then)
+   and the meat card's tooltip the matching ST_C_CROSS line; the next scan's
+   `ST_REC|STACK|meat|<that country>|q0=0|qx=533` agrees; a draft where the
+   player RECEIVES meat shows no such line; no st_draft_qx / st_draft_qsent
+   error in error.log (scope:st_pp in a value is new: st_rec_in_vmax_p is
+   the precedent).
+
+Measured: the full check passes 30 of 31. The one failure is the card on a
+shape where Q0 is the partner's whole supply (162.6 a week possible, card
+145): HEAD shows the same 145, and QX = 0 gives the same, so it is the card's
+8-point grid in a tiny market (check_price_model section 4's comment: 2 of
+764 such shapes), reached now because
+stacked_shape draws more random numbers. Best lands on the peak. Left failing
+rather than loosened. Cost: a card for a good sent nowhere 2,402 -> 2,405
+steps; the stacked card path 1,654-4,470 -> 2,273-5,872 steps and up to 38 ->
+56 script-value reads, and it now runs for every good sent to anyone, not
+only to this partner. GUI file 5.11 -> 6.26 MB.
+
 Measured with the price model on a 36-shape grid (Spain coffee orders, partner
 and Q0 assumed): the old figure is 1.03-1.89x the real one with 22 already
 sent, 1.18-11.94x with 100, and 10 of 36 suggested deals lose money overall.

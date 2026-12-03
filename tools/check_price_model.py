@@ -93,9 +93,9 @@ def card_chain(m, route, mine=True, gui_vars=None, seen=None):
     play several cards of one list; None starts empty. seen(line) is called
     with every on_start line run, before it is evaluated."""
     states = chain_states()
-    mk = dict(G.LAZY_MARKETS)["k" if m.get("q0", 0) > 0 else route]
+    mk = dict(G.LAZY_MARKETS)["k" if R.stacked(m) else route]
     extra = [(G.C_MINE, "True()" if mine else "False()"), (G.ONCE_KEY, "'key'"), (G.ROUTE_KEY, "'route'"),
-             (G.Q0_C, "@q0")]
+             (G.Q0_C, "@q0"), (G.QX_C, "@qx"), (G.QANY_C, "@qany")]
     env = gui_env(m)
     env["mmp"] = m["ship"] / (G.ROUTE_FAR if route == "f" else G.ROUTE_NEAR)
     gv = {} if gui_vars is None else gui_vars
@@ -186,15 +186,17 @@ def gui_eval(expr, env, market=None, extra=()):
 def gui_env(m, q=10.0):
     # Shipping per unit = mmp / tq x route; route 1 (same continent), tq 1.
     return dict(bh=m["bh"], sh=m["sh"], bp=m["bp"], sp=m["sp"], ph=m["ph"], pp=m["pp"],
-                base=m["base"], tq=1.0, mmp=m["ship"], q=q, q0=m.get("q0", 0.0))
+                base=m["base"], tq=1.0, mmp=m["ship"], q=q, q0=m.get("q0", 0.0), qx=m.get("qx", 0.0),
+                qany=m.get("q0", 0.0) + m.get("qx", 0.0))
 
 
 def gui_market(m):
     """The GUI's Market for a shape: overland when shipping is 0, else by sea."""
     q0 = "@q0" if "q0" in m else None   # the env's q0 (gui_env), a good already sent
+    qx = "@qx" if "qx" in m else None   # and to other partners
     if m["ship"] == 0:
-        return G.Market("G", home=H, partner=P, adj=True, far=False, q0=q0)
-    return G.Market("G", home=H, partner=P, adj=False, far=False, q0=q0)
+        return G.Market("G", home=H, partner=P, adj=True, far=False, q0=q0, qx=qx)
+    return G.Market("G", home=H, partner=P, adj=False, far=False, q0=q0, qx=qx)
 
 
 def shipped_register(m, which="DB"):
@@ -205,7 +207,8 @@ def shipped_register(m, which="DB"):
     not sent (code review: 692 -> 656)."""
     mk = getattr(G, which)
     q0 = G.Q0_D if which == "DB" else G.Q0_C
-    extra = [(q0, "@q0"), (G.C_MINE, "True()"),
+    qx = G.QX_D if which == "DB" else G.QX_C
+    extra = [(q0, "@q0"), (qx, "@qx"), (G.C_MINE, "True()"),
              (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"), (G.D_FAR, "False()")]
     q = 10.0
     for stmt in (mk.register() if which == "DB" else mk.register(G.C_MINE)):
@@ -216,9 +219,14 @@ def shipped_register(m, which="DB"):
 def stacked_shape(rnd):
     """A shape with a good already sent. The orders hold it (the observer:
     sender buy orders +1.00 per unit sent, receiver sell orders +1.00), so q0
-    never exceeds our buy orders or the partner's sell orders."""
+    never exceeds our buy orders or the partner's sell orders, and q0 + qx
+    (sent to other partners) never exceeds our buy orders. A third each: to
+    this partner only, to others only, both (qx since 2026-12-02)."""
     m = shape(rnd, True)
-    m["q0"] = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+    kind = rnd.randrange(3)
+    m["q0"] = 0.0 if kind == 1 else min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+    if kind:
+        m["qx"] = max(0.0, min(10 ** rnd.uniform(1, 3), m["bh"] - m["q0"]))
     return m
 
 
@@ -356,7 +364,8 @@ class Script:
         """st_rec_try_partner's inputs (minus the scope reads) and search."""
         self.var = dict(st_rec_bh=m["bh"], st_rec_sh=m["sh"], st_rec_bp=m["bp"], st_rec_sp=m["sp"],
                         st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"],
-                        st_rec_q0=m.get("q0", 0.0))
+                        st_rec_q0=m.get("q0", 0.0), st_rec_qx=m.get("qx", 0.0),
+                        st_rec_qs=m.get("q0", 0.0) + m.get("qx", 0.0))
         for n in ("kh", "kp", "hc", "lim"):
             self.var[f"st_rec_{n}"] = self.value(f"st_rec_in_{n}")
         # st_rec_gate as generated: 10 units, and with q0 the later points.
@@ -388,6 +397,8 @@ def run(n):
         m = shape(rnd, i % 2 == 1)
         if i % 3 == 2:
             m["q0"] = 10 ** rnd.uniform(1, 3)
+        if i % 5 >= 3:
+            m["qx"] = 10 ** rnd.uniform(1, 3)
         mk = gui_market(m)
         for _ in range(4):
             q = 10 ** rnd.uniform(1, 4)
@@ -397,7 +408,7 @@ def run(n):
             # Gain and marginal compared per unit, against the price level: 4/3
             # is written 1.33333, a 1e-5 relative difference that a large q
             # turns into whole pounds on a gain near zero.
-            held = q + m.get("q0", 0)
+            held = q + m.get("q0", 0) + m.get("qx", 0)
             slope = max(scale, abs(R.marginal(m, q) - (pp - ph - m["ship"])))
             for got, want in ((gui_eval(mk.ph1("ArticleDraft.GetQuantity"), env) / scale, ph / scale),
                               (gui_eval(mk.pp1("ArticleDraft.GetQuantity"), env) / scale, pp / scale),
@@ -421,6 +432,8 @@ def run(n):
             m["sh"] = rnd.uniform(1, 12)
         if i % 3 == 2:
             m["q0"] = 10 ** rnd.uniform(1, 3)
+        if i % 5 >= 3:
+            m["qx"] = 10 ** rnd.uniform(1, 3)
         mk, env = gui_market(m), gui_env(m)
         lim = gui_eval(mk.lim, env)
         for _ in range(4):
@@ -445,9 +458,11 @@ def run(n):
         m = shape(rnd, i % 2 == 1)
         if i % 3 == 2:
             m["q0"] = 10 ** rnd.uniform(1, 3)
+        if i % 5 >= 3:
+            m["qx"] = 10 ** rnd.uniform(1, 3)
         sc.var = dict(st_rec_bh=m["bh"], st_rec_sh=m["sh"], st_rec_bp=m["bp"], st_rec_sp=m["sp"],
                       st_rec_ph=m["ph"], st_rec_pp=m["pp"], st_rec_ship=m["ship"], st_rec_cap=m["cap"],
-                      st_rec_q0=m.get("q0", 0.0))
+                      st_rec_q0=m.get("q0", 0.0), st_rec_qx=m.get("qx", 0.0))
         sc.var["st_rec_kh"] = sc.value("st_rec_in_kh")
         sc.var["st_rec_kp"] = sc.value("st_rec_in_kp")
         for _ in range(4):
@@ -459,11 +474,32 @@ def run(n):
             # with q0 the slopes are multiplied by q + q0, so 4/3's 1e-5
             # rounding grows with it (2.3e-4 of the price, 2e-5 of the term).
             slope_term = abs(R.marginal(m, q) - (pp - ph - m["ship"]))
-            worst = max(worst, abs(sc.value("st_rec_gain") - R.gain(m, q)) / (q + m.get("q0", 0)) / scale,
+            worst = max(worst, abs(sc.value("st_rec_gain") - R.gain(m, q)) / (q + m.get("q0", 0) + m.get("qx", 0)) / scale,
                         abs(sc.value("st_rec_marginal") - R.marginal(m, q)) / max(scale, slope_term))
     good = worst < 1e-4
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] script gain and marginal vs the mirror: worst gap {worst:.2e} of the price")
+
+    # 1c. The draft's net under the quantity (overland: D_NET_LAND), as
+    # generated with its q0 and qx reads, equals the mirror's joint gain
+    # (2026-12-02: nothing checked it before qx entered it).
+    worst = 0.0
+    rnd = random.Random(9)
+    ex = [(G.Q0_D, "@q0"), (G.QX_D, "@qx")]
+    for i in range(n):
+        m = shape(rnd, i % 2 == 1)
+        m["ship"] = 0.0
+        m["q0"] = 0.0 if i % 3 == 0 else min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+        m["qx"] = 0.0 if i % 3 == 1 else max(0.0, min(10 ** rnd.uniform(1, 3), m["bh"] - m["q0"]))
+        for _ in range(4):
+            q = 10 ** rnd.uniform(1, 3.5)
+            ph, pp, *_ = R.sides(m, q)
+            got = gui_eval(G.D_NET_LAND, gui_env(m, q), G.D, ex)
+            worst = max(worst, abs(got - R.gain(m, q)) / (q + m["q0"] + m["qx"]) / max(ph, pp, 1.0))
+    good = worst < 1e-4
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] draft net (overland) as generated vs the mirror's joint gain: "
+          f"worst gap {worst:.2e} of the price")
 
     # 2 and 3. Searches against brute force, prices on and off the rule.
     for deviate in (False, True):
@@ -629,11 +665,12 @@ def run(n):
     return ok
 
 
-def reneg_total(m, qa, qo, T):
+def reneg_total(m, qa, qo, T, qx=0.0):
     """What a renegotiated article of T earns a week, plus what it changes
     on the qo other treaties send: the joint gain of moving T - qa with qa +
-    qo already sent, plus what the qa earn today (gen_smart_trade_gui DR)."""
-    return R.gain(dict(m, q0=qa + qo), T - qa) + qa * (m["pp"] - m["ph"] - m["ship"])
+    qo already sent, plus what the qa earn today (gen_smart_trade_gui DR).
+    qx: sent to other partners (their cost moves with T - qa too)."""
+    return R.gain(dict(m, q0=qa + qo, qx=qx), T - qa) + qa * (m["pp"] - m["ph"] - m["ship"])
 
 
 ACC_EXPR = "ArticleDraft.GetAcceptance(TreatyDraft.GetRightCountry.Self)"
@@ -665,7 +702,7 @@ def accepted_top(m, hi):
 
 
 def reneg_extra(m):
-    return [(G.QA_D, "@qa"), (G.Q0_D, "@q0all"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"),
+    return [(G.QA_D, "@qa"), (G.Q0_D, "@q0all"), (G.QX_D, "@qx"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"),
             (G.D_FAR, "False()"), (ACC_EXPR, "@acc")]
 
 
@@ -685,8 +722,8 @@ def past_cap_checks(n):
         if hc <= 11 or R.gain(m, 10) <= 0:
             continue
         tested += 1
-        ex = [(G.Q0_D, "@q0"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"), (G.D_FAR, "False()"),
-              (ACC_EXPR, "@acc")]
+        ex = [(G.Q0_D, "@q0"), (G.QX_D, "@qx"), (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"),
+              (G.D_FAR, "False()"), (ACC_EXPR, "@acc")]
         q = 10.0
         for stmt in G.DB.register() + G.DB.past_cap():
             q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(gui_env(m, q), q0=0.0, acc=acc_at(m, q)),
@@ -712,7 +749,7 @@ def renegotiation_checks(n):
     tob = dict(bh=14800.0, sh=24500.0, ph=20.2, bp=751.0, sp=703.0, pp=42.0, base=40.0, ship=10.70)
     tob["cap"] = max(10.0, tob["bp"] - tob["sp"] + 10)
     rnd = random.Random(8)
-    shapes = [(tob, 153.0, 0.0)]
+    shapes = [(tob, 153.0, 0.0, 0.0)]
     while len(shapes) < max(n // 4, 50):
         m = shape(rnd, True)
         # A quarter with qa 0: a good the amended treaty does not send (Best
@@ -722,19 +759,21 @@ def renegotiation_checks(n):
         qo = 0.0 if rnd.random() < .6 or room < 1 else rnd.uniform(0, room)
         if 2 * m["sh"] - (m["bh"] - qa) <= 10 + 1:
             continue   # Best's climb has no ceiling then; covered by section 4's shapes
-        shapes.append((m, qa, qo))
+        left = m["bh"] - qa - qo
+        qx = 0.0 if rnd.random() < .5 or left < 1 else rnd.uniform(0, left)
+        shapes.append((m, qa, qo, qx))
     net_gap = best_short = below10 = refused = 0
     worst_net = worst_best = 0.0
     tob_seen = None
-    for m, qa, qo in shapes:
-        env0 = dict(gui_env(m), qa=qa, q0all=qa + qo)
+    for m, qa, qo, qx in shapes:
+        env0 = dict(gui_env(m), qa=qa, q0all=qa + qo, qx=qx)
         ex = reneg_extra(m)
         for T in (10.0, max(qa, 10.0), qa * 1.3 + 10, 10 ** rnd.uniform(1, 3.5)):
             env = dict(env0, q=T)
             got = gui_eval(G.R_NET_LAND if m["ship"] == 0 else G.R_NET_MID, env, G.DR, ex)
-            want = reneg_total(m, qa, qo, T)
+            want = reneg_total(m, qa, qo, T, qx)
             ph, pp, *_ = R.sides(dict(m, q0=qa + qo), T - qa)
-            gap = abs(got - want) / (T + qo) / max(ph, pp, 1.0)
+            gap = abs(got - want) / (T + qo + qx) / max(ph, pp, 1.0)
             worst_net = max(worst_net, gap)
             net_gap += gap > 1e-4
         q = 10.0
@@ -745,8 +784,8 @@ def renegotiation_checks(n):
         below10 += q < 9.999
         refused += acc_at(m, q) <= 0 and q > m["cap"] + 0.5
         xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"] + qa, m["sh"] / 2 - m["bh"] + qa])
-        b = max(reneg_total(m, qa, qo, x) for x in xs)
-        g = reneg_total(m, qa, qo, q)
+        b = max(reneg_total(m, qa, qo, x, qx) for x in xs)
+        g = reneg_total(m, qa, qo, q, qx)
         if b > 0.01:
             short = (b - g) / b
             worst_best = max(worst_best, short)

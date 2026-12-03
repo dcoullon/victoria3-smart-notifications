@@ -5,6 +5,15 @@ written so they can be pasted into Steam Workshop update notes. Versions follow
 `.metadata/metadata.json`'s `version`, same convention as Bulk Construction:
 `+0.01` only when something genuinely new ships and is confirmed working.
 
+## [Unreleased] - a deal on a good you already send elsewhere
+
+### Fixed
+- A new goods transfer raises your price for that good, so the transfers
+  of the same good you already send to other countries earn less. The
+  figures ignored that. Now the suggestions, the goods cards, Best and the
+  net under the quantity count it, and a tooltip line says how much you
+  already send to other countries.
+
 ## [0.17] - a second deal on a good you already send, and renegotiations
 
 ### Fixed
