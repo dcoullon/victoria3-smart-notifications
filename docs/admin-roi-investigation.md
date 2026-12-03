@@ -180,7 +180,8 @@ Damien: "looks good". Read from his screenshots:
   bureaucracy, both equal 4 x PM x 1.04). The 21-point gap fits a switch from
   horizontal to vertical cabinets between the shots (4 x 5 x 1.04 = 20.8),
   which also fits the running cost (0.76K then, 4.34K / 4 levels after).
-  Not confirmed; the next run's `cap_pm` log field settles it.
+  Confirmed: Damien switched the production method between the two shots
+  (2026-12-03). The tooltip's 216 was right for the state at the time.
 - dC leaves out throughput: it said 10.0 where the level would give 10.4
   here. Left as is (4%).
 
