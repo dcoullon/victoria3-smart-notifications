@@ -215,7 +215,21 @@ class Market:
         # margin per unit only falls as quantity grows, so if 10 units lose,
         # so does every larger quantity (and 10 is vanilla's minimum).
         self.pays10 = gt(self.gain(fx(10)), fx(0))
+        self.pays10_only = self.pays10
         if q0 is not None:
+            # Not with a good already sent: the joint gain can dip below zero
+            # in the first units and pay later (st_rec_gate, stack_pays in
+            # gen_st_recommender; code review 2026-12-02). Then the limit, the
+            # cap and each kink within the limit are tried too, the points
+            # register() and the scan try.
+            later = [gt(self.gain(self.lim), fx(0)), gt(self.gain(self.cap), fx(0))]
+            for kk in self.kinks:
+                k10 = mx(kk, fx(10))
+                later.append(f"And(Not({gt(k10, self.lim)}), {gt(self.gain(k10), fx(0))})")
+            any_later = later[0]
+            for c in later[1:]:
+                any_later = f"Or({any_later}, {c})"
+            self.pays10 = f"Or({self.pays10}, And({gt(q0, fx(0))}, {any_later}))"
             # No first-unit shortcut with q0: the joint gain can pay at 10
             # units with a first unit that does not (5 of 690 shapes stored
             # nothing, check_price_model 2026-12-02). The 10-unit test decides.
@@ -441,17 +455,22 @@ class Market:
         for kk in self.kinks:
             near = f"And({gt(kk, q)}, Not({gt(kk, mn(self.cap, add(mul(q, fx(1.2)), fx(2))))}))"
             if self.q0 is not None:
-                # within the limit too (port() in gen_st_recommender)
-                near = f"And({near}, Not({gt(kk, self.lim)}))"
+                # within the limit too, only when q0 > 0 (port() in
+                # gen_st_recommender): q0 is an expression even when it reads
+                # 0, and an ungated limit moved Best off the scan's quantity
+                # for goods not sent (code review 2026-12-02: 692 -> 656).
+                near = f"And({near}, Or(Not({gt(self.q0, fx(0))}), Not({gt(kk, self.lim)})))"
             ok = f"And({near}, {gt(self.gain(kk), self.gain(q))})"
             out.append(f"ArticleDraft.SetQuantity({sel(g(ok), kk, q)})")
         # A good already sent: each kink within the limit, wherever it lies
-        # (port() in gen_st_recommender: the joint gain can peak at a kink).
+        # (port() in gen_st_recommender: the joint gain can peak at a kink),
+        # floored at 10 as port() does.
         if self.q0 is not None:
             for kk in self.kinks:
-                ok = (f"And(And(Not({lt(kk, fx(10))}), Not({gt(kk, self.lim)})), "
-                      f"{gt(self.gain(kk), self.gain(q))})")
-                out.append(f"ArticleDraft.SetQuantity({sel(g(ok), kk, q)})")
+                k10 = mx(kk, fx(10))
+                ok = (f"And(And({gt(self.q0, fx(0))}, Not({gt(k10, self.lim)})), "
+                      f"{gt(self.gain(k10), self.gain(q))})")
+                out.append(f"ArticleDraft.SetQuantity({sel(g(ok), k10, q)})")
         # One more unit if it pays: whole-unit rounding left tobacco at 19
         # where 20 earned a little more (run 11).
         up = add(q, fx(1))
@@ -549,9 +568,17 @@ def q0_expr(goods):
     over every treaty (st_draft_q0, gen_st_recommender.script_values): a
     script value through GuiScope with real scopes and no .End, confirmed by
     the --probe-q0 run (2026-12-02: 153 against the scan's 153; docs/engine-
-    notes.md, "The GUI cannot pass a number to a script value")."""
-    return (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
+    notes.md, "The GUI cannot pass a number to a script value").
+
+    0 on a renegotiation draft: the treaty being amended stays in force
+    while its articles sit in the draft, so its own transfer would count
+    twice, once as q0 and once as the draft's quantity (code review
+    2026-12-02: Best would cut a 153 transfer to about 51). Such a draft
+    shows the figure it showed before q0 existed. TreatyDraft is in context
+    wherever this is used (past_cap reads TreatyDraft.GetRightCountry)."""
+    read = (f"GuiScope.SetRoot(ArticleDraft.GetSecondOrTarget.MakeScope)"
             f".AddScope('st_pg', {goods}.MakeScope).ScriptValue('st_draft_q0')")
+    return sel("TreatyDraft.IsRenegotiation", fx(0), read)
 
 
 Q0_D = q0_expr("ArticleDraft.GetGoods")
@@ -579,7 +606,11 @@ D_QMAX_SEND, D_QACC_SEND = D.q_max_send, D.q_accept_send
 D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
 # Profitable at its own best quantity, not merely on the first unit (the
 # floor of 10 units can turn a positive first-unit margin into a loss).
-D_PAYS = D.pays10
+# With a good already sent the full test (Market.pays10: the limit, the cap,
+# the kinks) is 933 calls, too many for a binding that runs every frame, so
+# such a draft just never shows the "no quantity pays" hint; the net under
+# the quantity still shows a loss (2026-12-02).
+D_PAYS = f"Or({D.pays10_only}, {D_HAS_Q0})"
 D_SHOW = "And(ArticleDraft.HasType('goods_transfer'), Country.IsLocalPlayer)"
 # Same tests without relying on the widget's Country context (the goods
 # popup), and only once a good is picked (run 11: the row showed "Net -80.1"

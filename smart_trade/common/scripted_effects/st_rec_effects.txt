@@ -3009,8 +3009,7 @@ st_rec_try_partner_x = {
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
 		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
-		set_variable = { name = st_rec_t value = 10 }
-		set_variable = { name = st_rec_gq value = st_rec_gain }
+		st_rec_gate = yes
 		if = {
 			limit = { var:st_rec_gq > 0 }
 			change_variable = { name = st_rec_n_full add = 1 }
@@ -3067,7 +3066,7 @@ st_rec_try_partner_x = {
 						}
 			}
 		}
-		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain10=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
+		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3098,10 +3097,8 @@ st_rec_try_partner = {
 		set_variable = { name = st_rec_hc value = st_rec_in_hc }
 		set_variable = { name = st_rec_lim value = st_rec_in_lim }
 		set_variable = { name = st_rec_q0 value = st_rec_in_q0 }
-		# Profitable at its best <=> profitable at 10 units (Market.pays10):
-		# the margin per unit only falls as quantity grows.
-		set_variable = { name = st_rec_t value = 10 }
-		set_variable = { name = st_rec_gq value = st_rec_gain }
+		# Worth a search? (st_rec_gate)
+		st_rec_gate = yes
 		if = {
 			limit = { var:st_rec_gq > 0 }
 			change_variable = { name = st_rec_n_full add = 1 }
@@ -3118,7 +3115,7 @@ st_rec_try_partner = {
 				set_variable = { name = st_rec_bk value = scope:st_rec_g }
 			}
 		}
-		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain10=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
+		else_if = { limit = { var:st_rec_q0 > 0 } set_variable = { name = st_rec_lk value = scope:st_rec_g } set_variable = { name = st_rec_lc value = scope:st_rec_c } debug_log = "ST_REC|STACK|[THIS.Var('st_rec_lk').GetGoods.GetKey]|[THIS.Var('st_rec_lc').GetCountry.GetNameNoFormatting]|q0=[THIS.Var('st_rec_q0').GetValue|2]|q=0|gain=[THIS.Var('st_rec_gq').GetValue|2]|SKIP" }
 	}
 }
 
@@ -3183,6 +3180,40 @@ st_rec_search = {
 		st_rec_try_better = yes
 		set_variable = { name = st_rec_t value = 10 }
 		st_rec_try_better = yes
+}
+
+# Is the pair worth a search? Leaves st_rec_gq > 0 when it is (port() and
+# stack_pays() in the mirror). Profitable at its best <=> profitable at 10
+# units (Market.pays10): the margin per unit only falls as quantity grows.
+# Not with a good already sent: the joint gain can dip below zero in the
+# first units and pay later, so the limit, the cap and each kink within the
+# limit are tried too, all points the search itself tries.
+st_rec_gate = {
+	set_variable = { name = st_rec_t value = 10 }
+	set_variable = { name = st_rec_gq value = st_rec_gain }
+	if = {
+		limit = { var:st_rec_gq <= 0 var:st_rec_q0 > 0 }
+		set_variable = { name = st_rec_t value = var:st_rec_lim }
+		st_rec_gate_pt = yes
+		set_variable = { name = st_rec_t value = var:st_rec_cap }
+		st_rec_gate_pt = yes
+		set_variable = { name = st_rec_t value = st_rec_kink_p }
+		st_rec_gate_in_lim = yes
+		set_variable = { name = st_rec_t value = st_rec_kink_h }
+		st_rec_gate_in_lim = yes
+	}
+}
+
+st_rec_gate_in_lim = {
+	set_variable = { name = st_rec_d value = st_rec_lim_room }
+	if = { limit = { var:st_rec_d >= 0 } st_rec_gate_pt = yes }
+}
+
+# st_rec_gq becomes the gain at st_rec_t when that is larger.
+st_rec_gate_pt = {
+	set_variable = { name = st_rec_gt value = st_rec_gain }
+	set_variable = { name = st_rec_d value = st_rec_gain_diff }
+	if = { limit = { var:st_rec_d > 0 } set_variable = { name = st_rec_gq value = var:st_rec_gt } }
 }
 
 # A ratio step: take st_rec_t if it is within the climb's limit and profit

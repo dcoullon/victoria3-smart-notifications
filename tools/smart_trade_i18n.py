@@ -264,7 +264,7 @@ S["ST_D_STACK"] = {
     "german": f"Bereits an {_D_C} gesendet: {_Q0D} pro Woche. Dieses Abkommen ändert den Ertrag dieser Übereignung um {_DY}.",
     "spanish": f"Ya enviado a {_D_C}: {_Q0D} por semana. Este acuerdo cambia lo que rinde esa transferencia en {_DY}.",
     "braz_por": f"Já enviado para {_D_C}: {_Q0D} por semana. Este acordo altera o que essa transferência rende em {_DY}.",
-    "polish": f"Już wysyłane do: {_D_C}: {_Q0D} na tydzień. Ta umowa zmienia zysk z tego transferu o {_DY}.",
+    "polish": f"Już wysyłane do {_D_C}: {_Q0D} na tydzień. Ta umowa zmienia zysk z tego transferu o {_DY}.",
     "russian": f"Уже отправляется получателю {_D_C}: {_Q0D} в неделю. Эта сделка меняет доход от той передачи на {_DY}.",
     "simp_chinese": f"已向{_D_C}输送：每周{_Q0D}。本协议使那项输送的收益变化{_DY}。",
     "japanese": f"{_D_C}へ送付済み：週{_Q0D}。この取り決めにより、その譲渡の収益が{_DY}変わります。",

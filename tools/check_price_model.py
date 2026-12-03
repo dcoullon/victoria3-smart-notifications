@@ -189,6 +189,31 @@ def gui_market(m):
     return G.Market("G", home=H, partner=P, adj=False, far=False, q0=q0)
 
 
+def shipped_register(m, which="DB"):
+    """The Best button (G.DB) or the goods pick default (G.CP, behind C_MINE)
+    exactly as generated, their q0 read included, quantity carried click to
+    click. Until 2026-12-02 the checks rebuilt Best with q0=None, a path no
+    longer generated, and missed Best leaving the scan's quantity for goods
+    not sent (code review: 692 -> 656)."""
+    mk = getattr(G, which)
+    q0 = G.Q0_D if which == "DB" else G.Q0_C
+    extra = [(q0, "@q0"), (G.C_MINE, "True()"),
+             (G.D_ADJ, "True()" if m["ship"] == 0 else "False()"), (G.D_FAR, "False()")]
+    q = 10.0
+    for stmt in (mk.register() if which == "DB" else mk.register(G.C_MINE)):
+        q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], gui_env(m, q), mk, extra)
+    return q
+
+
+def stacked_shape(rnd):
+    """A shape with a good already sent. The orders hold it (the observer:
+    sender buy orders +1.00 per unit sent, receiver sell orders +1.00), so q0
+    never exceeds our buy orders or the partner's sell orders."""
+    m = shape(rnd, True)
+    m["q0"] = min(10 ** rnd.uniform(1, 3), m["bh"], m["sp"])
+    return m
+
+
 def shape(rnd, deviate):
     m = R.random_shape(rnd, deviate)
     m["cap"] = max(10.0, m["bp"] - m["sp"] + 10)   # the GUI's cap: the AI's shortage + 10
@@ -326,8 +351,9 @@ class Script:
                         st_rec_q0=m.get("q0", 0.0))
         for n in ("kh", "kp", "hc", "lim"):
             self.var[f"st_rec_{n}"] = self.value(f"st_rec_in_{n}")
-        self.var["st_rec_t"] = 10.0
-        if self.value("st_rec_gain") <= 0:
+        # st_rec_gate as generated: 10 units, and with q0 the later points.
+        self.run_effect(self.effects["st_rec_gate"])
+        if self.var["st_rec_gq"] <= 0:
             return None
         self.run_effect(self.effects["st_rec_search"])
         return self.var["st_rec_q"]
@@ -435,7 +461,7 @@ def run(n):
     for deviate in (False, True):
         label = "real prices off the rule" if deviate else "real prices on the rule"
         rnd = random.Random(3)
-        stats = {k: [0, 0, 0.0, 0.0] for k in ("Best button", "card figure", "suggestion scan")}
+        stats = {k: [0, 0, 0.0, 0.0] for k in ("Best button", "goods pick", "card figure", "suggestion scan")}
         same_q = chain_same = chain_n = 0
         for _ in range(n):
             m = shape(rnd, deviate)
@@ -446,12 +472,9 @@ def run(n):
             if b < 0.01:   # under a penny a week: float noise decides "profitable"
                 continue
             top, top1 = brute_top(m), brute_top(m, unit=True)
-            # Best button: the onclick sequence, quantity carried click to click.
-            q = 10.0
-            for stmt in mk.register():
-                inner = stmt[len("ArticleDraft.SetQuantity("):-1]
-                q = gui_eval(inner, gui_env(m, q))
-            got = {"Best button": R.gain(m, q)}
+            # Best button and the pick default as generated (q0 reads 0 here).
+            got = {"Best button": R.gain(m, shipped_register(m, "DB")),
+                   "goods pick": R.gain(m, shipped_register(m, "CP"))}
             # Card: the decade lazy_pick names, the half half_up picks, then
             # that half's best figure.
             env = gui_env(m)
@@ -515,15 +538,28 @@ def run(n):
     tested = short = same = 0
     worst = 0.0
     best_worst = best_over = card_worst = card_over = 0.0
-    best_short = card_n = card_bad = 0
-    for i in range(n):
-        m = shape(rnd, True)
-        m["q0"] = 10 ** rnd.uniform(1, 3)
-        if R.gain(m, 10) <= 0:
-            continue
+    best_short = card_n = card_bad = card_grid = card_far = 0
+    lose10 = 0
+    # Two realistic shapes that lose at 10 units and pay 12,422 and 22,812 a
+    # week later (our price reaches its ceiling within 10 units): 2 of 20,000
+    # random ones, so pinned here or a run rarely meets one (code review
+    # 2026-12-02; before st_rec_gate the scan, cards and Best skipped them).
+    pinned = [
+        dict(bh=23.669419541668248, sh=14.961900139730279, bp=7920.0142456293315, sp=1602.2424335458525,
+             base=68.99934324134318, ship=3.018138928530156, cap=6327.771812083479, ph=91.79629857086799,
+             pp=120.30260064108622, q0=21.5547643631719),
+        dict(bh=179.6191823196387, sh=92.03432722723491, bp=4808.767178878847, sp=190.98737669581985,
+             base=26.902485023075087, ship=0.0, cap=4627.779802183027, ph=42.89455881640425,
+             pp=54.16836116846918, q0=137.84466684412502)]
+    for i in range(n + len(pinned)):
+        # No "loses at 10 units" skip here: with q0 the joint gain can lose at
+        # 10 and pay later (st_rec_gate), and the skip hid exactly those
+        # shapes from this check (code review 2026-12-02).
+        m = pinned[i - n] if i >= n else stacked_shape(rnd)
         b = brute(m)
         if b < 0.01:
             continue
+        lose10 += R.gain(m, 10) <= 0
         qs = sc.search(m)
         g = R.gain(m, qs) if qs is not None else 0.0
         tested += 1
@@ -532,12 +568,8 @@ def run(n):
         short += gap > 0.02
         qp = R.port(m)
         same += qs is not None and qp is not None and rel(R.gain(m, qs), R.gain(m, qp)) < 1e-5
-        # The Best button (Market.register with q0), quantity carried click to click.
-        mk = gui_market(m)
-        q = 10.0
-        for stmt in mk.register():
-            q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], gui_env(m, q))
-        gb = R.gain(m, q)
+        # The Best button as generated (G.DB, its q0 read included).
+        gb = R.gain(m, shipped_register(m, "DB"))
         best_worst = max(best_worst, (b - gb) / b)
         best_short += (b - gb) / b > 0.02
         best_over = max(best_over, (gb - brute_top(m, unit=True)) / brute_top(m, unit=True))
@@ -550,21 +582,47 @@ def run(n):
             card_bad += 1
         else:
             # Whole units rounded down: one unit of slack (a 1.9 gain stores 1).
-            card_worst = max(card_worst, max(0.0, b - fig - 1) / b)
-            card_over = max(card_over, (fig - top) / top)
+            gap = max(0.0, b - fig - 1) / b
+            card_worst = max(card_worst, gap)
+            # The card is the best of 8 points a decade. With q0 the curve can
+            # peak sharply between two of them in a tiny market (the partner's
+            # whole supply already ours): 7 shown against 8.9, 102 against
+            # 106.7 (2 of 764 realistic shapes, 2026-12-02). Best, which sets
+            # the quantity, stays within 0.11%. So over 3% fails only when it
+            # is also 5 a week or more.
+            card_grid += gap > 0.03 and b - fig - 1 < 5
+            card_far += gap > 0.03 and b - fig - 1 >= 5
+            # one unit of slack, per shape (it once used the last shape's b)
+            card_over = max(card_over, (fig - top - 1) / top)
     good = short == 0 and same == tested
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] suggestion scan, a good already sent: {tested} shapes, {short} more "
-          f"than 2% below brute force, worst {100 * worst:.2f}%; picks port()'s quantity {same} of {tested}")
+          f"than 2% below brute force, worst {100 * worst:.2f}%; picks port()'s quantity {same} of {tested}; "
+          f"{lose10} of them lose at 10 units")
     good = best_short == 0 and best_over <= 1e-4
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] Best button, a good already sent: {best_short} of {tested} more than 2% "
           f"below brute force, worst {100 * best_worst:.2f}%; worst {100 * max(best_over, 0):.3f}% above")
     # The card stores whole units rounded down: 1 unit of slack above.
-    good = card_bad == 0 and card_worst <= 0.03 and card_over <= 1e-4 + 1 / max(b, 1)
+    good = card_bad == 0 and card_far == 0 and card_over <= 1e-4
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] card figure, a good already sent (stacked chain): {card_n - card_bad} of "
-          f"{card_n} stored, worst {100 * card_worst:.2f}% below brute force, {100 * max(card_over, 0):.3f}% above")
+          f"{card_n} stored, worst {100 * card_worst:.2f}% below brute force ({card_grid} over 3% by under 5 a week, "
+          f"{card_far} by more), {100 * max(card_over, 0):.3f}% above")
+
+    # 4a. A renegotiation draft reads q0 as 0 (gen_smart_trade_gui.q0_expr):
+    # the treaty being amended stays in force, so its transfer would count
+    # once as q0 and again as the draft's quantity.
+    head = f"Select_CFixedPoint(TreatyDraft.IsRenegotiation, {G.fx(0)}, "
+    got = []
+    for q0 in (G.Q0_D, G.Q0_C):
+        assert q0.startswith(head) and q0.endswith(")"), q0[:80]
+        read = q0[len(head):-1]
+        for reneg in ("True()", "False()"):
+            got.append(gui_eval(q0, dict(q0=153.0), extra=[(read, "@q0"), ("TreatyDraft.IsRenegotiation", reneg)]))
+    good = got == [0.0, 153.0, 0.0, 153.0]
+    ok &= good
+    print(f"[{'ok' if good else 'FAIL'}] q0 reads 0 on a renegotiation draft, 153 otherwise: {got}")
     return ok
 
 

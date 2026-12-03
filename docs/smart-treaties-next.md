@@ -62,7 +62,52 @@ Accepted when:
    card reads about +90 (the scan's STACK line: 50.67 for +90.20), not +567;
    picking it lands near 51; the net under the quantity reads about +90; its
    tooltip has the line "Already sent to Hungary: 153 a week". The
-   `ST_REC|STACK` lines name the partner.
+   `ST_REC|STACK` lines name the partner. Then renegotiate the existing
+   Hungary treaty (the one holding the 153): its tobacco article shows the
+   figure it showed before Q0 existed, the stack tooltip line is absent, and
+   Best does not cut the 153 to about 51.
+
+Code review (independent agent, 2026-12-02), all fixed the same day:
+- A renegotiation draft counted the amended treaty's own transfer twice
+  (once as Q0, once as the draft's quantity), so Best would cut 153 to about
+  51. Q0 now reads 0 when `TreatyDraft.IsRenegotiation` (q0_expr), the old
+  figure. That function is in the engine's list but no vanilla file calls it:
+  the renegotiation step above confirms it.
+- "Loses at 10 units" no longer meant "loses everywhere" with Q0: the joint
+  gain can dip below zero while our price reaches its ceiling, then rise. 2
+  of 20,000 realistic stacked shapes (orders holding Q0), missing 12,422 and
+  22,812 a week. The scan (`st_rec_gate`), the stacked card and port() now
+  also try the limit, the cap and each kink within the limit; both shapes are
+  pinned in check_price_model section 4. The draft's "no quantity pays" hint
+  keeps the 10-unit test and stays hidden with Q0 (the full test is 933 calls
+  a frame).
+- Best and the pick ran their Q0-only steps for every good (Q0 is an
+  expression even when it reads 0): 1 of 1,057 goods not sent landed 5.25%
+  short of the scan's quantity. Gated on Q0 > 0. check_price_model now runs
+  Best and the pick as generated (G.DB, G.CP); it had rebuilt them with no Q0.
+- Left: the live fallback card chain (no creation hook ran) has no Q0; GUI
+  kinks below 10 now floor at 10 as the script does.
+
+Observed stacked deals (observer logs, all archives, 2026-12-02;
+scratchpad stack_eval2.py). 7 overlapping pairs: Spain to the German Empire
+tobacco (300 sent, 224 added, Dec 1869) is the only genuine player-size one;
+Spain's coffee "stack" was a renewal (the 1863 deal of 22 ended the day the
+1866 one of 22 began); 5 are AI deals of 10 units. Tobacco: the joint gain
+predicted -531 a week, the two deals together earned +334 to +1,413 more than
+deal 1 alone (1 to 12 months, before shipping); the old figure said +1,122.
+The 300 already sent did lose 540 to 1,158 a week, so the effect is real, but
+the price rule overstated the spread's fall here (real change 0.33 to 0.70 of
+predicted), and the joint gain multiplies that error by (Q0 + t) / t. The old
+figure equals assuming a real change of t / (Q0 + t) of predicted, 0.43 here:
+right by coincidence. Across the non-stacked deals (378 deal-horizons, 1 to
+12 months) the real spread change was a median 0.78 to 0.93 of predicted, and
+the joint gain beats the old one whenever it exceeds (1 + w) / 2, w = t / (Q0 +
+t): 42 of 67 player-size deal-horizons for tobacco's shape, 44 of 67 for xh's
+(153 + 51), 32 of 67 when the new deal is three times the old. Caveat: deal 1
+was six weeks old and its spread still recovering (8.80 to 10.62 in a month),
+so tobacco's baseline is too low and flatters the real figure. Open: damping
+the price response by the measured median would cut the bias in every
+prediction, stacked ones most; a separate change.
 
 Cards: exploration probe `python tools/gen_smart_trade_gui.py --probe-q0`
 (dev only; a normal build deletes it, and `--check` calls a probe build
