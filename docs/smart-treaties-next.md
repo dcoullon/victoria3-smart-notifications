@@ -17,6 +17,49 @@ Revised 2026-11-10 after the measurement run (Damien):
 The predictor stays as it is for now. Any change to it later must keep the
 goods cards' frame rate.
 
+## Open (2026-12-02): E&F's "Global" tab disappears with Smart Treaties
+
+Report: 我的奶糖, Smart Treaties' Discussions page, 28 Nov 2026 (the only
+thread there, no replies; translated): with E&F, "E&F's global tab does not
+appear. The global tab is for buying other countries' bonds, money or goods;
+without it E&F is half broken." Posted against 0.14 or 0.15.
+
+E&F = "Economic and Financial Mod (E&F) - V4", EBTX_, Workshop 3143591632:
+32,009 current subscribers, 112,512 unique visitors, 1,020 ratings, updated
+27 Nov 2026, 2.014 GB, requires Expanded Topbar Framework (3508296963) and
+Community Mod Framework (3385002128, 161,823 subscribers; its description
+lists no market-panel hook). Page stats read 2026-12-02. Smart Treaties then:
+5,587. The overlap between the two is unknown; one report in about five
+weeks. A large ecosystem around E&F: dozens of compatches, Russian, Chinese
+and Korean versions.
+
+Likely cause (not confirmed, E&F's files not read): Smart Treaties redefines
+vanilla's whole `market_panel` type in `00_smart_trade_market.gui`, and the
+engine keeps the first definition it reads; if E&F adds its Global tab by
+redefining the same type, ours wins and E&F's tab never shows. Trade Partners
+hit the same (fixed in 0.16 with its two hooks plus a stand-in file).
+Candidates if not the market panel: the goods panel, the treaty panel types,
+the treasury tooltip, the outliner's treaty rows (every vanilla type the mod
+redefines).
+
+Fix options, decided once E&F's GUI is read:
+1. Carry E&F's tab inside our market_panel, visible only when E&F is loaded,
+   with a stand-in for players without it (the Trade Partners pattern). Quick;
+   breaks again whenever E&F changes its tab.
+2. Stop redefining the whole market_panel: redefine only the Trade tab's
+   inner type where the suggestions sit. Every mod adding market-panel tabs
+   (E&F, Trade Partners, future ones) keeps working, provided their panel
+   reuses that vanilla type. Bigger change, best long-term.
+
+Needed first: E&F's GUI files. No public repository (GitHub search, 0
+results), so a download: subscribe to E&F (2.0 GB) and its two frameworks,
+then `grep -l market_panel` in its folder. Damien's call (2026-12-02: "look
+into a fix for later this week").
+
+Accepted when: with E&F and Smart Treaties both loaded, E&F's Global tab
+shows and works, and Smart Treaties' suggestions still show in the Trade tab;
+without E&F, nothing changes (the market panel identical to today's).
+
 ## Open (2026-12-02): a second deal on a good already sent
 
 xh (Workshop, 27-28 Nov): a new transfer of a good we already send a partner
