@@ -782,15 +782,13 @@ D_ACCEPT_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in DB.accept_search())
 # The same two buttons for a renegotiation draft, shown only then.
 DBR = Market("ArticleDraft.GetGoods", home="GetPlayer.GetMarket.Self", partner="Market.Self",
              q0=Q0R_D, base=QA_D)
-# Last, keep what the amended treaty sends if that earns more: the AI
-# scores a renegotiated quantity on today's orders, which already hold it,
-# so the acceptance climb can stop well below it (the 0.17 run: tobacco
-# accepted to about 72, earning 1,119 against the 1,698 the 153 earn now).
-# Only when the amended treaty sends 10 or more (vanilla's minimum): a good it
-# does not send has QA 0 and a gain of 0 there, and when every quantity loses
-# this set the quantity to 0 (code review 2026-12-02).
-_KEEP_QA = (f"ArticleDraft.SetQuantity({sel(f'And({gt(QA_D, fx(9.9))}, {gt(DBR.gain(QA_D), DBR.gain(D_Q))})', QA_D, D_Q)})")
-D_BEST_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.register() + DBR.past_cap() + [_KEEP_QA])
+# Best always lands on a quantity the AI accepts, in a renegotiation too
+# (Damien, 2026-12-02): the AI scores a renegotiated quantity on today's
+# orders, which already hold it, so Best can land well below what the treaty
+# sends (the run: tobacco accepted to about 74, 153 scored -23). The lower
+# figure says not to renegotiate that deal. A "keep today's quantity" step
+# was tried and dropped the same day.
+D_BEST_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.register() + DBR.past_cap())
 D_ACCEPT_ONCLICKS_R = "\n".join(f'onclick = "[{s}]"' for s in DBR.accept_search())
 
 # Draft header: does the partner's market border ours? (Context: Country is

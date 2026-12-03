@@ -723,7 +723,7 @@ def renegotiation_checks(n):
         if 2 * m["sh"] - (m["bh"] - qa) <= 10 + 1:
             continue   # Best's climb has no ceiling then; covered by section 4's shapes
         shapes.append((m, qa, qo))
-    net_gap = best_short = below10 = 0
+    net_gap = best_short = below10 = refused = 0
     worst_net = worst_best = 0.0
     tob_seen = None
     for m, qa, qo in shapes:
@@ -738,13 +738,13 @@ def renegotiation_checks(n):
             worst_net = max(worst_net, gap)
             net_gap += gap > 1e-4
         q = 10.0
-        for stmt in G.DBR.register() + G.DBR.past_cap() + [G._KEEP_QA]:
+        for stmt in G.DBR.register() + G.DBR.past_cap():
             q = gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(env0, q=q, acc=acc_at(m, q)), G.DBR, ex)
         hc = 2 * m["sh"] - (m["bh"] - qa)
         hi = accepted_top(m, hc)
         below10 += q < 9.999
+        refused += acc_at(m, q) <= 0 and q > m["cap"] + 0.5
         xs = reachable(m["cap"], hi, [m["bp"] / 2 - m["sp"] + qa, m["sh"] / 2 - m["bh"] + qa])
-        xs += [qa] if qa >= 10 else []
         b = max(reneg_total(m, qa, qo, x) for x in xs)
         g = reneg_total(m, qa, qo, q)
         if b > 0.01:
@@ -754,24 +754,25 @@ def renegotiation_checks(n):
             # reach (reachable: whole units past the cap)
             best_short += short > 0.05 and b - g > 0.5
         if m is tob:
-            tob_seen = (q, g, reneg_total(m, qa, qo, 153), reneg_total(m, qa, qo, 72))
+            tob_seen = (q, g, reneg_total(m, qa, qo, 153), acc_at(m, q))
     good = net_gap == 0
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] renegotiation net as generated vs the mirror: {len(shapes) * 4} points, "
           f"worst gap {worst_net:.2e} of the price")
-    good = best_short == 0 and below10 == 0
+    good = best_short == 0 and below10 == 0 and refused == 0
     ok &= good
     print(f"[{'ok' if good else 'FAIL'}] renegotiation Best as generated (acceptance as past_cap_checks): "
           f"{best_short} of {len(shapes)} more than 5% below brute force, worst {100 * worst_best:.2f}%; "
-          f"{below10} ending below vanilla's minimum of 10")
-    q, g, now, at72 = tob_seen
-    # The AI accepts to about 74 (cap 58), which earns less than the 153
-    # already sent, so Best keeps 153; without the acceptance limit the best
-    # would be about 203 (+90, the stacked top-up's answer).
-    good = abs(q - 153) < 0.5 and abs(now - 1698) < 20 and abs(at72 - 1119) < 20
+          f"{below10} ending below vanilla's minimum of 10, {refused} where the AI refuses")
+    q, g, now, acc = tob_seen
+    # Best always lands where the AI accepts (Damien, 2026-12-02): the AI
+    # takes about 74 here (cap 58; the run scored 72 at +1, 153 at -23, 203
+    # at -38), so Best cuts the 153 to about 74, earning less than today:
+    # the sign not to renegotiate that deal.
+    good = 70 <= q <= 75 and acc > 0 and abs(now - 1698) < 20 and g < now
     ok &= good
-    print(f"[{'ok' if good else 'FAIL'}] the 0.17 run's tobacco renegotiated: Best keeps {q:.0f} earning {g:.0f} "
-          f"(the 153 earn about 1,698; 72, where the AI still accepts, {at72:.0f})")
+    print(f"[{'ok' if good else 'FAIL'}] the 0.17 run's tobacco renegotiated: Best goes to {q:.0f} (accepted, "
+          f"{acc:+d}) earning {g:.0f}, below the {now:.0f} the 153 earn today")
     return ok
 
 

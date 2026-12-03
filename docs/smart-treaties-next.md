@@ -79,7 +79,8 @@ Best went to 72, not 51. All pass.
 renegotiated; 06958eb):** the tooltip reads "This treaty sends 153 a week
 today", sale minus purchase +3.33K at 42.06 vs 20.23, shipping -1.63K, net
 +1.70K (the outliner's own figure for the signed treaty: +1.70K). At 203:
-+3.96K at 39.93 vs 20.40, -2.17K, net +1.79K. Best back to 153. The AI's
++3.96K at 39.93 vs 20.40, -2.17K, net +1.79K. Best back to 153 (that build's
+keep-today step, dropped afterwards, see below). The AI's
 breakdown at 203: +5 from quantity, -43 from too high, -38 in all, exactly
 the stand-in. New treaty unchanged (card +88, pick 50, net +90.2). error.log:
 nothing from the mod in play (startup notice "st_pt used but never set";
@@ -94,8 +95,8 @@ prices by (quantity - QA) from today's orders; K stays on today's real
 prices, the AI's cap on today's orders (vanilla scores acceptance from them:
 the run's +1 at 72 with cap 58 fits -0.3 a unit past it). Other treaties'
 transfers stay q0. Renegotiation-only twins: the margin, stack and net lines
-(`_R` loc keys), both row nets, Best (ending with "keep QA if that earns
-more") and Accept; the normal ones get `Not(IsRenegotiation)`. Cards and
+(`_R` loc keys), both row nets, Best and Accept; the normal ones get
+`Not(IsRenegotiation)`. Cards and
 the pick are NOT renegotiation-aware on purpose: a good picked there is a new
 article beside the amended one, so it stacks on everything already sent
 (q0 = all treaties; 0.17 read 0 there). Known limitation: vanilla refuses
@@ -108,9 +109,17 @@ top-up, and the row's Best then corrects it.
 Evidence from the 0.17 run's screenshots for the acceptance stand-in (+5 at
 the cap, -0.3 a unit past it, scored on today's orders): the renegotiated
 tobacco article read +1 at 72 and -23 at 153, both exactly as predicted
-(cap 58). Best keeps 153 anyway (a design call, 2026-12-02): it never cuts
-income, the -23 chip shows the AI's objection, and the thumbs-up still finds
-what the AI accepts.
+(cap 58), and -38 at 203 in the confirmation run.
+
+**Best always lands on a quantity the AI accepts (Damien, 2026-12-02).** In a
+renegotiation that can mean below what the treaty sends today (tobacco: to
+74, earning 1,141 against today's 1,698, check_price_model): the lower figure says
+not to renegotiate that deal. A "keep today's quantity if it earns more"
+step shipped in 06958eb (Best back to 153 in the run) and was dropped the
+same evening; the generated GUI differs from the tested build by that one
+line, inside the renegotiation-only Best button. check_price_model: no
+renegotiation Best ending where the stand-in refuses; tobacco lands at 70 to
+75 with acceptance above 0. Not run in game since.
 
 Static guard: check_references.check_st_amended_read_only_in_renegotiation
 (every amended-treaty read under a renegotiation-only ancestor, or in a
@@ -138,7 +147,8 @@ rebuilt from the run's tooltip, inputs rounded to 3 figures, so within ~1%)
 2. Type 203: net about +1.79K (39.87 vs 20.37). Type 72: about +1.12K
    (46.17 vs 19.93).
 3. Best returns to 153 (the AI scores 72 at +1 and 153 at -23; nothing it
-   accepts earns more than the 153).
+   accepts earns more than the 153). Superseded: Best now goes to about 74,
+   the most the AI accepts.
 4. A new treaty with Hungary: the tobacco card still reads about +88,
    picking it lands near 50, its tooltip says 153 already sent (unchanged
    from 0.17).
