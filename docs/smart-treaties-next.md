@@ -75,8 +75,19 @@ Hungary: 153 a week. This deal changes what that transfer earns by -351"
 Renegotiating that treaty: no stack line, the old figure (+669 at 153), and
 Best went to 72, not 51. All pass.
 
-**Built 2026-12-02 (after the 0.17 run), not yet run in game: a renegotiation
-draft's rows.** The Market takes a base (QA, `qa_expr`: what the amended
+**Confirmed in game 2026-12-02, 22:12 (Spain 1894, December Convention
+renegotiated; 06958eb):** the tooltip reads "This treaty sends 153 a week
+today", sale minus purchase +3.33K at 42.06 vs 20.23, shipping -1.63K, net
++1.70K (the outliner's own figure for the signed treaty: +1.70K). At 203:
++3.96K at 39.93 vs 20.40, -2.17K, net +1.79K. Best back to 153. The AI's
+breakdown at 203: +5 from quantity, -43 from too high, -38 in all, exactly
+the stand-in. New treaty unchanged (card +88, pick 50, net +90.2). error.log:
+nothing from the mod in play (startup notice "st_pt used but never set";
+1,021 key-reference and 47 vanilla script errors at the load of a save made
+with the Workshop copies, "missing mods"; animation bursts at each goods-list
+opening, 67 each).
+
+**Built 2026-12-02 (after the 0.17 run): a renegotiation draft's rows.** The Market takes a base (QA, `qa_expr`: what the amended
 treaty sends of the good, `st_draft_qa` with the treaty passed as a scope
 from `TreatyDraft.GetAmendedTreaty.MakeScope`). The row's quantity moves
 prices by (quantity - QA) from today's orders; K stays on today's real
