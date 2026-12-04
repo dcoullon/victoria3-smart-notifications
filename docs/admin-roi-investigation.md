@@ -334,6 +334,20 @@ Screenshots `20261203213723_1.jpg` to `20261203213847_1.jpg`.
 - Taxes collected is hidden when under £0.50, like the other lines.
 - No "(Forecast)" anywhere.
 
+### Run 4, 2026-12-03 late (Spain, July 1883): v4 passes
+
+Screenshots `20261203215806_1.jpg` to `20261203215836_1.jpg`. Castilla la
+Nueva, 67 levels, filing cabinets, 663 used of 1443 capacity.
+- Active method hovered: no line. Correct.
+- Standardized Filing System, opened from the panel: "Net income: -38.9K
+  from current (taxes +0.0K)". Vanilla, same hover: balance -38.5K from
+  current. Our goods cost is 1.04% off vanilla's. Taxes 0 is right: large
+  capacity surplus and no bureaucracy deficit, so the switch buys nothing.
+- Same method opened from the building browser: no line. Criterion 14 pass.
+- error.log: no line names this mod.
+- Still no `BF_ADMIN` lines: this launch (21:57) had not reached a month
+  boundary. Criterion 7 stays open; it is dev logging only.
+
 Acceptance criteria for v4: 13 as below, plus
 14. Open the menu from the country Production Methods screen right after
     opening it from an admin panel: no net line.
