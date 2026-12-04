@@ -18,8 +18,10 @@ Sections, each printed only when its lines are in the logs:
      x staffing). About 1 means base prices hold; it also shows whether
      GetLastRevenue is weekly.
   4. Wages: wage rate and average annual wage by country.
-  5. Local against market prices in the player's states, with market access.
-  6. Country money and construction lines (C2, C4, C5), as logged.
+  5. Local against market prices, same tick, by market access band (every
+     state from v4, the player's states before).
+  6. Country money and construction lines (C2, C4, C5) and key laws (C6, v4).
+  7. Value added (v4): building revenue minus material expenses, against GDP.
 
 Lines are read in rotation order (debug.5 .. debug.1, debug.log), never
 deduplicated: two buildings can print identical B2 or B3 lines.
@@ -86,7 +88,7 @@ class Log:
         self.buildings = []
         snap = -1  # lines before the first SNAP line: the start was not logged
         cb = sb = None
-        cur = None
+        cur = owner = None
         last = None
         for r in rows:
             t = r[0]
@@ -114,15 +116,22 @@ class Log:
                     m["prod"] = self._goods("MP", body[2]) if len(body) > 2 else {}
             elif t == "W" and len(r) >= 4:
                 self.world[r[2]] = self._num("W", "price", r[3])
-            elif t in ("C", "C2", "C3", "C4", "C5") and len(r) >= 3:
+            elif t in ("C", "C2", "C3", "C4", "C5", "C6") and len(r) >= 3:
                 c = self.countries[(snap, r[2])]
                 c["date"] = r[1]
+                owner = r[2]
                 for k, v in kv(r[3:]).items():
-                    c[k] = self._num(t, k, v)
+                    c[k] = v if k == "laws" else self._num(t, k, v)
+                if t == "C6":
+                    self.fields[("C6", "laws")]["ok" if re.fullmatch(r"[\d/]+", c.get("laws", "")) else "text"] += 1
             elif t in ("S", "S2") and len(r) >= 3:
                 s = self.states[(snap, r[2])]
+                s["owner"] = owner
                 for k, v in kv(r[3:]).items():
                     s[k] = self._num(t, k, v)
+            elif t == "S3" and len(r) >= 4:
+                self.states[(snap, r[2])]["market"] = r[3]
+                self.fields[("S3", "market")]["ok" if r[3] else "blank"] += 1
             elif t == "SP" and len(r) >= 4:
                 # Right after SB: a building block's state (top 10, every 5
                 # years). Otherwise: the player's state in the yearly snapshot.
@@ -136,7 +145,7 @@ class Log:
                 cur = dict(cb or {}, state=(sb or {}).get("state"), **kv(r[1:]))
                 cur["lvl"] = self._num("B", "lvl", cur.get("lvl"))
                 self.buildings.append(cur)
-            elif t in ("B2", "B3") and cur is not None:
+            elif t in ("B2", "B3", "B4") and cur is not None:
                 for k, v in kv(r[1:]).items():
                     cur[k] = v if k == "pm" else self._num(t, k, v)
 
@@ -159,6 +168,7 @@ class Static:
     def __init__(self, root):
         self.game = E.Game(root)
         self.slots = G.pm_slots(self.game)
+        self.law_groups = G.law_slots(root)
         # Economies of scale class per building type: "eos" when a group in
         # its chain says economy_of_scale = yes and none says is_subsistence
         # (the rule in 00_building_groups.txt's header), "owner" for
@@ -175,6 +185,15 @@ class Static:
                 self.eos[b] = "owner"
             else:
                 self.eos[b] = "eos"
+
+    def laws(self, code):
+        """'3/1/...' -> {law group: law}, skipping 0 and out of range."""
+        out = {}
+        for (g, laws), x in zip(self.law_groups, (code or "").split("/")):
+            j = num(x)
+            if j and 0 < j <= len(laws):
+                out[g] = laws[int(j) - 1]
+        return out
 
     def pms(self, btype, code):
         """'3/1/0/0' -> active method keys, None where a slot is 0 or out of range."""
@@ -251,6 +270,29 @@ def gdp(log):
     print("market production can miss output (subsistence?): small markets come out above 1")
 
 
+def value_added(log):
+    """Observer v4: sum of building revenue minus material expenses against GDP."""
+    acc = defaultdict(lambda: [0.0, 0.0, 0, None])
+    for b in log.buildings:
+        if b.get("mat") is None or b.get("rev") is None:
+            continue
+        a = acc[(b.get("country"), b.get("date"))]
+        a[0] += b["rev"]
+        a[1] += b["mat"]
+        a[2] += 1
+    if not acc:
+        return
+    section("7. Value added: building revenue minus material expenses, against GDP")
+    print("GDP from the yearly snapshot closest in date; buildings of other kinds included")
+    print(f"{'country':28s} {'date':18s} {'n':>5s} {'rev/GDP':>8s} {'mat/GDP':>8s} {'(rev-mat)/GDP':>14s}")
+    for (c, d), (rev, mat, n, _) in acc.items():
+        snaps = [(s, x) for (s, name), x in log.countries.items() if name == c and x.get("gdp")]
+        if not snaps:
+            continue
+        g = snaps[-1][1]["gdp"] / 52  # annual script value (52.0x weekly, run 2026-12-04)
+        print(f"{(c or '?')[:28]:28s} {d or '':18s} {n:5d} {rev / g:8.2f} {mat / g:8.2f} {(rev - mat) / g:14.2f}")
+
+
 def scale(log, st):
     rows = [b for b in log.buildings if b.get("type") in st.eos and b.get("lvl") and b.get("tp") is not None]
     if not rows:
@@ -319,34 +361,59 @@ def wages(log):
 
 
 def local_prices(log):
-    player = {name for (snap, name), c in log.countries.items() if c.get("player") == 1}
-    pm = {snap: m["prices"] for (snap, _), m in log.markets.items()
-          if m.get("owner") in player and "prices" in m}
+    """Same-tick local against market prices, by market access band.
+
+    A state's market: its S3 line (v4), else the market its owner owns, else
+    the player's market for the player's states (v2, v3 logged only those).
+    """
+    by_name = {(snap, name): m["prices"] for (snap, name), m in log.markets.items() if "prices" in m}
+    by_owner = {(snap, m.get("owner")): m["prices"] for (snap, _), m in log.markets.items() if "prices" in m}
+    player = {name for (_, name), c in log.countries.items() if c.get("player") == 1}
     rows = []
     for (snap, state), s in log.states.items():
-        mp = pm.get(snap)
-        if not mp or "sp" not in s:
+        if "sp" not in s:
+            continue
+        mp = by_name.get((snap, s.get("market"))) or by_owner.get((snap, s.get("owner")))
+        if not mp and player:
+            mp = next((by_owner.get((snap, p)) for p in player if by_owner.get((snap, p))), None)
+        if not mp:
             continue
         spread = [abs(v / mp[g] - 1) for g, v in s["sp"].items() if v and mp.get(g)]
-        rows.append((state, s.get("ma"), med(spread), len(spread)))
+        if spread:
+            rows.append((snap, state, s.get("owner"), s.get("ma"), med(spread)))
     if not rows:
         return
-    section("5. Local against market prices, player's states")
-    print(f"{'state':28s} {'market access':>13s} {'median |local/market - 1|':>26s} {'goods':>6s}")
-    for state, ma, sp, n in sorted(rows, key=lambda r: -(r[2] or 0)):
-        print(f"{state[:28]:28s} {f(ma, 3):>13s} {f(sp, 3):>26s} {n:6d}")
+    section("5. Local against market prices (median good per state, same tick)")
+    bands = [(1.0, 9), (0.9, 1.0), (0.75, 0.9), (0.5, 0.75), (0.0, 0.5)]
+    print(f"{'market access':>15s} {'states':>7s} {'median spread':>14s} {'q1':>7s} {'q3':>7s}")
+    for lo, hi in bands:
+        v = sorted(r[4] for r in rows if r[3] is not None and lo <= r[3] < hi)
+        if v:
+            label = "100%" if lo == 1.0 else f"{lo:.0%} to {hi:.0%}"
+            print(f"{label:>15s} {len(v):7d} {f(med(v), 3):>14s} {f(v[len(v) // 4], 3):>7s} "
+                  f"{f(v[(3 * len(v)) // 4], 3):>7s}")
+    for p in sorted(player):
+        v = [r[4] for r in rows if r[2] == p] or [r[4] for r in rows if r[2] is None]
+        if v:
+            print(f"player ({p}): {len(v)} state snapshots, median {f(med(v), 3)}, "
+                  f"range {f(min(v), 3)} to {f(max(v), 3)}")
 
 
-def money(log):
+def money(log, st):
     if not log.countries:
         return
     section("6. Countries (as logged; money is weekly unless the game says otherwise)")
     keys = ["player", "gdp", "wgdp", "inc", "exp", "pool", "poolchg", "divs", "cgov", "cpriv",
             "gwages", "inctax", "divtax", "polltax", "constax", "fees", "invinc",
             "cons", "used", "ugov", "upriv", "unused", "emp", "sub", "unemp"]
+    groups = ("lawgroup_economic_system", "lawgroup_taxation", "lawgroup_trade_policy",
+              "lawgroup_bureaucracy", "lawgroup_labor_rights")
     for (snap, name), c in log.countries.items():
         vals = " ".join(f"{k}={f(c[k], 0)}" for k in keys if k in c)
         print(f"{name} ({c.get('date')}): {vals}")
+        laws = st.laws(c.get("laws"))
+        if laws:
+            print("    laws: " + ", ".join(laws[g].replace("law_", "") for g in groups if g in laws))
 
 
 def write_csv(log, st, d):
@@ -383,7 +450,8 @@ def main():
     revenue(log, st)
     wages(log)
     local_prices(log)
-    money(log)
+    money(log, st)
+    value_added(log)
     if a.csv_dir:
         write_csv(log, st, a.csv_dir)
 

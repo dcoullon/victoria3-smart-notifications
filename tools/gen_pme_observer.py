@@ -15,6 +15,7 @@ subtracts inputs (value added), as concept_gdp_desc says.
   PME|MV|<date>|<market>|<good>=<buy>/<sell>;...          every 360 days
   PME|MP|<date>|<market>|gdp=..|<good>=<production>;...   every 360 days
   PME|S2|<date>|<state>|ma=<market access>|infra=|use=  every 360 days
+  PME|S3|<date>|<state>|<market>          the state's market (v4), every 360 days
   PME|SP|<date>|<state>|<good>=<local price>;...  every state every 360 days (v4),
                                   and top-10 countries' states with their buildings
   PME|W|<date>|<good>|<world market base price>           every 360 days
@@ -198,6 +199,7 @@ pme_snapshot_countries = {{
 		every_scope_state = {{
 			debug_log = "PME|S|{DATE}|[THIS.GetState.GetNameNoFormatting]|gdp=[THIS.ScriptValue('pme_gdp')|0]|wage=[THIS.GetState.GetAverageAnnualWage|2]|sub=[THIS.GetState.GetNumSubsistenceWorkingAdults]|unemp=[THIS.GetState.GetNumUnemployedWorkingAdults]"
 			debug_log = "PME|S2|{DATE}|[THIS.GetState.GetNameNoFormatting]|ma=[THIS.GetState.GetMarketAccess|3]|infra=[THIS.GetState.GetInfrastructure|0]|use=[THIS.GetState.GetInfrastructureUsage|0]"
+			debug_log = "PME|S3|{DATE}|[THIS.GetState.GetNameNoFormatting]|[THIS.GetState.GetMarket.GetNameNoFormatting]"
 			debug_log = "PME|SP|{DATE}|[THIS.GetState.GetNameNoFormatting]|{sprices}"
 		}}
 	}}
