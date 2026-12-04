@@ -11,110 +11,110 @@ on_monthly_pulse = {
 pme_monthly = {
 	effect = {
 		if = {
-			limit = { NOT = { has_global_variable = pme_year_cd } }
-			set_global_variable = { name = pme_year_cd days = 360 }
-			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v2"
+			limit = { NOT = { has_global_variable = pme_v3_year_cd } }
+			set_global_variable = { name = pme_v3_year_cd days = 360 }
+			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v3"
 			pme_snapshot_markets = yes
 			pme_snapshot_countries = yes
 		}
 		if = {
-			limit = { NOT = { has_global_variable = pme_bld_cd } }
-			set_global_variable = { name = pme_bld_cd days = 1800 }
-			set_global_variable = pme_bld_1
+			limit = { NOT = { has_global_variable = pme_v3_bld_cd } }
+			set_global_variable = { name = pme_v3_bld_cd days = 1800 }
+			set_global_variable = pme_v3_bld_1
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_1 }
-			remove_global_variable = pme_bld_1
-			set_global_variable = pme_bld_2
+			limit = { has_global_variable = pme_v3_bld_1 }
+			remove_global_variable = pme_v3_bld_1
+			set_global_variable = pme_v3_bld_2
 			every_country = {
 				limit = { gdp_ranking = 1 }
 				pme_snapshot_buildings = { RANK = 1 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_2 }
-			remove_global_variable = pme_bld_2
-			set_global_variable = pme_bld_3
+			limit = { has_global_variable = pme_v3_bld_2 }
+			remove_global_variable = pme_v3_bld_2
+			set_global_variable = pme_v3_bld_3
 			every_country = {
 				limit = { gdp_ranking = 2 }
 				pme_snapshot_buildings = { RANK = 2 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_3 }
-			remove_global_variable = pme_bld_3
-			set_global_variable = pme_bld_4
+			limit = { has_global_variable = pme_v3_bld_3 }
+			remove_global_variable = pme_v3_bld_3
+			set_global_variable = pme_v3_bld_4
 			every_country = {
 				limit = { gdp_ranking = 3 }
 				pme_snapshot_buildings = { RANK = 3 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_4 }
-			remove_global_variable = pme_bld_4
-			set_global_variable = pme_bld_5
+			limit = { has_global_variable = pme_v3_bld_4 }
+			remove_global_variable = pme_v3_bld_4
+			set_global_variable = pme_v3_bld_5
 			every_country = {
 				limit = { gdp_ranking = 4 }
 				pme_snapshot_buildings = { RANK = 4 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_5 }
-			remove_global_variable = pme_bld_5
-			set_global_variable = pme_bld_6
+			limit = { has_global_variable = pme_v3_bld_5 }
+			remove_global_variable = pme_v3_bld_5
+			set_global_variable = pme_v3_bld_6
 			every_country = {
 				limit = { gdp_ranking = 5 }
 				pme_snapshot_buildings = { RANK = 5 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_6 }
-			remove_global_variable = pme_bld_6
-			set_global_variable = pme_bld_7
+			limit = { has_global_variable = pme_v3_bld_6 }
+			remove_global_variable = pme_v3_bld_6
+			set_global_variable = pme_v3_bld_7
 			every_country = {
 				limit = { gdp_ranking = 6 }
 				pme_snapshot_buildings = { RANK = 6 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_7 }
-			remove_global_variable = pme_bld_7
-			set_global_variable = pme_bld_8
+			limit = { has_global_variable = pme_v3_bld_7 }
+			remove_global_variable = pme_v3_bld_7
+			set_global_variable = pme_v3_bld_8
 			every_country = {
 				limit = { gdp_ranking = 7 }
 				pme_snapshot_buildings = { RANK = 7 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_8 }
-			remove_global_variable = pme_bld_8
-			set_global_variable = pme_bld_9
+			limit = { has_global_variable = pme_v3_bld_8 }
+			remove_global_variable = pme_v3_bld_8
+			set_global_variable = pme_v3_bld_9
 			every_country = {
 				limit = { gdp_ranking = 8 }
 				pme_snapshot_buildings = { RANK = 8 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_9 }
-			remove_global_variable = pme_bld_9
-			set_global_variable = pme_bld_10
+			limit = { has_global_variable = pme_v3_bld_9 }
+			remove_global_variable = pme_v3_bld_9
+			set_global_variable = pme_v3_bld_10
 			every_country = {
 				limit = { gdp_ranking = 9 }
 				pme_snapshot_buildings = { RANK = 9 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_10 }
-			remove_global_variable = pme_bld_10
-			set_global_variable = pme_bld_11
+			limit = { has_global_variable = pme_v3_bld_10 }
+			remove_global_variable = pme_v3_bld_10
+			set_global_variable = pme_v3_bld_11
 			every_country = {
 				limit = { gdp_ranking = 10 }
 				pme_snapshot_buildings = { RANK = 10 }
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_bld_11 }
-			remove_global_variable = pme_bld_11
+			limit = { has_global_variable = pme_v3_bld_11 }
+			remove_global_variable = pme_v3_bld_11
 			every_country = {
 				limit = { is_player = yes gdp_ranking > 10 }
 				pme_snapshot_buildings = { RANK = 11 }

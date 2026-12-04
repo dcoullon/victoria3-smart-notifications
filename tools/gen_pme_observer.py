@@ -47,7 +47,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pm_economics as E  # noqa: E402
 
 MOD = E.REPO / "smart_trade_observer"
-VERSION = 2  # v2: B3 carries pm=, the active method per group
+VERSION = 3  # v2: B3 carries pm=, the active method per group
+            # v3: timers named per version, so a new version restarts the cycle
 BOM = "﻿"
 DATE = "[TimeKeeper.GetCurrentDate.GetString]"
 
@@ -195,13 +196,18 @@ BLD_STEPS = 11  # GDP ranks 1..10, then the player if outside the top 10
 
 
 def on_actions():
+    # Timer names carry the version: a save made under an older observer
+    # keeps that version's timers, which this one ignores, so loading it
+    # starts a fresh cycle (2026-12-04: a v2 save resumed its building
+    # cycle at rank 6 and never logged the top 3, the player included).
+    v = f"pme_v{VERSION}"
     steps = []
     for k in range(1, BLD_STEPS + 1):
         who = f"gdp_ranking = {k}" if k < BLD_STEPS else "is_player = yes gdp_ranking > 10"
-        nxt = (f"\n\t\t\tset_global_variable = pme_bld_{k + 1}" if k < BLD_STEPS else "")
+        nxt = (f"\n\t\t\tset_global_variable = {v}_bld_{k + 1}" if k < BLD_STEPS else "")
         steps.append(f"""		else_if = {{
-			limit = {{ has_global_variable = pme_bld_{k} }}
-			remove_global_variable = pme_bld_{k}{nxt}
+			limit = {{ has_global_variable = {v}_bld_{k} }}
+			remove_global_variable = {v}_bld_{k}{nxt}
 			every_country = {{
 				limit = {{ {who} }}
 				pme_snapshot_buildings = {{ RANK = {k} }}
@@ -221,16 +227,16 @@ on_monthly_pulse = {{
 pme_monthly = {{
 	effect = {{
 		if = {{
-			limit = {{ NOT = {{ has_global_variable = pme_year_cd }} }}
-			set_global_variable = {{ name = pme_year_cd days = 360 }}
+			limit = {{ NOT = {{ has_global_variable = {v}_year_cd }} }}
+			set_global_variable = {{ name = {v}_year_cd days = 360 }}
 			debug_log = "PME|SNAP|{DATE}|v{VERSION}"
 			pme_snapshot_markets = yes
 			pme_snapshot_countries = yes
 		}}
 		if = {{
-			limit = {{ NOT = {{ has_global_variable = pme_bld_cd }} }}
-			set_global_variable = {{ name = pme_bld_cd days = 1800 }}
-			set_global_variable = pme_bld_1
+			limit = {{ NOT = {{ has_global_variable = {v}_bld_cd }} }}
+			set_global_variable = {{ name = {v}_bld_cd days = 1800 }}
+			set_global_variable = {v}_bld_1
 		}}
 {chain}
 	}}
