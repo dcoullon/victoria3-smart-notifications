@@ -17,9 +17,9 @@ bf_admin_monthly = {
 		}
 		# Dev only (package_release.py strips debug_log): the script-side
 		# figures behind the list's net and the panel's, so a run prints its own verdict.
-		debug_log = "BF_ADMIN|COUNTRY|[TimeKeeper.GetCurrentDate.GetString]|waste_now=[THIS.ScriptValue('bf_admin_waste_now')|3]|gov_paper=[THIS.ScriptValue('bf_admin_gov_paper')|1]|paper_factor_now=[THIS.ScriptValue('bf_admin_paper_factor_now')|4]|capital_levels=[THIS.ScriptValue('bf_admin_capital_levels')|0]|bur_prod=[THIS.ScriptValue('bf_admin_bur_prod')|1]|bur_usage=[THIS.ScriptValue('bf_admin_bur_usage')|1]"
+		debug_log = "BF_ADMIN|COUNTRY|[TimeKeeper.GetCurrentDate.GetString]|waste_now=[THIS.ScriptValue('bf_admin_waste_now')|3]|gov_paper=[THIS.ScriptValue('bf_admin_gov_paper')|1]|paper_buy=[THIS.ScriptValue('bf_admin_paper_buy')|1]|paper_sell=[THIS.ScriptValue('bf_admin_paper_sell')|1]|tel_buy=[THIS.ScriptValue('bf_admin_tel_buy')|1]|tel_sell=[THIS.ScriptValue('bf_admin_tel_sell')|1]|capital_levels=[THIS.ScriptValue('bf_admin_capital_levels')|0]|bur_prod=[THIS.ScriptValue('bf_admin_bur_prod')|1]|bur_usage=[THIS.ScriptValue('bf_admin_bur_usage')|1]"
 		every_scope_state = {
-			debug_log = "BF_ADMIN|STATE|[THIS.GetState.GetNameNoFormatting]|dc=[THIS.ScriptValue('bf_admin_dc')|2]|cap_pm=[THIS.ScriptValue('bf_admin_pm_capacity')|0]|levels=[THIS.ScriptValue('bf_admin_levels')|0]|bur_pm=[THIS.ScriptValue('bf_admin_pm_bureaucracy')|0]|paper_pm=[THIS.ScriptValue('bf_admin_pm_paper')|0]|waste_after=[THIS.ScriptValue('bf_admin_waste_after')|4]|waste_drop=[THIS.ScriptValue('bf_admin_waste_drop')|4]|paper_factor_after=[THIS.ScriptValue('bf_admin_paper_factor_after')|4]|paper_rise=[THIS.ScriptValue('bf_admin_paper_rise')|1]"
+			debug_log = "BF_ADMIN|STATE|[THIS.GetState.GetNameNoFormatting]|cap_mult=[THIS.ScriptValue('bf_admin_cap_mult')|3]|dc=[THIS.ScriptValue('bf_admin_dc')|2]|cap_pm=[THIS.ScriptValue('bf_admin_pm_capacity')|0]|levels=[THIS.ScriptValue('bf_admin_levels')|0]|bur_pm=[THIS.ScriptValue('bf_admin_pm_bureaucracy')|0]|paper_pm=[THIS.ScriptValue('bf_admin_pm_paper')|0]|tel_pm=[THIS.ScriptValue('bf_admin_pm_telephones')|0]"
 		}
 	}
 }

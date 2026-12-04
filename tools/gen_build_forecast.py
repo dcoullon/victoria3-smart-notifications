@@ -14,9 +14,13 @@ Administration earns the treasury, in two places.
    Expenses", the building's whole weekly net: what the state would lose in
    taxes without it, minus what it costs.
 
+3. The production method menu's hover, on an administration's base methods,
+   shows the predicted change in that net from switching to the hovered one.
+
 Writes:
     build_forecast/gui/00_build_forecast_list.gui
     build_forecast/gui/00_build_forecast_panel.gui
+    build_forecast/gui/00_build_forecast_pm.gui
     build_forecast/localization/<lang>/build_forecast_l_<lang>.yml
 
 Run:    python tools/gen_build_forecast.py
@@ -46,6 +50,54 @@ OUT_LIST = MOD / "gui" / "00_build_forecast_list.gui"
 OUT_PANEL = MOD / "gui" / "00_build_forecast_panel.gui"
 VANILLA_LIST = VANILLA_ROOT / "gui" / "map_list_panel.gui"
 VANILLA_PANEL = VANILLA_ROOT / "gui" / "building_details_panel.gui"
+VANILLA_PM_MENU = VANILLA_ROOT / "gui" / "switch_production_method_menu.gui"
+VANILLA_PMS = VANILLA_ROOT / "common" / "production_methods" / "07_government.txt"
+VANILLA_GOODS = VANILLA_ROOT / "common" / "goods" / "00_goods.txt"
+OUT_PM = MOD / "gui" / "00_build_forecast_pm.gui"
+
+# Government Administration's base production methods, simplest first.
+BASE_PMS = ["pm_simple_organization", "pm_horizontal_drawer_cabinets",
+            "pm_vertical_filing_cabinets", "pm_switch_boards"]
+
+
+def _block(text: str, name: str) -> str:
+    """The body of a top-level `name = { ... }` block (no strings or braces in comments there)."""
+    m = re.search(rf"^{name}\s*=\s*\{{", text, re.M)
+    if not m:
+        sys.exit(f"FAIL: {name} not found in vanilla (game patch?)")
+    depth, i = 1, m.end()
+    while depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    return text[m.end():i - 1]
+
+
+def _num(body: str, key: str) -> float:
+    m = re.search(rf"\b{key}\s*=\s*(-?[\d.]+)", body)
+    return float(m.group(1)) if m else 0.0
+
+
+def _vanilla_tables():
+    if not (VANILLA_PMS.is_file() and VANILLA_GOODS.is_file()):
+        # Game not installed: main() reports it; zeros keep the import alive.
+        zero = {"cap": 0, "bur": 0, "paper": 0, "telephones": 0}
+        return {pm: dict(zero) for pm in BASE_PMS}, {"paper": 0, "telephones": 0}
+    pms_text = VANILLA_PMS.read_text(encoding="utf-8-sig")
+    table = {}
+    for pm in BASE_PMS:
+        body = _block(pms_text, pm)
+        table[pm] = {"cap": _num(body, "state_tax_capacity_add"),
+                     "bur": _num(body, "country_bureaucracy_add"),
+                     "paper": _num(body, "goods_input_paper_add"),
+                     "telephones": _num(body, "goods_input_telephones_add")}
+    goods_text = VANILLA_GOODS.read_text(encoding="utf-8-sig")
+    prices = {g: _num(_block(goods_text, g), "cost") for g in ("paper", "telephones")}
+    return table, prices
+
+
+# Per-level figures and base prices, read from the installed game so a patch
+# that changes them changes the generated GUI (and --check flags it).
+PM_TABLE, BASE_PRICE = _vanilla_tables()
 
 
 def fx(v):
@@ -72,30 +124,86 @@ TRADE = "GetBuildingType('building_trade_center').Self"
 IS_ADMIN = f"ObjectsEqual(Building.GetBuildingType, {ADMIN})"
 NOT_TRADE = f"Not(ObjectsEqual(Building.GetBuildingType, {TRADE}))"
 
+# --- Shared ----------------------------------------------------------------
+def clamp(v, lo, hi): return mn(mx(v, fx(lo)), fx(hi))
+
+
+def waste_rate(prod, usage):
+    """Tax waste from a bureaucracy deficit: (usage - production) / production,
+    0 to 1 (confirmed 2026-11-29)."""
+    return clamp(div(sub(usage, prod), mx(prod, fx(1))), 0, 1)
+
+
+BUR_PROD = sv_player("bf_admin_bur_prod")
+BUR_USE = sv_player("bf_admin_bur_usage")
+W_NOW = sv_player("bf_admin_waste_now")
+# Taxes exposed to waste = wasted / rate while there is waste; with none today,
+# income + poll + consumption taxes (ASSUMPTION, unverified: only matters
+# when a change would open a deficit).
+W_BASE = sel(gt(W_NOW, fx(0.001)),
+             div("GetPlayer.GetUnrealizedTaxesFromWaste", mx(W_NOW, fx(0.001))),
+             add(add("GetPlayer.GetIncomeTaxIncome", "GetPlayer.GetPollTaxIncome"),
+                 "GetPlayer.GetConsumptionTaxIncome"))
+
+
+def price(good, base, extra_buy):
+    """A good's price in the player's market with extra_buy more bought:
+    base x (1 + 0.75 x clamp((buy - sell) / min(buy, sell), -1, 1)), the rule
+    Smart Treaties confirmed in game on 2026-10-03."""
+    buy = add(sv_player(f"bf_admin_{good}_buy"), extra_buy)
+    sell = sv_player(f"bf_admin_{good}_sell")
+    f = clamp(div(sub(buy, sell), mx(mn(buy, sell), fx(1))), -1, 1)
+    return mul(fx(base), add(fx(1), mul(fx(0.75), f)))
+
+
 # --- One more level here (the list) ---------------------------------------
+# A new level adds its PM output x (1 + throughput), and below level 50 it also
+# raises every level's throughput by 1% (vanilla's "+1% Throughput per Level,
+# capped at Level 50"). The throughput today is the state's own
+# administration's, or for a state without one, the capital's less its
+# level-based part. Assumes the new level is fully staffed.
+S = "State"
+LVL = sv(S, "bf_admin_levels")
+OWN = f"{S}.GetBuilding('building_government_administration')"
+CAP_ADMIN = "GetPlayer.GetCapital.GetBuilding('building_government_administration')"
+CAP_LVL = sv_player("bf_admin_capital_levels")
+EOS = sel(gt(fx(50), LVL), fx(0.01), fx(0))
+T_AFTER = sel(gt(LVL, fx(0)),
+              add(f"{OWN}.GetThroughputBonusCurrent", EOS),
+              add(sub(f"{CAP_ADMIN}.GetThroughputBonusCurrent", mul(fx(0.01), mn(CAP_LVL, fx(50)))),
+                  fx(0.01)))
+GAIN = add(add(fx(1), T_AFTER), mul(LVL, EOS))
+DC_NEW = mul(sv(S, "bf_admin_dc"), GAIN)
+DB_NEW = mul(sv(S, "bf_admin_pm_bureaucracy"), GAIN)
+QP_NEW = mul(sv(S, "bf_admin_pm_paper"), GAIN)
+
 # Tax capacity: penalty = shortfall / usage (confirmed 2026-11-29), so dC of
 # new capacity recovers uncollected x min(dC, shortfall) / shortfall.
-S = "State"
 SHORT = mx(neg(f"{S}.CalcTaxCapacityBalance"), fx(0))
-DC = sv(S, "bf_admin_dc")
-TAX = div(mul(f"{S}.GetUncollectedTaxAmount", mn(DC, SHORT)), mx(SHORT, fx(1)))
+TAX = div(mul(f"{S}.GetUncollectedTaxAmount", mn(DC_NEW, SHORT)), mx(SHORT, fx(1)))
 
-# Bureaucracy waste: the taxes wasted today scale with the waste rate, so the
-# level recovers wasted x (drop in rate) / (rate now). Assumes the bureaucracy
-# deficit is the only source of tax waste.
-WASTE = div(mul("GetPlayer.GetUnrealizedTaxesFromWaste", sv(S, "bf_admin_waste_drop")),
-            mx(sv_player("bf_admin_waste_now"), fx(0.01)))
+# Bureaucracy waste: the level adds its bureaucracy and costs 1
+# (BUILDING_LEVEL_BUREAUCRACY_COST).
+WASTE = mul(W_BASE, mx(sub(W_NOW, waste_rate(add(BUR_PROD, DB_NEW), add(BUR_USE, fx(1)))), fx(0)))
 
 # Running cost per level: this state's administration, or the capital's when
 # the state has none.
-CAP_ADMIN = "GetPlayer.GetCapital.GetBuilding('building_government_administration')"
-COST = sel(gt(sv(S, "bf_admin_levels"), fx(0)),
-           div(f"{S}.GetBuilding('building_government_administration').GetGovernmentExpenses",
-               mx(sv(S, "bf_admin_levels"), fx(1))),
-           div(f"{CAP_ADMIN}.GetGovernmentExpenses",
-               mx(sv_player("bf_admin_capital_levels"), fx(1))))
+COST = sel(gt(LVL, fx(0)),
+           div(f"{OWN}.GetGovernmentExpenses", mx(LVL, fx(1))),
+           div(f"{CAP_ADMIN}.GetGovernmentExpenses", mx(CAP_LVL, fx(1))))
 
-PAPER = sv(S, "bf_admin_paper_rise")
+# Paper price rise on the paper the government's administrations buy (stored
+# monthly, at base) and the level's own.
+GOV_PAPER = sv_player("bf_admin_gov_paper_stored")
+
+
+def paper_price(extra): return price("paper", BASE_PRICE["paper"], extra)
+
+
+def tel_price(extra): return price("tel", BASE_PRICE["telephones"], extra)
+
+
+PAPER = mul(sub(paper_price(QP_NEW), paper_price(fx(0))), add(GOV_PAPER, QP_NEW))
 
 NET = sub(add(TAX, WASTE), add(COST, PAPER))
 
@@ -124,20 +232,45 @@ RATE = sel(gt(B_SHORT, fx(0.5)),
 B_TAX = mul(RATE, sub(B_SHORT_WO, B_SHORT))
 
 # Waste: the country's waste rate with the building's bureaucracy removed.
-# Taxes exposed to waste = wasted / rate while there is waste; with none today,
-# income + poll + consumption taxes (ASSUMPTION, unverified: only matters
-# when removing the building would open a deficit).
-PROD_WO = mx(sub(sv_player("bf_admin_bur_prod"), BB), fx(1))
-W_WO = mn(mx(div(sub(sv_player("bf_admin_bur_usage"), PROD_WO), PROD_WO), fx(0)), fx(1))
-W_NOW = sv_player("bf_admin_waste_now")
-W_BASE = sel(gt(W_NOW, fx(0.001)),
-             div("GetPlayer.GetUnrealizedTaxesFromWaste", mx(W_NOW, fx(0.001))),
-             add(add("GetPlayer.GetIncomeTaxIncome", "GetPlayer.GetPollTaxIncome"),
-                 "GetPlayer.GetConsumptionTaxIncome"))
-B_WASTE = mul(W_BASE, mx(sub(W_WO, W_NOW), fx(0)))
+B_WASTE = mul(W_BASE, mx(sub(waste_rate(sub(BUR_PROD, BB), BUR_USE), W_NOW), fx(0)))
 
 B_COST = "Building.GetGovernmentExpenses"
 B_NET = sub(add(B_TAX, B_WASTE), B_COST)
+
+# --- Switching this building's base production method (the PM menu) -------
+# The hovered method's per-level figures against the current one's, scaled
+# like the panel. Tax and waste as above; the cost is the change in paper and
+# telephones bought, with paper's price rise on all government paper.
+# Wages do not change: every base method employs the same 500 clerks a level.
+def pm_value(field):
+    """The hovered method's per-level figure, from 07_government.txt."""
+    expr = fx(PM_TABLE[BASE_PMS[0]][field])
+    for pm in BASE_PMS[1:]:
+        expr = f"Select_CFixedPoint(EqualTo_string(ProductionMethod.GetKey, '{pm}'), {fx(PM_TABLE[pm][field])}, {expr})"
+    return expr
+
+
+def pm_delta(field, current):
+    return mul(SCALE, sub(pm_value(field), sv(BS, current)))
+
+
+PM_DC = mul(pm_delta("cap", "bf_admin_pm_capacity"), sv(BS, "bf_admin_cap_mult"))
+PM_SHORT_AFTER = mn(USAGE, mx(neg(add(f"{BS}.CalcTaxCapacityBalance", PM_DC)), fx(0)))
+PM_TAX = mul(RATE, sub(B_SHORT, PM_SHORT_AFTER))
+PM_DB = pm_delta("bur", "bf_admin_pm_bureaucracy")
+PM_WASTE = mul(W_BASE, sub(W_NOW, waste_rate(add(BUR_PROD, PM_DB), BUR_USE)))
+PM_DP = pm_delta("paper", "bf_admin_pm_paper")
+PM_DT = pm_delta("telephones", "bf_admin_pm_telephones")
+PM_GOODS = add(add(mul(PM_DP, paper_price(PM_DP)),
+                   mul(GOV_PAPER, sub(paper_price(PM_DP), paper_price(fx(0))))),
+               mul(PM_DT, tel_price(PM_DT)))
+PM_TAXES = add(PM_TAX, PM_WASTE)
+PM_NET = sub(PM_TAXES, PM_GOODS)
+# Shown only on the four base methods, and not on the active one.
+PM_SHOW = ("And(Not(ChangeProductionMethodMenuItem.IsActive), "
+           + "Or(Or(" + ", ".join(f"EqualTo_string(ProductionMethod.GetKey, '{pm}')" for pm in BASE_PMS[:2])
+           + "), Or(" + ", ".join(f"EqualTo_string(ProductionMethod.GetKey, '{pm}')" for pm in BASE_PMS[2:])
+           + ")))")
 
 
 # --- Reading vanilla -------------------------------------------------------
@@ -219,7 +352,7 @@ H_IS_ADMIN = f"ObjectsEqual({H_TYPE}, {ADMIN})"
 
 
 def patch_header(block: str) -> str:
-    """Label the Upkeep header "Net income" for Government Administration.
+    """Label the Upkeep header "Net" for Government Administration.
     The click still sorts by vanilla upkeep: MapListPanel.Sort takes only the
     engine's own keys, so a sort by our figure is impossible."""
     hits = []
@@ -259,10 +392,11 @@ def patch_panel(block: str) -> str:
     return block[:end] + ours + block[end:]
 
 
-def row(key, expr, fmt="K+=", money=True):
+def row(key, expr, fmt="K+=", money=True, visible=None):
     """One tooltip line: a label from loc, the figure in raw_text."""
     icon = "@money!" if money else ""
-    return f"""				flowcontainer = {{
+    vis = f'\n					visible = "[{visible}]"' if visible else ""
+    return f"""				flowcontainer = {{{vis}
 					custom_tooltip_textbox = {{
 						text = "{key}"
 						minimumsize = {{ 300 -1 }}
@@ -299,18 +433,21 @@ HEADER = """# GENERATED by tools/gen_build_forecast.py from the installed game's
 
 """
 
+# A tooltip line under £0.50 is noise; hide it.
+def shown(expr): return gt(expr, fx(0.5))
+
 
 def build_list() -> str:
     text = VANILLA_LIST.read_text(encoding="utf-8-sig")
-    rows = (row("BF_ROI_TAX", TAX) + row("BF_ROI_WASTE", WASTE) + row("BF_ROI_COST", neg(COST))
-            + row("BF_ROI_PAPER", neg(PAPER)) + row("BF_ROI_NET", NET))
-    tip = ('				custom_tooltip_textbox = { text = "BF_ROI_HEADER" }\n'
-           '				custom_tooltip_textbox = { text = "BF_ROI_BALANCE" }\n'
-           + rows + '				custom_tooltip_textbox = { text = "BF_ROI_NOTE" }\n')
+    rows = (row("BF_ROI_CAP", DC_NEW, "+1", money=False) + row("BF_TAX", TAX)
+            + row("BF_WASTE", WASTE, visible=shown(WASTE)) + row("BF_COST", neg(COST))
+            + row("BF_PAPER", neg(PAPER), visible=shown(PAPER)) + row("BF_NET", NET))
+    tip = '				custom_tooltip_textbox = { text = "BF_ROI_HEADER" }\n' + rows
     return (HEADER.format(src="map_list_panel.gui",
-                          what="The \"where to build\" rows, with Government Administration's Upkeep cell\n"
-                               "# replaced by the net weekly value of one more level. Build All redefines a\n"
-                               "# different type (build_building_map_list_panel), so the two do not collide.")
+                          what="The \"where to build\" rows and headers, with Government Administration's\n"
+                               "# Upkeep column showing the net weekly value of one more level, headed \"Net\".\n"
+                               "# Build All redefines a different type (build_building_map_list_panel), so the\n"
+                               "# two do not collide.")
             + constants(text)
             + "\ntypes map_list_panel_types {\n"
             + patch_row(vanilla_type(text, "construction_interaction_item_condensed")) + "\n\n"
@@ -323,10 +460,9 @@ def build_list() -> str:
 def build_panel() -> str:
     text = VANILLA_PANEL.read_text(encoding="utf-8-sig")
     rows = (row("BF_BLD_CAP", CB, "1", money=False) + row("BF_BLD_BUR", BB, "1", money=False)
-            + row("BF_BLD_TAX", B_TAX) + row("BF_BLD_WASTE", B_WASTE)
-            + row("BF_ROI_COST", neg(B_COST)) + row("BF_ROI_NET", B_NET))
-    tip = ('				custom_tooltip_textbox = { text = "BF_BLD_HEADER" }\n'
-           + rows + '				custom_tooltip_textbox = { text = "BF_BLD_NOTE" }\n')
+            + row("BF_TAX", B_TAX) + row("BF_WASTE", B_WASTE, visible=shown(B_WASTE))
+            + row("BF_COST", neg(B_COST)) + row("BF_NET", B_NET))
+    tip = '				custom_tooltip_textbox = { text = "BF_BLD_HEADER" }\n' + rows
     return (HEADER.format(src="building_details_panel.gui",
                           what="The building panel's overview, with the building's whole weekly net added\n"
                                "# after Government Administration's Governmental Expenses.")
@@ -336,261 +472,165 @@ def build_panel() -> str:
             + "types bf_admin_panel_types {\n" + tooltip("bf_admin_building_tooltip", tip) + "}\n")
 
 
-# Tooltip labels. The figures are in the GUI above; these are words only, plus
-# the capacity line, which needs no arithmetic.
+def build_pm() -> str:
+    """The production method menu's items, their tooltip swapped for ours:
+    vanilla's, plus the predicted net on Government Administration's base
+    methods (loc BF_PM_TOOLTIP)."""
+    text = VANILLA_PM_MENU.read_text(encoding="utf-8-sig")
+    block = vanilla_type(text, "production_methods_right_click_menu_item")
+    old = 'tooltip = "CHANGE_PRODUCTION_METHOD_TOOLTIP"'
+    if block.count(old) != 2:
+        sys.exit(f"FAIL: expected 2 production method tooltips in the vanilla menu item, found {block.count(old)} (game patch?)")
+    return (HEADER.format(src="switch_production_method_menu.gui",
+                          what="The production method menu's items, with a tooltip that adds the predicted\n"
+                               "# net income when hovering a Government Administration base method.")
+            + constants(text)
+            + "\ntypes production_methods_right_click {\n"
+            + block.replace(old, 'tooltip = "BF_PM_TOOLTIP"') + "\n}\n")
+
+
+# --- Localization -----------------------------------------------------------
+# Words only, except the capacity line's two figures and the production
+# method line, whose figures live in loc because a tooltip key is all the
+# vanilla menu item takes.
 CAP_USE = "[State.CalcTaxCapacityUsage|0]"
 CAP = "[State.CalcTaxCapacity|0]"
-DCV = "[State.MakeScope.ScriptValue('bf_admin_dc')|1]"
 
-KEYS = ["BF_ROI_HEADER", "BF_ROI_BALANCE", "BF_ROI_TAX", "BF_ROI_WASTE",
-        "BF_ROI_COST", "BF_ROI_PAPER", "BF_ROI_NET", "BF_ROI_NOTE",
+KEYS = ["BF_ROI_HEADER", "BF_ROI_CAP", "BF_TAX", "BF_WASTE", "BF_COST", "BF_PAPER", "BF_NET",
         "BF_BLD_LABEL", "BF_BLD_HEADER", "BF_BLD_CAP", "BF_BLD_BUR",
-        "BF_BLD_TAX", "BF_BLD_WASTE", "BF_BLD_NOTE"]
-# Format codes, identical in every language. The "(Forecast) " tag goes once
-# per area the mod adds to a vanilla screen: the list tooltip's header (the
-# cell itself has no room) and the panel's label.
-WRAP = {"BF_ROI_HEADER": ("#tooltip_header (Forecast) ", "#!"),
-        "BF_ROI_NET": ("#bold ", "#!"),
-        "BF_ROI_NOTE": ("#i ", "#!"),
+        "BF_NET_HEADER", "BF_NET_HEADER_TOOLTIP", "BF_PM_LINE"]
+# Format codes, identical in every language. The "(Forecast) " tag sits on the
+# panel's label only: Damien asked for it off the hovers (2026-12-03), and the
+# list column has no room for it.
+WRAP = {"BF_ROI_HEADER": ("#tooltip_header ", "#!"),
+        "BF_NET": ("#bold ", "#!"),
         "BF_BLD_LABEL": ("(Forecast) ", ""),
-        "BF_BLD_HEADER": ("#tooltip_header ", "#!"),
-        "BF_BLD_NOTE": ("#i ", "#!")}
+        "BF_BLD_HEADER": ("#tooltip_header ", "#!")}
 
 LOC = {
     "english": [
-        "One more level here",
-        f"Taxation Capacity: using {CAP_USE} of {CAP}. One more level adds {DCV}.",
-        "Taxes no longer lost to low taxation capacity",
-        "Taxes no longer wasted by the bureaucracy deficit",
-        "Running cost (wages and paper)",
-        "Paper price rise on all government paper",
-        "Net per week",
-        "Assumes the level is fully staffed. Sorting by this column still uses vanilla upkeep.",
-        "Net:",
-        "What this building earns each week",
-        "Taxation capacity it provides",
-        "Bureaucracy it provides",
-        "Taxes it keeps from being lost to low taxation capacity",
-        "Taxes it keeps from being wasted by a bureaucracy deficit",
-        "Compares this state with and without the building, as staffed today. Ignores its effect on the price of paper.",
+        "One more level", f"Taxation capacity ({CAP_USE} used of {CAP})",
+        "Taxes collected", "Less bureaucracy waste", "Running cost", "Paper price rise", "Net",
+        "Net:", "This building, per week", "Taxation capacity", "Bureaucracy",
+        "Net", "Weekly net income of one more level. Sorts by upkeep.",
+        "Net income: {NET} from current (taxes {TAXES})",
     ],
     "french": [
-        "Un niveau de plus ici",
-        f"Capacité d’imposition : {CAP_USE} utilisés sur {CAP}. Un niveau de plus ajoute {DCV}.",
-        "Impôts qui ne sont plus perdus faute de capacité d’imposition",
-        "Impôts qui ne sont plus gaspillés par le déficit de bureaucratie",
-        "Coût de fonctionnement (salaires et papier)",
-        "Hausse du prix sur tout le papier de l’État",
-        "Net par semaine",
-        "Suppose le niveau entièrement pourvu. Le tri de cette colonne suit toujours l’entretien du jeu de base.",
-        "Net :",
-        "Ce que ce bâtiment rapporte chaque semaine",
-        "Capacité d’imposition qu’il fournit",
-        "Bureaucratie qu’il fournit",
-        "Impôts qu’il évite de perdre faute de capacité d’imposition",
-        "Impôts qu’il évite de gaspiller par un déficit de bureaucratie",
-        "Compare cet État avec et sans le bâtiment, avec ses effectifs actuels. Ignore son effet sur le prix du papier.",
+        "Un niveau de plus", f"Capacité d’imposition ({CAP_USE} utilisés sur {CAP})",
+        "Impôts perçus", "Moins de gaspillage bureaucratique", "Coût de fonctionnement",
+        "Hausse du prix du papier", "Net",
+        "Net :", "Ce bâtiment, par semaine", "Capacité d’imposition", "Bureaucratie",
+        "Net", "Revenu net hebdomadaire d’un niveau de plus. Trie par entretien.",
+        "Revenu net : {NET} par rapport à l’actuel (impôts {TAXES})",
     ],
     "german": [
-        "Eine Stufe mehr hier",
-        f"Besteuerungskapazität: {CAP_USE} von {CAP} genutzt. Eine Stufe mehr bringt {DCV}.",
-        "Steuern, die nicht mehr an fehlender Besteuerungskapazität verloren gehen",
-        "Steuern, die nicht mehr durch das Bürokratiedefizit verschwendet werden",
-        "Laufende Kosten (Löhne und Papier)",
-        "Höherer Preis für alles Papier der Regierung",
-        "Netto pro Woche",
-        "Setzt eine voll besetzte Stufe voraus. Die Sortierung dieser Spalte folgt weiter dem Unterhalt des Grundspiels.",
-        "Netto:",
-        "Was dieses Gebäude pro Woche einbringt",
-        "Besteuerungskapazität, die es liefert",
-        "Bürokratie, die es liefert",
-        "Steuern, die es vor dem Verlust durch fehlende Besteuerungskapazität bewahrt",
-        "Steuern, die es vor der Verschwendung durch ein Bürokratiedefizit bewahrt",
-        "Vergleicht diesen Staat mit und ohne das Gebäude bei heutiger Besetzung. Seine Wirkung auf den Papierpreis bleibt unberücksichtigt.",
+        "Eine Stufe mehr", f"Besteuerungskapazität ({CAP_USE} von {CAP} genutzt)",
+        "Eingenommene Steuern", "Weniger Bürokratieverschwendung", "Laufende Kosten",
+        "Papierpreisanstieg", "Netto",
+        "Netto:", "Dieses Gebäude, pro Woche", "Besteuerungskapazität", "Bürokratie",
+        "Netto", "Wöchentlicher Nettoertrag einer weiteren Stufe. Sortiert nach Unterhalt.",
+        "Netto: {NET} gegenüber jetzt (Steuern {TAXES})",
     ],
     "spanish": [
-        "Un nivel más aquí",
-        f"Capacidad tributaria: usando {CAP_USE} de {CAP}. Un nivel más añade {DCV}.",
-        "Impuestos que ya no se pierden por falta de capacidad tributaria",
-        "Impuestos que ya no se desperdician por el déficit de burocracia",
-        "Coste de funcionamiento (salarios y papel)",
-        "Subida del precio de todo el papel del gobierno",
-        "Neto por semana",
-        "Supone el nivel con plantilla completa. Ordenar por esta columna sigue usando el mantenimiento del juego base.",
-        "Neto:",
-        "Lo que este edificio aporta cada semana",
-        "Capacidad tributaria que aporta",
-        "Burocracia que aporta",
-        "Impuestos que evita perder por falta de capacidad tributaria",
-        "Impuestos que evita desperdiciar por un déficit de burocracia",
-        "Compara este estado con y sin el edificio, con su plantilla actual. No tiene en cuenta su efecto en el precio del papel.",
+        "Un nivel más", f"Capacidad tributaria ({CAP_USE} usados de {CAP})",
+        "Impuestos recaudados", "Menos desperdicio burocrático", "Coste de funcionamiento",
+        "Subida del precio del papel", "Neto",
+        "Neto:", "Este edificio, por semana", "Capacidad tributaria", "Burocracia",
+        "Neto", "Ingreso neto semanal de un nivel más. Ordena por mantenimiento.",
+        "Neto: {NET} respecto al actual (impuestos {TAXES})",
     ],
     "braz_por": [
-        "Mais um nível aqui",
-        f"Capacidade de Tributação: usando {CAP_USE} de {CAP}. Mais um nível adiciona {DCV}.",
-        "Impostos que deixam de ser perdidos por falta de capacidade de tributação",
-        "Impostos que deixam de ser desperdiçados pelo déficit de burocracia",
-        "Custo de operação (salários e papel)",
-        "Alta do preço de todo o papel do governo",
-        "Líquido por semana",
-        "Supõe o nível totalmente ocupado. Ordenar por esta coluna ainda usa a manutenção do jogo base.",
-        "Líquido:",
-        "O que este edifício rende por semana",
-        "Capacidade de tributação que fornece",
-        "Burocracia que fornece",
-        "Impostos que evita perder por falta de capacidade de tributação",
-        "Impostos que evita desperdiçar por um déficit de burocracia",
-        "Compara este estado com e sem o edifício, com a ocupação atual. Ignora seu efeito no preço do papel.",
+        "Mais um nível", f"Capacidade de tributação ({CAP_USE} usados de {CAP})",
+        "Impostos arrecadados", "Menos desperdício burocrático", "Custo de operação",
+        "Alta do preço do papel", "Líquido",
+        "Líquido:", "Este edifício, por semana", "Capacidade de tributação", "Burocracia",
+        "Líquido", "Renda líquida semanal de mais um nível. Ordena por manutenção.",
+        "Líquido: {NET} em relação ao atual (impostos {TAXES})",
     ],
     "polish": [
-        "Jeszcze jeden poziom tutaj",
-        f"Kompetencja podatkowa: wykorzystano {CAP_USE} z {CAP}. Kolejny poziom dodaje {DCV}.",
-        "Podatki, których nie traci się już przez brak kompetencji podatkowej",
-        "Podatki, których nie marnuje się już przez deficyt biurokracji",
-        "Koszt utrzymania (płace i papier)",
-        "Wzrost ceny całego papieru rządu",
-        "Netto na tydzień",
-        "Zakłada pełną obsadę poziomu. Sortowanie tej kolumny nadal używa utrzymania z gry podstawowej.",
-        "Netto:",
-        "Ile ten budynek daje co tydzień",
-        "Kompetencja podatkowa, którą zapewnia",
-        "Biurokracja, którą zapewnia",
-        "Podatki, które ratuje przed utratą przez brak kompetencji podatkowej",
-        "Podatki, które ratuje przed zmarnowaniem przez deficyt biurokracji",
-        "Porównuje ten stan z budynkiem i bez niego, przy obecnej obsadzie. Pomija jego wpływ na cenę papieru.",
+        "Jeszcze jeden poziom", f"Kompetencja podatkowa (wykorzystano {CAP_USE} z {CAP})",
+        "Zebrane podatki", "Mniej marnotrawstwa biurokracji", "Koszt utrzymania",
+        "Wzrost ceny papieru", "Netto",
+        "Netto:", "Ten budynek, na tydzień", "Kompetencja podatkowa", "Biurokracja",
+        "Netto", "Tygodniowy dochód netto z kolejnego poziomu. Sortuje według utrzymania.",
+        "Netto: {NET} względem obecnej (podatki {TAXES})",
     ],
     "russian": [
-        "Ещё один уровень здесь",
-        f"Потенциал налогообложения: используется {CAP_USE} из {CAP}. Ещё один уровень добавит {DCV}.",
-        "Налоги, которые больше не теряются из-за нехватки потенциала налогообложения",
-        "Налоги, которые больше не теряются из-за дефицита бюрократии",
-        "Расходы на содержание (зарплаты и бумага)",
-        "Рост цены всей бумаги правительства",
-        "Итого в неделю",
-        "Предполагается, что уровень полностью укомплектован. Сортировка по этому столбцу по-прежнему идёт по содержанию из базовой игры.",
-        "Итого:",
-        "Что это здание приносит в неделю",
-        "Потенциал налогообложения, который оно даёт",
-        "Бюрократия, которую оно даёт",
-        "Налоги, которые оно спасает от потерь из-за нехватки потенциала налогообложения",
-        "Налоги, которые оно спасает от потерь из-за дефицита бюрократии",
-        "Сравнивает эту область с этим зданием и без него при нынешнем штате. Не учитывает его влияние на цену бумаги.",
+        "Ещё один уровень", f"Потенциал налогообложения (используется {CAP_USE} из {CAP})",
+        "Собранные налоги", "Меньше бюрократических потерь", "Расходы на содержание",
+        "Рост цены бумаги", "Итого",
+        "Итого:", "Это здание, в неделю", "Потенциал налогообложения", "Бюрократия",
+        "Итого", "Чистый недельный доход от ещё одного уровня. Сортирует по содержанию.",
+        "Чистый доход: {NET} к текущему (налоги {TAXES})",
     ],
     "japanese": [
-        "ここにもう1レベル",
-        f"課税キャパシティ：{CAP_USE} / {CAP} 使用中。1レベル追加で {DCV} 増加。",
-        "課税キャパシティ不足で失われなくなる税",
-        "行政力不足で浪費されなくなる税",
-        "運営費（賃金と紙）",
-        "政府が買う紙すべての値上がり",
-        "週あたりの純額",
-        "レベルが完全に充足する前提です。この列の並べ替えは引き続きゲーム本来の維持費順です。",
-        "純額：",
-        "この建物が毎週もたらすもの",
-        "提供する課税キャパシティ",
-        "提供する行政力",
-        "課税キャパシティ不足による損失から守る税",
-        "行政力不足による浪費から守る税",
-        "現在の雇用状況で、この建物がある場合とない場合の州を比較します。紙の価格への影響は含みません。",
+        "もう1レベル", f"課税キャパシティ（{CAP_USE} / {CAP} 使用中）",
+        "徴収される税", "行政力の浪費の減少", "運営費", "紙の値上がり", "純額",
+        "純額：", "この建物（週あたり）", "課税キャパシティ", "行政力",
+        "純額", "1レベル追加時の週間純収入。並べ替えは維持費順。",
+        "純収入：現在から {NET}（税 {TAXES}）",
     ],
     "korean": [
-        "여기에 한 단계 더",
-        f"조세 역량: {CAP_USE} / {CAP} 사용 중. 한 단계 더 지으면 {DCV} 증가.",
-        "조세 역량 부족으로 더 이상 잃지 않는 세금",
-        "행정력 부족으로 더 이상 낭비되지 않는 세금",
-        "운영 비용(임금과 종이)",
-        "정부가 사는 모든 종이의 가격 상승",
-        "주당 순액",
-        "새 단계가 완전히 채워진다고 가정합니다. 이 열의 정렬은 여전히 기본 게임의 유지비 기준입니다.",
-        "순액:",
-        "이 건물이 매주 가져오는 것",
-        "제공하는 조세 역량",
-        "제공하는 행정력",
-        "조세 역량 부족으로 잃지 않게 지키는 세금",
-        "행정력 부족으로 낭비되지 않게 지키는 세금",
-        "현재 고용 상태로 이 건물이 있을 때와 없을 때의 주를 비교합니다. 종이 가격에 대한 영향은 무시합니다.",
+        "한 단계 더", f"조세 역량 ({CAP_USE} / {CAP} 사용 중)",
+        "징수되는 세금", "행정력 낭비 감소", "운영 비용", "종이 가격 상승", "순액",
+        "순액:", "이 건물, 주당", "조세 역량", "행정력",
+        "순액", "한 단계 더 지었을 때의 주간 순수입. 유지비 기준으로 정렬됩니다.",
+        "순수입: 현재 대비 {NET} (세금 {TAXES})",
     ],
     "simp_chinese": [
-        "在此再建一级",
-        f"征税能力：已用 {CAP_USE} / {CAP}。再建一级增加 {DCV}。",
-        "不再因征税能力不足而损失的税收",
-        "不再因行政力赤字而浪费的税收",
-        "运营成本（工资和纸张）",
-        "政府所购全部纸张的涨价",
-        "每周净额",
-        "假设新等级满员。按此列排序仍按原版维护费排序。",
-        "净额：",
-        "该建筑每周带来的收益",
-        "提供的征税能力",
-        "提供的行政力",
-        "使税收免于因征税能力不足而损失",
-        "使税收免于因行政力赤字而浪费",
-        "按当前雇员情况比较该州有无此建筑的差别。不计其对纸张价格的影响。",
+        "再建一级", f"征税能力（已用 {CAP_USE} / {CAP}）",
+        "征收的税款", "行政浪费减少", "运营成本", "纸张涨价", "净额",
+        "净额：", "该建筑，每周", "征税能力", "行政力",
+        "净额", "再建一级的每周净收入。按维护费排序。",
+        "净收入：较当前 {NET}（税收 {TAXES}）",
     ],
     "turkish": [
-        "Burada bir seviye daha",
-        f"Vergilendirme Kapasitesi: {CAP_USE} / {CAP} kullanılıyor. Bir seviye daha {DCV} ekler.",
-        "Vergilendirme kapasitesi eksikliği yüzünden artık kaybedilmeyen vergiler",
-        "Bürokrasi açığı yüzünden artık israf edilmeyen vergiler",
-        "İşletme maliyeti (ücretler ve kâğıt)",
-        "Devletin aldığı tüm kâğıtta fiyat artışı",
-        "Haftalık net",
-        "Seviyenin tam kadrolu olduğunu varsayar. Bu sütuna göre sıralama hâlâ oyunun kendi bakım maliyetine göredir.",
-        "Net:",
-        "Bu binanın haftalık getirisi",
-        "Sağladığı vergilendirme kapasitesi",
-        "Sağladığı bürokrasi",
-        "Vergilendirme kapasitesi eksikliğinden kurtardığı vergiler",
-        "Bürokrasi açığı yüzünden israf edilmekten kurtardığı vergiler",
-        "Bu eyaleti binayla ve binasız, bugünkü kadrosuyla karşılaştırır. Kâğıt fiyatına etkisini hesaba katmaz.",
+        "Bir seviye daha", f"Vergilendirme kapasitesi ({CAP_USE} / {CAP} kullanılıyor)",
+        "Toplanan vergiler", "Daha az bürokrasi israfı", "İşletme maliyeti",
+        "Kâğıt fiyatı artışı", "Net",
+        "Net:", "Bu bina, haftalık", "Vergilendirme kapasitesi", "Bürokrasi",
+        "Net", "Bir seviye daha eklemenin haftalık net geliri. Bakım giderine göre sıralar.",
+        "Net gelir: mevcuda göre {NET} (vergiler {TAXES})",
     ],
 }
 
 
-# The list's Upkeep header for Government Administration: label, then tooltip
-# body (the tooltip's "(Forecast)" title is added by loc_text).
-NET_HEADER = {
-    "english": ("Net income", "Net income",
-                "Weekly net income of one more level: the taxes it recovers, minus its running cost and the paper price rise. Clicking still sorts by upkeep: the game cannot sort by this figure."),
-    "french": ("Revenu net", "Revenu net",
-               "Revenu hebdomadaire net d'un niveau de plus : les impôts qu'il récupère, moins son coût de fonctionnement et la hausse du prix du papier. Le clic trie toujours par entretien : le jeu ne peut pas trier selon ce chiffre."),
-    "german": ("Nettoertrag", "Nettoertrag",
-               "Wöchentlicher Nettoertrag einer weiteren Stufe: die zurückgewonnenen Steuern abzüglich Betriebskosten und Anstieg des Papierpreises. Ein Klick sortiert weiterhin nach Unterhalt: Das Spiel kann nicht nach diesem Wert sortieren."),
-    "spanish": ("Ingreso neto", "Ingreso neto",
-                "Ingreso semanal neto de un nivel más: los impuestos que recupera, menos su coste de funcionamiento y la subida del precio del papel. Al hacer clic se sigue ordenando por mantenimiento: el juego no puede ordenar por esta cifra."),
-    "braz_por": ("Renda líquida", "Renda líquida",
-                 "Renda semanal líquida de mais um nível: os impostos que recupera, menos o custo de operação e a alta do preço do papel. Clicar ainda ordena por manutenção: o jogo não consegue ordenar por este valor."),
-    "polish": ("Dochód netto", "Dochód netto",
-               "Tygodniowy dochód netto z jednego poziomu więcej: odzyskane podatki minus koszt utrzymania i wzrost ceny papieru. Kliknięcie nadal sortuje według utrzymania: gra nie potrafi sortować według tej wartości."),
-    "russian": ("Чистый доход", "Чистый доход",
-                "Чистый недельный доход от ещё одного уровня: возвращённые налоги минус расходы на содержание и рост цены бумаги. Щелчок по-прежнему сортирует по содержанию: игра не может сортировать по этому значению."),
-    "japanese": ("純収入", "純収入",
-                 "レベルを1つ追加した場合の週間純収入：回収できる税から運営費と紙の価格上昇分を引いたもの。クリックすると引き続き維持費で並べ替えます。この値では並べ替えできません。"),
-    "korean": ("순수입", "순수입",
-               "레벨을 하나 더 늘렸을 때의 주간 순수입: 회수하는 세금에서 운영비와 종이 가격 상승분을 뺀 값입니다. 클릭하면 여전히 유지비 기준으로 정렬됩니다. 게임은 이 값으로 정렬할 수 없습니다."),
-    "simp_chinese": ("净收入", "净收入",
-                     "再建一级的每周净收入：收回的税款减去运营成本和纸张涨价。点击仍按维护费排序：游戏无法按此数值排序。"),
-    "turkish": ("Net gelir", "Net gelir",
-                "Bir seviye daha eklemenin haftalık net geliri: geri kazandığı vergiler, eksi işletme maliyeti ve kâğıt fiyatındaki artış. Tıklamak yine bakım giderine göre sıralar: oyun bu değere göre sıralayamaz."),
-}
+def vanilla_pm_tooltip(lang: str) -> str:
+    """Vanilla's CHANGE_PRODUCTION_METHOD_TOOLTIP in this language, as written in its .yml."""
+    path = VANILLA_ROOT / "localization" / lang / f"interfaces_l_{lang}.yml"
+    m = re.search(r'^\s*CHANGE_PRODUCTION_METHOD_TOOLTIP:\d*\s*"(.*)"\s*$',
+                  path.read_text(encoding="utf-8-sig"), re.M)
+    if not m:
+        sys.exit(f"FAIL: CHANGE_PRODUCTION_METHOD_TOOLTIP not found in {path} (game patch?)")
+    return m.group(1)
 
 
 def loc_text(lang: str) -> str:
-    texts = LOC[lang]
-    assert len(texts) == len(KEYS), lang
+    texts = dict(zip(KEYS, LOC[lang]))
+    assert len(LOC[lang]) == len(KEYS), lang
     lines = [f"l_{lang}:"]
-    for key, text in zip(KEYS, texts):
+    for key in KEYS[:-1]:
         pre, post = WRAP.get(key, ("", ""))
-        lines.append(f' {key}:0 "{pre}{text}{post}"')
-    label, title, body = NET_HEADER[lang]
-    lines.append(f' BF_NET_HEADER:0 "{label}"')
-    lines.append(f' BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) {title}#!\\n{body}"')
+        lines.append(f' {key}:0 "{pre}{texts[key]}{post}"')
+    # The production method tooltip: vanilla's header, our line, vanilla's body.
+    pm_line = texts["BF_PM_LINE"].format(NET=f"#v @money![{PM_NET}|K+=]#!",
+                                         TAXES=f"@money![{PM_TAXES}|K+=]")
+    lines.append(f' BF_PM_NET:0 "\\n{pm_line}"')
+    lines.append(' BF_EMPTY:0 ""')
+    vanilla = vanilla_pm_tooltip(lang)
+    cut = vanilla.find("#!\\n")
+    if cut < 0:
+        sys.exit(f"FAIL: no header end in {lang} CHANGE_PRODUCTION_METHOD_TOOLTIP (game patch?)")
+    cut += 2
+    lines.append(f' BF_PM_TOOLTIP:0 "{vanilla[:cut]}'
+                 f"[SelectLocalization({PM_SHOW}, 'BF_PM_NET', 'BF_EMPTY')]{vanilla[cut:]}\"")
     return "\n".join(lines) + "\n"
 
 
 def outputs():
     yield OUT_LIST, build_list()
     yield OUT_PANEL, build_panel()
+    yield OUT_PM, build_pm()
     for lang in LOC:
         yield MOD / "localization" / lang / f"build_forecast_l_{lang}.yml", loc_text(lang)
 
@@ -601,7 +641,7 @@ RETIRED = [MOD / "gui" / "00_build_forecast_admin.gui"]
 
 def main() -> int:
     check = "--check" in sys.argv[1:]
-    for p in (VANILLA_LIST, VANILLA_PANEL):
+    for p in (VANILLA_LIST, VANILLA_PANEL, VANILLA_PM_MENU, VANILLA_PMS, VANILLA_GOODS):
         if not p.is_file():
             print(f"FAIL: {p} not found (game not installed?)")
             return 1

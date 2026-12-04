@@ -1,16 +1,17 @@
-﻿# Build Forecast: what one more Government Administration level would be worth.
-# Read by gui/00_build_forecast_list.gui and _panel.gui as ...MakeScope.ScriptValue
-# and GetPlayer.MakeScope.ScriptValue. Display only: nothing here changes the
-# game. Formulas and in-game evidence: docs/admin-roi-investigation.md.
+﻿# Build Forecast: the parts of a Government Administration's value that
+# script can see. Read by gui/00_build_forecast_list.gui, _panel.gui and _pm.gui
+# as ...MakeScope.ScriptValue and GetPlayer.MakeScope.ScriptValue. Display
+# only: nothing here changes the game. Formulas and in-game evidence:
+# docs/admin-roi-investigation.md.
 #
-# The money terms (uncollected tax, wasted tax, running cost) are GUI functions
-# with no script equivalent we know of, so the GUI does that arithmetic; these
-# values give it the parts script can see.
+# The money terms (uncollected tax, wasted tax, running cost) and the
+# building's throughput are GUI functions with no script equivalent we know
+# of, so the GUI does the arithmetic; these values give it the rest.
 #
 # A new level uses the production methods of the state's own administration,
 # or, where the state has none, the capital's (a guess for a brand-new
 # building: see the doc's "Unverified" list). Every per-level figure below is
-# the PM's workforce_scaled value, so it assumes the level gets fully staffed.
+# the PM's workforce_scaled value, before throughput and staffing.
 
 # Building scope (a Government Administration). Tax capacity per level, before
 # state_tax_capacity_mult (common/production_methods/07_government.txt).
@@ -65,7 +66,16 @@ bf_admin_pm_paper_here = {
 	}
 }
 
-# State scope. The three per-level figures for a new level in this state.
+# Building scope. Telephones bought per level.
+bf_admin_pm_telephones_here = {
+	value = 0
+	if = {
+		limit = { has_active_production_method = pm_switch_boards }
+		value = 5
+	}
+}
+
+# State scope. The per-level figures for a new level in this state.
 bf_admin_pm_capacity = {
 	value = 2
 	if = {
@@ -106,16 +116,29 @@ bf_admin_pm_paper = {
 	}
 }
 
-# State scope. Tax capacity one more level adds here. The capacity multiplier
-# scales building capacity too (confirmed 2026-11-30 on Gyeonggi:
-# (290 + 175) x 1.5 = 697.5, shown 697).
-bf_admin_dc = {
+bf_admin_pm_telephones = {
+	value = 0
+	if = {
+		limit = { has_building = building_government_administration }
+		b:building_government_administration = { add = bf_admin_pm_telephones_here }
+	}
+}
+
+# State scope. 1 + the state's tax capacity multiplier, which scales building
+# capacity too (confirmed 2026-11-30 on Gyeonggi: (290 + 175) x 1.5 = 697.5,
+# shown 697).
+bf_admin_cap_mult = {
 	value = modifier:state_tax_capacity_mult
 	add = 1
+}
+
+# State scope. Tax capacity per level after the multiplier, before throughput.
+bf_admin_dc = {
+	value = bf_admin_cap_mult
 	multiply = bf_admin_pm_capacity
 }
 
-# State scope. Administration levels here (the GUI divides running cost by it).
+# State scope. Administration levels here.
 bf_admin_levels = {
 	value = 0
 	if = {
@@ -135,13 +158,12 @@ bf_admin_capital_levels = {
 	}
 }
 
-# Country scope. Tax and dividends waste from the bureaucracy deficit:
-# (usage - production) / production, capped at 1 (confirmed 2026-11-29).
-# Country scope. Bureaucracy produced and used, for the building panel's
-# "with and without this building" waste rate (gui/00_build_forecast_panel.gui).
+# Country scope. Bureaucracy produced and used.
 bf_admin_bur_prod = { value = produced_bureaucracy }
 bf_admin_bur_usage = { value = bureaucracy_usage }
 
+# Country scope. Tax and dividends waste from the bureaucracy deficit:
+# (usage - production) / production, capped at 1 (confirmed 2026-11-29).
 bf_admin_waste_now = {
 	value = 0
 	if = {
@@ -156,39 +178,10 @@ bf_admin_waste_now = {
 	}
 }
 
-# State scope. The same after one more level here: it adds its bureaucracy to
-# production and costs 1 (BUILDING_LEVEL_BUREAUCRACY_COST).
-bf_admin_waste_after = {
-	value = 0
-	owner = {
-		if = {
-			limit = { bureaucracy < 0 }
-			add = bureaucracy_usage
-			subtract = produced_bureaucracy
-		}
-	}
-	add = 1
-	subtract = bf_admin_pm_bureaucracy
-	min = 0
-	divide = {
-		value = bf_admin_pm_bureaucracy
-		owner = { add = produced_bureaucracy }
-		min = 1
-	}
-	max = 1
-}
-
-# State scope. How much of the waste rate one more level here removes.
-bf_admin_waste_drop = {
-	value = 0
-	owner = { add = bf_admin_waste_now }
-	subtract = bf_admin_waste_after
-	min = 0
-}
-
 # Country scope. Paper the government's administrations buy each week, summed
-# over every owned state. Too slow to run per row per frame, so the monthly
-# pulse stores it (bf_admin_on_actions.txt) and bf_admin_paper_rise reads that.
+# over every owned state, at base (before throughput). Too slow to run per row
+# per frame, so the monthly pulse stores it (bf_admin_on_actions.txt) and
+# bf_admin_gov_paper_stored reads that.
 # Universities and other government buildings that use paper are not counted.
 bf_admin_gov_paper = {
 	value = 0
@@ -203,85 +196,33 @@ bf_admin_gov_paper = {
 	}
 }
 
-# Country scope. Paper's price factor in the player's market today:
-# 0.75 x clamp((buy - sell) / min(buy, sell), -1, 1), the rule Smart Treaties
-# confirmed in game on 2026-10-03 (tools/gen_smart_trade_gui.py f_imb).
-bf_admin_paper_factor_now = {
+bf_admin_gov_paper_stored = {
 	value = 0
-	market = {
-		mg:paper ?= {
-			if = {
-				limit = {
-					market_goods_buy_orders > 0
-					market_goods_sell_orders > 0
-				}
-				add = market_goods_buy_orders
-				subtract = market_goods_sell_orders
-				divide = {
-					value = market_goods_buy_orders
-					max = market_goods_sell_orders
-				}
-			}
-			else_if = {
-				limit = { market_goods_sell_orders > 0 }
-				add = -1
-			}
-			else_if = {
-				limit = { market_goods_buy_orders > 0 }
-				add = 1
-			}
-		}
+	if = {
+		limit = { has_variable = bf_gov_paper }
+		add = var:bf_gov_paper
 	}
-	min = -1
-	max = 1
-	multiply = 0.75
 }
 
-# State scope. The same with this level's paper added to the buy orders.
-bf_admin_paper_factor_after = {
+# Country scope. Buy and sell orders in the player's market, for the GUI's
+# price rule: base x (1 + 0.75 x clamp((buy - sell) / min(buy, sell), -1, 1)),
+# confirmed by Smart Treaties on 2026-10-03 (tools/gen_smart_trade_gui.py f_imb).
+bf_admin_paper_buy = {
 	value = 0
-	owner = {
-		market = {
-			mg:paper ?= {
-				if = {
-					limit = { market_goods_sell_orders > 0 }
-					add = market_goods_buy_orders
-					root = { add = bf_admin_pm_paper }
-					subtract = market_goods_sell_orders
-					divide = {
-						value = market_goods_buy_orders
-						root = { add = bf_admin_pm_paper }
-						max = market_goods_sell_orders
-						min = 1
-					}
-				}
-				else_if = {
-					limit = { market_goods_buy_orders > 0 }
-					add = 1
-				}
-			}
-		}
-	}
-	min = -1
-	max = 1
-	multiply = 0.75
+	market = { mg:paper ?= { add = market_goods_buy_orders } }
 }
 
-# State scope. Extra the government pays each week for paper once this level
-# buys its share: the price rise times all the paper its administrations buy,
-# this level included. 30 is paper's base price (common/goods/00_goods.txt).
-bf_admin_paper_rise = {
-	value = bf_admin_paper_factor_after
-	owner = { subtract = bf_admin_paper_factor_now }
-	min = 0
-	multiply = 30
-	multiply = {
-		value = bf_admin_pm_paper
-		owner = {
-			if = {
-				limit = { has_variable = bf_gov_paper }
-				add = var:bf_gov_paper
-			}
-		}
-	}
+bf_admin_paper_sell = {
+	value = 0
+	market = { mg:paper ?= { add = market_goods_sell_orders } }
+}
+
+bf_admin_tel_buy = {
+	value = 0
+	market = { mg:telephones ?= { add = market_goods_buy_orders } }
+}
+
+bf_admin_tel_sell = {
+	value = 0
+	market = { mg:telephones ?= { add = market_goods_sell_orders } }
 }

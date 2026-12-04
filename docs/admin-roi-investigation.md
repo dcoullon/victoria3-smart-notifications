@@ -200,8 +200,8 @@ net in the Government Administration panel.
   `building_details_panel_overview_content` with "(Forecast) Net: £X" after
   Governmental Expenses, and a tooltip.
 - The same file copies vanilla's two header types (`construction_headers_condensed`,
-  `_full`) so the column's header reads "Net income" for Government
-  Administration. Clicking it still sorts by vanilla upkeep:
+  `_full`) so the column's header reads "Net income" (since v3: "Net") for
+  Government Administration. Clicking it still sorts by vanilla upkeep:
   `MapListPanel.Sort` takes only the engine's own keys, the engine dump has no
   datamodel sort, and script cannot see the money terms, so no sort by the
   net is possible. Damien's call: keep the upkeep sort, rename the header.
@@ -226,14 +226,80 @@ Acceptance criteria for v2, beside 1-8 (where 5 now reads: Tax and Upkeep
 cells of every other building are vanilla's):
 
 9. Government Administration picked: the Tax column shows the vanilla
-   balance; the Upkeep column, headed "Net income" and its header text not
-   cut off, shows the net, equal to the tooltip's net. Other buildings'
-   header still reads Upkeep or Earnings.
+   balance; the Upkeep column, headed "Net", shows the net, equal to the
+   tooltip's net. Other buildings' header still reads Upkeep or Earnings.
+   (Run 2: passed with the "Net income" header; Damien found it too long.)
 10. Admin panel tooltip: its capacity and bureaucracy lines equal the
     panel's own Taxation Capacity and Bureaucracy output lines, within 0.1.
 11. Admin panel, state with a shortfall: tax line = uncollected / shortfall x
     (min(usage, shortfall + capacity line) - shortfall); cost line equals
     Governmental Expenses; net = tax + waste - cost.
+
+## Run 2, 2026-12-03 evening (same Spain save, 1 October 1910)
+
+Damien: "looks good". His calls from it:
+- Header "Net", not "Net income" (too long).
+- No "(Forecast)" on hovers. The panel label keeps it.
+- Hover text short: only what the player needs.
+- Show the predicted net on the production method menu's hover, for the
+  hovered method.
+
+He asked why the list said one more level adds 12.5 while vanilla's "+"
+hover says +10 Taxation Capacity. The +10 is the method's per-level
+figure. 12.5 was that times the state's capacity multiplier (1.25 here),
+but it left out throughput. At 64 levels the economies of scale alone add
++50% (capped at level 50), so one more level adds at least 10 x 1.25 x 1.5
+= 18.75. The 4% we accepted in run 1 (4 levels) was the small case of the
+same gap.
+
+## v3 built 2026-12-03 (not yet run in game)
+
+- List: one more level now adds PM x capacity multiplier x (1 + throughput
+  after) + levels x 1% while under level 50. Throughput comes from the
+  state's administration (`GetThroughputBonusCurrent`), or for a state
+  without one, the capital's less its levels x 1%. The same factor applies
+  to its bureaucracy and paper. The waste and paper price-rise terms moved
+  from script to the GUI so they can use it; script now gives raw inputs
+  (buy and sell orders, bureaucracy produced and used).
+- Header "Net"; tooltips cut to label and figure lines; lines under £0.50
+  hidden; no notes.
+- Production method menu (`00_build_forecast_pm.gui`, a copy of
+  `production_methods_right_click_menu_item` with its tooltip swapped for
+  `BF_PM_TOOLTIP`): on Government Administration's four base methods,
+  except the active one, a line under the header reads "Net income: X from
+  current (taxes Y)". X = tax and waste change from the capacity and
+  bureaucracy change, minus the change in paper and telephones bought, with
+  paper's price rise on all government paper. Wages are left out: every
+  base method employs the same 500 clerks a level. Per-level figures and
+  base prices are read from the installed game's files by the generator.
+  `BF_PM_TOOLTIP` is each language's vanilla header + our line + vanilla's
+  body, so `check_references` exempts it from the English parity check.
+
+Unverified, to settle in run 3:
+- Whether the menu has `Building` in context. Vanilla never reads it there
+  (its body is one engine call). The menu is opened with the building
+  (`ToggleSwitchProductionMethodMenu(Building.AccessSelf, ...)`), so it
+  probably does. If not, the line is blank and error.log names it; the
+  fallback is storing the figures as text from the panel's button.
+- Opened from the country-wide production methods screen (no building),
+  the line will fail the same way.
+- Expected in Castilla la Nueva (64 levels, drawer cabinets, short by 251):
+  capacity line at least +18.75 and tax about 2.5K, up from 12.5 and 1.68K
+  (computed for throughput 0.50 to 0.75: 18.75 to 21.88, 2.52K to 2.94K).
+- Vanilla's own "Predicted Weekly Balance ... from current" for the same
+  switch should be close to our goods cost (it includes the paper price
+  rise on this building only; ours adds the rise on other government
+  paper).
+
+Acceptance criteria for v3, beside 1-11:
+
+12. List tooltip in Castilla la Nueva: capacity line between 18.75 and
+    21.88 per the throughput the panel shows; tax line = uncollected x
+    capacity line / shortfall.
+13. Production method hover on a non-active base method of an admin
+    building: the line shows a figure, no error.log line names BF_PM.
+    For filing cabinets to standardized: net = taxes - goods, with goods
+    within 25% of vanilla's balance change.
 
 ## Spec v1 (drafted 2026-11-29)
 
@@ -251,11 +317,11 @@ balance.
 
 | Term | Formula | Source |
 |---|---|---|
-| dC, capacity per new level | PM capacity (2 / 10 / 15 / 30) x (1 + state_tax_capacity_mult) | script `bf_admin_dc` |
+| dC, capacity per new level | PM capacity (2 / 10 / 15 / 30) x (1 + state_tax_capacity_mult) x throughput gain (since v3, see above) | script `bf_admin_dc`; GUI `GetThroughputBonusCurrent` |
 | Tax recovered | uncollected x min(dC, shortfall) / shortfall | `State.GetUncollectedTaxAmount`, `CalcTaxCapacityBalance` |
-| Waste recovered | wasted taxes x (w_b now - w_b after) / w_b now, where w_b = min(1, (usage - production) / production); the level adds its PM's bureaucracy and costs 1 | `GetPlayer.GetUnrealizedTaxesFromWaste`; script `bf_admin_waste_now`, `bf_admin_waste_drop` |
+| Waste recovered | wasted taxes x (w_b now - w_b after) / w_b now, where w_b = min(1, (usage - production) / production); the level adds its PM's bureaucracy and costs 1 | `GetPlayer.GetUnrealizedTaxesFromWaste`; script `bf_admin_waste_now`, `bf_admin_bur_prod`, `bf_admin_bur_usage` (GUI arithmetic since v3) |
 | Running cost | admin government expenses / levels in this state; capital's admin if the state has none | `State.GetBuilding('building_government_administration').GetGovernmentExpenses`, `GetPlayer.GetCapital`; script `bf_admin_levels` |
-| Paper price rise | base 30 x (factor after - factor now) x (government admin paper + this level's paper), factor = 0.75 x clamp((buy - sell) / min(buy, sell)) | script `bf_admin_paper_rise`, monthly `var:bf_gov_paper` |
+| Paper price rise | base 30 x (factor after - factor now) x (government admin paper + this level's paper), factor = 0.75 x clamp((buy - sell) / min(buy, sell)) | script `bf_admin_paper_buy`/`_sell`, monthly `var:bf_gov_paper` (GUI arithmetic since v3) |
 
 Waste recovered differs per row only through the PM the new level would use.
 
