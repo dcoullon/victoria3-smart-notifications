@@ -87,8 +87,10 @@ class Log:
         snap = -1  # lines before the first SNAP line: the start was not logged
         cb = sb = None
         cur = None
+        last = None
         for r in rows:
             t = r[0]
+            prev, last = last, t  # prev: the type of the line before this one
             if t == "SNAP":
                 self.snaps.append((r[1], r[2] if len(r) > 2 else ""))
                 snap = len(self.snaps) - 1
@@ -122,7 +124,10 @@ class Log:
                 for k, v in kv(r[3:]).items():
                     s[k] = self._num(t, k, v)
             elif t == "SP" and len(r) >= 4:
-                self.states[(snap, r[2])]["sp"] = self._goods("SP", r[3])
+                # Right after SB: a building block's state (top 10, every 5
+                # years). Otherwise: the player's state in the yearly snapshot.
+                key = "sp_bld" if prev == "SB" else "sp"
+                self.states[(snap, r[2])][key] = self._goods("SP", r[3])
             elif t == "CB" and len(r) >= 4:
                 cb = {"snap": snap, "date": r[1], "country": r[2], "rank": kv(r[3:]).get("rank")}
             elif t == "SB" and len(r) >= 2:
@@ -363,6 +368,7 @@ def main():
     ap.add_argument("--csv-dir", type=Path)
     ap.add_argument("--game", type=Path, default=E.DEFAULT_GAME)
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # state names: Łódź, Cataluña
     logs = a.logs_dir or (ARCHIVE if (ARCHIVE / "debug.log").exists() else LIVE_LOGS)
     files = log_files(logs)
     rows = read(files)
