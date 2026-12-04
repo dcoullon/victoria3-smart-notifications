@@ -194,23 +194,24 @@ Economies of scale give +1% throughput per level (`economy_of_scale`
 **[file]**), capped at 20 levels in base (+10 from mechanized workshops, +20
 from shift work, +10 from a power bloc principle, +10 from a character trait
 **[file]**). The building-group file's own comment says the bonus applies
-"for each level > 1" **[file]**, which supports +1% per level above the first;
-the game has not confirmed it yet **[unverified]**. It applies to
+"for each level > 1" **[file]**, but the game counts the first level too:
+level-1 buildings sit at +1% (observer run 2026-12-03, see insights.md,
+Economies of scale). The table below uses the observed rule. It applies to
 agriculture, extraction, plantations, ranching, manufacturing, power,
 government (so government administration) and urban buildings, and not to
 the construction sector **[file]**.
 
 The bonus applies to every level of the building, so the level that takes a
-building from n to n+1 levels adds its own output plus 1% on each of the n
-existing levels: (1 + 0.02n) times a fresh level's GDP, up to the cap
-**[calc]**:
+building to n levels adds its own output plus 1% on each of the n - 1
+existing levels: (0.99 + 0.02n) times a fresh level's GDP, up to the cap
+**[calc]**. Value of the level that brings the building to n levels:
 
-| Levels already there | Cap 20 | Cap 30 | Cap 50 |
+| n | Cap 20 | Cap 30 | Cap 50 |
 |---|---|---|---|
-| 10 | 1.2x | 1.2x | 1.2x |
-| 20 | 1.4x | 1.4x | 1.4x |
-| 30 | 1.2x | 1.6x | 1.6x |
-| 50 | 1.2x | 1.3x | 2.0x |
+| 10 | 1.19x | 1.19x | 1.19x |
+| 20 | 1.39x | 1.39x | 1.39x |
+| 30 | 1.20x | 1.59x | 1.59x |
+| 50 | 1.20x | 1.30x | 1.99x |
 
 If this holds, the level that takes a building to its cap is worth up to
 twice a level spread elsewhere. That's probably the biggest minmax lever in
