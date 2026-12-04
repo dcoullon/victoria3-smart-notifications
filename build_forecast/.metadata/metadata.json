@@ -1,7 +1,7 @@
 {
 	"name": "Build Forecast (WIP) - Dev",
 	"id": "build_forecast",
-	"version": "0.01",
+	"version": "0.02",
 	"supported_game_version": "1.15.*",
 	"short_description": "Work in progress, not published. Shows in the build list what one more level would do, starting with Government Administration's net weekly value to the treasury. Display only, no cheating.",
 	"tags": [
