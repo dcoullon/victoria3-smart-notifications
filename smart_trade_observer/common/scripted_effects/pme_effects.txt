@@ -96,7 +96,7 @@ pme_snapshot_buildings = {
 		every_scope_building = {
 			debug_log = "PME|B|type=[THIS.GetBuilding.GetBuildingType.GetKey]|name=[THIS.GetBuilding.GetNameNoFormatting]|lvl=[THIS.ScriptValue('pme_level')|0]"
 			debug_log = "PME|B2|emp=[THIS.GetBuilding.GetNoOfEmployed]|wr=[THIS.GetBuilding.GetWageRate|2]|aw=[THIS.GetBuilding.GetAverageAnnualWage|2]|rev=[THIS.GetBuilding.GetLastRevenue|2]|wages=[THIS.GetBuilding.GetLastWagesExpenses|2]"
-			debug_log = "PME|B3|tp=[THIS.GetBuilding.GetThroughputBonusCurrent|3]|tpt=[THIS.GetBuilding.GetThroughputBonusTarget|3]"
+			debug_log = "PME|B3|tp=[THIS.GetBuilding.GetThroughputBonusCurrent|3]|tpt=[THIS.GetBuilding.GetThroughputBonusTarget|3]|pm=[THIS.ScriptValue('pme_pm1')|0]/[THIS.ScriptValue('pme_pm2')|0]/[THIS.ScriptValue('pme_pm3')|0]/[THIS.ScriptValue('pme_pm4')|0]"
 		}
 	}
 }

@@ -13,7 +13,7 @@ pme_monthly = {
 		if = {
 			limit = { NOT = { has_global_variable = pme_year_cd } }
 			set_global_variable = { name = pme_year_cd days = 360 }
-			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v1"
+			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v2"
 			pme_snapshot_markets = yes
 			pme_snapshot_countries = yes
 		}
