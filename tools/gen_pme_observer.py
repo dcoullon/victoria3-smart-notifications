@@ -24,7 +24,10 @@ subtracts inputs (value added), as concept_gdp_desc says.
   PME|C5|<date>|<country>|inctax=|divtax=|polltax=|constax=|fees=|invinc=  every 360 days
   PME|C6|<date>|<country>|laws=a/b/...    law index per law group (v4), every 360 days
   PME|S|<date>|<state>|wage=..|...                        every 360 days
-  PME|CB|<date>|<country>|rank=k  then PME|SB|<state>  then PME|B|B2|B3 lines
+  PME|PG|<date>|<player>|gdp=|wgdp=|levels=   every month (v4)
+  PME|CB|<date>|<country>|rank=k|gdp=|wgdp=  then PME|SB|<state>  then PME|B|B2|B3 lines
+                                  (GDP on the same tick as the buildings, v4; rank=0:
+                                  monthly block of a player with 3 states or fewer)
                                   (B3 ends pm=a/b/c/d: active method index per group, v2)
                                   PME|B4|mat=|inc=|inm=  material expenses, income,
                                   input multiplier (v4 candidates)
@@ -210,7 +213,7 @@ pme_snapshot_countries = {{
 # once a month for one country (see pme_on_actions.txt), so no single tick
 # writes more than one country's buildings: debug.log rotates at ~512 KB.
 pme_snapshot_buildings = {{
-	debug_log = "PME|CB|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|rank=$RANK$"
+	debug_log = "PME|CB|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|rank=$RANK$|gdp=[THIS.ScriptValue('pme_gdp')|0]|wgdp=[THIS.GetCountry.GetWeeklyGDP|0]"
 	every_scope_state = {{
 		debug_log = "PME|SB|[THIS.GetState.GetNameNoFormatting]"
 		debug_log = "PME|SP|{DATE}|[THIS.GetState.GetNameNoFormatting]|{sprices}"
@@ -280,6 +283,17 @@ pme_monthly = {{
 			set_global_variable = {v}_bld_1
 		}}
 {chain}
+		# Every month: the player's GDP, and the whole building block when the
+		# player is a small country (3 states or fewer), for the GDP
+		# experiment: build one thing, watch GDP move month by month.
+		every_country = {{
+			limit = {{ is_player = yes }}
+			debug_log = "PME|PG|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|gdp=[THIS.ScriptValue('pme_gdp')|0]|wgdp=[THIS.GetCountry.GetWeeklyGDP|0]|levels=[THIS.ScriptValue('pme_building_levels')|0]"
+			if = {{
+				limit = {{ any_scope_state = {{ count <= 3 }} }}
+				pme_snapshot_buildings = {{ RANK = 0 }}
+			}}
+		}}
 	}}
 }}
 """

@@ -95,5 +95,16 @@ pme_monthly = {
 				pme_snapshot_buildings = { RANK = 11 }
 			}
 		}
+		# Every month: the player's GDP, and the whole building block when the
+		# player is a small country (3 states or fewer), for the GDP
+		# experiment: build one thing, watch GDP move month by month.
+		every_country = {
+			limit = { is_player = yes }
+			debug_log = "PME|PG|[TimeKeeper.GetCurrentDate.GetString]|[THIS.GetCountry.GetNameNoFormatting]|gdp=[THIS.ScriptValue('pme_gdp')|0]|wgdp=[THIS.GetCountry.GetWeeklyGDP|0]|levels=[THIS.ScriptValue('pme_building_levels')|0]"
+			if = {
+				limit = { any_scope_state = { count <= 3 } }
+				pme_snapshot_buildings = { RANK = 0 }
+			}
+		}
 	}
 }

@@ -86,6 +86,7 @@ class Log:
         self.countries = defaultdict(dict)   # (snap, country) -> merged C..C5 fields
         self.states = defaultdict(dict)      # (snap, state) -> S, S2 fields and sp prices
         self.buildings = []
+        self.pg = []                         # monthly player lines (v4)
         snap = -1  # lines before the first SNAP line: the start was not logged
         cb = sb = None
         cur = owner = None
@@ -138,7 +139,13 @@ class Log:
                 key = "sp_bld" if prev == "SB" else "sp"
                 self.states[(snap, r[2])][key] = self._goods("SP", r[3])
             elif t == "CB" and len(r) >= 4:
-                cb = {"snap": snap, "date": r[1], "country": r[2], "rank": kv(r[3:]).get("rank")}
+                d = kv(r[3:])
+                cb = {"snap": snap, "date": r[1], "country": r[2], "rank": d.get("rank"),
+                      "c_gdp": self._num("CB", "gdp", d["gdp"]) if "gdp" in d else None,
+                      "c_wgdp": self._num("CB", "wgdp", d["wgdp"]) if "wgdp" in d else None}
+            elif t == "PG" and len(r) >= 3:
+                d = {k: self._num("PG", k, v) for k, v in kv(r[3:]).items()}
+                self.pg.append(dict(d, date=r[1], country=r[2]))
             elif t == "SB" and len(r) >= 2:
                 sb = {"state": r[1]}
             elif t == "B":
@@ -185,6 +192,22 @@ class Static:
                 self.eos[b] = "owner"
             else:
                 self.eos[b] = "eos"
+        # GDP accounting class per building type.
+        self.cat = {}
+        for b, blk in self.game.buildings.items():
+            chain = self.game.bg_root(E.get(blk, "building_group"))
+            if "bg_owner_buildings" in chain:
+                self.cat[b] = "owner"
+            elif any(E.get(self.game.bgroups.get(bg, []), "is_subsistence") == "yes" for bg in chain):
+                self.cat[b] = "subsistence"
+            elif chain and chain[-1] in ("bg_government", "bg_military", "bg_monuments_hidden"):
+                self.cat[b] = "government"
+            else:
+                self.cat[b] = "production"
+
+    def category(self, btype):
+        # Company headquarters are not in common/buildings: ownership buildings.
+        return self.cat.get(btype, "owner" if "company" in (btype or "") else "production")
 
     def laws(self, code):
         """'3/1/...' -> {law group: law}, skipping 0 and out of range."""
@@ -268,6 +291,55 @@ def gdp(log):
     ratios = [g2 / gross for _, _, _, g2, gross in rows if g2 and gross]
     print(f"median gdp2 / (production x price) over {len(ratios)} markets: {f(med(ratios), 3)}")
     print("market production can miss output (subsistence?): small markets come out above 1")
+
+
+def gdp_definitions(log, st):
+    """Observer v4: GDP on the same tick as the country's buildings (CB line).
+
+    Each candidate definition summed over the country's buildings, as a ratio
+    to the weekly GDP. The one that sits at 1.00 in every country is how the
+    game counts. Revenue and material expenses are at the prices the building
+    actually trades at (local), so a market-price definition would show as a
+    small, country-specific gap.
+    """
+    blocks = defaultdict(lambda: defaultdict(float))
+    meta = {}
+    for b in log.buildings:
+        if b.get("c_wgdp") is None or b.get("mat") is None:
+            continue
+        key = (b.get("country"), b.get("date"))
+        meta[key] = b["c_wgdp"]
+        c = st.category(b.get("type"))
+        rev, mat = b.get("rev") or 0, b.get("mat") or 0
+        a = blocks[key]
+        a["gross, all"] += rev
+        a["gross, no ownership"] += rev * (c != "owner")
+        a["value added, all but ownership (gov. inputs subtracted)"] += (rev - mat) * (c != "owner")
+        a["value added, production only"] += (rev - mat) * (c == "production")
+        a["value added, production + subsistence"] += (rev - mat) * (c in ("production", "subsistence"))
+        a["income (GetLastIncome), no ownership"] += (b.get("inc") or 0) * (c != "owner")
+    if not blocks:
+        return
+    section("8. GDP definitions against weekly GDP, same tick (observer v4)")
+    names = list(next(iter(blocks.values())).keys())
+    for n in names:
+        ratios = [blocks[k][n] / meta[k] for k in blocks if meta[k]]
+        print(f"{n:58s} median {f(med(ratios), 3):>7s}   range {f(min(ratios), 3)} to {f(max(ratios), 3)}"
+              f"   ({len(ratios)} countries)")
+    print("1.000 everywhere = that definition is the game's")
+
+
+def player_monthly(log):
+    if not log.pg:
+        return
+    section("9. Player GDP by month (observer v4)")
+    print(f"{'date':18s} {'weekly GDP':>12s} {'change':>10s} {'levels':>7s}")
+    last = None
+    for r in log.pg:
+        w = r.get("wgdp")
+        ch = f(w - last, 0) if w is not None and last is not None else "-"
+        print(f"{r['date']:18s} {f(w, 0):>12s} {ch:>10s} {f(r.get('levels'), 0):>7s}")
+        last = w
 
 
 def value_added(log):
@@ -452,6 +524,8 @@ def main():
     local_prices(log)
     money(log, st)
     value_added(log)
+    gdp_definitions(log, st)
+    player_monthly(log)
     if a.csv_dir:
         write_csv(log, st, a.csv_dir)
 
