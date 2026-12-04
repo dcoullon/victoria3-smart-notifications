@@ -70,8 +70,10 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
         print(f"skipping {pos / 1024:.0f} KB of pre-existing log "
               f"(previous session); capturing from here on.\n")
     rotations = 0
+    recovered = 0
     written = 0
     last_report = 0.0
+    tail = b""  # last bytes committed, to recognise our file once rotated
     handle = dest.open("ab")
     try:
         while True:
@@ -82,11 +84,30 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
                 continue
 
             if size < pos:
-                # The game rotated (or truncated) the file. Everything before
-                # this point is already in our archive; start reading the new
-                # one from its beginning.
+                # The game rotated (or truncated) the file. Whatever it wrote
+                # after our last poll and before rotating now sits at the end
+                # of debug.1.log: a burst (the PME building snapshot writes
+                # hundreds of KB in one tick) loses it otherwise. Recover it
+                # only if debug.1.log is provably our file: its bytes just
+                # before `pos` must match what we last committed.
                 rotations += 1
+                old = src.with_name("debug.1.log")
+                try:
+                    if tail and old.stat().st_size > pos:
+                        with old.open("rb") as f:
+                            f.seek(pos - len(tail))
+                            if f.read(len(tail)) == tail:
+                                rest = f.read()
+                                cut = rest.rfind(b"\n") + 1
+                                if cut:
+                                    handle.write(rest[:cut])
+                                    handle.flush()
+                                    written += cut
+                                    recovered += cut
+                except OSError:
+                    pass
                 pos = 0
+                tail = b""
                 if not quiet:
                     print(f"  [rotation {rotations} detected -- continuing]")
 
@@ -107,6 +128,7 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
                     handle.flush()
                     written += cut
                     pos += cut
+                    tail = (tail + chunk[:cut])[-256:]
 
             now = time.time()
             if not quiet and now - last_report > 10:
@@ -120,7 +142,8 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
     finally:
         handle.close()
 
-    print(f"captured {written / 1024 / 1024:.2f} MB across {rotations} rotation(s)")
+    print(f"captured {written / 1024 / 1024:.2f} MB across {rotations} rotation(s); "
+          f"{recovered / 1024:.0f} KB recovered from debug.1.log")
     print(f"archive: {dest}")
     if rotations == 0 and written:
         print("No rotation happened -- the plain logs folder would have been")
