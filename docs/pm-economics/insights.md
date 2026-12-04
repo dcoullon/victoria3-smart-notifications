@@ -254,9 +254,10 @@ near the end of the project, not before **[user, 2026-12-02]**.
   In Damien's Spain, all 41 states at 100% market access, the median good
   sits 9.2% to 10.4% away from the market price in the median state (4% to
   18% across states) **[observed: three snapshots, Feb 1884 to May 1885]**. That gap is what MAPI and
-  market access act on. This save cannot show how access moves it (no state
-  below 100%); the top 10's building snapshots log local prices for states
-  that may be.
+  market access act on. This save cannot show how access moves it: of 301
+  top-10 states with local prices, 293 sit at 100% access in 1883 to 1885
+  **[observed]**. Observer v4 logs every state's local prices and market on
+  the same tick, for later saves where access varies.
 - Prices against base, by building: median revenue is 0.90 of what base
   prices predict for the active methods, over 2,254 goods buildings in 9
   countries. Plantations sit far below (tea 0.34, vineyards 0.44, tobacco
