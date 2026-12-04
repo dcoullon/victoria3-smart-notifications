@@ -44,8 +44,11 @@ building):
   it nothing, because it counts the steel mill unlock as zero. Logging camps
   hold 7.6% of GDP in 1836.
 - **Mechanical tools leads era 2.** Tooling workshops hold 3.4% of 1841 GDP.
-- **Watertube boiler and atmospheric engine drop.** They were 3rd and 4th
-  in the crude ranking; mines hold less GDP than their breadth suggested.
+- **Watertube boiler and atmospheric engine drop.** Per research point they
+  were 3rd and 4th in the crude ranking, and are 9th and 12th of 47 here;
+  mines hold less GDP than their breadth suggested. Overall top 4 per
+  research point: steelworking, pumpjacks, compression ignition, mechanical
+  tools.
   This answers the historical research's question: stationary steam ranks
   below the top once weighted.
 - **Pumpjacks and compression ignition stay on top,** but for the reasons
