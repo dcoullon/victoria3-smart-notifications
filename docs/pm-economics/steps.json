@@ -1,0 +1,5140 @@
+[
+{
+"b": "food_industry",
+"kind": "base",
+"step": "pm_bakery -> pm_sweeteners",
+"era": 1,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"sugar": -15.0,
+"groceries": 20.0
+},
+"lo": -637.5,
+"hi": 937.5,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "base",
+"step": "pm_sweeteners -> pm_baking_powder",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"grain": -40.0,
+"sugar": -15.0,
+"groceries": 55.0
+},
+"lo": -1775.0,
+"hi": 2575.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_disabled_canning -> pm_cannery",
+"era": 2,
+"laws": [],
+"dgdp": 300.0,
+"dst": 500.0,
+"ds": {
+"machinists": 500.0
+},
+"dg": {
+"grain": 20.0,
+"meat": -20.0,
+"iron": -10.0,
+"groceries": 30.0
+},
+"lo": -1425.0,
+"hi": 2025.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_cannery -> pm_cannery_fish",
+"era": 2,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fish": -30.0,
+"meat": 20.0
+},
+"lo": -900.0,
+"hi": 900.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_cannery_fish -> pm_vacuum_canning",
+"era": 3,
+"laws": [],
+"dgdp": 300.0,
+"dst": 200.0,
+"ds": {
+"engineers": 200.0
+},
+"dg": {
+"grain": 10.0,
+"meat": -20.0,
+"oil": -5.0,
+"groceries": 30.0
+},
+"lo": -1125.0,
+"hi": 1725.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_vacuum_canning -> pm_vacuum_canning_principle_3",
+"era": 3,
+"laws": [
+"principle_food_standardization_3"
+],
+"dgdp": 300.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"groceries": 10.0
+},
+"lo": 75.0,
+"hi": 525.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_disabled_distillery -> pm_pot_stills",
+"era": 1,
+"laws": [],
+"dgdp": 100.0,
+"dst": 350.0,
+"ds": {
+"shopkeepers": 100.0,
+"machinists": 250.0
+},
+"dg": {
+"sugar": -25.0,
+"glass": -5.0,
+"liquor": 50.0,
+"groceries": -15.0
+},
+"lo": -2075.0,
+"hi": 2275.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "secondary",
+"step": "pm_pot_stills -> pm_patent_stills",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 550.0,
+"ds": {
+"shopkeepers": 100.0,
+"machinists": 250.0,
+"engineers": 200.0
+},
+"dg": {
+"copper": -5.0,
+"liquor": 25.0,
+"groceries": -5.0
+},
+"lo": -425.0,
+"hi": 1225.0,
+"other": {}
+},
+{
+"b": "food_industry",
+"kind": "automation",
+"step": "pm_manual_dough_processing -> pm_automated_bakery",
+"era": 5,
+"laws": [],
+"dgdp": -270.0,
+"dst": -2500.0,
+"ds": {
+"laborers": -2500.0
+},
+"dg": {
+"electricity": -5.0,
+"copper": -1.0,
+"tools": -2.0
+},
+"lo": -472.5,
+"hi": -67.5,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "base",
+"step": "pm_handsewn_clothes -> pm_dye_workshops",
+"era": 1,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"dye": -5.0,
+"clothes": 15.0
+},
+"lo": -237.5,
+"hi": 737.5,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "base",
+"step": "pm_dye_workshops -> pm_sewing_machines",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"fabric": -20.0,
+"dye": -5.0,
+"tools": -5.0,
+"clothes": 40.0
+},
+"lo": -1100.0,
+"hi": 1900.0,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "base",
+"step": "pm_sewing_machines -> pm_electric_sewing_machines",
+"era": 4,
+"laws": [],
+"dgdp": 300.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"dye": -10.0,
+"tools": -3.0,
+"copper": -2.0,
+"electricity": -10.0,
+"clothes": 40.0
+},
+"lo": -1275.0,
+"hi": 1875.0,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "secondary",
+"step": "pm_no_luxury_clothes -> pm_craftsman_sewing",
+"era": 0,
+"laws": [],
+"dgdp": 600.0,
+"dst": 500.0,
+"ds": {
+"shopkeepers": 500.0
+},
+"dg": {
+"silk": -15.0,
+"fabric": 15.0,
+"clothes": -30.0,
+"luxury_clothes": 30.0
+},
+"lo": -2100.0,
+"hi": 3300.0,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "secondary",
+"step": "pm_craftsman_sewing -> pm_elastics",
+"era": 3,
+"laws": [],
+"dgdp": 400.0,
+"dst": 500.0,
+"ds": {
+"shopkeepers": 500.0
+},
+"dg": {
+"rubber": -10.0,
+"silk": -20.0,
+"fabric": 20.0,
+"clothes": -40.0,
+"luxury_clothes": 40.0
+},
+"lo": -3500.0,
+"hi": 4300.0,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "automation",
+"step": "pm_traditional_looms -> pm_mechanized_looms",
+"era": 2,
+"laws": [],
+"dgdp": -200.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"tools": -5.0
+},
+"lo": -350.0,
+"hi": -50.0,
+"other": {}
+},
+{
+"b": "textile_mill",
+"kind": "automation",
+"step": "pm_mechanized_looms -> pm_automatic_power_looms",
+"era": 4,
+"laws": [],
+"dgdp": -300.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": 2.0,
+"copper": -2.0,
+"electricity": -10.0
+},
+"lo": -645.0,
+"hi": 45.0,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "base",
+"step": "pm_handcrafted_furniture -> pm_lathe",
+"era": 1,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1250.0,
+"machinists": 1000.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"furniture": 20.0
+},
+"lo": -200.0,
+"hi": 1000.0,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "base",
+"step": "pm_lathe -> pm_mechanized_workshops",
+"era": 2,
+"laws": [],
+"dgdp": 750.0,
+"dst": 500.0,
+"ds": {
+"laborers": -250.0,
+"machinists": 250.0,
+"engineers": 500.0
+},
+"dg": {
+"wood": -20.0,
+"tools": -5.0,
+"furniture": 45.0
+},
+"lo": -712.5,
+"hi": 2212.5,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "secondary",
+"step": "pm_no_luxuries -> pm_luxury_furniture",
+"era": 0,
+"laws": [],
+"dgdp": 450.0,
+"dst": 500.0,
+"ds": {
+"shopkeepers": 500.0
+},
+"dg": {
+"hardwood": -15.0,
+"wood": 15.0,
+"furniture": -25.0,
+"luxury_furniture": 25.0
+},
+"lo": -1912.5,
+"hi": 2812.5,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "secondary",
+"step": "pm_luxury_furniture -> pm_precision_tools",
+"era": 2,
+"laws": [],
+"dgdp": 300.0,
+"dst": 500.0,
+"ds": {
+"shopkeepers": 500.0
+},
+"dg": {
+"hardwood": -10.0,
+"tools": -10.0,
+"wood": 10.0,
+"furniture": -30.0,
+"luxury_furniture": 30.0
+},
+"lo": -2475.0,
+"hi": 3075.0,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_furniture_manufactory",
+"era": 2,
+"laws": [],
+"dgdp": -350.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0
+},
+"lo": -612.5,
+"hi": -87.5,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "automation",
+"step": "pm_watertube_boiler_building_furniture_manufactory -> pm_rotary_valve_engine_building_furniture_manufactory",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "furniture_manufactory",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_furniture_manufactory -> pm_assembly_lines_building_furniture_manufactory",
+"era": 4,
+"laws": [],
+"dgdp": -50.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": 1.0,
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0,
+"coal": 10.0
+},
+"lo": -597.5,
+"hi": 497.5,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "base",
+"step": "pm_forest_glass -> pm_leaded_glass",
+"era": 1,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"wood": 10.0,
+"lead": -10.0,
+"glass": 10.0
+},
+"lo": -550.0,
+"hi": 950.0,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "base",
+"step": "pm_leaded_glass -> pm_crystal_glass",
+"era": 2,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"lead": -25.0,
+"glass": 20.0,
+"wood": 20.0
+},
+"lo": -1450.0,
+"hi": 1850.0,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "base",
+"step": "pm_crystal_glass -> pm_houseware_plastics",
+"era": 4,
+"laws": [],
+"dgdp": 1000.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -20.0,
+"lead": 5.0,
+"glass": 40.0
+},
+"lo": -950.0,
+"hi": 2950.0,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "secondary",
+"step": "pm_disabled_ceramics -> pm_ceramics",
+"era": 0,
+"laws": [],
+"dgdp": 100.0,
+"dst": 250.0,
+"ds": {
+"shopkeepers": 250.0
+},
+"dg": {
+"dye": -5.0,
+"glass": -10.0,
+"porcelain": 10.0
+},
+"lo": -875.0,
+"hi": 1075.0,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "secondary",
+"step": "pm_ceramics -> pm_bone_china",
+"era": 2,
+"laws": [],
+"dgdp": 800.0,
+"dst": 250.0,
+"ds": {
+"shopkeepers": 250.0
+},
+"dg": {
+"dye": -5.0,
+"glass": -10.0,
+"porcelain": 20.0
+},
+"lo": -700.0,
+"hi": 2300.0,
+"other": {}
+},
+{
+"b": "glassworks",
+"kind": "secondary",
+"step": "pm_manual_glassblowing -> pm_automatic_bottle_blowers",
+"era": 4,
+"laws": [],
+"dgdp": -400.0,
+"dst": -2500.0,
+"ds": {
+"laborers": -2500.0
+},
+"dg": {
+"tools": -2.0,
+"engines": -2.0,
+"oil": -5.0
+},
+"lo": -700.0,
+"hi": -100.0,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "base",
+"step": "pm_crude_tools -> pm_pig_iron",
+"era": 1,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"iron": -20.0,
+"tools": 30.0
+},
+"lo": -1100.0,
+"hi": 1900.0,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "base",
+"step": "pm_pig_iron -> pm_steel",
+"era": 2,
+"laws": [],
+"dgdp": 600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"steel": -20.0,
+"tools": 20.0,
+"iron": 20.0
+},
+"lo": -1350.0,
+"hi": 2550.0,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "base",
+"step": "pm_steel -> pm_rubber_grips",
+"era": 3,
+"laws": [],
+"dgdp": 900.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"rubber": -10.0,
+"steel": -10.0,
+"tools": 30.0,
+"wood": 30.0
+},
+"lo": -1125.0,
+"hi": 2925.0,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_tooling_workshop",
+"era": 2,
+"laws": [],
+"dgdp": -300.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"coal": -10.0
+},
+"lo": -525.0,
+"hi": -75.0,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "automation",
+"step": "pm_watertube_boiler_building_tooling_workshop -> pm_rotary_valve_engine_building_tooling_workshop",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "tooling_workshop",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_tooling_workshop -> pm_assembly_lines_building_tooling_workshop",
+"era": 4,
+"laws": [],
+"dgdp": -100.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"oil": -9.0,
+"copper": -1.0,
+"electricity": -5.0,
+"coal": 15.0
+},
+"lo": -850.0,
+"hi": 650.0,
+"other": {}
+},
+{
+"b": "paper_mill",
+"kind": "base",
+"step": "pm_pulp_pressing -> pm_sulfite_pulping",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"sulfur": -10.0,
+"paper": 30.0
+},
+"lo": -650.0,
+"hi": 1450.0,
+"other": {}
+},
+{
+"b": "paper_mill",
+"kind": "base",
+"step": "pm_sulfite_pulping -> pm_bleached_paper",
+"era": 2,
+"laws": [],
+"dgdp": 500.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"dye": -10.0,
+"paper": 30.0
+},
+"lo": -475.0,
+"hi": 1475.0,
+"other": {}
+},
+{
+"b": "paper_mill",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_paper_mill",
+"era": 2,
+"laws": [],
+"dgdp": -350.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0
+},
+"lo": -612.5,
+"hi": -87.5,
+"other": {}
+},
+{
+"b": "paper_mill",
+"kind": "automation",
+"step": "pm_watertube_boiler_building_paper_mill -> pm_rotary_valve_engine_building_paper_mill",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "chemical_plant",
+"kind": "secondary",
+"step": "pm_artificial_fertilizers -> pm_improved_fertilizer",
+"era": 3,
+"laws": [],
+"dgdp": 700.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"iron": -20.0,
+"fertilizer": 50.0
+},
+"lo": -1025.0,
+"hi": 2425.0,
+"other": {}
+},
+{
+"b": "chemical_plant",
+"kind": "secondary",
+"step": "pm_improved_fertilizer -> pm_nitrogen_fixation",
+"era": 4,
+"laws": [],
+"dgdp": 500.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"sulfur": -10.0,
+"oil": -20.0,
+"fertilizer": 60.0
+},
+"lo": -1825.0,
+"hi": 2825.0,
+"other": {}
+},
+{
+"b": "explosives_factory",
+"kind": "secondary",
+"step": "pm_leblanc_process -> pm_ammonia-soda_process",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"sulfur": -10.0,
+"fertilizer": -10.0,
+"paper": -10.0,
+"explosives": 30.0
+},
+"lo": -1550.0,
+"hi": 2350.0,
+"other": {}
+},
+{
+"b": "explosives_factory",
+"kind": "secondary",
+"step": "pm_ammonia-soda_process -> pm_vacuum_evaporation",
+"era": 3,
+"laws": [],
+"dgdp": 400.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"sulfur": -10.0,
+"fertilizer": -10.0,
+"paper": -10.0,
+"explosives": 30.0
+},
+"lo": -1550.0,
+"hi": 2350.0,
+"other": {}
+},
+{
+"b": "explosives_factory",
+"kind": "secondary",
+"step": "pm_vacuum_evaporation -> pm_brine_electrolysis",
+"era": 4,
+"laws": [],
+"dgdp": 800.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1000.0,
+"engineers": 500.0
+},
+"dg": {
+"fertilizer": -10.0,
+"paper": -10.0,
+"electricity": -20.0,
+"explosives": 40.0
+},
+"lo": -1600.0,
+"hi": 3200.0,
+"other": {}
+},
+{
+"b": "synthetics_plant",
+"kind": "secondary",
+"step": "pm_no_artificial_fibers -> pm_rayon",
+"era": 4,
+"laws": [],
+"dgdp": 600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 1000.0
+},
+"dg": {
+"wood": -10.0,
+"dye": -10.0,
+"silk": 30.0
+},
+"lo": -750.0,
+"hi": 1950.0,
+"other": {}
+},
+{
+"b": "steel_mill",
+"kind": "secondary",
+"step": "pm_blister_steel_process -> pm_bessemer_process",
+"era": 2,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"iron": -20.0,
+"steel": 25.0
+},
+"lo": -1087.5,
+"hi": 1987.5,
+"other": {}
+},
+{
+"b": "steel_mill",
+"kind": "secondary",
+"step": "pm_bessemer_process -> pm_open_hearth_process",
+"era": 3,
+"laws": [],
+"dgdp": 300.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"iron": -30.0,
+"steel": 30.0
+},
+"lo": -1725.0,
+"hi": 2325.0,
+"other": {}
+},
+{
+"b": "steel_mill",
+"kind": "secondary",
+"step": "pm_open_hearth_process -> pm_electric_arc_process",
+"era": 4,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"iron": -10.0,
+"electricity": -30.0,
+"steel": 30.0
+},
+"lo": -1900.0,
+"hi": 2300.0,
+"other": {}
+},
+{
+"b": "steel_mill",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_steel_mill",
+"era": 2,
+"laws": [],
+"dgdp": -350.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0
+},
+"lo": -612.5,
+"hi": -87.5,
+"other": {}
+},
+{
+"b": "steel_mill",
+"kind": "automation",
+"step": "pm_watertube_boiler_building_steel_mill -> pm_rotary_valve_engine_building_steel_mill",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "motor_industry",
+"kind": "base",
+"step": "pm_steam_engines -> pm_electric_engines",
+"era": 4,
+"laws": [],
+"dgdp": 900.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"steel": -10.0,
+"electricity": -20.0,
+"copper": -10.0,
+"engines": 40.0
+},
+"lo": -2025.0,
+"hi": 3825.0,
+"other": {}
+},
+{
+"b": "motor_industry",
+"kind": "base",
+"step": "pm_electric_engines -> pm_diesel_engines",
+"era": 5,
+"laws": [],
+"dgdp": 900.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"steel": -10.0,
+"oil": -50.0,
+"engines": 40.0,
+"electricity": 20.0,
+"copper": 10.0
+},
+"lo": -3525.0,
+"hi": 5325.0,
+"other": {}
+},
+{
+"b": "motor_industry",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_motor_industry",
+"era": 2,
+"laws": [],
+"dgdp": -350.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -500.0,
+"machinists": -500.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0
+},
+"lo": -612.5,
+"hi": -87.5,
+"other": {}
+},
+{
+"b": "motor_industry",
+"kind": "automation",
+"step": "pm_watertube_boiler_building_motor_industry -> pm_rotary_valve_engine_building_motor_industry",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "motor_industry",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_motor_industry -> pm_assembly_lines_building_motor_industry",
+"era": 4,
+"laws": [],
+"dgdp": -50.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"tools": 1.0,
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0,
+"coal": 10.0
+},
+"lo": -597.5,
+"hi": 497.5,
+"other": {}
+},
+{
+"b": "shipyard",
+"kind": "base",
+"step": "pm_basic_shipbuilding -> pm_complex_shipbuilding",
+"era": 2,
+"laws": [],
+"dgdp": 1100.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"wood": 20.0,
+"hardwood": -20.0,
+"engines": -5.0,
+"clippers": 30.0
+},
+"lo": -1375.0,
+"hi": 3575.0,
+"other": {
+"country_ship_construction_add": 5.0
+}
+},
+{
+"b": "shipyard",
+"kind": "base",
+"step": "pm_complex_shipbuilding -> pm_metal_shipbuilding",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"steel": -30.0,
+"coal": -10.0,
+"engines": -5.0,
+"steamers": 65.0,
+"wood": 20.0,
+"hardwood": 20.0,
+"fabric": 20.0,
+"clippers": -70.0
+},
+"lo": -9487.5,
+"hi": 9187.5,
+"other": {
+"country_ship_construction_add": 5.0
+}
+},
+{
+"b": "shipyard",
+"kind": "base",
+"step": "pm_metal_shipbuilding -> pm_arc_welding_shipbuilding",
+"era": 5,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"electricity": -30.0,
+"steamers": 15.0,
+"coal": 10.0
+},
+"lo": -1237.5,
+"hi": 2137.5,
+"other": {
+"country_ship_construction_add": 5.0
+}
+},
+{
+"b": "automotive_industry",
+"kind": "secondary",
+"step": "pm_automobile_production -> pm_mass_automobile_production",
+"era": 5,
+"laws": [],
+"dgdp": 1600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"rubber": -5.0,
+"oil": -5.0,
+"automobiles": 20.0
+},
+"lo": -200.0,
+"hi": 3400.0,
+"other": {}
+},
+{
+"b": "automotive_industry",
+"kind": "secondary",
+"step": "pm_no_aeroplane_production -> pm_aeroplane_production",
+"era": 4,
+"laws": [],
+"dgdp": -440.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"hardwood": -4.0,
+"fabric": -4.0,
+"automobiles": -10.0,
+"aeroplanes": 10.0
+},
+"lo": -1970.0,
+"hi": 1090.0,
+"other": {}
+},
+{
+"b": "automotive_industry",
+"kind": "secondary",
+"step": "pm_no_tank_production -> pm_tank_production",
+"era": 5,
+"laws": [],
+"dgdp": -650.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"steel": -5.0,
+"automobiles": -20.0,
+"tanks": 20.0
+},
+"lo": -3537.5,
+"hi": 2237.5,
+"other": {}
+},
+{
+"b": "automotive_industry",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_assembly_lines_building_automotive_industry",
+"era": 4,
+"laws": [],
+"dgdp": -550.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"tools": -4.0,
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0
+},
+"lo": -962.5,
+"hi": -137.5,
+"other": {}
+},
+{
+"b": "electrics_industry",
+"kind": "secondary",
+"step": "pm_no_radios -> pm_radios",
+"era": 4,
+"laws": [],
+"dgdp": 300.0,
+"dst": 500.0,
+"ds": {
+"engineers": 500.0
+},
+"dg": {
+"electricity": -50.0,
+"telephones": -20.0,
+"radios": 40.0
+},
+"lo": -4275.0,
+"hi": 4875.0,
+"other": {}
+},
+{
+"b": "arms_industry",
+"kind": "secondary",
+"step": "pm_muskets -> pm_rifles",
+"era": 2,
+"laws": [],
+"dgdp": 900.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"steel": -10.0,
+"tools": -5.0,
+"small_arms": 20.0,
+"iron": 10.0
+},
+"lo": -825.0,
+"hi": 2625.0,
+"other": {}
+},
+{
+"b": "arms_industry",
+"kind": "secondary",
+"step": "pm_rifles -> pm_repeaters",
+"era": 3,
+"laws": [],
+"dgdp": 500.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 500.0
+},
+"dg": {
+"steel": -10.0,
+"tools": -5.0,
+"small_arms": 20.0
+},
+"lo": -925.0,
+"hi": 1925.0,
+"other": {}
+},
+{
+"b": "arms_industry",
+"kind": "secondary",
+"step": "pm_repeaters -> pm_bolt_action_rifles",
+"era": 4,
+"laws": [],
+"dgdp": 1000.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -10.0,
+"oil": -10.0,
+"small_arms": 30.0
+},
+"lo": -950.0,
+"hi": 2950.0,
+"other": {}
+},
+{
+"b": "arms_industry",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_arms_industry",
+"era": 3,
+"laws": [],
+"dgdp": -460.0,
+"dst": -2000.0,
+"ds": {
+"laborers": -2000.0
+},
+"dg": {
+"tools": -4.0,
+"coal": -10.0
+},
+"lo": -805.0,
+"hi": -115.0,
+"other": {}
+},
+{
+"b": "arms_industry",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_arms_industry -> pm_assembly_lines_building_arms_industry",
+"era": 4,
+"laws": [],
+"dgdp": -90.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0,
+"coal": 10.0
+},
+"lo": -607.5,
+"hi": 427.5,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "secondary",
+"step": "pm_cannons -> pm_bronze_cannons",
+"era": 1,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"copper": -10.0,
+"hardwood": -5.0,
+"iron": 15.0
+},
+"lo": -900.0,
+"hi": 900.0,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "secondary",
+"step": "pm_bronze_cannons -> pm_smoothbores",
+"era": 2,
+"laws": [],
+"dgdp": 800.0,
+"dst": 0.0,
+"ds": {
+"laborers": -250.0,
+"engineers": 250.0
+},
+"dg": {
+"iron": -25.0,
+"artillery": 20.0,
+"copper": 10.0
+},
+"lo": -1300.0,
+"hi": 2900.0,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "secondary",
+"step": "pm_smoothbores -> pm_bronze_smoothbores",
+"era": 2,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"copper": -20.0,
+"hardwood": -5.0,
+"iron": 25.0
+},
+"lo": -1500.0,
+"hi": 1500.0,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "secondary",
+"step": "pm_bronze_smoothbores -> pm_breech_loaders",
+"era": 3,
+"laws": [],
+"dgdp": 950.0,
+"dst": 250.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"steel": -25.0,
+"hardwood": 10.0,
+"tools": -10.0,
+"artillery": 20.0,
+"copper": 20.0
+},
+"lo": -2237.5,
+"hi": 4137.5,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "secondary",
+"step": "pm_breech_loaders -> pm_recoiled_barrels",
+"era": 4,
+"laws": [],
+"dgdp": 600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -250.0,
+"engineers": 250.0
+},
+"dg": {
+"steel": -15.0,
+"tools": -10.0,
+"oil": -10.0,
+"artillery": 25.0,
+"hardwood": 10.0
+},
+"lo": -2175.0,
+"hi": 3375.0,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_arms_industry",
+"era": 3,
+"laws": [],
+"dgdp": -460.0,
+"dst": -2000.0,
+"ds": {
+"laborers": -2000.0
+},
+"dg": {
+"tools": -4.0,
+"coal": -10.0
+},
+"lo": -805.0,
+"hi": -115.0,
+"other": {}
+},
+{
+"b": "artillery_foundry",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_arms_industry -> pm_assembly_lines_building_arms_industry",
+"era": 4,
+"laws": [],
+"dgdp": -90.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0,
+"coal": 10.0
+},
+"lo": -607.5,
+"hi": 427.5,
+"other": {}
+},
+{
+"b": "munition_plant",
+"kind": "base",
+"step": "pm_percussion_caps -> pm_explosive_shells",
+"era": 3,
+"laws": [],
+"dgdp": 600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 250.0,
+"engineers": 250.0
+},
+"dg": {
+"explosives": -20.0,
+"lead": -5.0,
+"copper": -5.0,
+"ammunition": 40.0
+},
+"lo": -1950.0,
+"hi": 3150.0,
+"other": {}
+},
+{
+"b": "munition_plant",
+"kind": "automation",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_munition_plant",
+"era": 3,
+"laws": [],
+"dgdp": -460.0,
+"dst": -2000.0,
+"ds": {
+"laborers": -2000.0
+},
+"dg": {
+"tools": -4.0,
+"coal": -10.0
+},
+"lo": -805.0,
+"hi": -115.0,
+"other": {}
+},
+{
+"b": "munition_plant",
+"kind": "automation",
+"step": "pm_rotary_valve_engine_building_munition_plant -> pm_assembly_lines_building_munition_plant",
+"era": 4,
+"laws": [],
+"dgdp": -90.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"copper": -1.0,
+"oil": -5.0,
+"electricity": -5.0,
+"coal": 10.0
+},
+"lo": -607.5,
+"hi": 427.5,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "base",
+"step": "pm_simple_farming -> pm_soil_enriching_farming",
+"era": 2,
+"laws": [],
+"dgdp": 50.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 10.0
+},
+"lo": -212.5,
+"hi": 312.5,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "base",
+"step": "pm_soil_enriching_farming -> pm_fertilization",
+"era": 3,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "rye_farm",
+"kind": "base",
+"step": "pm_fertilization -> pm_chemical_fertilizer",
+"era": 4,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_no_secondary -> pm_potatoes",
+"era": 0,
+"laws": [],
+"dgdp": 100.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -10.0,
+"liquor": 10.0
+},
+"lo": -275.0,
+"hi": 475.0,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_potatoes -> pm_apple_orchards",
+"era": 0,
+"laws": [],
+"dgdp": -20.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": 2.0,
+"fruit": 7.0,
+"sugar": 1.0,
+"liquor": -10.0
+},
+"lo": -455.0,
+"hi": 415.0,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_apple_orchards -> pm_sugar_beets",
+"era": 2,
+"laws": [],
+"dgdp": -60.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": 3.0,
+"sugar": 3.0,
+"fruit": -7.0
+},
+"lo": -330.0,
+"hi": 210.0,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_tools_disabled -> pm_tools",
+"era": 0,
+"laws": [],
+"dgdp": -80.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": -2.0
+},
+"lo": -140.0,
+"hi": -20.0,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_tools -> pm_steam_threshers",
+"era": 3,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_steam_threshers -> pm_tractors",
+"era": 4,
+"laws": [],
+"dgdp": -10.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0,
+"engines": -1.0,
+"tools": 2.0
+},
+"lo": -137.5,
+"hi": 117.5,
+"other": {}
+},
+{
+"b": "rye_farm",
+"kind": "secondary",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"era": 5,
+"laws": [],
+"dgdp": -20.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"oil": -2.0,
+"coal": 2.0
+},
+"lo": -125.0,
+"hi": 85.0,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "base",
+"step": "pm_simple_farming -> pm_herring_meal_farming",
+"era": 0,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fish": -5.0,
+"grain": 5.0
+},
+"lo": -150.0,
+"hi": 150.0,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "base",
+"step": "pm_herring_meal_farming -> pm_soil_enriching_farming",
+"era": 2,
+"laws": [],
+"dgdp": 50.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 5.0,
+"fish": 5.0
+},
+"lo": -212.5,
+"hi": 312.5,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "base",
+"step": "pm_soil_enriching_farming -> pm_fertilization",
+"era": 3,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "wheat_farm",
+"kind": "base",
+"step": "pm_fertilization -> pm_chemical_fertilizer",
+"era": 4,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_no_secondary -> pm_citrus_orchards",
+"era": 0,
+"laws": [],
+"dgdp": 80.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -8.0,
+"fruit": 7.0,
+"sugar": 1.0
+},
+"lo": -220.0,
+"hi": 380.0,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_citrus_orchards -> pm_sugar_beets",
+"era": 2,
+"laws": [],
+"dgdp": -60.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": 3.0,
+"sugar": 3.0,
+"fruit": -7.0
+},
+"lo": -330.0,
+"hi": 210.0,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_tools_disabled -> pm_tools",
+"era": 0,
+"laws": [],
+"dgdp": -80.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": -2.0
+},
+"lo": -140.0,
+"hi": -20.0,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_tools -> pm_steam_threshers",
+"era": 3,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_steam_threshers -> pm_tractors",
+"era": 4,
+"laws": [],
+"dgdp": -10.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0,
+"engines": -1.0,
+"tools": 2.0
+},
+"lo": -137.5,
+"hi": 117.5,
+"other": {}
+},
+{
+"b": "wheat_farm",
+"kind": "secondary",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"era": 5,
+"laws": [],
+"dgdp": -20.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"oil": -2.0,
+"coal": 2.0
+},
+"lo": -125.0,
+"hi": 85.0,
+"other": {}
+},
+{
+"b": "rice_farm",
+"kind": "base",
+"step": "pm_simple_farming_building_rice_farm -> pm_herring_meal_farming_building_rice_farm",
+"era": 0,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fish": -10.0,
+"grain": 10.0
+},
+"lo": -300.0,
+"hi": 300.0,
+"other": {}
+},
+{
+"b": "rice_farm",
+"kind": "base",
+"step": "pm_herring_meal_farming_building_rice_farm -> pm_soil_enriching_farming_building_rice_farm",
+"era": 2,
+"laws": [],
+"dgdp": 0.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"farmers": 1000.0
+},
+"dg": {
+"fertilizer": -10.0,
+"grain": 5.0,
+"fish": 10.0
+},
+"lo": -450.0,
+"hi": 450.0,
+"other": {
+"building_slaves_mortality_mult": -0.1
+}
+},
+{
+"b": "rice_farm",
+"kind": "base",
+"step": "pm_soil_enriching_farming_building_rice_farm -> pm_fertilization_building_rice_farm",
+"era": 3,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"farmers": 1000.0
+},
+"dg": {
+"fertilizer": -10.0,
+"grain": 25.0
+},
+"lo": -400.0,
+"hi": 800.0,
+"other": {
+"building_slaves_mortality_mult": -0.1
+}
+},
+{
+"b": "rice_farm",
+"kind": "base",
+"step": "pm_fertilization_building_rice_farm -> pm_chemical_fertilizer_building_rice_farm",
+"era": 4,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"farmers": 1000.0
+},
+"dg": {
+"fertilizer": -10.0,
+"grain": 25.0
+},
+"lo": -400.0,
+"hi": 800.0,
+"other": {}
+},
+{
+"b": "rice_farm",
+"kind": "secondary",
+"step": "pm_no_secondary -> pm_fig_orchards_building_rice_farm",
+"era": 0,
+"laws": [],
+"dgdp": 110.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -20.0,
+"fruit": 15.0,
+"sugar": 2.0
+},
+"lo": -572.5,
+"hi": 792.5,
+"other": {}
+},
+{
+"b": "rice_farm",
+"kind": "secondary",
+"step": "pm_tools_disabled -> pm_tools_building_rice_farm",
+"era": 0,
+"laws": [],
+"dgdp": -160.0,
+"dst": -2000.0,
+"ds": {
+"laborers": -2000.0
+},
+"dg": {
+"tools": -4.0
+},
+"lo": -280.0,
+"hi": -40.0,
+"other": {}
+},
+{
+"b": "rice_farm",
+"kind": "secondary",
+"step": "pm_tools_building_rice_farm -> pm_steam_threshers_building_rice_farm",
+"era": 3,
+"laws": [],
+"dgdp": -60.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"coal": -2.0
+},
+"lo": -105.0,
+"hi": -15.0,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "base",
+"step": "pm_simple_farming -> pm_soil_enriching_farming",
+"era": 2,
+"laws": [],
+"dgdp": 50.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 10.0
+},
+"lo": -212.5,
+"hi": 312.5,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "base",
+"step": "pm_soil_enriching_farming -> pm_fertilization",
+"era": 3,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "maize_farm",
+"kind": "base",
+"step": "pm_fertilization -> pm_chemical_fertilizer",
+"era": 4,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "maize_farm",
+"kind": "secondary",
+"step": "pm_no_secondary -> pm_citrus_orchards",
+"era": 0,
+"laws": [],
+"dgdp": 80.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -8.0,
+"fruit": 7.0,
+"sugar": 1.0
+},
+"lo": -220.0,
+"hi": 380.0,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "secondary",
+"step": "pm_tools_disabled -> pm_tools",
+"era": 0,
+"laws": [],
+"dgdp": -80.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": -2.0
+},
+"lo": -140.0,
+"hi": -20.0,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "secondary",
+"step": "pm_tools -> pm_steam_threshers",
+"era": 3,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "secondary",
+"step": "pm_steam_threshers -> pm_tractors",
+"era": 4,
+"laws": [],
+"dgdp": -10.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0,
+"engines": -1.0,
+"tools": 2.0
+},
+"lo": -137.5,
+"hi": 117.5,
+"other": {}
+},
+{
+"b": "maize_farm",
+"kind": "secondary",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"era": 5,
+"laws": [],
+"dgdp": -20.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"oil": -2.0,
+"coal": 2.0
+},
+"lo": -125.0,
+"hi": 85.0,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "base",
+"step": "pm_simple_farming -> pm_soil_enriching_farming",
+"era": 2,
+"laws": [],
+"dgdp": 50.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 10.0
+},
+"lo": -212.5,
+"hi": 312.5,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "base",
+"step": "pm_soil_enriching_farming -> pm_fertilization",
+"era": 3,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "millet_farm",
+"kind": "base",
+"step": "pm_fertilization -> pm_chemical_fertilizer",
+"era": 4,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"farmers": 500.0
+},
+"dg": {
+"fertilizer": -5.0,
+"grain": 15.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {
+"state_harvest_condition_drought_impact_mult": 0.05
+}
+},
+{
+"b": "millet_farm",
+"kind": "secondary",
+"step": "pm_no_secondary -> pm_fig_orchards",
+"era": 0,
+"laws": [],
+"dgdp": 80.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -8.0,
+"fruit": 7.0,
+"sugar": 1.0
+},
+"lo": -220.0,
+"hi": 380.0,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "secondary",
+"step": "pm_tools_disabled -> pm_tools",
+"era": 0,
+"laws": [],
+"dgdp": -80.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tools": -2.0
+},
+"lo": -140.0,
+"hi": -20.0,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "secondary",
+"step": "pm_tools -> pm_steam_threshers",
+"era": 3,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "secondary",
+"step": "pm_steam_threshers -> pm_tractors",
+"era": 4,
+"laws": [],
+"dgdp": -10.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"coal": -1.0,
+"engines": -1.0,
+"tools": 2.0
+},
+"lo": -137.5,
+"hi": 117.5,
+"other": {}
+},
+{
+"b": "millet_farm",
+"kind": "secondary",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"era": 5,
+"laws": [],
+"dgdp": -20.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"oil": -2.0,
+"coal": 2.0
+},
+"lo": -125.0,
+"hi": 85.0,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "base",
+"step": "pm_open_air_stockyards -> pm_butchering_tools",
+"era": 0,
+"laws": [],
+"dgdp": 70.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"tools": -2.0,
+"meat": 5.0
+},
+"lo": -102.5,
+"hi": 242.5,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "base",
+"step": "pm_butchering_tools -> pm_slaughterhouses",
+"era": 2,
+"laws": [],
+"dgdp": 180.0,
+"dst": 0.0,
+"ds": {
+"laborers": -250.0,
+"machinists": 250.0
+},
+"dg": {
+"tools": -3.0,
+"meat": 10.0
+},
+"lo": -135.0,
+"hi": 495.0,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "base",
+"step": "pm_slaughterhouses -> pm_mechanized_slaughtering",
+"era": 4,
+"laws": [],
+"dgdp": 150.0,
+"dst": 0.0,
+"ds": {
+"laborers": -250.0,
+"machinists": 250.0
+},
+"dg": {
+"coal": -5.0,
+"meat": 10.0
+},
+"lo": -187.5,
+"hi": 487.5,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_simple_ranch -> pm_sheep_farms",
+"era": 2,
+"laws": [],
+"dgdp": 75.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -10.0,
+"fabric": 10.0,
+"fertilizer": 2.5
+},
+"lo": -281.25,
+"hi": 431.25,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_sheep_farms -> pm_intensive_grazing_ranch",
+"era": 4,
+"laws": [],
+"dgdp": 175.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"grain": -5.0,
+"fabric": 10.0,
+"fertilizer": 2.5
+},
+"lo": -106.25,
+"hi": 456.25,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_standard_fences -> pm_barbed_wire_fences",
+"era": 2,
+"laws": [],
+"dgdp": -40.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"iron": -1.0
+},
+"lo": -70.0,
+"hi": -10.0,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_barbed_wire_fences -> pm_electric_fencing",
+"era": 3,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"electricity": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_livestock_ranch",
+"era": 4,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"electricity": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "livestock_ranch",
+"kind": "secondary",
+"step": "pm_refrigerated_storage_building_livestock_ranch -> pm_refrigerated_rail_cars_building_livestock_ranch",
+"era": 4,
+"laws": [],
+"dgdp": -30.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"transportation": -1.0
+},
+"lo": -52.5,
+"hi": -7.5,
+"other": {}
+},
+{
+"b": "vineyard",
+"kind": "base",
+"step": "default_building_vineyard -> automatic_irrigation_building_vineyard",
+"era": 3,
+"laws": [],
+"dgdp": 700.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"wine": 20.0
+},
+"lo": -275.0,
+"hi": 1675.0,
+"other": {}
+},
+{
+"b": "vineyard",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "coal_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_coal_mine -> pm_atmospheric_engine_pump_building_coal_mine",
+"era": 2,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": 15.0
+},
+"lo": -237.5,
+"hi": 737.5,
+"other": {}
+},
+{
+"b": "coal_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_coal_mine -> pm_condensing_engine_pump_building_coal_mine",
+"era": 2,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": 20.0
+},
+"lo": -200.0,
+"hi": 1000.0,
+"other": {}
+},
+{
+"b": "coal_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_coal_mine -> pm_diesel_pump_building_coal_mine",
+"era": 5,
+"laws": [],
+"dgdp": 700.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"coal": 30.0
+},
+"lo": -125.0,
+"hi": 1525.0,
+"other": {}
+},
+{
+"b": "coal_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_coal_mine",
+"era": 2,
+"laws": [],
+"dgdp": 200.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"coal": 15.0
+},
+"lo": -325.0,
+"hi": 725.0,
+"other": {
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2,
+"building_engineers_mortality_mult": 0.1
+}
+},
+{
+"b": "coal_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_coal_mine -> pm_dynamite_building_coal_mine",
+"era": 3,
+"laws": [],
+"dgdp": 50.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"coal": 10.0
+},
+"lo": -362.5,
+"hi": 462.5,
+"other": {
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "coal_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_building_coal_mine",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -3.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "coal_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "iron_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_iron_mine -> pm_atmospheric_engine_pump_building_iron_mine",
+"era": 2,
+"laws": [],
+"dgdp": 300.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -10.0,
+"iron": 20.0
+},
+"lo": -675.0,
+"hi": 1275.0,
+"other": {}
+},
+{
+"b": "iron_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_iron_mine -> pm_condensing_engine_pump_building_iron_mine",
+"era": 2,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0,
+"iron": 20.0
+},
+"lo": -412.5,
+"hi": 1312.5,
+"other": {}
+},
+{
+"b": "iron_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_iron_mine -> pm_diesel_pump_building_iron_mine",
+"era": 5,
+"laws": [],
+"dgdp": 650.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"iron": 10.0,
+"coal": 15.0
+},
+"lo": -137.5,
+"hi": 1437.5,
+"other": {}
+},
+{
+"b": "iron_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_iron_mine",
+"era": 2,
+"laws": [],
+"dgdp": 230.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"iron": 12.0
+},
+"lo": -317.5,
+"hi": 777.5,
+"other": {
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2,
+"building_engineers_mortality_mult": 0.1
+}
+},
+{
+"b": "iron_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_iron_mine -> pm_dynamite_building_iron_mine",
+"era": 3,
+"laws": [],
+"dgdp": 70.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"iron": 8.0
+},
+"lo": -357.5,
+"hi": 497.5,
+"other": {
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "iron_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "iron_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "lead_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_lead_mine -> pm_atmospheric_engine_pump_building_lead_mine",
+"era": 2,
+"laws": [],
+"dgdp": 300.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -10.0,
+"lead": 20.0
+},
+"lo": -675.0,
+"hi": 1275.0,
+"other": {}
+},
+{
+"b": "lead_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_lead_mine -> pm_condensing_engine_pump_building_lead_mine",
+"era": 2,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0,
+"lead": 20.0
+},
+"lo": -412.5,
+"hi": 1312.5,
+"other": {}
+},
+{
+"b": "lead_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_lead_mine -> pm_diesel_pump_building_lead_mine",
+"era": 5,
+"laws": [],
+"dgdp": 650.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"lead": 10.0,
+"coal": 15.0
+},
+"lo": -137.5,
+"hi": 1437.5,
+"other": {}
+},
+{
+"b": "lead_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_lead_mine",
+"era": 2,
+"laws": [],
+"dgdp": 230.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"lead": 12.0
+},
+"lo": -317.5,
+"hi": 777.5,
+"other": {
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2,
+"building_engineers_mortality_mult": 0.1
+}
+},
+{
+"b": "lead_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_lead_mine -> pm_dynamite_building_lead_mine",
+"era": 3,
+"laws": [],
+"dgdp": 70.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"lead": 8.0
+},
+"lo": -357.5,
+"hi": 497.5,
+"other": {
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "lead_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "lead_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "sulfur_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_sulfur_mine -> pm_atmospheric_engine_pump_building_sulfur_mine",
+"era": 2,
+"laws": [],
+"dgdp": 500.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -10.0,
+"sulfur": 20.0
+},
+"lo": -625.0,
+"hi": 1625.0,
+"other": {}
+},
+{
+"b": "sulfur_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_sulfur_mine -> pm_condensing_engine_pump_building_sulfur_mine",
+"era": 2,
+"laws": [],
+"dgdp": 650.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0,
+"sulfur": 20.0
+},
+"lo": -362.5,
+"hi": 1662.5,
+"other": {}
+},
+{
+"b": "sulfur_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_sulfur_mine -> pm_diesel_pump_building_sulfur_mine",
+"era": 5,
+"laws": [],
+"dgdp": 1250.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"sulfur": 20.0,
+"coal": 15.0
+},
+"lo": 12.5,
+"hi": 2487.5,
+"other": {}
+},
+{
+"b": "sulfur_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_sulfur_mine",
+"era": 2,
+"laws": [],
+"dgdp": 250.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"sulfur": 10.0
+},
+"lo": -312.5,
+"hi": 812.5,
+"other": {
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2,
+"building_engineers_mortality_mult": 0.1
+}
+},
+{
+"b": "sulfur_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_sulfur_mine -> pm_dynamite_building_sulfur_mine",
+"era": 3,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"sulfur": 10.0
+},
+"lo": -312.5,
+"hi": 812.5,
+"other": {
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "sulfur_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "sulfur_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "gold_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_gold_mine -> pm_atmospheric_engine_pump_building_gold_mine",
+"era": 2,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -10.0,
+"gold": 7.0
+},
+"lo": -700.0,
+"hi": 1100.0,
+"other": {
+"country_minting_add": 250.0
+}
+},
+{
+"b": "gold_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_gold_mine -> pm_condensing_engine_pump_building_gold_mine",
+"era": 2,
+"laws": [],
+"dgdp": 650.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0,
+"gold": 10.0
+},
+"lo": -362.5,
+"hi": 1662.5,
+"other": {
+"country_minting_add": 250.0
+}
+},
+{
+"b": "gold_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_gold_mine -> pm_diesel_pump_building_gold_mine",
+"era": 5,
+"laws": [],
+"dgdp": 750.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"gold": 5.0,
+"coal": 15.0
+},
+"lo": -112.5,
+"hi": 1612.5,
+"other": {
+"country_minting_add": 250.0
+}
+},
+{
+"b": "gold_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_gold_mine",
+"era": 2,
+"laws": [],
+"dgdp": 250.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"gold": 5.0
+},
+"lo": -312.5,
+"hi": 812.5,
+"other": {
+"country_minting_add": 125.0,
+"building_engineers_mortality_mult": 0.1,
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2
+}
+},
+{
+"b": "gold_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_gold_mine -> pm_dynamite_building_gold_mine",
+"era": 3,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"gold": 5.0
+},
+"lo": -312.5,
+"hi": 812.5,
+"other": {
+"country_minting_add": 125.0,
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "gold_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "gold_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "copper_mine",
+"kind": "secondary",
+"step": "pm_picks_and_shovels_building_copper_mine -> pm_atmospheric_engine_pump_building_copper_mine",
+"era": 2,
+"laws": [],
+"dgdp": 300.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -10.0,
+"copper": 20.0
+},
+"lo": -675.0,
+"hi": 1275.0,
+"other": {}
+},
+{
+"b": "copper_mine",
+"kind": "secondary",
+"step": "pm_atmospheric_engine_pump_building_copper_mine -> pm_condensing_engine_pump_building_copper_mine",
+"era": 2,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"tools": -5.0,
+"coal": -5.0,
+"copper": 20.0
+},
+"lo": -412.5,
+"hi": 1312.5,
+"other": {}
+},
+{
+"b": "copper_mine",
+"kind": "secondary",
+"step": "pm_condensing_engine_pump_building_copper_mine -> pm_diesel_pump_building_copper_mine",
+"era": 5,
+"laws": [],
+"dgdp": 650.0,
+"dst": 0.0,
+"ds": {
+"laborers": -750.0,
+"machinists": 500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -5.0,
+"copper": 10.0,
+"coal": 15.0
+},
+"lo": -137.5,
+"hi": 1437.5,
+"other": {}
+},
+{
+"b": "copper_mine",
+"kind": "secondary",
+"step": "pm_no_explosives -> pm_nitroglycerin_building_copper_mine",
+"era": 2,
+"laws": [],
+"dgdp": 230.0,
+"dst": 250.0,
+"ds": {
+"engineers": 250.0
+},
+"dg": {
+"explosives": -5.0,
+"copper": 12.0
+},
+"lo": -317.5,
+"hi": 777.5,
+"other": {
+"building_laborers_mortality_mult": 0.3,
+"building_machinists_mortality_mult": 0.2,
+"building_engineers_mortality_mult": 0.1
+}
+},
+{
+"b": "copper_mine",
+"kind": "secondary",
+"step": "pm_nitroglycerin_building_copper_mine -> pm_dynamite_building_copper_mine",
+"era": 3,
+"laws": [],
+"dgdp": 70.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"explosives": -5.0,
+"copper": 8.0
+},
+"lo": -357.5,
+"hi": 497.5,
+"other": {
+"building_engineers_mortality_mult": -0.1,
+"building_laborers_mortality_mult": -0.3,
+"building_machinists_mortality_mult": -0.2
+}
+},
+{
+"b": "copper_mine",
+"kind": "automation",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "copper_mine",
+"kind": "automation",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "coffee_plantation",
+"kind": "base",
+"step": "coffee_plantation_dry_process -> coffee_plantation_wet_process_manual",
+"era": 2,
+"laws": [],
+"dgdp": 50.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0
+},
+"dg": {
+"tools": -5.0,
+"coffee": 5.0
+},
+"lo": -287.5,
+"hi": 387.5,
+"other": {}
+},
+{
+"b": "coffee_plantation",
+"kind": "base",
+"step": "coffee_plantation_wet_process_manual -> coffee_plantation_wet_process_mechanical",
+"era": 2,
+"laws": [],
+"dgdp": 320.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -3.0,
+"coffee": 10.0
+},
+"lo": -190.0,
+"hi": 830.0,
+"other": {}
+},
+{
+"b": "coffee_plantation",
+"kind": "secondary",
+"step": "coffee_plantation_patio_drying -> coffee_plantation_mechanical_drying",
+"era": 2,
+"laws": [],
+"dgdp": 260.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0
+},
+"dg": {
+"tools": -3.0,
+"engines": -2.0,
+"coffee": 10.0
+},
+"lo": -295.0,
+"hi": 815.0,
+"other": {
+"building_laborers_mortality_mult": -0.05,
+"building_slaves_mortality_mult": -0.1
+}
+},
+{
+"b": "coffee_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_coffee -> worker_exploitation_coffee",
+"era": 0,
+"laws": [],
+"dgdp": -250.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"coffee": -5.0
+},
+"lo": -437.5,
+"hi": -62.5,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_laborers_job_attractiveness_mult": 0.5
+}
+},
+{
+"b": "coffee_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_coffee -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -250.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"coffee": -5.0
+},
+"lo": -437.5,
+"hi": -62.5,
+"other": {
+"building_slaves_standard_of_living_add": 1.5,
+"building_laborers_mortality_mult": -0.15,
+"building_minimum_wage_mult": 0.25,
+"building_laborers_job_attractiveness_mult": 0.25
+}
+},
+{
+"b": "coffee_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "cotton_plantation",
+"kind": "base",
+"step": "default_building_cotton_plantation -> automatic_irrigation_building_cotton_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 400.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"fabric": 35.0
+},
+"lo": -350.0,
+"hi": 1150.0,
+"other": {}
+},
+{
+"b": "cotton_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_cotton -> worker_exploitation_cotton",
+"era": 0,
+"laws": [],
+"dgdp": -200.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fabric": -10.0
+},
+"lo": -350.0,
+"hi": -50.0,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_laborers_job_attractiveness_mult": 0.5
+}
+},
+{
+"b": "cotton_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_cotton -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -200.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fabric": -10.0
+},
+"lo": -350.0,
+"hi": -50.0,
+"other": {
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_minimum_wage_mult": 0.25,
+"building_laborers_job_attractiveness_mult": 0.25
+}
+},
+{
+"b": "cotton_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "dye_plantation",
+"kind": "base",
+"step": "default_building_dye_plantation -> automatic_irrigation_building_dye_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 300.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1500.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"dye": 15.0
+},
+"lo": -375.0,
+"hi": 975.0,
+"other": {}
+},
+{
+"b": "dye_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_dye -> worker_exploitation_dye",
+"era": 0,
+"laws": [],
+"dgdp": -200.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"dye": -5.0
+},
+"lo": -350.0,
+"hi": -50.0,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_laborers_job_attractiveness_mult": 0.5
+}
+},
+{
+"b": "dye_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_dye -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -400.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"dye": -10.0
+},
+"lo": -700.0,
+"hi": -100.0,
+"other": {
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_minimum_wage_mult": 0.25,
+"building_laborers_job_attractiveness_mult": 0.25
+}
+},
+{
+"b": "dye_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "opium_plantation",
+"kind": "base",
+"step": "default_building_opium_plantation -> automatic_irrigation_building_opium_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 700.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1500.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"opium": 20.0
+},
+"lo": -275.0,
+"hi": 1675.0,
+"other": {}
+},
+{
+"b": "opium_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "tea_plantation",
+"kind": "base",
+"step": "default_building_tea_plantation -> automatic_irrigation_building_tea_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 510.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -4.0,
+"tea": 15.0
+},
+"lo": -232.5,
+"hi": 1252.5,
+"other": {}
+},
+{
+"b": "tea_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_tea -> worker_exploitation_tea",
+"era": 0,
+"laws": [],
+"dgdp": -250.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"tea": -5.0
+},
+"lo": -437.5,
+"hi": -62.5,
+"other": {
+"building_slaves_standard_of_living_add": 0.5,
+"state_slave_import_mult": -0.1
+}
+},
+{
+"b": "tea_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_tea -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -750.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"tea": -15.0
+},
+"lo": -1312.5,
+"hi": -187.5,
+"other": {
+"building_slaves_standard_of_living_add": 0.5,
+"building_minimum_wage_mult": 0.35,
+"building_laborers_job_attractiveness_mult": 0.2
+}
+},
+{
+"b": "tea_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "tobacco_plantation",
+"kind": "base",
+"step": "default_building_tobacco_plantation -> automatic_irrigation_building_tobacco_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 300.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"tobacco": 15.0
+},
+"lo": -375.0,
+"hi": 975.0,
+"other": {}
+},
+{
+"b": "tobacco_plantation",
+"kind": "secondary",
+"step": "hand_rolled -> molds",
+"era": 0,
+"laws": [],
+"dgdp": 160.0,
+"dst": -500.0,
+"ds": {
+"machinists": 500.0,
+"laborers": -1000.0
+},
+"dg": {
+"iron": -1.0,
+"tobacco": 5.0
+},
+"lo": -20.0,
+"hi": 340.0,
+"other": {
+"building_minimum_wage_mult": -0.05
+}
+},
+{
+"b": "tobacco_plantation",
+"kind": "secondary",
+"step": "molds -> electric_rollers",
+"era": 3,
+"laws": [],
+"dgdp": 500.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -1500.0
+},
+"dg": {
+"iron": -1.0,
+"electricity": -2.0,
+"tobacco": 15.0
+},
+"lo": -25.0,
+"hi": 1025.0,
+"other": {}
+},
+{
+"b": "tobacco_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_tobacco -> default_labour_tobacco",
+"era": 0,
+"laws": [],
+"dgdp": -200.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"tobacco": -5.0
+},
+"lo": -350.0,
+"hi": -50.0,
+"other": {
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.05,
+"building_minimum_wage_mult": 0.1,
+"building_laborers_job_attractiveness_mult": 0.25
+}
+},
+{
+"b": "tobacco_plantation",
+"kind": "secondary",
+"step": "default_labour_tobacco -> lectors_tobacco",
+"era": 0,
+"laws": [],
+"dgdp": 80.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"tobacco": 2.0
+},
+"lo": 20.0,
+"hi": 140.0,
+"other": {
+"building_slaves_standard_of_living_add": 0.5,
+"state_radicals_from_political_movements_mult": 0.02,
+"state_conversion_mult": 0.1,
+"state_loyalists_from_political_movements_mult": 0.02,
+"building_minimum_wage_mult": 0.05,
+"building_laborers_job_attractiveness_mult": 0.05
+}
+},
+{
+"b": "tobacco_plantation",
+"kind": "secondary",
+"step": "lectors_tobacco -> radio_stations_tobacco",
+"era": 4,
+"laws": [],
+"dgdp": 40.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"radios": -1.0,
+"tobacco": 3.0
+},
+"lo": -110.0,
+"hi": 190.0,
+"other": {
+"state_radicals_from_political_movements_mult": 0.030000000000000002,
+"state_conversion_mult": -0.1,
+"building_minimum_wage_mult": -0.05,
+"building_slaves_standard_of_living_add": 0.5,
+"state_loyalists_from_political_movements_mult": 0.030000000000000002,
+"building_laborers_job_attractiveness_mult": 0.05
+}
+},
+{
+"b": "tobacco_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "sugar_plantation",
+"kind": "base",
+"step": "default_building_sugar_plantation -> automatic_irrigation_building_sugar_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 450.0,
+"dst": -1500.0,
+"ds": {
+"laborers": -2000.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"sugar": 25.0
+},
+"lo": -337.5,
+"hi": 1237.5,
+"other": {
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.05,
+"building_slaves_mortality_mult": -0.1
+}
+},
+{
+"b": "sugar_plantation",
+"kind": "secondary",
+"step": "ox_driven_rollers_sugar -> vacuum_pan_sugar",
+"era": 2,
+"laws": [],
+"dgdp": 120.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"coal": -1.0,
+"sugar": 5.0
+},
+"lo": -15.0,
+"hi": 255.0,
+"other": {}
+},
+{
+"b": "sugar_plantation",
+"kind": "secondary",
+"step": "vacuum_pan_sugar -> steam_powered_evaporation_sugar",
+"era": 2,
+"laws": [],
+"dgdp": 210.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -1.0,
+"sugar": 10.0
+},
+"lo": -82.5,
+"hi": 502.5,
+"other": {}
+},
+{
+"b": "sugar_plantation",
+"kind": "secondary",
+"step": "steam_powered_evaporation_sugar -> centrifugal_machine_sugar",
+"era": 3,
+"laws": [],
+"dgdp": 390.0,
+"dst": -500.0,
+"ds": {
+"laborers": -1500.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"coal": -2.0,
+"sugar": 15.0
+},
+"lo": 7.5,
+"hi": 772.5,
+"other": {}
+},
+{
+"b": "sugar_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_sugar -> worker_exploitation_sugar",
+"era": 0,
+"laws": [],
+"dgdp": -600.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"sugar": -20.0
+},
+"lo": -1050.0,
+"hi": -150.0,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_slaves_mortality_mult": -0.09999999999999998,
+"building_laborers_mortality_mult": -0.09999999999999998,
+"building_laborers_job_attractiveness_mult": 0.55
+}
+},
+{
+"b": "sugar_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_sugar -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -600.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"sugar": -20.0
+},
+"lo": -1050.0,
+"hi": -150.0,
+"other": {
+"building_slaves_standard_of_living_add": 2.0,
+"building_slaves_mortality_mult": -0.25,
+"building_laborers_mortality_mult": -0.25,
+"building_minimum_wage_mult": 0.15,
+"building_laborers_job_attractiveness_mult": 0.35
+}
+},
+{
+"b": "sugar_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "banana_plantation",
+"kind": "base",
+"step": "default_building_banana_plantation -> automatic_irrigation_building_banana_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 0.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"fruit": 10.0
+},
+"lo": -450.0,
+"hi": 450.0,
+"other": {}
+},
+{
+"b": "banana_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_banana -> worker_exploitation_banana",
+"era": 0,
+"laws": [],
+"dgdp": -150.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fruit": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_laborers_job_attractiveness_mult": 0.5
+}
+},
+{
+"b": "banana_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_banana -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -300.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"fruit": -10.0
+},
+"lo": -525.0,
+"hi": -75.0,
+"other": {
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.1,
+"building_minimum_wage_mult": 0.25,
+"building_laborers_job_attractiveness_mult": 0.25
+}
+},
+{
+"b": "banana_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "silk_plantation",
+"kind": "base",
+"step": "default_building_silk_plantation -> automatic_irrigation_building_silk_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 700.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"silk": 25.0
+},
+"lo": -275.0,
+"hi": 1675.0,
+"other": {}
+},
+{
+"b": "silk_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "power_plant",
+"kind": "base",
+"step": "pm_early_power_plant -> pm_coal-fired_plant",
+"era": 4,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0.0,
+"ds": {
+"laborers": -150.0,
+"machinists": 100.0,
+"engineers": 50.0
+},
+"dg": {
+"engines": -2.0,
+"coal": -10.0,
+"copper": -2.0,
+"electricity": 25.0
+},
+"lo": -687.5,
+"hi": 1187.5,
+"other": {}
+},
+{
+"b": "power_plant",
+"kind": "base",
+"step": "pm_coal-fired_plant -> pm_oil-fired_plant",
+"era": 5,
+"laws": [],
+"dgdp": 270.0,
+"dst": 0.0,
+"ds": {
+"laborers": -150.0,
+"machinists": 100.0,
+"engineers": 50.0
+},
+"dg": {
+"engines": -4.0,
+"oil": -20.0,
+"copper": -1.0,
+"electricity": 30.0,
+"coal": 15.0
+},
+"lo": -1552.5,
+"hi": 2092.5,
+"other": {}
+},
+{
+"b": "government_administration",
+"kind": "base",
+"step": "pm_simple_organization -> pm_horizontal_drawer_cabinets",
+"era": 1,
+"laws": [],
+"dgdp": -300.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"paper": -10.0
+},
+"lo": -525.0,
+"hi": -75.0,
+"other": {
+"state_tax_capacity_add": 8.0,
+"country_bureaucracy_add": 40.0
+}
+},
+{
+"b": "government_administration",
+"kind": "base",
+"step": "pm_horizontal_drawer_cabinets -> pm_vertical_filing_cabinets",
+"era": 2,
+"laws": [],
+"dgdp": -300.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"paper": -10.0
+},
+"lo": -525.0,
+"hi": -75.0,
+"other": {
+"state_tax_capacity_add": 5.0,
+"country_bureaucracy_add": 15.0
+}
+},
+{
+"b": "government_administration",
+"kind": "base",
+"step": "pm_vertical_filing_cabinets -> pm_switch_boards",
+"era": 4,
+"laws": [],
+"dgdp": -350.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"telephones": -5.0
+},
+"lo": -612.5,
+"hi": -87.5,
+"other": {
+"state_tax_capacity_add": 15.0,
+"country_bureaucracy_add": 35.0
+}
+},
+{
+"b": "government_administration",
+"kind": "secondary",
+"step": "pm_hereditary_bureaucrats -> pm_professional_bureaucrats",
+"era": 0,
+"laws": [],
+"dgdp": 0,
+"dst": 0.0,
+"ds": {
+"bureaucrats": 250.0,
+"aristocrats": -250.0
+},
+"dg": {},
+"lo": 0,
+"hi": 0,
+"other": {}
+},
+{
+"b": "government_administration",
+"kind": "secondary",
+"step": "pm_professional_bureaucrats -> pm_military_bureaucrats",
+"era": 0,
+"laws": [
+"law_military_bureaucrats"
+],
+"dgdp": 0,
+"dst": 0.0,
+"ds": {
+"officers": 250.0,
+"bureaucrats": -250.0
+},
+"dg": {},
+"lo": 0,
+"hi": 0,
+"other": {}
+},
+{
+"b": "government_administration",
+"kind": "secondary",
+"step": "pm_military_bureaucrats -> pm_communal_representatives",
+"era": 0,
+"laws": [
+"law_communal_administration"
+],
+"dgdp": 0,
+"dst": 250.0,
+"ds": {
+"clerks": 500.0,
+"officers": -250.0
+},
+"dg": {},
+"lo": 0,
+"hi": 0,
+"other": {}
+},
+{
+"b": "government_administration",
+"kind": "secondary",
+"step": "pm_religious_bureaucrats -> pm_secular_bureaucrats",
+"era": 0,
+"laws": [],
+"dgdp": 0,
+"dst": 0.0,
+"ds": {
+"bureaucrats": 250.0,
+"clergymen": -250.0
+},
+"dg": {},
+"lo": 0,
+"hi": 0,
+"other": {}
+},
+{
+"b": "government_administration",
+"kind": "secondary",
+"step": "pm_secular_bureaucrats -> pm_communal_administration",
+"era": 0,
+"laws": [
+"law_communal_administration"
+],
+"dgdp": 0,
+"dst": 500.0,
+"ds": {
+"clerks": 1000.0,
+"bureaucrats": -500.0
+},
+"dg": {},
+"lo": 0,
+"hi": 0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "base",
+"step": "pm_simple_forestry -> pm_saw_mills",
+"era": 1,
+"laws": [],
+"dgdp": 400.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"tools": -5.0,
+"wood": 30.0
+},
+"lo": -200.0,
+"hi": 1000.0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "base",
+"step": "pm_saw_mills -> pm_electric_saw_mills",
+"era": 3,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"tools": -5.0,
+"electricity": -5.0,
+"wood": 40.0
+},
+"lo": -412.5,
+"hi": 1312.5,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "secondary",
+"step": "pm_no_hardwood -> pm_hardwood",
+"era": 0,
+"laws": [],
+"dgdp": -100.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"wood": -25.0,
+"hardwood": 10.0
+},
+"lo": -775.0,
+"hi": 575.0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "secondary",
+"step": "pm_hardwood -> pm_increased_hardwood",
+"era": 0,
+"laws": [],
+"dgdp": 100.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"wood": -15.0,
+"hardwood": 10.0
+},
+"lo": -425.0,
+"hi": 625.0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "secondary",
+"step": "pm_no_equipment -> pm_steam_donkey_building_logging_camp",
+"era": 3,
+"laws": [],
+"dgdp": -180.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"engines": -1.0,
+"coal": -4.0
+},
+"lo": -315.0,
+"hi": -45.0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "secondary",
+"step": "pm_steam_donkey_building_logging_camp -> pm_chainsaws",
+"era": 4,
+"laws": [],
+"dgdp": -40.0,
+"dst": -250.0,
+"ds": {
+"laborers": -500.0,
+"engineers": 250.0
+},
+"dg": {
+"oil": -4.0,
+"coal": 4.0
+},
+"lo": -250.0,
+"hi": 170.0,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "transport",
+"step": "pm_road_carts -> pm_rail_transport_building_logging_camp",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "logging_camp",
+"kind": "transport",
+"step": "pm_rail_transport_building_logging_camp -> pm_log_carts",
+"era": 4,
+"laws": [],
+"dgdp": -90.0,
+"dst": -500.0,
+"ds": {
+"laborers": -500.0
+},
+"dg": {
+"transportation": -3.0
+},
+"lo": -157.5,
+"hi": -22.5,
+"other": {}
+},
+{
+"b": "rubber_plantation",
+"kind": "base",
+"step": "default_building_rubber_plantation -> automatic_irrigation_building_rubber_plantation",
+"era": 3,
+"laws": [],
+"dgdp": 500.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -2000.0,
+"farmers": 500.0,
+"machinists": 500.0
+},
+"dg": {
+"engines": -5.0,
+"rubber": 20.0
+},
+"lo": -325.0,
+"hi": 1325.0,
+"other": {}
+},
+{
+"b": "rubber_plantation",
+"kind": "secondary",
+"step": "slave_exploitation_rubber -> worker_exploitation_rubber",
+"era": 0,
+"laws": [],
+"dgdp": -600.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"rubber": -15.0
+},
+"lo": -1050.0,
+"hi": -150.0,
+"other": {
+"state_slave_import_mult": -0.1,
+"building_slaves_standard_of_living_add": 1.0,
+"building_laborers_mortality_mult": -0.09999999999999998,
+"building_laborers_job_attractiveness_mult": 0.09999999999999998
+}
+},
+{
+"b": "rubber_plantation",
+"kind": "secondary",
+"step": "worker_exploitation_rubber -> default_labour",
+"era": 0,
+"laws": [],
+"dgdp": -400.0,
+"dst": 0,
+"ds": {},
+"dg": {
+"rubber": -10.0
+},
+"lo": -700.0,
+"hi": -100.0,
+"other": {
+"building_slaves_standard_of_living_add": 1.5,
+"building_laborers_mortality_mult": -0.4,
+"building_minimum_wage_mult": 0.25,
+"building_laborers_job_attractiveness_mult": 0.75
+}
+},
+{
+"b": "rubber_plantation",
+"kind": "automation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "fishing_wharf",
+"kind": "base",
+"step": "pm_simple_fishing -> pm_fishing_trawlers",
+"era": 0,
+"laws": [],
+"dgdp": 200.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"clippers": -5.0,
+"fish": 25.0
+},
+"lo": -400.0,
+"hi": 800.0,
+"other": {}
+},
+{
+"b": "fishing_wharf",
+"kind": "base",
+"step": "pm_fishing_trawlers -> pm_steam_trawlers",
+"era": 3,
+"laws": [],
+"dgdp": 500.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"steamers": -5.0,
+"coal": -15.0,
+"fish": 50.0,
+"clippers": 5.0
+},
+"lo": -1075.0,
+"hi": 2075.0,
+"other": {}
+},
+{
+"b": "fishing_wharf",
+"kind": "secondary",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_fishing_wharf",
+"era": 4,
+"laws": [],
+"dgdp": -160.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"electricity": -4.0,
+"copper": -1.0
+},
+"lo": -280.0,
+"hi": -40.0,
+"other": {}
+},
+{
+"b": "fishing_wharf",
+"kind": "secondary",
+"step": "pm_refrigerated_storage_building_fishing_wharf -> pm_refrigerated_rail_cars_building_fishing_wharf",
+"era": 4,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "fishing_wharf",
+"kind": "secondary",
+"step": "pm_refrigerated_rail_cars_building_fishing_wharf -> pm_flash_freezing_building_fishing_wharf",
+"era": 5,
+"laws": [],
+"dgdp": -120.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"electricity": -2.0,
+"transportation": -2.0
+},
+"lo": -210.0,
+"hi": -30.0,
+"other": {}
+},
+{
+"b": "whaling_station",
+"kind": "base",
+"step": "pm_simple_whaling -> pm_wooden_whaling_ships",
+"era": 0,
+"laws": [],
+"dgdp": 250.0,
+"dst": 0.0,
+"ds": {
+"laborers": -500.0,
+"machinists": 500.0
+},
+"dg": {
+"clippers": -5.0,
+"meat": 5.0,
+"oil": 10.0
+},
+"lo": -387.5,
+"hi": 887.5,
+"other": {}
+},
+{
+"b": "whaling_station",
+"kind": "base",
+"step": "pm_wooden_whaling_ships -> pm_steam_whaling_ships",
+"era": 3,
+"laws": [],
+"dgdp": 450.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"steamers": -5.0,
+"coal": -20.0,
+"meat": 10.0,
+"oil": 20.0,
+"clippers": 5.0
+},
+"lo": -1312.5,
+"hi": 2212.5,
+"other": {}
+},
+{
+"b": "whaling_station",
+"kind": "secondary",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_whaling_station",
+"era": 4,
+"laws": [],
+"dgdp": -160.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"electricity": -4.0,
+"copper": -1.0
+},
+"lo": -280.0,
+"hi": -40.0,
+"other": {}
+},
+{
+"b": "whaling_station",
+"kind": "secondary",
+"step": "pm_refrigerated_storage_building_whaling_station -> pm_refrigerated_rail_cars_building_whaling_station",
+"era": 4,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "whaling_station",
+"kind": "secondary",
+"step": "pm_refrigerated_rail_cars_building_whaling_station -> pm_flash_freezing_building_whaling_station",
+"era": 5,
+"laws": [],
+"dgdp": -120.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"electricity": -2.0,
+"transportation": -2.0
+},
+"lo": -210.0,
+"hi": -30.0,
+"other": {}
+},
+{
+"b": "oil_rig",
+"kind": "base",
+"step": "pm_steam_derricks -> pm_combustion_derricks",
+"era": 4,
+"laws": [],
+"dgdp": 1600.0,
+"dst": 0.0,
+"ds": {
+"laborers": -1000.0,
+"machinists": 500.0,
+"engineers": 500.0
+},
+"dg": {
+"engines": -5.0,
+"oil": 40.0,
+"coal": 10.0
+},
+"lo": -50.0,
+"hi": 3250.0,
+"other": {}
+},
+{
+"b": "oil_rig",
+"kind": "transport",
+"step": "pm_road_carts -> pm_rail_transport_building_oil_rig",
+"era": 2,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "oil_rig",
+"kind": "transport",
+"step": "pm_rail_transport_building_oil_rig -> pm_tanker_cars",
+"era": 3,
+"laws": [],
+"dgdp": -150.0,
+"dst": -1000.0,
+"ds": {
+"laborers": -1000.0
+},
+"dg": {
+"transportation": -5.0
+},
+"lo": -262.5,
+"hi": -37.5,
+"other": {}
+},
+{
+"b": "construction_sector",
+"kind": "base",
+"step": "pm_wooden_buildings -> pm_iron_frame_buildings",
+"era": 1,
+"laws": [],
+"dgdp": -1600.0,
+"dst": 0.0,
+"ds": {
+"machinists": 50.0,
+"laborers": -50.0
+},
+"dg": {
+"wood": 35.0,
+"fabric": 5.0,
+"iron": -50.0,
+"tools": -10.0
+},
+"lo": -4000.0,
+"hi": 800.0,
+"other": {
+"state_construction_mult": 0.002,
+"country_construction_add": 3.0
+}
+},
+{
+"b": "construction_sector",
+"kind": "base",
+"step": "pm_iron_frame_buildings -> pm_steel_frame_buildings",
+"era": 3,
+"laws": [],
+"dgdp": -1800.0,
+"dst": 0.0,
+"ds": {
+"machinists": 100.0,
+"laborers": -100.0
+},
+"dg": {
+"steel": -50.0,
+"glass": -40.0,
+"explosives": -10.0,
+"tools": -10.0,
+"wood": 40.0,
+"fabric": 20.0,
+"iron": 50.0
+},
+"lo": -7950.0,
+"hi": 4350.0,
+"other": {
+"state_construction_mult": 0.003,
+"country_construction_add": 5.0
+}
+},
+{
+"b": "construction_sector",
+"kind": "base",
+"step": "pm_steel_frame_buildings -> pm_arc_welded_buildings",
+"era": 5,
+"laws": [],
+"dgdp": -2500.0,
+"dst": 0.0,
+"ds": {
+"engineers": 50.0,
+"laborers": -50.0
+},
+"dg": {
+"explosives": -10.0,
+"tools": -15.0,
+"electricity": -40.0,
+"copper": -5.0
+},
+"lo": -4375.0,
+"hi": -625.0,
+"other": {
+"state_construction_mult": 0.003,
+"country_construction_add": 5.0
+}
+}
+]

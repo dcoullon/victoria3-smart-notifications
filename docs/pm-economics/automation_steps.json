@@ -1,0 +1,814 @@
+[
+{
+"b": "food_industry",
+"step": "pm_manual_dough_processing -> pm_automated_bakery",
+"tech": "dough_rollers",
+"be": 108.0,
+"R": 1080.0,
+"freed": {
+"laborers": -2500.0
+}
+},
+{
+"b": "textile_mill",
+"step": "pm_traditional_looms -> pm_mechanized_looms",
+"tech": "mechanized_workshops",
+"be": 133.33333333333334,
+"R": 1333.3333333333333,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "textile_mill",
+"step": "pm_mechanized_looms -> pm_automatic_power_looms",
+"tech": "electrical_capacitors",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "furniture_manufactory",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_furniture_manufactory",
+"tech": "watertube_boiler",
+"be": 233.33333333333334,
+"R": 2333.3333333333335,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "furniture_manufactory",
+"step": "pm_watertube_boiler_building_furniture_manufactory -> pm_rotary_valve_engine_building_furniture_manufactory",
+"tech": "rotary_valve_engine",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "furniture_manufactory",
+"step": "pm_rotary_valve_engine_building_furniture_manufactory -> pm_assembly_lines_building_furniture_manufactory",
+"tech": "conveyors",
+"be": 50.0,
+"R": 500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "glassworks",
+"step": "pm_manual_glassblowing -> pm_automatic_bottle_blowers",
+"tech": "automatic_bottle_blowers",
+"be": 160.0,
+"R": 1600.0,
+"freed": {
+"laborers": -2500.0
+}
+},
+{
+"b": "tooling_workshop",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_tooling_workshop",
+"tech": "watertube_boiler",
+"be": 200.0,
+"R": 2000.0,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "tooling_workshop",
+"step": "pm_watertube_boiler_building_tooling_workshop -> pm_rotary_valve_engine_building_tooling_workshop",
+"tech": "rotary_valve_engine",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "tooling_workshop",
+"step": "pm_rotary_valve_engine_building_tooling_workshop -> pm_assembly_lines_building_tooling_workshop",
+"tech": "conveyors",
+"be": 100.0,
+"R": 1000.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "paper_mill",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_paper_mill",
+"tech": "watertube_boiler",
+"be": 233.33333333333334,
+"R": 2333.3333333333335,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "paper_mill",
+"step": "pm_watertube_boiler_building_paper_mill -> pm_rotary_valve_engine_building_paper_mill",
+"tech": "rotary_valve_engine",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "steel_mill",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_steel_mill",
+"tech": "watertube_boiler",
+"be": 233.33333333333334,
+"R": 2333.3333333333335,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "steel_mill",
+"step": "pm_watertube_boiler_building_steel_mill -> pm_rotary_valve_engine_building_steel_mill",
+"tech": "rotary_valve_engine",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "motor_industry",
+"step": "pm_automation_disabled -> pm_watertube_boiler_building_motor_industry",
+"tech": "watertube_boiler",
+"be": 350.0,
+"R": 2800.0,
+"freed": {
+"laborers": -500.0,
+"machinists": -500.0
+}
+},
+{
+"b": "motor_industry",
+"step": "pm_watertube_boiler_building_motor_industry -> pm_rotary_valve_engine_building_motor_industry",
+"tech": "rotary_valve_engine",
+"be": 300.0,
+"R": 3000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "motor_industry",
+"step": "pm_rotary_valve_engine_building_motor_industry -> pm_assembly_lines_building_motor_industry",
+"tech": "conveyors",
+"be": 100.0,
+"R": 1000.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "automotive_industry",
+"step": "pm_automation_disabled -> pm_assembly_lines_building_automotive_industry",
+"tech": "conveyors",
+"be": 366.66666666666663,
+"R": 3666.6666666666665,
+"freed": {
+"laborers": -1500.0
+}
+},
+{
+"b": "arms_industry",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_arms_industry",
+"tech": "rotary_valve_engine",
+"be": 230.0,
+"R": 2300.0,
+"freed": {
+"laborers": -2000.0
+}
+},
+{
+"b": "arms_industry",
+"step": "pm_rotary_valve_engine_building_arms_industry -> pm_assembly_lines_building_arms_industry",
+"tech": "conveyors",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "artillery_foundry",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_arms_industry",
+"tech": "rotary_valve_engine",
+"be": 230.0,
+"R": 2300.0,
+"freed": {
+"laborers": -2000.0
+}
+},
+{
+"b": "artillery_foundry",
+"step": "pm_rotary_valve_engine_building_arms_industry -> pm_assembly_lines_building_arms_industry",
+"tech": "conveyors",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "munition_plant",
+"step": "pm_automation_disabled -> pm_rotary_valve_engine_building_munition_plant",
+"tech": "rotary_valve_engine",
+"be": 230.0,
+"R": 2300.0,
+"freed": {
+"laborers": -2000.0
+}
+},
+{
+"b": "munition_plant",
+"step": "pm_rotary_valve_engine_building_munition_plant -> pm_assembly_lines_building_munition_plant",
+"tech": "conveyors",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "rye_farm",
+"step": "pm_tools_disabled -> pm_tools",
+"tech": "(none)",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "rye_farm",
+"step": "pm_tools -> pm_steam_threshers",
+"tech": "threshing_machine",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "rye_farm",
+"step": "pm_steam_threshers -> pm_tractors",
+"tech": "mechanized_farming",
+"be": 20.0,
+"R": 200.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "rye_farm",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"tech": "compression_ignition",
+"be": 40.0,
+"R": 400.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "wheat_farm",
+"step": "pm_tools_disabled -> pm_tools",
+"tech": "(none)",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "wheat_farm",
+"step": "pm_tools -> pm_steam_threshers",
+"tech": "threshing_machine",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "wheat_farm",
+"step": "pm_steam_threshers -> pm_tractors",
+"tech": "mechanized_farming",
+"be": 20.0,
+"R": 200.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "wheat_farm",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"tech": "compression_ignition",
+"be": 40.0,
+"R": 400.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "rice_farm",
+"step": "pm_tools_disabled -> pm_tools_building_rice_farm",
+"tech": "(none)",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -2000.0
+}
+},
+{
+"b": "rice_farm",
+"step": "pm_tools_building_rice_farm -> pm_steam_threshers_building_rice_farm",
+"tech": "threshing_machine",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "maize_farm",
+"step": "pm_tools_disabled -> pm_tools",
+"tech": "(none)",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "maize_farm",
+"step": "pm_tools -> pm_steam_threshers",
+"tech": "threshing_machine",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "maize_farm",
+"step": "pm_steam_threshers -> pm_tractors",
+"tech": "mechanized_farming",
+"be": 20.0,
+"R": 200.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "maize_farm",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"tech": "compression_ignition",
+"be": 40.0,
+"R": 400.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "millet_farm",
+"step": "pm_tools_disabled -> pm_tools",
+"tech": "(none)",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "millet_farm",
+"step": "pm_tools -> pm_steam_threshers",
+"tech": "threshing_machine",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "millet_farm",
+"step": "pm_steam_threshers -> pm_tractors",
+"tech": "mechanized_farming",
+"be": 20.0,
+"R": 200.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "millet_farm",
+"step": "pm_tractors -> pm_compression_ignition_tractors",
+"tech": "compression_ignition",
+"be": 40.0,
+"R": 400.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "livestock_ranch",
+"step": "pm_standard_fences -> pm_barbed_wire_fences",
+"tech": "field_works",
+"be": 80.0,
+"R": 800.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "livestock_ranch",
+"step": "pm_barbed_wire_fences -> pm_electric_fencing",
+"tech": "electrical_generation",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "livestock_ranch",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_livestock_ranch",
+"tech": "pasteurization",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "livestock_ranch",
+"step": "pm_refrigerated_storage_building_livestock_ranch -> pm_refrigerated_rail_cars_building_livestock_ranch",
+"tech": "electric_railway",
+"be": 60.0,
+"R": 600.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "vineyard",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "coal_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_building_coal_mine",
+"tech": "steam_donkey",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "coal_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "iron_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "iron_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "lead_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "lead_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "sulfur_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "sulfur_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "gold_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "gold_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "copper_mine",
+"step": "pm_no_steam_automation -> pm_steam_donkey_mine",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "copper_mine",
+"step": "pm_road_carts -> pm_rail_transport_mine",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "coffee_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "cotton_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "dye_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "opium_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "tea_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "tobacco_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "sugar_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "banana_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "silk_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "logging_camp",
+"step": "pm_no_equipment -> pm_steam_donkey_building_logging_camp",
+"tech": "steam_donkey",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "logging_camp",
+"step": "pm_steam_donkey_building_logging_camp -> pm_chainsaws",
+"tech": "combustion_engine",
+"be": 160.0,
+"R": null,
+"freed": {
+"laborers": -500.0,
+"engineers": 250.0
+}
+},
+{
+"b": "logging_camp",
+"step": "pm_road_carts -> pm_rail_transport_building_logging_camp",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "logging_camp",
+"step": "pm_rail_transport_building_logging_camp -> pm_log_carts",
+"tech": "electric_railway",
+"be": 180.0,
+"R": 1800.0,
+"freed": {
+"laborers": -500.0
+}
+},
+{
+"b": "rubber_plantation",
+"step": "pm_road_carts -> pm_steam_rail_transport",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "fishing_wharf",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_fishing_wharf",
+"tech": "pasteurization",
+"be": 160.0,
+"R": 1600.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "fishing_wharf",
+"step": "pm_refrigerated_storage_building_fishing_wharf -> pm_refrigerated_rail_cars_building_fishing_wharf",
+"tech": "electric_railway",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "fishing_wharf",
+"step": "pm_refrigerated_rail_cars_building_fishing_wharf -> pm_flash_freezing_building_fishing_wharf",
+"tech": "flash_freezing",
+"be": 120.0,
+"R": 1200.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "whaling_station",
+"step": "pm_unrefrigerated -> pm_refrigerated_storage_building_whaling_station",
+"tech": "pasteurization",
+"be": 160.0,
+"R": 1600.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "whaling_station",
+"step": "pm_refrigerated_storage_building_whaling_station -> pm_refrigerated_rail_cars_building_whaling_station",
+"tech": "electric_railway",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "whaling_station",
+"step": "pm_refrigerated_rail_cars_building_whaling_station -> pm_flash_freezing_building_whaling_station",
+"tech": "flash_freezing",
+"be": 120.0,
+"R": 1200.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "oil_rig",
+"step": "pm_road_carts -> pm_rail_transport_building_oil_rig",
+"tech": "railways",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+},
+{
+"b": "oil_rig",
+"step": "pm_rail_transport_building_oil_rig -> pm_tanker_cars",
+"tech": "steel_railway_cars",
+"be": 150.0,
+"R": 1500.0,
+"freed": {
+"laborers": -1000.0
+}
+}
+]
