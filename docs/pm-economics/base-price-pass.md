@@ -8,7 +8,9 @@ yet: see "Checks before any of this is posted".
 base prices, before throughput bonuses. GDP follows the game's own definition
 (`concept_gdp_desc`): market value of goods produced minus market value of
 goods used as inputs. Bureaucracy, tax capacity and construction points are
-not goods, so they add nothing to GDP. Tags: **[file]** read from game files,
+not goods, so they add nothing to GDP. Observed since (insights.md, How the
+game counts GDP): a building at a loss counts as zero, not negative, and
+ownership buildings and trade centers are left out. Tags: **[file]** read from game files,
 **[calc]** computed from those, **[assumed]** my assumption, **[unverified]**
 needs an in-game look. `insights.md` splits **[file]** into data values,
 in-game text and developer comments, and adds **[observed]**; use its tags
@@ -106,9 +108,10 @@ and iron and tools at the ceiling (250 vs 900 per point) **[calc]**.
 
 Two points for the deep dive:
 
-- By the game's definition the construction sector is GDP-negative: it buys
-  goods and produces none **[unverified]**. So judge it per construction
-  point, never by its own GDP.
+- The construction sector buys goods and produces none, but the game counts
+  it as zero, not negative, and it buys nothing when idle (observed in the
+  Lucca run, insights.md). Judge it per construction point, never by its own
+  GDP.
 - A GDP-scaled bonus adds up to 10 free construction points
   (`country_gdp_construction` **[file]**). Small next to 15 per sector level.
 
@@ -170,6 +173,12 @@ otherwise be peasants (11 per 1,000 per week), a new level costs 6.35 per point
 against 20 for vertical filing **[calc]**. Even if they would otherwise work
 a 300-per-1,000 job, it costs 12.24. So by GDP, vertical filing loses to a
 new level whenever workers and 100 construction points are available.
+
+Superseded 2026-12-04: the game's GDP does not charge government
+administration for its paper (it counts zero, insights.md). In the game's
+GDP, vertical filing costs 0 per point and a new level 0.34 to 9.18
+(its workers' lost output only) **[calc]**, so vertical filing wins. The
+paper cost only shows in the treasury view below.
 
 **Treasury view.** The state pays the wages. A level employs 1,500 to 2,250
 workers across its three method groups (500 clerks, plus two 500 to 1,000
@@ -252,4 +261,6 @@ One debug launch on an existing save covers all of these:
    (feeds the price pass and the tech weights).
 
 Items 2, 4 and 5 are now logged by the observer mod's PME snapshot
-(`tools/gen_pme_observer.py`); see `insights.md` for the run plan.
+(`tools/gen_pme_observer.py`); see `insights.md` for the run plan. Items 1
+and 3 are answered (Lucca run, 2026-12-04): both count as zero, not
+negative, and an idle construction sector buys nothing.

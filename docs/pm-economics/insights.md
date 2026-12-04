@@ -29,22 +29,12 @@ near the end of the project, not before **[user, 2026-12-02]**.
 ## Metric
 
 - Country GDP: value of goods produced minus goods used as inputs, at market
-  prices **[text: `concept_gdp_desc`]**. This is value added, not the gross
-  output of early versions. Non-goods outputs (bureaucracy, construction,
-  tax capacity) count zero, since the text only counts goods **[text]**.
-  Damien flags that the code may not match the text **[user]**. Run
-  2026-12-04 (Spain save, 1884-1885) **[observed]**:
-  - It is not gross output. In the big markets, weekly market GDP is 0.49
-    (Germany, Britain, USA) to 0.75 (Qing) of production times price. In
-    five countries, building revenue adds up to 2.0 to 2.7 times weekly
-    GDP.
-  - Value added is not confirmed: my estimate of revenue minus inputs comes
-    to 0.51 to 1.00 of GDP **[calc on observed revenue, inputs at local
-    prices]**. Small markets show GDP above production times price, so
-    market production misses some output (subsistence, likely).
-  - The `gdp` script value is annual: exactly 52 times the weekly
-    `GetMarketGDPValue` in the median market.
-  - Still open: market prices or local state prices **[unverified]**.
+  prices **[text: `concept_gdp_desc`]**. Damien flagged that the code may
+  not match the text **[user]**. It mostly does, with two rules the text
+  leaves out. See "How the game counts GDP" below.
+- The `gdp` script value is annual: exactly 52 times the weekly
+  `GetMarketGDPValue` in the median market **[observed: Spain save,
+  2026-12-04]**.
 - Wages are not a GDP cost; they are a treasury or owner cost. Keep the GDP
   view and the treasury view apart **[user, 2026-12-02]**.
 - Working metric: **GDP per construction point** for the whole series
@@ -53,6 +43,61 @@ near the end of the project, not before **[user, 2026-12-02]**.
 - The constraint that binds picks the ratio: GDP per construction point
   (most of the game), per worker (out of peasants), per qualified worker
   (literacy-bound), per £ of wages (what investors and the treasury see).
+
+## How the game counts GDP
+
+Weekly country GDP = the sum over the country's buildings of (revenue minus
+input costs), where **a building running at a loss counts as zero**,
+**ownership buildings and trade centers are left out**, and goods are valued
+at **market prices**, not local state prices **[observed; calc in
+`pme_obs_report.py` section 8]**.
+
+Evidence:
+
+- Lucca, 97 monthly snapshots Feb 1836 to Feb 1844 (Damien's run,
+  2026-12-04, log backed up in the game's `logs/pme_run_2026-12-04_lucca/`):
+  median 1.001 of the game's weekly GDP, 67 months within 1%, 88 within 3%,
+  all between 0.932 and 1.112. Lucca is a one-state market, so local and
+  market prices are the same there (all 7 goods checked equal on the one
+  same-tick snapshot, Feb 1844).
+- Without the loss rule, Lucca fits 17 months within 3% (0.895 median). It
+  broke exactly when buildings ran at a loss: the port after Damien switched
+  it to basic port (563 a week of clippers against about 300 of sales) and
+  the textile mill in mid-1838.
+- Ten biggest countries, 20 snapshots (1836 and 1841): 0.781 to 0.929 at the
+  local prices their buildings trade at, 0.917 to 1.051 (median 1.010, 17 of
+  20 within 5%) revalued at market prices. The market prices are from the
+  yearly snapshot, 1 to 5 months older than the building data, so a few %
+  of the remaining spread is price drift **[observed; calc]**. Revaluation
+  assumes each building's goods are in its active methods' proportions.
+- Revenue without subtracting inputs is about 2x GDP in Lucca and 1.5 to
+  2.5x in the big countries: GDP is not gross output.
+
+What follows:
+
+- **The construction sector counts as zero.** Lucca, April to September
+  1842: 0 revenue, 2,847 to 2,863 a week of goods, fit 0.999 to 1.001 with
+  it at zero. Subtracting its spending would give 0.02 to 0.03 **[observed]**.
+- **An idle construction sector buys no goods.** Same building, October
+  1842 on: inputs 0, still 1,000 workers paid **[observed]**.
+- **Government spending on goods raises GDP.** The buyer counts zero and the
+  domestic seller's revenue counts. Lucca's GDP rose 33% (+728 a week) the
+  month construction started and fell 30% (-888) the month it stopped
+  **[observed; calc]**.
+- **Government administration counts as zero** and logs no input cost of its
+  own (paper is paid from the budget, Lucca had none to buy) **[observed]**.
+- **A subsidized loss-maker costs no GDP**: the port's loss was not
+  subtracted **[observed]**.
+- Consequence for the series: the game's GDP does not charge government or
+  construction for the goods they use. Any decision about government
+  buildings (bureaucracy, construction) needs the treasury view next to it,
+  or GDP calls every paper upgrade free. See Bureaucracy.
+- Still open: why trade centers are excluded (one building, so this may not
+  generalize); GDP in months of sharp change (Lucca's worst five months are
+  its first, the month the furniture manufactory opened, and the month the
+  construction queue emptied). The observer logs market prices only yearly;
+  logging the building's market prices in the building block would make the
+  big-country test same-tick.
 
 ## Construction
 
@@ -79,8 +124,10 @@ near the end of the project, not before **[user, 2026-12-02]**.
   amount of construction that a project can progress in a single week"
   **[text]**. An 800-point building takes at least 80 weeks at start, 20 at
   full cap **[calc]**: early heavy industry is slow even with points to spare.
-- Construction methods are GDP-negative by definition (they buy goods, make
-  none) **[text, unverified in game]**. Judge them per point, never by own GDP.
+- The construction sector counts as zero in GDP, not negative, and buys no
+  goods when idle **[observed: Lucca 1842, see How the game counts GDP]**.
+  Judge it per point, never by own GDP. (Corrects "GDP-negative by
+  definition", read from the GDP text.)
 - Construction loop **[user]**: goods that feed construction (wood, fabric,
   iron, tools, steel, glass, explosives, electricity, copper **[data]**) are
   better investments than goods with a narrow market, because your own
@@ -172,6 +219,15 @@ near the end of the project, not before **[user, 2026-12-02]**.
   depending on what its workers would otherwise make, against 20 for
   vertical filing **[calc from data]**. Vertical filing loses whenever workers
   and 100 construction points are available.
+- Correction 2026-12-04: that GDP view charged the paper as a GDP cost. The
+  game does not: government administration counts zero whatever it buys
+  **[observed, see How the game counts GDP]**. Vertical filing keeps the
+  same 500 clerks and adds 10 paper **[data]**, so in the game's GDP it costs
+  0 per point. A new level costs only its 1,500 workers' lost output: 0.34
+  per point if they were peasants, 9.18 if they had a 300-per-1,000 job
+  **[calc]**. By the game's GDP, vertical filing always wins; the paper cost
+  only shows in the treasury view. Which view the series uses for government
+  buildings is open **[unverified, Damien's call]**.
 - Most countries at that stage still have peasants, so the naive "always
   upgrade" is wrong **[user]**. Peasants make 11 GDP per 1,000 per week
   **[calc from data]**.
@@ -231,6 +287,10 @@ near the end of the project, not before **[user, 2026-12-02]**.
   imported (a loss), exported, or bought by pops rather than buildings (a
   gain) **[calc logic from the GDP text, to check with data]**. The treasury
   still pays more for government paper either way.
+- Since buyers that count zero in GDP (government, construction sector, a
+  building at a loss) lose nothing in GDP when they pay more, a price rise on
+  what they buy is a pure GDP gain for the domestic seller **[calc from the
+  observed GDP rule]**.
 - 150 of 190 method steps not unlocked by a law change sign somewhere in the
   0.25x to 1.75x price band **[calc from data]**. Real prices decide most
   choices.
@@ -395,9 +455,10 @@ advanced end of the series.
 ## Data we still need
 
 - **[observed]** so far: the price rule, economies of scale from level 1,
-  none on ownership buildings, the wage unit, government wage rates, GDP is
-  not gross output, local price spread in Spain, revenue against base
-  prices, idle AI construction. The observer mod's PME snapshot
+  none on ownership buildings, the wage unit, government wage rates, how
+  the game counts GDP (Lucca run, 2026-12-04), the construction sector's
+  goods use, local price spread in Spain, revenue against base prices, idle
+  AI construction. The observer mod's PME snapshot
   (`tools/gen_pme_observer.py`) logs prices over time (market, world,
   local), wages, building levels, throughput and active production methods
   (v2), GDP, budget and tax breakdown.
@@ -410,8 +471,8 @@ advanced end of the series.
   in most countries, and dividends tax is 0 in 9 of 10 (law-dependent?).
   Check each C4/C5 field against the in-game budget before using it.
 - Still missing: the laws in force (they explain the 50/50 construction
-  split and the tax fields), each building's input cost (for the value-added
-  test), and a market access below 100% next to local prices (S2 and the
+  split and the tax fields), and a market access below 100% next to local
+  prices (S2 and the
   building-block SP lines of the top 10 may already give it).
 - 2026-12-03: the snapshot ran by accident during a Build Forecast playtest,
   without the archiver. Only four countries' buildings survived (1883 save,

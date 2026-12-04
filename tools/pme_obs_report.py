@@ -137,7 +137,12 @@ class Log:
                 # Right after SB: a building block's state (top 10, every 5
                 # years). Otherwise: the player's state in the yearly snapshot.
                 key = "sp_bld" if prev == "SB" else "sp"
-                self.states[(snap, r[2])][key] = self._goods("SP", r[3])
+                prices = self._goods("SP", r[3])
+                self.states[(snap, r[2])][key] = prices
+                if prev == "SB" and sb is not None:
+                    # The building block's own tick. states[] keeps one per
+                    # snapshot year, so the player's monthly blocks overwrite it.
+                    sb["sp"] = prices
             elif t == "CB" and len(r) >= 4:
                 d = kv(r[3:])
                 cb = {"snap": snap, "date": r[1], "country": r[2], "rank": d.get("rank"),
@@ -149,7 +154,7 @@ class Log:
             elif t == "SB" and len(r) >= 2:
                 sb = {"state": r[1]}
             elif t == "B":
-                cur = dict(cb or {}, state=(sb or {}).get("state"), **kv(r[1:]))
+                cur = dict(cb or {}, state=(sb or {}).get("state"), lp=(sb or {}).get("sp"), **kv(r[1:]))
                 cur["lvl"] = self._num("B", "lvl", cur.get("lvl"))
                 self.buildings.append(cur)
             elif t in ("B2", "B3", "B4") and cur is not None:
@@ -299,34 +304,107 @@ def gdp_definitions(log, st):
     Each candidate definition summed over the country's buildings, as a ratio
     to the weekly GDP. The one that sits at 1.00 in every country is how the
     game counts. Revenue and material expenses are at the prices the building
-    actually trades at (local), so a market-price definition would show as a
-    small, country-specific gap.
+    actually trades at (local). The last row revalues them at market prices:
+    each building's revenue and inputs are scaled by market / local price,
+    weighted by its active methods' goods. Market prices come from the yearly
+    M line, so they can be up to a year older than the block (months shown).
+
+    Found 2026-12-04 (Lucca run, insights.md "How the game counts GDP"):
+    revenue minus inputs, a loss counting as zero, without ownership
+    buildings and trade centers, at market prices.
     """
+    own_mkt = {(snap, d.get("owner")): m for (snap, m), d in log.markets.items()}
+    months = {name: i for i, name in enumerate(
+        ["January", "February", "March", "April", "May", "June", "July",
+         "August", "September", "October", "November", "December"])}
+
+    def month_index(date):  # "March 1, 1836" -> 1836*12 + 2
+        try:
+            mon, _, year = (date or "").replace(",", "").split()
+            return int(year) * 12 + months[mon]
+        except (ValueError, KeyError):
+            return None
+
+    def market_ratio(b, snap):
+        """(output, input) market / local price ratio, or None if unpriced."""
+        lp = b.get("lp")
+        s = log.states.get((snap, b.get("state")), {})
+        mname = s.get("market") or own_mkt.get((snap, b.get("country")))
+        mp = log.markets.get((snap, mname), {}).get("prices")
+        pms = st.pms(b.get("type"), b.get("pm"))
+        if not (lp and mp and pms):
+            return None
+        oq, iq = Counter(), Counter()
+        for pm in pms:
+            for g, q in st.game.pm_effects(pm)[0].items():
+                (oq if q > 0 else iq)[g] += abs(q)
+
+        def r(qs):
+            m = sum(q * (mp.get(g) or 0) for g, q in qs.items())
+            loc = sum(q * (lp.get(g) or 0) for g, q in qs.items())
+            return m / loc if loc else 1.0
+        return r(oq), r(iq)
+
     blocks = defaultdict(lambda: defaultdict(float))
     meta = {}
+    seen = set()
     for b in log.buildings:
         if b.get("c_wgdp") is None or b.get("mat") is None:
             continue
+        # A block can be logged twice (archiver overlap after a rotation, or
+        # a reload); summing both doubles that month.
+        dup = (b.get("country"), b.get("date"), b.get("state"), b.get("type"))
+        if dup in seen:
+            continue
+        seen.add(dup)
         key = (b.get("country"), b.get("date"))
         meta[key] = b["c_wgdp"]
         c = st.category(b.get("type"))
         rev, mat = b.get("rev") or 0, b.get("mat") or 0
+        counted = c != "owner" and not (b.get("type") or "").endswith("trade_center")
         a = blocks[key]
         a["gross, all"] += rev
         a["gross, no ownership"] += rev * (c != "owner")
-        a["value added, all but ownership (gov. inputs subtracted)"] += (rev - mat) * (c != "owner")
-        a["value added, production only"] += (rev - mat) * (c == "production")
+        a["value added, all but ownership"] += (rev - mat) * (c != "owner")
         a["value added, production + subsistence"] += (rev - mat) * (c in ("production", "subsistence"))
         a["income (GetLastIncome), no ownership"] += (b.get("inc") or 0) * (c != "owner")
+        a["VA, loss = 0, no ownership/trade center, local"] += max(0.0, rev - mat) * counted
+        snap = b.get("snap")
+        rr = market_ratio(b, snap) if counted else None
+        ro, ri = rr or (1.0, 1.0)
+        a["VA, loss = 0, no ownership/trade center, market"] += max(0.0, rev * ro - mat * ri) * counted
+        if snap is not None and 0 <= snap < len(log.snaps):
+            mi, si = month_index(b.get("date")), month_index(log.snaps[snap][0])
+            if mi is not None and si is not None:
+                meta[key + ("age",)] = mi - si
     if not blocks:
         return
     section("8. GDP definitions against weekly GDP, same tick (observer v4)")
     names = list(next(iter(blocks.values())).keys())
-    for n in names:
-        ratios = [blocks[k][n] / meta[k] for k in blocks if meta[k]]
-        print(f"{n:58s} median {f(med(ratios), 3):>7s}   range {f(min(ratios), 3)} to {f(max(ratios), 3)}"
-              f"   ({len(ratios)} countries)")
-    print("1.000 everywhere = that definition is the game's")
+    keys = [k for k in blocks if meta[k]]
+    for label, sel in (("countries other than the player", [k for k in keys if k not in log_player_keys(log)]),
+                       ("player, monthly", [k for k in keys if k in log_player_keys(log)])):
+        if not sel:
+            continue
+        print(f"-- {label} ({len(sel)} blocks)")
+        for n in names:
+            ratios = [blocks[k][n] / meta[k] for k in sel]
+            near = sum(abs(x - 1) <= 0.03 for x in ratios)
+            print(f"{n:50s} median {f(med(ratios), 3):>7s}   range {f(min(ratios), 3)} to {f(max(ratios), 3)}"
+                  f"   within 3%: {near}")
+    fresh = [k for k in keys if meta.get(k + ("age",)) == 0]
+    if fresh:
+        n = "VA, loss = 0, no ownership/trade center, market"
+        ratios = [blocks[k][n] / meta[k] for k in fresh]
+        print(f"market prices from the same month as the block only ({len(fresh)} blocks): "
+              f"median {f(med(ratios), 3)}, range {f(min(ratios), 3)} to {f(max(ratios), 3)}")
+    print("1.000 everywhere = that definition is the game's; the market row uses yearly"
+          " market prices, so expect a few % of noise from their age")
+
+
+def log_player_keys(log):
+    """(country, date) of the player's monthly blocks (CB rank 0)."""
+    return {(b.get("country"), b.get("date")) for b in log.buildings if b.get("rank") in ("0", 0, 0.0)}
 
 
 def player_monthly(log):
