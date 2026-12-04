@@ -30,6 +30,12 @@ Whether this becomes a published mod at all is undecided. Questions to settle
    patch-day work and a Workshop page to keep up.
 4. Name and tag. "Build Forecast" and "(Forecast) " are placeholders.
 
+Decided 2026-12-03 (Damien): **admin only.** Infrastructure after queued
+builds and staffing are simple enough for a player to work out directly, so
+they are dropped, along with the Build All filter. Question 1 is answered (run
+4 matched vanilla within 1.04%), and the tag is gone (no tag, CLAUDE.md).
+Still open: question 3 (publish at all) and the name.
+
 ## Demand check (2026-12-02)
 
 The closest comparable is Essential UI (Workshop 3019598652), a UI-only
