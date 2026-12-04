@@ -301,6 +301,24 @@ What follows:
   0.35 to 0.56 of base); pot stills lose GDP in every set **[calc on
   observed prices]**.
 
+- GDP by building type in real countries (`pm_lens1.py`, `lens1.json`)
+  **[observed; 1883-85 inputs estimated from methods, median 1.000 of
+  logged inputs in 1836-41, 10% of buildings overestimated up to about 2x]**:
+  - Subsistence farms hold 36% of GDP in 1836 and 10% in 1883-85; urban
+    centers 5% then 11%.
+  - Among built types (53 to 56), the top 5 hold 37% of their GDP and the
+    top 10 about 60%, in every era. Biggest: logging camps (7.6% in 1836),
+    coal mines (7.8%) and tooling workshops (6.8%) in 1883-85.
+  - Profit per construction point (lens 1, money): plantations lead every
+    era (tobacco 4.71 a week in 1836; opium 5.04 in 1841; cotton 3.96 in
+    1883-85), with logging camps near the top early. Shipyards top 1883-85
+    at 5.56.
+  - Wages take 7% to 38% of value added in the top plantations.
+  - 1883-85: the median textile mill, furniture manufactory, rye, wheat and
+    rice farm level does not cover its wages **[estimated inputs, check
+    before posting]**.
+- Tech priority weighted by GDP share: `tech-priority.md`.
+
 ## Series scope (Damien, 2026-12-04)
 
 - GDP maxing first; military techs later. GDP at market prices is good

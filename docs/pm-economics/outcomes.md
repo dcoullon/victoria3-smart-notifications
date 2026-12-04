@@ -3,6 +3,47 @@
 Draft 2026-12-04, for Damien to review. Once locked, any further work has to
 answer one question: does it change one of these outcomes?
 
+## Growth model
+
+The construction loop is the core. Each arrow is a lever the series can
+score.
+
+```mermaid
+flowchart LR
+  T[Treasury] -->|goods for construction sector| CP[Construction points]
+  IP[Investment pool] -->|private construction| CP
+  CP --> B[New building levels]
+  P[Population] -->|workers, peasants leaving subsistence| B
+  B -->|output| G[Goods and prices]
+  G -->|revenue minus inputs| B
+  B -->|wages| P
+  B -->|profit as dividends| P
+  P -->|taxes on wages, dividends, consumption| T
+  P -->|reinvested share of dividends| IP
+  P -->|consumption| G
+  G -->|cheaper construction goods| CP
+```
+
+How each link works, from the game's text **[text: concepts]** unless noted:
+
+- **Profit:** a privately owned building with a positive balance pays part
+  of its profit to its owners as dividends, which are taxed. Nationally
+  owned buildings pay government dividends instead.
+- **Reinvestment:** part of some professions' dividends goes into the
+  investment pool. The share depends on the economic system law and on GDP;
+  large economies waste some of it. The pool pays for private construction.
+- **Treasury:** pays for the construction sector's goods, government
+  buildings' wages and goods, and subsidies.
+- **Population:** workers come from pops leaving subsistence or
+  unemployment, so once the peasants are gone, growth is limited by births
+  and migration. Pops spend wages and dividends on their needs, which sets
+  demand and prices for consumer goods.
+- **Construction goods:** cheaper construction goods mean each construction
+  point costs less, so the same money buys more points.
+- **The two lenses are two places where this loop jams.** Lens 1: not
+  enough money reaches the treasury and the investment pool. Lens 2: not
+  enough people.
+
 ## The scoring
 
 GDP maxing advice for players, and anomalies for the developers. A building
