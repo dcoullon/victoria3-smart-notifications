@@ -402,7 +402,8 @@ advanced end of the series.
   (v2), GDP, budget and tax breakdown.
 - 2026-12-04 run (Spain save, archived in the game's
   `logs/pme_run_2026-12-04/`): three yearly snapshots (Feb 1884, Feb 1885,
-  May 1885) and buildings for ranks 1 to 10, 3,936 buildings. Every field
+  May 1885) and 3,936 buildings: ranks 1 to 4 in 1885, 6 to 10 in 1883
+  (rank 5, the USA, only in the 12-03 run). Every field
   printed a number, 0 archive gaps over 16 rotations. A number is not proof
   of meaning: investment income equals private construction goods spending
   in most countries, and dividends tax is 0 in 9 of 10 (law-dependent?).
