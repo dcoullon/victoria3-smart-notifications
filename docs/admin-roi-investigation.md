@@ -229,8 +229,10 @@ cells of every other building are vanilla's):
    balance; the Upkeep column, headed "Net", shows the net, equal to the
    tooltip's net. Other buildings' header still reads Upkeep or Earnings.
    (Run 2: passed with the "Net income" header; Damien found it too long.)
-10. Admin panel tooltip: its capacity and bureaucracy lines equal the
-    panel's own Taxation Capacity and Bureaucracy output lines, within 0.1.
+10. Admin panel tooltip: its bureaucracy line equals the panel's own
+    Bureaucracy output line, and its capacity line equals the panel's
+    Taxation Capacity output line x the state's capacity multiplier, within
+    0.1. (Run 3: pass.)
 11. Admin panel, state with a shortfall: tax line = uncollected / shortfall x
     (min(usage, shortfall + capacity line) - shortfall); cost line equals
     Governmental Expenses; net = tax + waste - cost.
@@ -298,6 +300,43 @@ Unverified, to settle in run 3:
   switch should be close to our goods cost (it includes the paper price
   rise on this building only; ours adds the rise on other government
   paper).
+
+## Run 3, 2026-12-03 night (Spain, July to August 1879)
+
+Screenshots `20261203213723_1.jpg` to `20261203213847_1.jpg`.
+- List, Castilla la Nueva (27 levels, 580 used of 616): capacity line 19.3.
+  Expected 15.5 x 1.25 = 19.375 (the 1.25 is read off the panel below).
+  Pass, within display rounding. Taxes collected 0.00K: correct, no
+  shortfall. In August a waste line appeared (+4.38K, net +3.11K).
+- Panel tooltip: capacity 428.6 = 342.9 output x 1.25 (it includes the
+  state multiplier, unlike the panel's own output line; criterion 10
+  amended), bureaucracy 1714.5 = the panel's +1714.5. Net +183K = 51.7 +
+  161 - 29.7. The +161K waste term has not been checked against anything.
+- Production method hover: the line showed with blank figures. error.log:
+  "No context supplied (Use SetDataContext), wanted context of type
+  'Building'". The menu has no Building in context. Fallback built below.
+- No `BF_ADMIN` lines, but the logs on disk are from a later launch
+  (21:39) than the screenshots, so criterion 7 is still open.
+- Damien: drop "(Forecast)" everywhere, the panel label included.
+
+## v4 built 2026-12-03 (not yet run in game)
+
+- The building panel's production method buttons
+  (`condensed_building_information_pms`) get extra onclicks: when they open
+  the menu, they compute net and taxes for all four base methods and store
+  them as text ("+3.1K", via FixedPointToInt, Divide_int32, Modulo_int32,
+  ToString_int32, Concatenate) in `bf_pm_net_<pm>` / `bf_pm_tax_<pm>`, and
+  set `bf_pm_ready` to 1 for an administration, 0 otherwise.
+- The menu's other four openers (production methods screen, its old
+  variant, the building browser, the state goods panel) set `bf_pm_ready`
+  to 0, so a menu opened there never shows another building's figures.
+- The hover line reads the stored text for the hovered method.
+- Taxes collected is hidden when under £0.50, like the other lines.
+- No "(Forecast)" anywhere.
+
+Acceptance criteria for v4: 13 as below, plus
+14. Open the menu from the country Production Methods screen right after
+    opening it from an admin panel: no net line.
 
 Acceptance criteria for v3, beside 1-11:
 

@@ -1400,6 +1400,7 @@ types bf_admin_roi_types {
 					}
 				}
 				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint(Divide_CFixedPoint(Multiply_CFixedPoint(State.GetUncollectedTaxAmount, Min_CFixedPoint(Multiply_CFixedPoint(State.MakeScope.ScriptValue('bf_admin_dc'), Add_CFixedPoint(Add_CFixedPoint('(CFixedPoint)1', Select_CFixedPoint(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('bf_admin_levels'), '(CFixedPoint)0'), Add_CFixedPoint(State.GetBuilding('building_government_administration').GetThroughputBonusCurrent, Select_CFixedPoint(GreaterThan_CFixedPoint('(CFixedPoint)50', State.MakeScope.ScriptValue('bf_admin_levels')), '(CFixedPoint)0.01', '(CFixedPoint)0')), Add_CFixedPoint(Subtract_CFixedPoint(GetPlayer.GetCapital.GetBuilding('building_government_administration').GetThroughputBonusCurrent, Multiply_CFixedPoint('(CFixedPoint)0.01', Min_CFixedPoint(GetPlayer.MakeScope.ScriptValue('bf_admin_capital_levels'), '(CFixedPoint)50'))), '(CFixedPoint)0.01'))), Multiply_CFixedPoint(State.MakeScope.ScriptValue('bf_admin_levels'), Select_CFixedPoint(GreaterThan_CFixedPoint('(CFixedPoint)50', State.MakeScope.ScriptValue('bf_admin_levels')), '(CFixedPoint)0.01', '(CFixedPoint)0')))), Max_CFixedPoint(Negate_CFixedPoint(State.CalcTaxCapacityBalance), '(CFixedPoint)0'))), Max_CFixedPoint(Max_CFixedPoint(Negate_CFixedPoint(State.CalcTaxCapacityBalance), '(CFixedPoint)0'), '(CFixedPoint)1')), '(CFixedPoint)0.5')]"
 					custom_tooltip_textbox = {
 						text = "BF_TAX"
 						minimumsize = { 300 -1 }

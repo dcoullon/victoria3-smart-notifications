@@ -513,9 +513,11 @@ FULL_OVERRIDES_BY_MOD = {
     # Research Queue redefines one type (tech_tree_panel) from a 00_ file,
     # generated from vanilla; check_rq_generated_files_current catches drift.
     "research_queue": [],
-    # Build Forecast (WIP) redefines three vanilla types (the two build-list
-    # rows and the building panel's overview) from 00_ files generated from the
-    # installed game; check_bf_generated_files_current catches drift.
+    # Build Forecast (WIP) redefines vanilla types (build-list rows and
+    # headers, the building panel's overview and production method buttons,
+    # the production method menu item, and the menu's other openers) from 00_
+    # files generated from the installed game; check_bf_generated_files_current
+    # catches drift.
     "build_forecast": [],
 }
 

@@ -242,35 +242,55 @@ B_NET = sub(add(B_TAX, B_WASTE), B_COST)
 # like the panel. Tax and waste as above; the cost is the change in paper and
 # telephones bought, with paper's price rise on all government paper.
 # Wages do not change: every base method employs the same 500 clerks a level.
-def pm_value(field):
-    """The hovered method's per-level figure, from 07_government.txt."""
-    expr = fx(PM_TABLE[BASE_PMS[0]][field])
-    for pm in BASE_PMS[1:]:
-        expr = f"Select_CFixedPoint(EqualTo_string(ProductionMethod.GetKey, '{pm}'), {fx(PM_TABLE[pm][field])}, {expr})"
-    return expr
+#
+# The menu has no Building in context (run 3, 2026-12-03: error.log "No
+# context supplied ... wanted context of type 'Building'"), so the figures are
+# computed for all four methods when the building panel opens the menu, and
+# stored as text (GetVariableSystem holds strings only). Every other opener
+# clears the ready flag, so a menu opened elsewhere never shows them.
+def pm_net(pm):
+    """(net, taxes) of switching this building to `pm`; Building context."""
+    def delta(field, current):
+        return mul(SCALE, sub(fx(PM_TABLE[pm][field]), sv(BS, current)))
+    dc = mul(delta("cap", "bf_admin_pm_capacity"), sv(BS, "bf_admin_cap_mult"))
+    short_after = mn(USAGE, mx(neg(add(f"{BS}.CalcTaxCapacityBalance", dc)), fx(0)))
+    tax = mul(RATE, sub(B_SHORT, short_after))
+    waste = mul(W_BASE, sub(W_NOW, waste_rate(add(BUR_PROD, delta("bur", "bf_admin_pm_bureaucracy")), BUR_USE)))
+    dp = delta("paper", "bf_admin_pm_paper")
+    dt = delta("telephones", "bf_admin_pm_telephones")
+    goods = add(add(mul(dp, paper_price(dp)),
+                    mul(GOV_PAPER, sub(paper_price(dp), paper_price(fx(0))))),
+                mul(dt, tel_price(dt)))
+    taxes = add(tax, waste)
+    return sub(taxes, goods), taxes
 
 
-def pm_delta(field, current):
-    return mul(SCALE, sub(pm_value(field), sv(BS, current)))
+def money_text(v):
+    """v as text like "+3.1K": FixedPointToInt (rounds) + ToString_int32 is
+    the GUI's only number-to-text route (docs/engine-notes.md)."""
+    tenths = f"FixedPointToInt({div(f'Abs_CFixedPoint({v})', fx(100))})"
+    sign = f"Select_CString({gt(fx(-50), v)}, '-', '+')"
+    return (f"Concatenate({sign}, Concatenate(ToString_int32(Divide_int32({tenths}, '(int32)10')), "
+            f"Concatenate('.', Concatenate(ToString_int32(Modulo_int32({tenths}, '(int32)10')), 'K'))))")
 
 
-PM_DC = mul(pm_delta("cap", "bf_admin_pm_capacity"), sv(BS, "bf_admin_cap_mult"))
-PM_SHORT_AFTER = mn(USAGE, mx(neg(add(f"{BS}.CalcTaxCapacityBalance", PM_DC)), fx(0)))
-PM_TAX = mul(RATE, sub(B_SHORT, PM_SHORT_AFTER))
-PM_DB = pm_delta("bur", "bf_admin_pm_bureaucracy")
-PM_WASTE = mul(W_BASE, sub(W_NOW, waste_rate(add(BUR_PROD, PM_DB), BUR_USE)))
-PM_DP = pm_delta("paper", "bf_admin_pm_paper")
-PM_DT = pm_delta("telephones", "bf_admin_pm_telephones")
-PM_GOODS = add(add(mul(PM_DP, paper_price(PM_DP)),
-                   mul(GOV_PAPER, sub(paper_price(PM_DP), paper_price(fx(0))))),
-               mul(PM_DT, tel_price(PM_DT)))
-PM_TAXES = add(PM_TAX, PM_WASTE)
-PM_NET = sub(PM_TAXES, PM_GOODS)
-# Shown only on the four base methods, and not on the active one.
-PM_SHOW = ("And(Not(ChangeProductionMethodMenuItem.IsActive), "
+READY = "bf_pm_ready"
+# onclick statements for an opener that has the building (the panel).
+PM_STORE = ([f"GetVariableSystem.Set('{READY}', Select_CString({IS_ADMIN}, '1', '0'))"]
+            + [s for pm in BASE_PMS for s in (
+                f"GetVariableSystem.Set('bf_pm_net_{pm}', {money_text(pm_net(pm)[0])})",
+                f"GetVariableSystem.Set('bf_pm_tax_{pm}', {money_text(pm_net(pm)[1])})")])
+# onclick statement for every other opener.
+PM_CLEAR = [f"GetVariableSystem.Set('{READY}', '0')"]
+
+# Shown only on the four base methods, not on the active one, and only when
+# the building panel opened the menu.
+PM_SHOW = (f"And(GetVariableSystem.HasValue('{READY}', '1'), And(Not(ChangeProductionMethodMenuItem.IsActive), "
            + "Or(Or(" + ", ".join(f"EqualTo_string(ProductionMethod.GetKey, '{pm}')" for pm in BASE_PMS[:2])
            + "), Or(" + ", ".join(f"EqualTo_string(ProductionMethod.GetKey, '{pm}')" for pm in BASE_PMS[2:])
-           + ")))")
+           + "))))")
+PM_NET_TEXT = "[GetVariableSystem.Get(Concatenate('bf_pm_net_', ProductionMethod.GetKey))]"
+PM_TAX_TEXT = "[GetVariableSystem.Get(Concatenate('bf_pm_tax_', ProductionMethod.GetKey))]"
 
 
 # --- Reading vanilla -------------------------------------------------------
@@ -392,6 +412,20 @@ def patch_panel(block: str) -> str:
     return block[:end] + ours + block[end:]
 
 
+def add_onclicks(block: str, needle: str, stmts) -> str:
+    """After the one onclick line containing `needle`, add an onclick per
+    statement (several onclick lines on one button all run, in order)."""
+    lines = block.split("\n")
+    hits = [i for i, l in enumerate(lines) if "onclick" in l and needle in l]
+    if len(hits) != 1:
+        sys.exit(f"FAIL: expected one onclick with {needle!r} in a vanilla type, found {len(hits)} (game patch?)")
+    i = hits[0]
+    ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+    ours = [f"{ind}# Build Forecast: production method menu figures (see gen_build_forecast.py)"]
+    ours += [f'{ind}onclick = "[{s}]"' for s in stmts]
+    return "\n".join(lines[:i + 1] + ours + lines[i + 1:])
+
+
 def row(key, expr, fmt="K+=", money=True, visible=None):
     """One tooltip line: a label from loc, the figure in raw_text."""
     icon = "@money!" if money else ""
@@ -439,7 +473,7 @@ def shown(expr): return gt(expr, fx(0.5))
 
 def build_list() -> str:
     text = VANILLA_LIST.read_text(encoding="utf-8-sig")
-    rows = (row("BF_ROI_CAP", DC_NEW, "+1", money=False) + row("BF_TAX", TAX)
+    rows = (row("BF_ROI_CAP", DC_NEW, "+1", money=False) + row("BF_TAX", TAX, visible=shown(TAX))
             + row("BF_WASTE", WASTE, visible=shown(WASTE)) + row("BF_COST", neg(COST))
             + row("BF_PAPER", neg(PAPER), visible=shown(PAPER)) + row("BF_NET", NET))
     tip = '				custom_tooltip_textbox = { text = "BF_ROI_HEADER" }\n' + rows
@@ -460,16 +494,47 @@ def build_list() -> str:
 def build_panel() -> str:
     text = VANILLA_PANEL.read_text(encoding="utf-8-sig")
     rows = (row("BF_BLD_CAP", CB, "1", money=False) + row("BF_BLD_BUR", BB, "1", money=False)
-            + row("BF_TAX", B_TAX) + row("BF_WASTE", B_WASTE, visible=shown(B_WASTE))
+            + row("BF_TAX", B_TAX, visible=shown(B_TAX)) + row("BF_WASTE", B_WASTE, visible=shown(B_WASTE))
             + row("BF_COST", neg(B_COST)) + row("BF_NET", B_NET))
     tip = '				custom_tooltip_textbox = { text = "BF_BLD_HEADER" }\n' + rows
     return (HEADER.format(src="building_details_panel.gui",
                           what="The building panel's overview, with the building's whole weekly net added\n"
-                               "# after Government Administration's Governmental Expenses.")
+                               "# after Government Administration's Governmental Expenses, and its production\n"
+                               "# method buttons, which store the menu's figures when they open it.")
             + constants(text)
             + "\ntypes building_panels {\n"
-            + patch_panel(vanilla_type(text, "building_details_panel_overview_content")) + "\n}\n\n"
+            + patch_panel(vanilla_type(text, "building_details_panel_overview_content")) + "\n\n"
+            + add_onclicks(vanilla_type(text, "condensed_building_information_pms"),
+                           "ToggleSwitchProductionMethodMenu(", PM_STORE) + "\n}\n\n"
             + "types bf_admin_panel_types {\n" + tooltip("bf_admin_building_tooltip", tip) + "}\n")
+
+
+# The menu's other openers, which only clear the ready flag. (vanilla file,
+# its types block, type, the opener's onclick text, our output file).
+OTHER_OPENERS = [
+    ("production_methods.gui", "production_methods", "buildings_production_method_item",
+     "ToggleSwitchProductionMethodMenu(", "00_build_forecast_pm_screen.gui"),
+    ("production_methods.gui", "production_methods", "old_buildings_production_method_item",
+     "ToggleSwitchProductionMethodMenuForType(", "00_build_forecast_pm_screen.gui"),
+    ("building_browser_panel.gui", "building_browser_panel_types", "building_browser_building_type_item",
+     "ToggleSwitchProductionMethodMenu(", "00_build_forecast_browser.gui"),
+    ("goods_state_panel.gui", "goods_state_panel", "goods_state_panel_input_output_item",
+     "ToggleSwitchProductionMethodMenu(", "00_build_forecast_goods.gui"),
+]
+
+
+def build_openers():
+    """One file per vanilla source (constants are file-scoped)."""
+    by_out = {}
+    for src, types_name, type_name, needle, out in OTHER_OPENERS:
+        by_out.setdefault(out, (src, types_name, []))[2].append((type_name, needle))
+    for out, (src, types_name, items) in by_out.items():
+        text = (VANILLA_ROOT / "gui" / src).read_text(encoding="utf-8-sig")
+        body = "\n\n".join(add_onclicks(vanilla_type(text, t), n, PM_CLEAR) for t, n in items)
+        yield MOD / "gui" / out, (
+            HEADER.format(src=src, what="Production method menu openers that have no building: they clear\n"
+                                        "# Build Forecast's ready flag so the menu never shows another building's figures.")
+            + constants(text) + f"\ntypes {types_name} {{\n" + body + "\n}\n")
 
 
 def build_pm() -> str:
@@ -499,12 +564,10 @@ CAP = "[State.CalcTaxCapacity|0]"
 KEYS = ["BF_ROI_HEADER", "BF_ROI_CAP", "BF_TAX", "BF_WASTE", "BF_COST", "BF_PAPER", "BF_NET",
         "BF_BLD_LABEL", "BF_BLD_HEADER", "BF_BLD_CAP", "BF_BLD_BUR",
         "BF_NET_HEADER", "BF_NET_HEADER_TOOLTIP", "BF_PM_LINE"]
-# Format codes, identical in every language. The "(Forecast) " tag sits on the
-# panel's label only: Damien asked for it off the hovers (2026-12-03), and the
-# list column has no room for it.
+# Format codes, identical in every language. No "(Forecast)" tag anywhere:
+# Damien's call, 2026-12-03.
 WRAP = {"BF_ROI_HEADER": ("#tooltip_header ", "#!"),
         "BF_NET": ("#bold ", "#!"),
-        "BF_BLD_LABEL": ("(Forecast) ", ""),
         "BF_BLD_HEADER": ("#tooltip_header ", "#!")}
 
 LOC = {
@@ -613,8 +676,8 @@ def loc_text(lang: str) -> str:
         pre, post = WRAP.get(key, ("", ""))
         lines.append(f' {key}:0 "{pre}{texts[key]}{post}"')
     # The production method tooltip: vanilla's header, our line, vanilla's body.
-    pm_line = texts["BF_PM_LINE"].format(NET=f"#v @money![{PM_NET}|K+=]#!",
-                                         TAXES=f"@money![{PM_TAXES}|K+=]")
+    pm_line = texts["BF_PM_LINE"].format(NET=f"#v @money!{PM_NET_TEXT}#!",
+                                         TAXES=f"@money!{PM_TAX_TEXT}")
     lines.append(f' BF_PM_NET:0 "\\n{pm_line}"')
     lines.append(' BF_EMPTY:0 ""')
     vanilla = vanilla_pm_tooltip(lang)
@@ -631,6 +694,7 @@ def outputs():
     yield OUT_LIST, build_list()
     yield OUT_PANEL, build_panel()
     yield OUT_PM, build_pm()
+    yield from build_openers()
     for lang in LOC:
         yield MOD / "localization" / lang / f"build_forecast_l_{lang}.yml", loc_text(lang)
 
