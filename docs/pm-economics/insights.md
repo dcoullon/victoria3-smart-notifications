@@ -1,6 +1,7 @@
 # PM economics: insights log
 
-Running log for the Reddit series. Game 1.15.2 unless noted.
+Running log for the Reddit series. Game 1.15.2 unless noted; the base-price
+pass reran identically on 1.15.3 (2026-12-04).
 
 ## Sources
 
@@ -127,12 +128,23 @@ near the end of the project, not before **[user, 2026-12-02]**.
 - +1% throughput per level (`economy_of_scale` static modifier
   `building_throughput_add = 0.01`), capped at 20 levels, +10 from
   mechanized workshops (era 2), +20 from shift work (era 3) **[data]**.
-  Counted "for each level > 1" **[comment: 00_building_groups.txt]**. Not yet
-  seen in game **[unverified]**; the observer logs each building's throughput
-  bonus and level.
-- Plain version: a 20-level building runs at +19% on every level. Building
-  its 20th level adds that level's own output plus +1% on the other 19, so
-  1.38 levels' worth. Past the cap a new level is worth 1.19 **[calc]**.
+  Counted "for each level > 1" **[comment: 00_building_groups.txt]**. The
+  game counts the first level too: of 214 staffed level-1 buildings with
+  economies of scale, 103 sit at exactly +1% and 6 at 0; the median is
+  exactly 1% x level from level 1 to 7 **[observed: 1883 save, Russia, USA,
+  Germany, France, 2026-12-03; `tools/pme_obs_report.py` section 2]**. The
+  rest carry other bonuses or penalties on top. The cap is not visible yet:
+  too few high-level buildings without other bonuses.
+- Ownership buildings (manor houses, financial districts) show 0 throughput
+  at every level (285 staffed, none above 0), although their group chain says
+  `economy_of_scale = yes` through `bg_urban_facilities` **[observed, same
+  run; data]**. Subsistence buildings are excluded as the header says.
+- Plain version, with the first level counted as observed: a 20-level
+  building runs at +20% on every level. Building its 20th level adds that
+  level's own output plus +1% on the other 19, so 1.39 levels' worth. Past
+  the cap a new level is worth 1.20 **[calc; cap assumed to count levels the
+  same way, unverified]**. (Under the comment's rule these were +19%, 1.38
+  and 1.19.)
   Consequence: stack levels in one building before opening a second site,
   until the cap or the state's resource limit.
 - Applies to agriculture, extraction, plantations, ranching, manufacturing,
@@ -154,9 +166,16 @@ near the end of the project, not before **[user, 2026-12-02]**.
   **[calc from data]**.
 - Treasury view: a new level is cheaper below a wage rate of 806 to 1,700,
   depending on staff groups and construction repayment **[calc from data]**.
-  The wage unit (weekly £ per 10,000 workers times `wage_weight`) is my
-  reading of `POP_SIZE_PACKAGE` **[assumed]**; needs real wages
-  **[unverified]**.
+  The wage unit (weekly £ per 10,000 workers times `wage_weight`) was my
+  reading of `POP_SIZE_PACKAGE` **[assumed]**. The logged wage bills fit it:
+  wage bill / (wage rate x employed / 10,000) comes out as the staff's mean
+  wage weight, 0.211 in subsistence farms (peasants 0.2), 3.48 in government
+  administration (bureaucrats 4, clerks 1.5) **[observed: 1883 save,
+  2026-12-03; calc]**.
+- All government administrations in a country share one wage rate. In 1883:
+  Russia 554, USA 592, France 642, Germany 670 **[observed]**. All below the
+  806 threshold, so a new level beats vertical filing for the treasury in
+  these four **[calc on observed wage rates]**.
 - Correction 2026-12-02: a level employs 1,500 to 2,250 workers (three
   staffed groups), not 1,000. The first pass's 2,750 wage units and
   1,466 to 2,473 threshold were wrong.
@@ -346,16 +365,20 @@ advanced end of the series.
 
 ## Data we still need
 
-- Nothing above is **[observed]** yet except the price rule. The observer
-  mod's PME snapshot (`tools/gen_pme_observer.py`) logs prices over time
-  (market, world, local), wages, building levels and throughput, GDP,
-  budget and tax breakdown.
-- Run plan: start `python tools/log_archiver.py` first (debug.log rotates at
-  ~512 KB). Then two or three of Damien's saves loaded and run for 12 months
-  each (prices, countries and states log in the first month; buildings go
-  one country per month over 11 months), then one observer game left running
-  at speed 5. The first run also tells us which candidate engine calls
-  print. The archiver recovers a rotation that lands between its polls
-  (tested on a simulated burst).
-- The report script (`tools/pme_obs_report.py`) gets written against the
-  first real log, not before.
+- **[observed]** so far: the price rule, economies of scale from level 1,
+  none on ownership buildings, the wage unit, government wage rates. The
+  observer mod's PME snapshot (`tools/gen_pme_observer.py`) logs prices
+  over time (market, world, local), wages, building levels, throughput and
+  active production methods (v2), GDP, budget and tax breakdown.
+- 2026-12-03: the snapshot ran by accident during a Build Forecast playtest,
+  without the archiver. Only four countries' buildings survived (1883 save,
+  backed up in the game's `logs/pme_run_2026-12-03/`); the first month
+  (markets, GDP, countries, states) rotated away. Russia's building block
+  alone wrote 375 KB in one second.
+- Run plan: start `python tools/log_archiver.py` first. It now recovers
+  bursts that rotate debug.log several times between polls (simulated in
+  `tools/test_log_archiver.py`). Then two or three of Damien's saves, 12
+  months each (prices, countries and states log in the first month;
+  buildings go one country per month over 11 months). Read it with
+  `python tools/pme_obs_report.py`; section 0 says which candidate engine
+  calls print.
