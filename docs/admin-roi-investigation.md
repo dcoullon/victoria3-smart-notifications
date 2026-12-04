@@ -34,7 +34,12 @@ Decided 2026-12-03 (Damien): **admin only.** Infrastructure after queued
 builds and staffing are simple enough for a player to work out directly, so
 they are dropped, along with the Build All filter. Question 1 is answered (run
 4 matched vanilla within 1.04%), and the tag is gone (no tag, CLAUDE.md).
-Still open: question 3 (publish at all) and the name.
+Question 3 decided the same day (Damien): **keep it private**, not
+published. Reasons: thin demand for the admin figure alone, and it redefines
+vanilla types that popular UI mods also override (building panel overview,
+build list rows), so a public release would bring load-order conflicts.
+Revisit only if that changes; folding into Build All is the option to weigh
+then, not a fifth Workshop page. The name stays a placeholder.
 
 ## Demand check (2026-12-02)
 
