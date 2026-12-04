@@ -32,10 +32,19 @@ near the end of the project, not before **[user, 2026-12-02]**.
   prices **[text: `concept_gdp_desc`]**. This is value added, not the gross
   output of early versions. Non-goods outputs (bureaucracy, construction,
   tax capacity) count zero, since the text only counts goods **[text]**.
-  Damien flags that the code may not match the text **[user]**; the
-  observer's MP line tests it: a market's GDP close to the sum of production
-  times price means gross output, well below means value added. Also open:
-  market prices or local state prices **[unverified]**.
+  Damien flags that the code may not match the text **[user]**. Run
+  2026-12-04 (Spain save, 1884-1885) **[observed]**:
+  - It is not gross output. In the big markets, weekly market GDP is 0.49
+    (Germany, Britain, USA) to 0.75 (Qing) of production times price. In
+    five countries, building revenue adds up to 2.0 to 2.7 times weekly
+    GDP.
+  - Value added is not confirmed: my estimate of revenue minus inputs comes
+    to 0.51 to 1.00 of GDP **[calc on observed revenue, inputs at local
+    prices]**. Small markets show GDP above production times price, so
+    market production misses some output (subsistence, likely).
+  - The `gdp` script value is annual: exactly 52 times the weekly
+    `GetMarketGDPValue` in the median market.
+  - Still open: market prices or local state prices **[unverified]**.
 - Wages are not a GDP cost; they are a treasury or owner cost. Keep the GDP
   view and the treasury view apart **[user, 2026-12-02]**.
 - Working metric: **GDP per construction point** for the whole series
@@ -129,16 +138,18 @@ near the end of the project, not before **[user, 2026-12-02]**.
   `building_throughput_add = 0.01`), capped at 20 levels, +10 from
   mechanized workshops (era 2), +20 from shift work (era 3) **[data]**.
   Counted "for each level > 1" **[comment: 00_building_groups.txt]**. The
-  game counts the first level too: of 214 staffed level-1 buildings with
-  economies of scale, 103 sit at exactly +1% and 6 at 0; the median is
-  exactly 1% x level from level 1 to 7 **[observed: 1883 save, Russia, USA,
-  Germany, France, 2026-12-03; `tools/pme_obs_report.py` section 2]**. The
-  rest carry other bonuses or penalties on top. The cap is not visible yet:
-  too few high-level buildings without other bonuses.
-- Ownership buildings (manor houses, financial districts) show 0 throughput
-  at every level (285 staffed, none above 0), although their group chain says
-  `economy_of_scale = yes` through `bg_urban_facilities` **[observed, same
-  run; data]**. Subsistence buildings are excluded as the header says.
+  game counts the first level too. Staffed level-1 buildings with economies
+  of scale: 131 of 446 at exactly +1%, 22 at 0. Without economies of scale:
+  168 of 337 at exactly 0, 2 at +1% **[observed: Spain save, 9 countries,
+  1883 and 1885, 2026-12-04; `tools/pme_obs_report.py` section 2]**. The
+  rest carry other bonuses or penalties on top. The first run (4 countries,
+  2026-12-03) showed the same. The cap is not visible yet: too few
+  high-level buildings without other bonuses.
+- Ownership buildings (manor houses, financial districts) never get a
+  positive throughput bonus: 500 staffed, none above 0, 5 manor houses
+  slightly negative. Their group chain still says `economy_of_scale = yes`
+  through `bg_urban_facilities` **[observed, same run; data]**. Subsistence
+  buildings are excluded as the header says.
 - Plain version, with the first level counted as observed: a 20-level
   building runs at +20% on every level. Building its 20th level adds that
   level's own output plus +1% on the other 19, so 1.39 levels' worth. Past
@@ -172,10 +183,13 @@ near the end of the project, not before **[user, 2026-12-02]**.
   wage weight, 0.211 in subsistence farms (peasants 0.2), 3.48 in government
   administration (bureaucrats 4, clerks 1.5) **[observed: 1883 save,
   2026-12-03; calc]**.
-- All government administrations in a country share one wage rate. In 1883:
-  Russia 554, USA 592, France 642, Germany 670 **[observed]**. All below the
-  806 threshold, so a new level beats vertical filing for the treasury in
-  these four **[calc on observed wage rates]**.
+- All government administrations in a country share one wage rate
+  **[observed]**. 1883: Russia 554, USA 592, France 629 to 642, Germany 664
+  to 670, Austria 555, Ottomans 577, Netherlands 744. 1885: Qing 554,
+  Russia 554, Britain 790, Spain (Damien) 1,249. Eight of nine sit below
+  806, so a new level beats vertical filing for the treasury there. Spain
+  sits inside the 806 to 1,700 band, where the answer depends on the staff
+  mix and construction repayment **[calc on observed wage rates]**.
 - Correction 2026-12-02: a level employs 1,500 to 2,250 workers (three
   staffed groups), not 1,000. The first pass's 2,750 wage units and
   1,466 to 2,473 threshold were wrong.
@@ -237,9 +251,18 @@ near the end of the project, not before **[user, 2026-12-02]**.
   infrastructure **[text: `concept_market_access_desc`]**: infrastructure is
   the other half of the lever.
 - To value these techs we need the spread between local and market prices.
-  The observer now logs local prices of the player's states yearly (and the
-  top 10's every 5 years), plus each state's market access and infrastructure
-  **[unverified until the run]**.
+  In Damien's Spain, all 41 states at 100% market access, the median good
+  sits 9.2% to 10.4% away from the market price in the median state (4% to
+  18% across states) **[observed: three snapshots, Feb 1884 to May 1885]**. That gap is what MAPI and
+  market access act on. This save cannot show how access moves it (no state
+  below 100%); the top 10's building snapshots log local prices for states
+  that may be.
+- Prices against base, by building: median revenue is 0.90 of what base
+  prices predict for the active methods, over 2,254 goods buildings in 9
+  countries. Plantations sit far below (tea 0.34, vineyards 0.44, tobacco
+  0.56); shipyards 1.50, railways 1.10 **[observed revenue; calc against
+  the base-price pass]**. Fits the construction-loop point: consumer goods
+  fall below base first.
 
 ## Money into the system
 
@@ -317,9 +340,14 @@ near the end of the project, not before **[user, 2026-12-02]**.
     minor early, bigger late. Parked: out of the optimisation model because
     it makes the simulation too complex; mention it only in the
     advanced post as "when to let your people get richer".
-  - The observer now logs used government, used private and unused
-    construction per country, plus pool, pool change and taxes, which shows
-    whether private allocation ever starves.
+  - Construction use, three snapshots Feb 1884 to May 1885 **[observed]**:
+    Damien's Spain uses all of it, split exactly 50/50 between government
+    and private (laws not logged; interventionism's private allocation is
+    0.50 **[data]**). The AI leaves points idle in 24 of 27 country
+    snapshots, Qing most (695 to 961 unused against about 700 used), and
+    3 to 6 of the 9 AI countries had no government construction running at
+    each snapshot. Why the AI idles (money, queue, AI choice) is not in the
+    log **[unverified]**.
 - Tech ranking must count these: a tech that unlocks a better economic law
   or adds MAPI can outrank any production method tech **[user]**.
 
@@ -366,19 +394,32 @@ advanced end of the series.
 ## Data we still need
 
 - **[observed]** so far: the price rule, economies of scale from level 1,
-  none on ownership buildings, the wage unit, government wage rates. The
-  observer mod's PME snapshot (`tools/gen_pme_observer.py`) logs prices
-  over time (market, world, local), wages, building levels, throughput and
-  active production methods (v2), GDP, budget and tax breakdown.
+  none on ownership buildings, the wage unit, government wage rates, GDP is
+  not gross output, local price spread in Spain, revenue against base
+  prices, idle AI construction. The observer mod's PME snapshot
+  (`tools/gen_pme_observer.py`) logs prices over time (market, world,
+  local), wages, building levels, throughput and active production methods
+  (v2), GDP, budget and tax breakdown.
+- 2026-12-04 run (Spain save, archived in the game's
+  `logs/pme_run_2026-12-04/`): three yearly snapshots (Feb 1884, Feb 1885,
+  May 1885) and buildings for ranks 1 to 10, 3,936 buildings. Every field
+  printed a number, 0 archive gaps over 16 rotations. A number is not proof
+  of meaning: investment income equals private construction goods spending
+  in most countries, and dividends tax is 0 in 9 of 10 (law-dependent?).
+  Check each C4/C5 field against the in-game budget before using it.
+- Still missing: the laws in force (they explain the 50/50 construction
+  split and the tax fields), each building's input cost (for the value-added
+  test), and a market access below 100% next to local prices (S2 and the
+  building-block SP lines of the top 10 may already give it).
 - 2026-12-03: the snapshot ran by accident during a Build Forecast playtest,
   without the archiver. Only four countries' buildings survived (1883 save,
   backed up in the game's `logs/pme_run_2026-12-03/`); the first month
   (markets, GDP, countries, states) rotated away. Russia's building block
   alone wrote 375 KB in one second.
-- Run plan: start `python tools/log_archiver.py` first. It now recovers
+- Run recipe: start `python tools/log_archiver.py` first. It recovers
   bursts that rotate debug.log several times between polls (simulated in
-  `tools/test_log_archiver.py`). Then two or three of Damien's saves, 12
-  months each (prices, countries and states log in the first month;
-  buildings go one country per month over 11 months). Read it with
-  `python tools/pme_obs_report.py`; section 0 says which candidate engine
-  calls print.
+  `tools/test_log_archiver.py`). Load a save and run 12 months (prices,
+  countries and states log in the first month; buildings go one country per
+  month over 11 months). Timers are named per observer version (v3), so a
+  save made under an older version restarts the cycle; a save made under
+  the same version resumes it. Read with `python tools/pme_obs_report.py`.
