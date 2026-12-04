@@ -16,8 +16,15 @@ of 7,842 lines.
 The fix
 -------
 Every line the game writes passes through debug.log before rotation moves it,
-so tailing that one file captures everything. Rotation shows up as the file
-shrinking; we notice, rewind to 0, and keep going.
+so tailing that one file captures everything. On each poll we check that
+debug.log is still the file we were reading (file id, size, and the bytes
+before our position). When it is not, we find our file among debug.1..5,
+copy what it gained since the last poll plus every newer rotated file, and
+carry on from the start of the new debug.log. A burst that rotates the file
+several times between two polls is therefore recovered in full; only more
+than 5 rotations in one poll loses lines, and that prints a GAP. Simulated
+in tools/test_log_archiver.py. The run's summary says how rotations were seen
+("file id changed" means the game rotates by renaming).
 
 Run this BEFORE launching the game and leave it running:
 
@@ -41,6 +48,149 @@ DEFAULT_SRC = (VIC3_USER_DIR
                / "logs" / "debug.log")
 DEFAULT_OUT = (VIC3_USER_DIR
                / "logs" / "census_archive")
+
+
+KEEP = 5      # the game keeps debug.1.log .. debug.5.log
+TAIL = 256    # bytes remembered to recognise our file after a rotation
+
+
+class Tailer:
+    """Follow one rotating log file and append every complete line to `handle`.
+
+    A burst can rotate the file more than once between two polls (the PME
+    building snapshot writes ~375 KB for Russia in one second, and the game
+    rotates at ~512 KB). So a rotation is not detected by size alone, and the
+    lines are recovered from every rotated file in between, oldest first.
+
+    Our file is recognised by its file id (st_ino) when the game rotates by
+    renaming, and by the bytes just before `pos` matching what we last
+    committed when it rotates by copy and truncate. If neither finds it among
+    debug.1..debug.5, the lines in between are lost and a GAP is printed.
+    """
+
+    def __init__(self, src: Path, handle, pos: int, quiet: bool = False):
+        self.src, self.handle, self.quiet = src, handle, quiet
+        self.pos = pos
+        self.ino = None
+        self.tail = b""
+        self.rotations = self.recovered = self.written = self.gaps = 0
+        self.reasons = {}   # how each rotation was seen: tells rename from truncate
+        try:
+            st = src.stat()
+            self.ino = st.st_ino or None
+            if pos:
+                with src.open("rb") as f:
+                    f.seek(max(0, pos - TAIL))
+                    self.tail = f.read(pos - max(0, pos - TAIL))
+        except FileNotFoundError:
+            pass
+
+    def _rotated(self, i: int) -> Path:
+        return self.src.with_name(f"{self.src.stem}.{i}{self.src.suffix}")
+
+    def _is_ours(self, path: Path, st) -> bool:
+        """True if `path` is the file we were reading, up to `pos`."""
+        if st.st_size < self.pos:
+            return False
+        if self.tail:
+            with path.open("rb") as f:
+                f.seek(self.pos - len(self.tail))
+                return f.read(len(self.tail)) == self.tail
+        # Nothing committed from this file yet: only the file id can tell.
+        return self.ino is not None and st.st_ino == self.ino
+
+    def _commit(self, data: bytes, recovered: bool = False):
+        if not data:
+            return
+        self.handle.write(data)
+        self.handle.flush()
+        self.written += len(data)
+        if recovered:
+            self.recovered += len(data)
+
+    def _recover(self):
+        """Copy what was written after `pos` from the rotated files."""
+        found = None
+        for i in range(1, KEEP + 1):
+            p = self._rotated(i)
+            try:
+                st = p.stat()
+                if self._is_ours(p, st):
+                    found = i
+                    break
+            except OSError:
+                continue
+        if found is None:
+            # Before our first line the file is the previous session's, which
+            # the game may simply truncate at launch: nothing of ours is lost.
+            if self.written and (self.pos or self.tail):
+                self.gaps += 1
+                print(f"  GAP: rotation {self.rotations}: our file is not among "
+                      f"{self._rotated(1).name}..{self._rotated(KEEP).name}; "
+                      f"lines written since the last poll are lost")
+            return
+        data = b""
+        try:
+            with self._rotated(found).open("rb") as f:
+                f.seek(self.pos)
+                data = f.read()
+            for i in range(found - 1, 0, -1):
+                data += self._rotated(i).read_bytes()
+        except OSError as e:
+            self.gaps += 1
+            print(f"  GAP: rotation {self.rotations}: reading rotated files "
+                  f"failed ({e})")
+            return
+        if data and not data.endswith(b"\n"):
+            data += b"\n"
+        self._commit(data, recovered=True)
+        if not self.quiet:
+            print(f"  [rotation {self.rotations}: recovered {len(data) / 1024:.0f}"
+                  f" KB from {found} rotated file(s), found as "
+                  f"{self._rotated(found).name}]")
+
+    def poll(self):
+        try:
+            st = self.src.stat()
+        except FileNotFoundError:
+            return
+        size = st.st_size
+        reason = None
+        if self.ino is not None and st.st_ino != self.ino:
+            reason = "file id changed"      # renamed away and replaced
+        elif size < self.pos:
+            reason = "file shrank"          # truncated in place
+        elif self.tail:
+            try:
+                with self.src.open("rb") as f:
+                    f.seek(self.pos - len(self.tail))
+                    if f.read(len(self.tail)) != self.tail:
+                        reason = "content changed"  # truncated, then refilled
+            except OSError:
+                return
+        if reason:
+            self.rotations += 1
+            self.reasons[reason] = self.reasons.get(reason, 0) + 1
+            self._recover()
+            self.pos = 0
+            self.tail = b""
+            self.ino = st.st_ino or None
+
+        if size > self.pos:
+            with self.src.open("rb") as f:
+                f.seek(self.pos)
+                chunk = f.read(size - self.pos)
+            # Only commit up to the last COMPLETE line, and leave the rest
+            # for the next poll. Without this, a rotation landing while a
+            # line is half-written loses that line's tail: the 1836-1846
+            # run dropped 3 of 7,109 firings for one key that way, which
+            # showed up as a cross-check disagreement against an
+            # independent logger.
+            cut = chunk.rfind(b"\n") + 1
+            if cut:
+                self._commit(chunk[:cut])
+                self.pos += cut
+                self.tail = (self.tail + chunk[:cut])[-TAIL:]
 
 
 def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
@@ -69,81 +219,29 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
     if pos and not quiet:
         print(f"skipping {pos / 1024:.0f} KB of pre-existing log "
               f"(previous session); capturing from here on.\n")
-    rotations = 0
-    recovered = 0
-    written = 0
+    t = Tailer(src, dest.open("ab"), pos, quiet)
     last_report = 0.0
-    tail = b""  # last bytes committed, to recognise our file once rotated
-    handle = dest.open("ab")
     try:
         while True:
-            try:
-                size = src.stat().st_size
-            except FileNotFoundError:
-                time.sleep(poll)
-                continue
-
-            if size < pos:
-                # The game rotated (or truncated) the file. Whatever it wrote
-                # after our last poll and before rotating now sits at the end
-                # of debug.1.log: a burst (the PME building snapshot writes
-                # hundreds of KB in one tick) loses it otherwise. Recover it
-                # only if debug.1.log is provably our file: its bytes just
-                # before `pos` must match what we last committed.
-                rotations += 1
-                old = src.with_name("debug.1.log")
-                try:
-                    if tail and old.stat().st_size > pos:
-                        with old.open("rb") as f:
-                            f.seek(pos - len(tail))
-                            if f.read(len(tail)) == tail:
-                                rest = f.read()
-                                cut = rest.rfind(b"\n") + 1
-                                if cut:
-                                    handle.write(rest[:cut])
-                                    handle.flush()
-                                    written += cut
-                                    recovered += cut
-                except OSError:
-                    pass
-                pos = 0
-                tail = b""
-                if not quiet:
-                    print(f"  [rotation {rotations} detected -- continuing]")
-
-            if size > pos:
-                with src.open("rb") as f:
-                    f.seek(pos)
-                    chunk = f.read(size - pos)
-                # Only commit up to the last COMPLETE line, and leave the rest
-                # for the next poll. Without this, a rotation landing while a
-                # line is half-written loses that line's tail: the 1836-1846
-                # run dropped 3 of 7,109 firings for one key that way, which
-                # showed up as a cross-check disagreement against an
-                # independent logger. Small, but it is silent corruption and
-                # the fix is two lines.
-                cut = chunk.rfind(b"\n") + 1
-                if cut:
-                    handle.write(chunk[:cut])
-                    handle.flush()
-                    written += cut
-                    pos += cut
-                    tail = (tail + chunk[:cut])[-256:]
-
+            t.poll()
             now = time.time()
             if not quiet and now - last_report > 10:
                 last_report = now
-                print(f"  captured {written / 1024 / 1024:.1f} MB, "
-                      f"{rotations} rotation(s)")
-
+                print(f"  captured {t.written / 1024 / 1024:.1f} MB, "
+                      f"{t.rotations} rotation(s)")
             time.sleep(poll)
     except KeyboardInterrupt:
         print()
     finally:
-        handle.close()
+        t.handle.close()
 
-    print(f"captured {written / 1024 / 1024:.2f} MB across {rotations} rotation(s); "
-          f"{recovered / 1024:.0f} KB recovered from debug.1.log")
+    print(f"captured {t.written / 1024 / 1024:.2f} MB across {t.rotations} "
+          f"rotation(s); {t.recovered / 1024:.0f} KB recovered from rotated files")
+    if t.reasons:
+        print("rotations seen as: " + ", ".join(f"{k} x{v}" for k, v in t.reasons.items()))
+    if t.gaps:
+        print(f"WARNING: {t.gaps} rotation(s) could not be traced to a rotated "
+              f"file: the archive has a hole at each one (see the GAP lines).")
     print(f"archive: {dest}")
     if rotations == 0 and written:
         print("No rotation happened -- the plain logs folder would have been")
