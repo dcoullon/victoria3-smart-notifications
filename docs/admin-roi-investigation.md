@@ -252,6 +252,14 @@ but it left out throughput. At 64 levels the economies of scale alone add
 = 18.75. The 4% we accepted in run 1 (4 levels) was the small case of the
 same gap.
 
+**Throughput scales an administration's tax capacity and paper** (confirmed
+2026-12-03, Spain March 1873, Castilla la Nueva, screenshot
+`20261203211426_1.jpg`): 27 levels of filing cabinets, throughput +27%
+(economies of scale only). The output tooltip reads "+342.9 is due to: +10
+Taxation Capacity, a multiplier of 34.29" = 27 x 1.27, and the panel's paper
+input is 342. Both equal 27 x 10 x 1.27 = 342.9. So one more level there
+adds 10 x (1.28 + 27 x 0.01) = 15.5 before the state multiplier.
+
 ## v3 built 2026-12-03 (not yet run in game)
 
 - List: one more level now adds PM x capacity multiplier x (1 + throughput
