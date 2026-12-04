@@ -234,13 +234,16 @@ def gdp(log):
             rows.append((name, m.get("date"), m.get("gdp"), m.get("gdp2"), gross))
     if not rows:
         return
-    section("1. GDP definition (weekly, per market)")
-    print(f"{'market':28s} {'date':18s} {'gdp':>12s} {'gdp2':>12s} {'sum prod x price':>16s} {'gdp/sum':>8s}")
+    # Run 2026-12-04: the `gdp` script value is annual (52.0x the weekly
+    # GetMarketGDPValue in the median market), so the test uses gdp2.
+    section("1. GDP definition (weekly gdp2 = GetMarketGDPValue, per market)")
+    print(f"{'market':28s} {'date':18s} {'gdp/gdp2':>9s} {'gdp2':>12s} {'sum prod x price':>16s} {'gdp2/sum':>9s}")
     for name, d, g1, g2, gross in sorted(rows, key=lambda r: -(r[4] or 0))[:15]:
-        print(f"{name[:28]:28s} {d or '':18s} {f(g1, 0):>12s} {f(g2, 0):>12s} {f(gross, 0):>16s} "
-              f"{f(g1 / gross if g1 and gross else None, 3):>8s}")
-    ratios = [g1 / gross for _, _, g1, _, gross in rows if g1 and gross]
-    print(f"median gdp / (production x price) over {len(ratios)} markets: {f(med(ratios), 3)}")
+        print(f"{name[:28]:28s} {d or '':18s} {f(g1 / g2 if g1 and g2 else None, 1):>9s} {f(g2, 0):>12s} "
+              f"{f(gross, 0):>16s} {f(g2 / gross if g2 and gross else None, 3):>9s}")
+    ratios = [g2 / gross for _, _, _, g2, gross in rows if g2 and gross]
+    print(f"median gdp2 / (production x price) over {len(ratios)} markets: {f(med(ratios), 3)}")
+    print("market production can miss output (subsistence?): small markets come out above 1")
 
 
 def scale(log, st):
