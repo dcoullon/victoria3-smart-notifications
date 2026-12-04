@@ -213,6 +213,33 @@ def patch_row(block: str) -> str:
     return block[:start] + vanilla + "\n\n" + note + ours + block[end:]
 
 
+H_TYPE = "MapListBuildingPanel.GetBuildingType"
+H_NOT_TRADE = f'visible = "[Not(ObjectsEqual({H_TYPE}, {TRADE}))]"'
+H_IS_ADMIN = f"ObjectsEqual({H_TYPE}, {ADMIN})"
+
+
+def patch_header(block: str) -> str:
+    """Label the Upkeep header "Net income" for Government Administration.
+    The click still sorts by vanilla upkeep: MapListPanel.Sort takes only the
+    engine's own keys, so a sort by our figure is impossible."""
+    hits = []
+    for m in re.finditer(r"sort_button = \{", block):
+        end = block_end(block, m.end() - 1)
+        btn = block[m.start():end]
+        if "Sort('profit_impact')" in btn and H_NOT_TRADE in btn:
+            hits.append((m.start(), end, btn))
+    if len(hits) != 1:
+        sys.exit(f"FAIL: expected one Upkeep header in a vanilla header type, found {len(hits)} (game patch?)")
+    start, end, btn = hits[0]
+    ind = block[block.rfind("\n", 0, start) + 1:start]
+    vanilla = btn.replace(H_NOT_TRADE, f'visible = "[And(Not(ObjectsEqual({H_TYPE}, {TRADE})), Not({H_IS_ADMIN}))]"')
+    ours = btn.replace(H_NOT_TRADE, f'visible = "[{H_IS_ADMIN}]"')
+    ours = one_sub(r'text = "BUILDING_MAP_LIST_PANEL_PROFIT_IMPACT_HEADER"', 'text = "BF_NET_HEADER"', ours)
+    ours = one_sub(r'tooltip = "BUILDING_MAP_LIST_PANEL_PROFIT_IMPACT_TOOLTIP"', 'tooltip = "BF_NET_HEADER_TOOLTIP"', ours)
+    note = f"{ind}# Build Forecast: the column shows net income for Government Administration; the click still sorts by upkeep\n"
+    return block[:start] + vanilla + "\n\n" + note + ind + ours + block[end:]
+
+
 def patch_panel(block: str) -> str:
     """Add the building's net after vanilla's Governmental Expenses."""
     i = block.index('text = "GOVERNMENTAL_EXPENSES"')
@@ -287,7 +314,9 @@ def build_list() -> str:
             + constants(text)
             + "\ntypes map_list_panel_types {\n"
             + patch_row(vanilla_type(text, "construction_interaction_item_condensed")) + "\n\n"
-            + patch_row(vanilla_type(text, "construction_interaction_item_full")) + "\n}\n\n"
+            + patch_row(vanilla_type(text, "construction_interaction_item_full")) + "\n\n"
+            + patch_header(vanilla_type(text, "construction_headers_condensed")) + "\n\n"
+            + patch_header(vanilla_type(text, "construction_headers_full")) + "\n}\n\n"
             + "types bf_admin_roi_types {\n" + tooltip("bf_admin_roi_tooltip", tip) + "}\n")
 
 
@@ -518,6 +547,34 @@ LOC = {
 }
 
 
+# The list's Upkeep header for Government Administration: label, then tooltip
+# body (the tooltip's "(Forecast)" title is added by loc_text).
+NET_HEADER = {
+    "english": ("Net income", "Net income",
+                "Weekly net income of one more level: the taxes it recovers, minus its running cost and the paper price rise. Clicking still sorts by upkeep: the game cannot sort by this figure."),
+    "french": ("Revenu net", "Revenu net",
+               "Revenu hebdomadaire net d'un niveau de plus : les impôts qu'il récupère, moins son coût de fonctionnement et la hausse du prix du papier. Le clic trie toujours par entretien : le jeu ne peut pas trier selon ce chiffre."),
+    "german": ("Nettoertrag", "Nettoertrag",
+               "Wöchentlicher Nettoertrag einer weiteren Stufe: die zurückgewonnenen Steuern abzüglich Betriebskosten und Anstieg des Papierpreises. Ein Klick sortiert weiterhin nach Unterhalt: Das Spiel kann nicht nach diesem Wert sortieren."),
+    "spanish": ("Ingreso neto", "Ingreso neto",
+                "Ingreso semanal neto de un nivel más: los impuestos que recupera, menos su coste de funcionamiento y la subida del precio del papel. Al hacer clic se sigue ordenando por mantenimiento: el juego no puede ordenar por esta cifra."),
+    "braz_por": ("Renda líquida", "Renda líquida",
+                 "Renda semanal líquida de mais um nível: os impostos que recupera, menos o custo de operação e a alta do preço do papel. Clicar ainda ordena por manutenção: o jogo não consegue ordenar por este valor."),
+    "polish": ("Dochód netto", "Dochód netto",
+               "Tygodniowy dochód netto z jednego poziomu więcej: odzyskane podatki minus koszt utrzymania i wzrost ceny papieru. Kliknięcie nadal sortuje według utrzymania: gra nie potrafi sortować według tej wartości."),
+    "russian": ("Чистый доход", "Чистый доход",
+                "Чистый недельный доход от ещё одного уровня: возвращённые налоги минус расходы на содержание и рост цены бумаги. Щелчок по-прежнему сортирует по содержанию: игра не может сортировать по этому значению."),
+    "japanese": ("純収入", "純収入",
+                 "レベルを1つ追加した場合の週間純収入：回収できる税から運営費と紙の価格上昇分を引いたもの。クリックすると引き続き維持費で並べ替えます。この値では並べ替えできません。"),
+    "korean": ("순수입", "순수입",
+               "레벨을 하나 더 늘렸을 때의 주간 순수입: 회수하는 세금에서 운영비와 종이 가격 상승분을 뺀 값입니다. 클릭하면 여전히 유지비 기준으로 정렬됩니다. 게임은 이 값으로 정렬할 수 없습니다."),
+    "simp_chinese": ("净收入", "净收入",
+                     "再建一级的每周净收入：收回的税款减去运营成本和纸张涨价。点击仍按维护费排序：游戏无法按此数值排序。"),
+    "turkish": ("Net gelir", "Net gelir",
+                "Bir seviye daha eklemenin haftalık net geliri: geri kazandığı vergiler, eksi işletme maliyeti ve kâğıt fiyatındaki artış. Tıklamak yine bakım giderine göre sıralar: oyun bu değere göre sıralayamaz."),
+}
+
+
 def loc_text(lang: str) -> str:
     texts = LOC[lang]
     assert len(texts) == len(KEYS), lang
@@ -525,6 +582,9 @@ def loc_text(lang: str) -> str:
     for key, text in zip(KEYS, texts):
         pre, post = WRAP.get(key, ("", ""))
         lines.append(f' {key}:0 "{pre}{text}{post}"')
+    label, title, body = NET_HEADER[lang]
+    lines.append(f' BF_NET_HEADER:0 "{label}"')
+    lines.append(f' BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) {title}#!\\n{body}"')
     return "\n".join(lines) + "\n"
 
 

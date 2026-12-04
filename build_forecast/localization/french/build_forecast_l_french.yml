@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Impôts qu’il évite de perdre faute de capacité d’imposition"
  BF_BLD_WASTE:0 "Impôts qu’il évite de gaspiller par un déficit de bureaucratie"
  BF_BLD_NOTE:0 "#i Compare cet État avec et sans le bâtiment, avec ses effectifs actuels. Ignore son effet sur le prix du papier.#!"
+ BF_NET_HEADER:0 "Revenu net"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Revenu net#!\nRevenu hebdomadaire net d'un niveau de plus : les impôts qu'il récupère, moins son coût de fonctionnement et la hausse du prix du papier. Le clic trie toujours par entretien : le jeu ne peut pas trier selon ce chiffre."

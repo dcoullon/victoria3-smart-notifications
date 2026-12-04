@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Taxes it keeps from being lost to low taxation capacity"
  BF_BLD_WASTE:0 "Taxes it keeps from being wasted by a bureaucracy deficit"
  BF_BLD_NOTE:0 "#i Compares this state with and without the building, as staffed today. Ignores its effect on the price of paper.#!"
+ BF_NET_HEADER:0 "Net income"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Net income#!\nWeekly net income of one more level: the taxes it recovers, minus its running cost and the paper price rise. Clicking still sorts by upkeep: the game cannot sort by this figure."

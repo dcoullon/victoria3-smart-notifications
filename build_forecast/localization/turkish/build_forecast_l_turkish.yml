@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Vergilendirme kapasitesi eksikliğinden kurtardığı vergiler"
  BF_BLD_WASTE:0 "Bürokrasi açığı yüzünden israf edilmekten kurtardığı vergiler"
  BF_BLD_NOTE:0 "#i Bu eyaleti binayla ve binasız, bugünkü kadrosuyla karşılaştırır. Kâğıt fiyatına etkisini hesaba katmaz.#!"
+ BF_NET_HEADER:0 "Net gelir"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Net gelir#!\nBir seviye daha eklemenin haftalık net geliri: geri kazandığı vergiler, eksi işletme maliyeti ve kâğıt fiyatındaki artış. Tıklamak yine bakım giderine göre sıralar: oyun bu değere göre sıralayamaz."

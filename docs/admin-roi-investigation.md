@@ -199,6 +199,12 @@ net in the Government Administration panel.
 - `00_build_forecast_panel.gui`: a copy of
   `building_details_panel_overview_content` with "(Forecast) Net: £X" after
   Governmental Expenses, and a tooltip.
+- The same file copies vanilla's two header types (`construction_headers_condensed`,
+  `_full`) so the column's header reads "Net income" for Government
+  Administration. Clicking it still sorts by vanilla upkeep:
+  `MapListPanel.Sort` takes only the engine's own keys, the engine dump has no
+  datamodel sort, and script cannot see the money terms, so no sort by the
+  net is possible. Damien's call: keep the upkeep sort, rename the header.
 - Both are generated from the installed game; `gen_build_forecast.py --check`
   (run by `check_references.py`) fails when a patch changes those types.
 
@@ -220,7 +226,9 @@ Acceptance criteria for v2, beside 1-8 (where 5 now reads: Tax and Upkeep
 cells of every other building are vanilla's):
 
 9. Government Administration picked: the Tax column shows the vanilla
-   balance; the Upkeep column shows the net, equal to the tooltip's net.
+   balance; the Upkeep column, headed "Net income" and its header text not
+   cut off, shows the net, equal to the tooltip's net. Other buildings'
+   header still reads Upkeep or Earnings.
 10. Admin panel tooltip: its capacity and bureaucracy lines equal the
     panel's own Taxation Capacity and Bureaucracy output lines, within 0.1.
 11. Admin panel, state with a shortfall: tax line = uncollected / shortfall x

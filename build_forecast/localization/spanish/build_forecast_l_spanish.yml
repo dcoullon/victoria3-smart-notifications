@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Impuestos que evita perder por falta de capacidad tributaria"
  BF_BLD_WASTE:0 "Impuestos que evita desperdiciar por un déficit de burocracia"
  BF_BLD_NOTE:0 "#i Compara este estado con y sin el edificio, con su plantilla actual. No tiene en cuenta su efecto en el precio del papel.#!"
+ BF_NET_HEADER:0 "Ingreso neto"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Ingreso neto#!\nIngreso semanal neto de un nivel más: los impuestos que recupera, menos su coste de funcionamiento y la subida del precio del papel. Al hacer clic se sigue ordenando por mantenimiento: el juego no puede ordenar por esta cifra."

@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Impostos que evita perder por falta de capacidade de tributação"
  BF_BLD_WASTE:0 "Impostos que evita desperdiçar por um déficit de burocracia"
  BF_BLD_NOTE:0 "#i Compara este estado com e sem o edifício, com a ocupação atual. Ignora seu efeito no preço do papel.#!"
+ BF_NET_HEADER:0 "Renda líquida"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Renda líquida#!\nRenda semanal líquida de mais um nível: os impostos que recupera, menos o custo de operação e a alta do preço do papel. Clicar ainda ordena por manutenção: o jogo não consegue ordenar por este valor."

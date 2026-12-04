@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Steuern, die es vor dem Verlust durch fehlende Besteuerungskapazität bewahrt"
  BF_BLD_WASTE:0 "Steuern, die es vor der Verschwendung durch ein Bürokratiedefizit bewahrt"
  BF_BLD_NOTE:0 "#i Vergleicht diesen Staat mit und ohne das Gebäude bei heutiger Besetzung. Seine Wirkung auf den Papierpreis bleibt unberücksichtigt.#!"
+ BF_NET_HEADER:0 "Nettoertrag"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Nettoertrag#!\nWöchentlicher Nettoertrag einer weiteren Stufe: die zurückgewonnenen Steuern abzüglich Betriebskosten und Anstieg des Papierpreises. Ein Klick sortiert weiterhin nach Unterhalt: Das Spiel kann nicht nach diesem Wert sortieren."

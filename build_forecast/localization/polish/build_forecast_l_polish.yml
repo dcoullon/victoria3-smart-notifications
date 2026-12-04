@@ -14,3 +14,5 @@
  BF_BLD_TAX:0 "Podatki, które ratuje przed utratą przez brak kompetencji podatkowej"
  BF_BLD_WASTE:0 "Podatki, które ratuje przed zmarnowaniem przez deficyt biurokracji"
  BF_BLD_NOTE:0 "#i Porównuje ten stan z budynkiem i bez niego, przy obecnej obsadzie. Pomija jego wpływ na cenę papieru.#!"
+ BF_NET_HEADER:0 "Dochód netto"
+ BF_NET_HEADER_TOOLTIP:0 "#header (Forecast) Dochód netto#!\nTygodniowy dochód netto z jednego poziomu więcej: odzyskane podatki minus koszt utrzymania i wzrost ceny papieru. Kliknięcie nadal sortuje według utrzymania: gra nie potrafi sortować według tej wartości."
