@@ -295,6 +295,27 @@ What follows:
   0.25x to 1.75x price band **[calc from data]**. Real prices decide most
   choices.
 
+- Rankings at observed prices (1836, 1841, 1885): `observed-price-pass.md`.
+  Resource buildings hold 9 or 10 of the top 10 per construction point in
+  every set; vineyards fall from 4th at base to 40th of 46 in 1885 (wine at
+  0.35 to 0.56 of base); pot stills lose GDP in every set **[calc on
+  observed prices]**.
+
+## Series scope (Damien, 2026-12-04)
+
+- GDP maxing first; military techs later. GDP at market prices is good
+  enough and only feeds the scoreboard; players rarely run buildings at a
+  loss outside development buildings **[user]**.
+- Production buildings: (1) which are best, to push the economy toward;
+  (2) which method steps make the biggest jumps; (3) which "improvements"
+  are bad and should be reworked.
+- Development buildings (railways, ports, power plants) get their own lens:
+  the value of what they enable, or a productivity comparison of their
+  methods.
+- Then techs: overall and era by era. Damien's priors: leaving
+  traditionalism, taxation, and the techs that unlock companies matter most
+  **[user]**.
+
 ## Market access price impact (MAPI)
 
 - Buildings buy and sell at the local (state) price, set by local
