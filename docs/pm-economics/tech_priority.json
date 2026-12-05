@@ -3,6 +3,7 @@
   "tech": "sericulture",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.372030060508722,
   "per10k": 0.496040080678296,
   "steps": [
@@ -16,13 +17,23 @@
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.7775582128262288,
+  "per10k_spain": 1.036744283768305,
+  "steps_spain": [
+   [
+    "silk_plantation",
+    "building_silk_plantation_throughput_add",
+    0.25,
+    3.11,
+    0.778
+   ]
+  ]
  },
  {
   "tech": "enclosure",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -45,13 +56,15 @@
    "silk_plantation"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "manufacturies",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -64,13 +77,15 @@
    "paper_mill"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "shaft_mining",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -82,13 +97,15 @@
    "copper_mine"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "cotton_gin",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.5076421012665369,
   "per10k": 0.6768561350220491,
   "steps": [
@@ -102,96 +119,157 @@
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.5285687112712265,
+  "per10k_spain": 0.7047582816949687,
+  "steps_spain": [
+   [
+    "cotton_plantation",
+    "building_cotton_plantation_throughput_add",
+    0.25,
+    2.11,
+    0.529
+   ]
+  ]
  },
  {
   "tech": "lathe",
   "era": 1,
   "cost": 7500.0,
-  "gdp_pct": 1.2599411851191802,
-  "per10k": 1.679921580158907,
+  "enables": [],
+  "gdp_pct": 1.6282960122932992,
+  "per10k": 2.1710613497243987,
   "steps": [
    [
     "furniture_manufactory",
     "pm_lathe",
     343,
     2.24,
-    0.595
+    0.809
    ],
    [
     "textile_mill",
     "pm_dye_workshops",
     300,
     2.88,
-    0.494
+    0.596
    ],
    [
     "glassworks",
     "pm_leaded_glass",
     190,
     0.74,
-    0.171
+    0.223
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 1.4973658294539025,
+  "per10k_spain": 1.9964877726052035,
+  "steps_spain": [
+   [
+    "furniture_manufactory",
+    "pm_lathe",
+    343,
+    1.96,
+    0.707
+   ],
+   [
+    "textile_mill",
+    "pm_dye_workshops",
+    300,
+    2.99,
+    0.618
+   ],
+   [
+    "glassworks",
+    "pm_leaded_glass",
+    190,
+    0.57,
+    0.172
+   ]
+  ]
  },
  {
   "tech": "distillation",
   "era": 1,
   "cost": 7500.0,
-  "gdp_pct": 0.46902622562851987,
-  "per10k": 0.6253683008380265,
+  "enables": [],
+  "gdp_pct": 0.6089099992776259,
+  "per10k": 0.8118799990368346,
   "steps": [
    [
     "food_industry",
     "pm_sweeteners",
     297,
     2.04,
-    0.469
+    0.609
    ]
   ],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.11075468654270901,
+  "per10k_spain": 0.1476729153902787,
+  "steps_spain": [
+   [
+    "food_industry",
+    "pm_sweeteners",
+    297,
+    0.37,
+    0.111
+   ]
+  ]
  },
  {
   "tech": "steelworking",
   "era": 1,
   "cost": 7500.0,
-  "gdp_pct": 3.9628726514877055,
-  "per10k": 5.283830201983608,
+  "enables": [],
+  "gdp_pct": 6.405507725586566,
+  "per10k": 8.540676967448755,
   "steps": [
    [
     "logging_camp",
     "pm_saw_mills",
     401,
     7.57,
-    2.851
+    4.575
    ],
    [
     "tooling_workshop",
     "pm_pig_iron",
     540,
     2.83,
-    1.112
+    1.831
    ]
   ],
   "unlocks": [
    "steel_mill"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 10.52599432753877,
+  "per10k_spain": 14.034659103385028,
+  "steps_spain": [
+   [
+    "tooling_workshop",
+    "pm_pig_iron",
+    540,
+    10.54,
+    6.818
+   ],
+   [
+    "logging_camp",
+    "pm_saw_mills",
+    401,
+    6.13,
+    3.708
+   ]
+  ]
  },
  {
   "tech": "prospecting",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -200,49 +278,61 @@
    "gold_field"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "crystal_glass",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.07847901163627317,
-  "per10k": 0.07847901163627317,
+  "enables": [],
+  "gdp_pct": 0.08593918281543289,
+  "per10k": 0.08593918281543289,
   "steps": [
    [
     "glassworks",
     "pm_crystal_glass",
     236,
     0.9,
-    0.078
+    0.086
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.05410045674781031,
+  "per10k_spain": 0.05410045674781031,
+  "steps_spain": [
+   [
+    "glassworks",
+    "pm_crystal_glass",
+    236,
+    0.57,
+    0.054
+   ]
+  ]
  },
  {
   "tech": "intensive_agriculture",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.4045992799832077,
-  "per10k": 0.4045992799832077,
+  "enables": [],
+  "gdp_pct": 0.44978903994898195,
+  "per10k": 0.44978903994898195,
   "steps": [
    [
     "livestock_ranch",
     "pm_sheep_farms",
     78,
     2.73,
-    0.323
+    0.366
    ],
    [
     "wheat_farm",
     "pm_soil_enriching_farming",
     12,
     2.42,
-    0.065
+    0.066
    ],
    [
     "rye_farm",
@@ -264,166 +354,283 @@
    "explosives_factory"
   ],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.3026423609270443,
+  "per10k_spain": 0.3026423609270443,
+  "steps_spain": [
+   [
+    "livestock_ranch",
+    "pm_sheep_farms",
+    78,
+    2.14,
+    0.287
+   ],
+   [
+    "wheat_farm",
+    "pm_soil_enriching_farming",
+    12,
+    0.45,
+    0.012
+   ],
+   [
+    "millet_farm",
+    "pm_soil_enriching_farming",
+    3,
+    0.29,
+    0.002
+   ],
+   [
+    "maize_farm",
+    "pm_soil_enriching_farming",
+    3,
+    0.14,
+    0.001
+   ]
+  ]
  },
  {
   "tech": "fractional_distillation",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.3132225716602039,
-  "per10k": 0.3132225716602039,
+  "enables": [],
+  "gdp_pct": 0.36446192500848246,
+  "per10k": 0.36446192500848246,
   "steps": [
    [
     "food_industry",
     "pm_patent_stills",
     327,
     1.9,
-    0.222
+    0.252
    ],
    [
     "sugar_plantation",
     "steam_powered_evaporation_sugar",
     206,
     0.47,
-    0.091
+    0.113
    ]
   ],
   "unlocks": [],
   "auto": 2,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.10810885849937288,
+  "per10k_spain": 0.10810885849937288,
+  "steps_spain": [
+   [
+    "sugar_plantation",
+    "steam_powered_evaporation_sugar",
+    206,
+    0.25,
+    0.059
+   ],
+   [
+    "food_industry",
+    "pm_patent_stills",
+    327,
+    0.37,
+    0.049
+   ]
+  ]
  },
  {
   "tech": "canneries",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.23221721709046544,
-  "per10k": 0.23221721709046547,
+  "enables": [],
+  "gdp_pct": 0.24895543645430934,
+  "per10k": 0.24895543645430934,
   "steps": [
    [
     "food_industry",
     "pm_cannery",
     223,
     1.9,
-    0.151
+    0.165
    ],
    [
     "food_industry",
     "pm_cannery_fish",
     119,
     1.9,
-    0.081
+    0.084
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.04874719543859974,
+  "per10k_spain": 0.04874719543859974,
+  "steps_spain": [
+   [
+    "food_industry",
+    "pm_cannery",
+    223,
+    0.37,
+    0.032
+   ],
+   [
+    "food_industry",
+    "pm_cannery_fish",
+    119,
+    0.37,
+    0.017
+   ]
+  ]
  },
  {
   "tech": "watertube_boiler",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 1.6243073057018034,
-  "per10k": 1.6243073057018034,
+  "enables": [],
+  "gdp_pct": 2.2479851719173793,
+  "per10k": 2.2479851719173793,
   "steps": [
    [
     "iron_mine",
     "pm_condensing_engine_pump_building_iron_mine",
     632,
     3.06,
-    0.841
+    1.159
    ],
    [
     "coal_mine",
     "pm_condensing_engine_pump_building_coal_mine",
     343,
     1.76,
-    0.479
-   ],
-   [
-    "sulfur_mine",
-    "pm_condensing_engine_pump_building_sulfur_mine",
-    539,
-    0.33,
-    0.095
+    0.657
    ],
    [
     "gold_mine",
     "pm_condensing_engine_pump_building_gold_mine",
     539,
     0.21,
-    0.083
+    0.138
+   ],
+   [
+    "sulfur_mine",
+    "pm_condensing_engine_pump_building_sulfur_mine",
+    539,
+    0.33,
+    0.134
    ],
    [
     "lead_mine",
     "pm_condensing_engine_pump_building_lead_mine",
     229,
     0.2,
-    0.053
+    0.073
    ],
    [
     "sugar_plantation",
     "vacuum_pan_sugar",
     117,
     0.47,
-    0.052
+    0.058
    ],
    [
     "copper_mine",
     "pm_condensing_engine_pump_building_copper_mine",
     221,
     0.08,
-    0.021
+    0.029
    ]
   ],
   "unlocks": [],
   "auto": 5,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 7.3681138487826665,
+  "per10k_spain": 7.368113848782666,
+  "steps_spain": [
+   [
+    "iron_mine",
+    "pm_condensing_engine_pump_building_iron_mine",
+    632,
+    9.5,
+    3.596
+   ],
+   [
+    "coal_mine",
+    "pm_condensing_engine_pump_building_coal_mine",
+    343,
+    6.62,
+    2.471
+   ],
+   [
+    "sulfur_mine",
+    "pm_condensing_engine_pump_building_sulfur_mine",
+    539,
+    1.34,
+    0.542
+   ],
+   [
+    "gold_mine",
+    "pm_condensing_engine_pump_building_gold_mine",
+    539,
+    0.69,
+    0.449
+   ],
+   [
+    "lead_mine",
+    "pm_condensing_engine_pump_building_lead_mine",
+    229,
+    0.66,
+    0.244
+   ],
+   [
+    "copper_mine",
+    "pm_condensing_engine_pump_building_copper_mine",
+    221,
+    0.1,
+    0.036
+   ],
+   [
+    "sugar_plantation",
+    "vacuum_pan_sugar",
+    117,
+    0.25,
+    0.03
+   ]
+  ]
  },
  {
   "tech": "atmospheric_engine",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.9813653202524778,
-  "per10k": 0.9813653202524777,
+  "enables": [],
+  "gdp_pct": 1.2049995054688627,
+  "per10k": 1.2049995054688627,
   "steps": [
    [
     "iron_mine",
     "pm_atmospheric_engine_pump_building_iron_mine",
     471,
     3.06,
-    0.627
+    0.788
    ],
    [
     "coal_mine",
     "pm_atmospheric_engine_pump_building_coal_mine",
     182,
     1.76,
-    0.254
+    0.297
    ],
    [
     "sulfur_mine",
     "pm_atmospheric_engine_pump_building_sulfur_mine",
     378,
     0.33,
-    0.067
+    0.084
    ],
    [
     "lead_mine",
     "pm_atmospheric_engine_pump_building_lead_mine",
     68,
     0.2,
-    0.016
+    0.017
    ],
    [
     "gold_mine",
     "pm_atmospheric_engine_pump_building_gold_mine",
     78,
     0.21,
-    0.012
+    0.013
    ],
    [
     "copper_mine",
@@ -437,225 +644,402 @@
    "motor_industry"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 4.007763718098207,
+  "per10k_spain": 4.007763718098207,
+  "steps_spain": [
+   [
+    "iron_mine",
+    "pm_atmospheric_engine_pump_building_iron_mine",
+    471,
+    9.5,
+    2.445
+   ],
+   [
+    "coal_mine",
+    "pm_atmospheric_engine_pump_building_coal_mine",
+    182,
+    6.62,
+    1.117
+   ],
+   [
+    "sulfur_mine",
+    "pm_atmospheric_engine_pump_building_sulfur_mine",
+    378,
+    1.34,
+    0.339
+   ],
+   [
+    "lead_mine",
+    "pm_atmospheric_engine_pump_building_lead_mine",
+    68,
+    0.66,
+    0.058
+   ],
+   [
+    "gold_mine",
+    "pm_atmospheric_engine_pump_building_gold_mine",
+    78,
+    0.69,
+    0.042
+   ],
+   [
+    "copper_mine",
+    "pm_atmospheric_engine_pump_building_copper_mine",
+    60,
+    0.1,
+    0.008
+   ]
+  ]
  },
  {
   "tech": "railways",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 17,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "chemical_bleaching",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 1.4303762617345899,
-  "per10k": 1.4303762617345899,
+  "enables": [],
+  "gdp_pct": 2.5106482725973067,
+  "per10k": 2.5106482725973067,
   "steps": [
    [
     "paper_mill",
     "pm_bleached_paper",
     766,
     2.72,
-    0.939
+    1.434
    ],
    [
     "glassworks",
     "pm_bone_china",
     1479,
     0.9,
-    0.491
+    1.076
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 2.1155244731901615,
+  "per10k_spain": 2.1155244731901615,
+  "steps_spain": [
+   [
+    "paper_mill",
+    "pm_bleached_paper",
+    766,
+    2.73,
+    1.438
+   ],
+   [
+    "glassworks",
+    "pm_bone_china",
+    1479,
+    0.57,
+    0.678
+   ]
+  ]
  },
  {
   "tech": "nitroglycerin",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 1.0152411789281466,
-  "per10k": 1.0152411789281466,
+  "enables": [],
+  "gdp_pct": 1.2376492892066417,
+  "per10k": 1.237649289206642,
   "steps": [
    [
     "iron_mine",
     "pm_nitroglycerin_building_iron_mine",
     406,
     3.06,
-    0.54
+    0.656
    ],
    [
     "coal_mine",
     "pm_nitroglycerin_building_coal_mine",
     233,
     1.76,
-    0.325
+    0.398
    ],
    [
     "sulfur_mine",
     "pm_nitroglycerin_building_sulfur_mine",
     250,
     0.33,
-    0.044
-   ],
-   [
-    "gold_mine",
-    "pm_nitroglycerin_building_gold_mine",
-    250,
-    0.21,
-    0.039
+    0.051
    ],
    [
     "lead_mine",
     "pm_nitroglycerin_building_lead_mine",
     164,
     0.2,
-    0.038
+    0.047
    ],
    [
-    "copper_mine",
-    "pm_nitroglycerin_building_copper_mine",
-    160,
-    0.08,
-    0.015
+    "gold_mine",
+    "pm_nitroglycerin_building_gold_mine",
+    250,
+    0.21,
+    0.047
    ],
    [
     "explosives_factory",
     "pm_ammonia-soda_process",
     315,
     0.05,
-    0.014
+    0.019
+   ],
+   [
+    "copper_mine",
+    "pm_nitroglycerin_building_copper_mine",
+    160,
+    0.08,
+    0.019
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 4.298912097248063,
+  "per10k_spain": 4.298912097248063,
+  "steps_spain": [
+   [
+    "iron_mine",
+    "pm_nitroglycerin_building_iron_mine",
+    406,
+    9.5,
+    2.035
+   ],
+   [
+    "coal_mine",
+    "pm_nitroglycerin_building_coal_mine",
+    233,
+    6.62,
+    1.496
+   ],
+   [
+    "explosives_factory",
+    "pm_ammonia-soda_process",
+    315,
+    0.63,
+    0.225
+   ],
+   [
+    "sulfur_mine",
+    "pm_nitroglycerin_building_sulfur_mine",
+    250,
+    1.34,
+    0.207
+   ],
+   [
+    "lead_mine",
+    "pm_nitroglycerin_building_lead_mine",
+    164,
+    0.66,
+    0.158
+   ],
+   [
+    "gold_mine",
+    "pm_nitroglycerin_building_gold_mine",
+    250,
+    0.69,
+    0.154
+   ],
+   [
+    "copper_mine",
+    "pm_nitroglycerin_building_copper_mine",
+    160,
+    0.1,
+    0.023
+   ]
+  ]
  },
  {
   "tech": "bessemer_process",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.29705687883855797,
-  "per10k": 0.29705687883855797,
+  "enables": [],
+  "gdp_pct": 0.7713798788577635,
+  "per10k": 0.7713798788577635,
   "steps": [
    [
     "steel_mill",
     "pm_bessemer_process",
     157,
     0.48,
-    0.297
+    0.771
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 8.427530249181025,
+  "per10k_spain": 8.427530249181025,
+  "steps_spain": [
+   [
+    "steel_mill",
+    "pm_bessemer_process",
+    157,
+    5.28,
+    8.428
+   ]
+  ]
  },
  {
   "tech": "baking_powder",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.6298501361443627,
-  "per10k": 0.6298501361443627,
+  "enables": [],
+  "gdp_pct": 0.9430354266944099,
+  "per10k": 0.9430354266944098,
   "steps": [
    [
     "food_industry",
     "pm_baking_powder",
     927,
     1.9,
-    0.63
+    0.943
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.184652855568521,
+  "per10k_spain": 0.184652855568521,
+  "steps_spain": [
+   [
+    "food_industry",
+    "pm_baking_powder",
+    927,
+    0.37,
+    0.185
+   ]
+  ]
  },
  {
   "tech": "mechanized_workshops",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 1.7916934071559951,
-  "per10k": 1.7916934071559953,
+  "enables": [],
+  "gdp_pct": 2.7387062210417232,
+  "per10k": 2.7387062210417232,
   "steps": [
    [
     "textile_mill",
     "pm_sewing_machines",
     545,
     4.27,
-    0.971
+    1.256
    ],
    [
     "furniture_manufactory",
     "pm_mechanized_workshops",
     657,
     2.45,
-    0.725
+    1.029
+   ],
+   [
+    "economies of scale cap",
+    "20-30",
+    0.338
    ],
    [
     "coffee_plantation",
     "coffee_plantation_wet_process_mechanical",
     424,
     0.3,
-    0.056
+    0.069
    ],
    [
     "coffee_plantation",
     "coffee_plantation_mechanical_drying",
     303,
     0.3,
-    0.04
+    0.046
    ]
   ],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 4.64858245983236,
+  "per10k_spain": 4.64858245983236,
+  "steps_spain": [
+   [
+    "economies of scale cap",
+    "20-30",
+    2.457
+   ],
+   [
+    "textile_mill",
+    "pm_sewing_machines",
+    545,
+    2.99,
+    0.879
+   ],
+   [
+    "furniture_manufactory",
+    "pm_mechanized_workshops",
+    657,
+    1.96,
+    0.823
+   ],
+   [
+    "coffee_plantation",
+    "coffee_plantation_wet_process_mechanical",
+    424,
+    1.25,
+    0.293
+   ],
+   [
+    "coffee_plantation",
+    "coffee_plantation_mechanical_drying",
+    303,
+    1.25,
+    0.197
+   ]
+  ]
  },
  {
   "tech": "mechanical_tools",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 2.977434331293525,
-  "per10k": 2.977434331293525,
+  "enables": [],
+  "gdp_pct": 4.437240094542794,
+  "per10k": 4.437240094542794,
   "steps": [
    [
     "tooling_workshop",
     "pm_steel",
     1295,
     3.38,
-    1.393
+    2.371
    ],
    [
     "paper_mill",
     "pm_sulfite_pulping",
     622,
     2.72,
-    0.763
+    1.061
    ],
    [
     "livestock_ranch",
     "pm_slaughterhouses",
     142,
     2.73,
-    0.584
+    0.743
    ],
    [
     "furniture_manufactory",
     "pm_precision_tools",
     215,
     2.45,
-    0.237
+    0.262
    ],
    [
     "coffee_plantation",
@@ -667,142 +1051,265 @@
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 9.251373187734085,
+  "per10k_spain": 9.251373187734085,
+  "steps_spain": [
+   [
+    "tooling_workshop",
+    "pm_steel",
+    1295,
+    10.54,
+    7.395
+   ],
+   [
+    "paper_mill",
+    "pm_sulfite_pulping",
+    622,
+    2.73,
+    1.064
+   ],
+   [
+    "livestock_ranch",
+    "pm_slaughterhouses",
+    142,
+    2.14,
+    0.583
+   ],
+   [
+    "furniture_manufactory",
+    "pm_precision_tools",
+    215,
+    1.96,
+    0.21
+   ],
+   [
+    "coffee_plantation",
+    "coffee_plantation_wet_process_manual",
+    1,
+    1.25,
+    0.001
+   ]
+  ]
  },
  {
   "tech": "improved_fertilizer",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.6137674418770017,
-  "per10k": 0.4910139535016014,
+  "enables": [],
+  "gdp_pct": 0.9336887896497765,
+  "per10k": 0.7469510317198212,
   "steps": [
    [
     "chemical_plant",
     "pm_improved_fertilizer",
     965,
-    0.6,
-    0.249
+    0.63,
+    0.451
    ],
    [
     "wheat_farm",
     "pm_fertilization",
     131,
-    1.12,
-    0.225
+    1.2,
+    0.303
    ],
    [
     "rye_farm",
     "pm_fertilization",
     131,
-    0.47,
-    0.095
+    0.53,
+    0.134
    ],
    [
     "rice_farm",
     "pm_fertilization_building_rice_farm",
     159,
-    0.18,
-    0.031
+    0.2,
+    0.041
    ],
    [
     "millet_farm",
     "pm_fertilization",
     131,
-    0.05,
-    0.01
+    0.02,
+    0.004
+   ]
+  ],
+  "unlocks": [],
+  "auto": 0,
+  "gdp_pct_spain": 0.48608477728608634,
+  "per10k_spain": 0.3888678218288691,
+  "steps_spain": [
+   [
+    "chemical_plant",
+    "pm_improved_fertilizer",
+    965,
+    0.36,
+    0.256
+   ],
+   [
+    "wheat_farm",
+    "pm_fertilization",
+    131,
+    0.45,
+    0.113
+   ],
+   [
+    "millet_farm",
+    "pm_fertilization",
+    131,
+    0.29,
+    0.073
    ],
    [
     "maize_farm",
     "pm_fertilization",
     131,
-    0.02,
-    0.003
+    0.14,
+    0.034
+   ],
+   [
+    "rice_farm",
+    "pm_fertilization_building_rice_farm",
+    159,
+    0.05,
+    0.01
    ]
-  ],
-  "unlocks": [],
-  "auto": 0,
-  "enables": [],
-  "category": "production"
+  ]
  },
  {
   "tech": "steam_donkey",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 7,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "dynamite",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.7157784263429933,
-  "per10k": 0.5726227410743946,
+  "enables": [],
+  "gdp_pct": 0.8631127170583026,
+  "per10k": 0.6904901736466421,
   "steps": [
    [
     "explosives_factory",
     "pm_vacuum_evaporation",
     627,
-    1.12,
-    0.275
+    1.19,
+    0.383
    ],
    [
     "coal_mine",
     "pm_dynamite_building_coal_mine",
     38,
-    7.83,
-    0.184
-   ],
-   [
-    "iron_mine",
-    "pm_dynamite_building_iron_mine",
-    26,
-    4.77,
-    0.083
-   ],
-   [
-    "sulfur_mine",
-    "pm_dynamite_building_sulfur_mine",
-    185,
-    0.75,
-    0.065
-   ],
-   [
-    "gold_mine",
-    "pm_dynamite_building_gold_mine",
-    200,
-    0.52,
-    0.06
+    7.98,
+    0.193
    ],
    [
     "munition_plant",
     "pm_explosive_shells",
     738,
     0.1,
-    0.044
+    0.08
+   ],
+   [
+    "iron_mine",
+    "pm_dynamite_building_iron_mine",
+    26,
+    4.17,
+    0.074
+   ],
+   [
+    "sulfur_mine",
+    "pm_dynamite_building_sulfur_mine",
+    185,
+    0.68,
+    0.065
+   ],
+   [
+    "gold_mine",
+    "pm_dynamite_building_gold_mine",
+    200,
+    0.5,
+    0.065
    ],
    [
     "lead_mine",
     "pm_dynamite_building_lead_mine",
     24,
-    0.3,
-    0.005
+    0.25,
+    0.004
    ]
   ],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.8365846701807426,
+  "per10k_spain": 0.669267736144594,
+  "steps_spain": [
+   [
+    "explosives_factory",
+    "pm_vacuum_evaporation",
+    627,
+    0.63,
+    0.203
+   ],
+   [
+    "iron_mine",
+    "pm_dynamite_building_iron_mine",
+    26,
+    9.5,
+    0.168
+   ],
+   [
+    "coal_mine",
+    "pm_dynamite_building_coal_mine",
+    38,
+    6.62,
+    0.16
+   ],
+   [
+    "sulfur_mine",
+    "pm_dynamite_building_sulfur_mine",
+    185,
+    1.34,
+    0.128
+   ],
+   [
+    "gold_mine",
+    "pm_dynamite_building_gold_mine",
+    200,
+    0.69,
+    0.09
+   ],
+   [
+    "munition_plant",
+    "pm_explosive_shells",
+    738,
+    0.1,
+    0.078
+   ],
+   [
+    "lead_mine",
+    "pm_dynamite_building_lead_mine",
+    24,
+    0.66,
+    0.011
+   ]
+  ]
  },
  {
   "tech": "rubber_mastication",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -810,137 +1317,205 @@
    "rubber_plantation"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "rotary_valve_engine",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.07632330808245016,
-  "per10k": 0.06105864646596013,
+  "enables": [],
+  "gdp_pct": 0.10131645838556302,
+  "per10k": 0.08105316670845042,
   "steps": [
    [
     "sugar_plantation",
     "centrifugal_machine_sugar",
     313,
-    0.35,
-    0.076
+    0.36,
+    0.101
    ]
   ],
   "unlocks": [],
   "auto": 8,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.06901927749079381,
+  "per10k_spain": 0.05521542199263505,
+  "steps_spain": [
+   [
+    "sugar_plantation",
+    "centrifugal_machine_sugar",
+    313,
+    0.25,
+    0.069
+   ]
+  ]
  },
  {
   "tech": "reinforced_concrete",
   "era": 3,
   "cost": 12500.0,
+  "enables": [
+   "building_construction_sector_throughput_add 0.15"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "building_construction_sector_throughput_add 0.15"
-  ],
-  "category": "production"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "threshing_machine",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 5,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "pumpjacks",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 3.8965151031345715,
-  "per10k": 3.1172120825076575,
+  "enables": [],
+  "gdp_pct": 6.185797775746591,
+  "per10k": 4.948638220597273,
   "steps": [
    [
     "silk_plantation",
     "automatic_irrigation_building_silk_plantation",
     637,
-    2.47,
-    1.255
+    2.38,
+    2.471
    ],
    [
     "tea_plantation",
     "automatic_irrigation_building_tea_plantation",
     315,
-    3.55,
-    0.974
+    4.0,
+    1.509
    ],
    [
     "opium_plantation",
     "automatic_irrigation_building_opium_plantation",
     404,
-    1.72,
-    0.58
+    1.93,
+    0.985
    ],
    [
     "cotton_plantation",
     "automatic_irrigation_building_cotton_plantation",
     197,
-    2.33,
-    0.483
+    2.36,
+    0.616
    ],
    [
     "tobacco_plantation",
     "automatic_irrigation_building_tobacco_plantation",
     101,
-    5.86,
-    0.354
+    5.08,
+    0.327
    ],
    [
     "rubber_plantation",
     "automatic_irrigation_building_rubber_plantation",
     365,
-    0.23,
-    0.074
-   ],
-   [
-    "dye_plantation",
-    "automatic_irrigation_building_dye_plantation",
-    137,
-    0.57,
-    0.066
+    0.2,
+    0.095
    ],
    [
     "sugar_plantation",
     "automatic_irrigation_building_sugar_plantation",
     247,
-    0.35,
-    0.06
+    0.36,
+    0.075
    ],
    [
     "vineyard",
     "automatic_irrigation_building_vineyard",
     28,
-    0.8,
-    0.051
+    0.81,
+    0.055
+   ],
+   [
+    "dye_plantation",
+    "automatic_irrigation_building_dye_plantation",
+    137,
+    0.4,
+    0.052
    ]
   ],
   "unlocks": [
    "oil_rig"
   ],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 5.139097004074371,
+  "per10k_spain": 4.111277603259497,
+  "steps_spain": [
+   [
+    "silk_plantation",
+    "automatic_irrigation_building_silk_plantation",
+    637,
+    3.11,
+    3.222
+   ],
+   [
+    "tobacco_plantation",
+    "automatic_irrigation_building_tobacco_plantation",
+    101,
+    12.03,
+    0.774
+   ],
+   [
+    "cotton_plantation",
+    "automatic_irrigation_building_cotton_plantation",
+    197,
+    2.11,
+    0.553
+   ],
+   [
+    "dye_plantation",
+    "automatic_irrigation_building_dye_plantation",
+    137,
+    1.97,
+    0.257
+   ],
+   [
+    "rubber_plantation",
+    "automatic_irrigation_building_rubber_plantation",
+    365,
+    0.48,
+    0.233
+   ],
+   [
+    "sugar_plantation",
+    "automatic_irrigation_building_sugar_plantation",
+    247,
+    0.25,
+    0.051
+   ],
+   [
+    "vineyard",
+    "automatic_irrigation_building_vineyard",
+    28,
+    0.71,
+    0.048
+   ]
+  ]
  },
  {
   "tech": "aniline",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -948,334 +1523,468 @@
    "synthetics_plant"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "open_hearth_process",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.6833076441956007,
-  "per10k": 0.5466461153564806,
+  "enables": [],
+  "gdp_pct": 0.8003984763416608,
+  "per10k": 0.6403187810733287,
   "steps": [
    [
     "steel_mill",
     "pm_open_hearth_process",
     472,
-    3.03,
-    0.683
+    2.75,
+    0.8
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 1.5341986922932715,
+  "per10k_spain": 1.2273589538346172,
+  "steps_spain": [
+   [
+    "steel_mill",
+    "pm_open_hearth_process",
+    472,
+    5.28,
+    1.534
+   ]
+  ]
  },
  {
   "tech": "vulcanization",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 2.5830065484972953,
-  "per10k": 2.066405238797836,
+  "enables": [],
+  "gdp_pct": 3.7188192788350003,
+  "per10k": 2.9750554230680004,
   "steps": [
    [
     "tooling_workshop",
     "pm_rubber_grips",
     994,
-    6.75,
-    2.463
+    6.28,
+    3.605
    ],
    [
     "textile_mill",
     "pm_elastics",
     180,
-    1.43,
-    0.12
+    1.24,
+    0.113
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 6.3258238205041755,
+  "per10k_spain": 5.060659056403341,
+  "steps_spain": [
+   [
+    "tooling_workshop",
+    "pm_rubber_grips",
+    994,
+    10.54,
+    6.052
+   ],
+   [
+    "textile_mill",
+    "pm_elastics",
+    180,
+    2.99,
+    0.274
+   ]
+  ]
  },
  {
   "tech": "vacuum_canning",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.22338185624781515,
-  "per10k": 0.1787054849982521,
+  "enables": [],
+  "gdp_pct": 0.28708818620361165,
+  "per10k": 0.22967054896288933,
   "steps": [
    [
     "food_industry",
     "pm_vacuum_canning",
     468,
-    1.5,
-    0.223
+    1.64,
+    0.287
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.06485834807770084,
+  "per10k_spain": 0.051886678462160676,
+  "steps_spain": [
+   [
+    "food_industry",
+    "pm_vacuum_canning",
+    468,
+    0.37,
+    0.065
+   ]
+  ]
  },
  {
   "tech": "shift_work",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0,
-  "per10k": 0.0,
-  "steps": [],
+  "enables": [],
+  "gdp_pct": 3.291593693815519,
+  "per10k": 2.6332749550524155,
+  "steps": [
+   [
+    "economies of scale cap",
+    "30-50",
+    3.292
+   ]
+  ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 3.221211757527007,
+  "per10k_spain": 2.5769694060216057,
+  "steps_spain": [
+   [
+    "economies of scale cap",
+    "30-50",
+    3.221
+   ]
+  ]
  },
  {
   "tech": "steel_railway_cars",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "electrical_generation",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 2.3890777598557116,
-  "per10k": 1.9112622078845691,
+  "enables": [],
+  "gdp_pct": 2.851764980621294,
+  "per10k": 2.2814119844970353,
   "steps": [
    [
     "tobacco_plantation",
     "electric_rollers",
     388,
-    5.86,
-    1.359
+    5.08,
+    1.537
    ],
    [
     "logging_camp",
     "pm_electric_saw_mills",
     469,
-    3.61,
-    1.03
+    3.29,
+    1.315
    ]
   ],
   "unlocks": [
    "power_plant"
   ],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 6.085111322320811,
+  "per10k_spain": 4.86808905785665,
+  "steps_spain": [
+   [
+    "tobacco_plantation",
+    "electric_rollers",
+    388,
+    12.03,
+    3.637
+   ],
+   [
+    "logging_camp",
+    "pm_electric_saw_mills",
+    469,
+    6.13,
+    2.448
+   ]
+  ]
  },
  {
   "tech": "mechanized_farming",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 1.0683605926945103,
-  "per10k": 0.7122403951296735,
+  "enables": [],
+  "gdp_pct": 1.3195499428116455,
+  "per10k": 0.8796999618744304,
   "steps": [
    [
     "livestock_ranch",
     "pm_mechanized_slaughtering",
     175,
-    3.59,
-    0.57
+    3.77,
+    0.711
    ],
    [
     "livestock_ranch",
     "pm_intensive_grazing_ranch",
     153,
-    3.59,
-    0.499
+    3.77,
+    0.608
    ]
   ],
   "unlocks": [],
   "auto": 4,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.7480875301924563,
+  "per10k_spain": 0.4987250201283042,
+  "steps_spain": [
+   [
+    "livestock_ranch",
+    "pm_mechanized_slaughtering",
+    175,
+    2.14,
+    0.403
+   ],
+   [
+    "livestock_ranch",
+    "pm_intensive_grazing_ranch",
+    153,
+    2.14,
+    0.345
+   ]
+  ]
  },
  {
   "tech": "art_silk",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.0070797277319837384,
-  "per10k": 0.004719818487989159,
+  "enables": [],
+  "gdp_pct": 0.014964760009585928,
+  "per10k": 0.009976506673057287,
   "steps": [
    [
     "synthetics_plant",
     "pm_rayon",
     671,
     0.02,
-    0.007
+    0.015
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "automatic_bottle_blowers",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "conveyors",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.03434768811579715,
-  "per10k": 0.02289845874386477,
+  "enables": [],
+  "gdp_pct": 0.03156868809729904,
+  "per10k": 0.02104579206486603,
   "steps": [
    [
     "tooling_workshop",
     "pm_assembly_lines_building_tooling_workshop",
     6,
-    6.75,
-    0.015
+    6.28,
+    0.014
    ],
    [
     "motor_industry",
     "pm_assembly_lines_building_motor_industry",
     21,
-    1.65,
+    1.55,
     0.011
    ],
    [
     "furniture_manufactory",
     "pm_assembly_lines_building_furniture_manufactory",
     21,
-    0.87,
-    0.008
+    0.74,
+    0.007
    ]
   ],
   "unlocks": [],
   "auto": 4,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.05823041043295064,
+  "per10k_spain": 0.03882027362196709,
+  "steps_spain": [
+   [
+    "tooling_workshop",
+    "pm_assembly_lines_building_tooling_workshop",
+    6,
+    10.54,
+    0.024
+   ],
+   [
+    "furniture_manufactory",
+    "pm_assembly_lines_building_furniture_manufactory",
+    21,
+    1.96,
+    0.018
+   ],
+   [
+    "motor_industry",
+    "pm_assembly_lines_building_motor_industry",
+    21,
+    2.43,
+    0.017
+   ]
+  ]
  },
  {
   "tech": "pasteurization",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 3,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "electric_railway",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.8728066073094858,
-  "per10k": 0.5818710715396572,
+  "enables": [],
+  "gdp_pct": 1.7421274220105598,
+  "per10k": 1.1614182813403733,
   "steps": [
    [
     "motor_industry",
     "pm_electric_engines",
     1583,
-    1.65,
-    0.873
+    1.55,
+    1.742
    ]
   ],
   "unlocks": [],
   "auto": 3,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 2.7268577093002824,
+  "per10k_spain": 1.8179051395335215,
+  "steps_spain": [
+   [
+    "motor_industry",
+    "pm_electric_engines",
+    1583,
+    2.43,
+    2.727
+   ]
+  ]
  },
  {
   "tech": "combustion_engine",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.02975051339275838,
-  "per10k": 0.019833675595172254,
+  "enables": [],
+  "gdp_pct": 0.05262649088675515,
+  "per10k": 0.035084327257836764,
   "steps": [
    [
     "oil_rig",
     "pm_combustion_derricks",
     1348,
-    0.06,
-    0.03
+    0.05,
+    0.053
    ]
   ],
   "unlocks": [
    "automotive_industry"
   ],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.10981441297882626,
+  "per10k_spain": 0.07320960865255084,
+  "steps_spain": [
+   [
+    "oil_rig",
+    "pm_combustion_derricks",
+    1348,
+    0.11,
+    0.11
+   ]
+  ]
  },
  {
   "tech": "pneumatic_tools",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "building_construction_sector_throughput_add 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "building_construction_sector_throughput_add 0.1"
-  ],
-  "category": "production"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "nitrogen_fixation",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.4778043093295048,
-  "per10k": 0.3185362062196699,
+  "enables": [],
+  "gdp_pct": 0.6448811587842521,
+  "per10k": 0.4299207725228347,
   "steps": [
-   [
-    "wheat_farm",
-    "pm_chemical_fertilizer",
-    131,
-    1.12,
-    0.187
-   ],
    [
     "chemical_plant",
     "pm_nitrogen_fixation",
     950,
-    0.6,
-    0.174
+    0.63,
+    0.258
+   ],
+   [
+    "wheat_farm",
+    "pm_chemical_fertilizer",
+    131,
+    1.2,
+    0.242
    ],
    [
     "rye_farm",
     "pm_chemical_fertilizer",
     131,
-    0.47,
-    0.079
+    0.53,
+    0.107
    ],
    [
     "rice_farm",
     "pm_chemical_fertilizer_building_rice_farm",
     159,
-    0.18,
-    0.027
+    0.2,
+    0.034
    ],
    [
     "millet_farm",
-    "pm_chemical_fertilizer",
-    131,
-    0.05,
-    0.008
-   ],
-   [
-    "maize_farm",
     "pm_chemical_fertilizer",
     131,
     0.02,
@@ -1284,36 +1993,89 @@
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.3305463976277305,
+  "per10k_spain": 0.2203642650851537,
+  "steps_spain": [
+   [
+    "chemical_plant",
+    "pm_nitrogen_fixation",
+    950,
+    0.36,
+    0.147
+   ],
+   [
+    "wheat_farm",
+    "pm_chemical_fertilizer",
+    131,
+    0.45,
+    0.09
+   ],
+   [
+    "millet_farm",
+    "pm_chemical_fertilizer",
+    131,
+    0.29,
+    0.059
+   ],
+   [
+    "maize_farm",
+    "pm_chemical_fertilizer",
+    131,
+    0.14,
+    0.027
+   ],
+   [
+    "rice_farm",
+    "pm_chemical_fertilizer_building_rice_farm",
+    159,
+    0.05,
+    0.008
+   ]
+  ]
  },
  {
   "tech": "electric_arc_process",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.4715080249847321,
-  "per10k": 0.3143386833231547,
+  "enables": [],
+  "gdp_pct": 0.5066554587411575,
+  "per10k": 0.3377703058274383,
   "steps": [
    [
     "steel_mill",
     "pm_electric_arc_process",
     385,
-    3.03,
-    0.472
+    2.75,
+    0.507
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.9711539504632019,
+  "per10k_spain": 0.6474359669754679,
+  "steps_spain": [
+   [
+    "steel_mill",
+    "pm_electric_arc_process",
+    385,
+    5.28,
+    0.971
+   ]
+  ]
  },
  {
   "tech": "steam_turbine",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 4.190993856721497e-06,
-  "per10k": 2.793995904480998e-06,
-  "steps": [
+  "enables": [],
+  "gdp_pct": 0,
+  "per10k": 0.0,
+  "steps": [],
+  "unlocks": [],
+  "auto": 0,
+  "gdp_pct_spain": 7.286087740303295e-05,
+  "per10k_spain": 4.857391826868864e-05,
+  "steps_spain": [
    [
     "power_plant",
     "pm_coal-fired_plant",
@@ -1321,75 +2083,101 @@
     0.0,
     0.0
    ]
-  ],
-  "unlocks": [],
-  "auto": 0,
-  "enables": [],
-  "category": "production"
+  ]
  },
  {
   "tech": "plastics",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.5302481733617246,
-  "per10k": 0.3534987822411498,
+  "enables": [],
+  "gdp_pct": 0.9535801472858368,
+  "per10k": 0.6357200981905579,
   "steps": [
    [
     "glassworks",
     "pm_houseware_plastics",
     1886,
-    1.31,
-    0.53
+    1.4,
+    0.954
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.3867719484958449,
+  "per10k_spain": 0.2578479656638966,
+  "steps_spain": [
+   [
+    "glassworks",
+    "pm_houseware_plastics",
+    1886,
+    0.57,
+    0.387
+   ]
+  ]
  },
  {
   "tech": "electrical_capacitors",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.562620322290679,
-  "per10k": 0.37508021486045273,
+  "enables": [],
+  "gdp_pct": 0.7415888045044562,
+  "per10k": 0.49439253633630414,
   "steps": [
    [
     "explosives_factory",
     "pm_brine_electrolysis",
     1111,
-    1.12,
-    0.34
+    1.19,
+    0.513
    ],
    [
     "textile_mill",
     "pm_electric_sewing_machines",
     395,
-    1.43,
-    0.223
+    1.24,
+    0.228
    ]
   ],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.8227224499674659,
+  "per10k_spain": 0.548481633311644,
+  "steps_spain": [
+   [
+    "textile_mill",
+    "pm_electric_sewing_machines",
+    395,
+    2.99,
+    0.551
+   ],
+   [
+    "explosives_factory",
+    "pm_brine_electrolysis",
+    1111,
+    0.63,
+    0.271
+   ]
+  ]
  },
  {
   "tech": "radio",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "telephone",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -1397,40 +2185,51 @@
    "electrics_industry"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "dough_rollers",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "flash_freezing",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 2,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "oil_turbine",
   "era": 5,
   "cost": 17500.0,
-  "gdp_pct": 4.204218483365728e-06,
-  "per10k": 2.4024105619232733e-06,
-  "steps": [
+  "enables": [],
+  "gdp_pct": 0,
+  "per10k": 0.0,
+  "steps": [],
+  "unlocks": [],
+  "auto": 0,
+  "gdp_pct_spain": 7.330630212572222e-05,
+  "per10k_spain": 4.18893155004127e-05,
+  "steps_spain": [
    [
     "power_plant",
     "pm_oil-fired_plant",
@@ -1438,112 +2237,173 @@
     0.0,
     0.0
    ]
-  ],
-  "unlocks": [],
-  "auto": 0,
-  "enables": [],
-  "category": "production"
+  ]
  },
  {
   "tech": "arc_welding",
   "era": 5,
   "cost": 17500.0,
-  "gdp_pct": 0.8835377341709783,
-  "per10k": 0.504878705240559,
+  "enables": [
+   "country_ship_group_capital_ships_construction_progress_max_add 20"
+  ],
+  "gdp_pct": 1.212972906222796,
+  "per10k": 0.693127374984455,
   "steps": [
    [
     "shipyard",
     "pm_arc_welding_shipbuilding",
     371,
-    3.83,
-    0.884
+    4.05,
+    1.213
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_ship_group_capital_ships_construction_progress_max_add 20"
-  ],
-  "category": "production"
+  "gdp_pct_spain": 0.6298994045357293,
+  "per10k_spain": 0.3599425168775596,
+  "steps_spain": [
+   [
+    "shipyard",
+    "pm_arc_welding_shipbuilding",
+    371,
+    2.1,
+    0.63
+   ]
+  ]
  },
  {
   "tech": "compression_ignition",
   "era": 5,
   "cost": 17500.0,
-  "gdp_pct": 5.414819696438499,
-  "per10k": 3.0941826836791426,
+  "enables": [],
+  "gdp_pct": 7.886345078295053,
+  "per10k": 4.506482901882887,
   "steps": [
    [
     "coal_mine",
     "pm_diesel_pump_building_coal_mine",
     838,
-    7.83,
-    2.673
+    7.98,
+    4.136
    ],
    [
     "iron_mine",
     "pm_diesel_pump_building_iron_mine",
     738,
-    4.77,
-    1.576
+    4.17,
+    2.061
    ],
    [
     "motor_industry",
     "pm_diesel_engines",
     1748,
-    1.65,
-    0.609
+    1.55,
+    0.907
    ],
    [
     "sulfur_mine",
     "pm_diesel_pump_building_sulfur_mine",
     1301,
-    0.75,
-    0.285
+    0.68,
+    0.414
    ],
    [
     "gold_mine",
     "pm_diesel_pump_building_gold_mine",
     832,
-    0.52,
-    0.168
+    0.5,
+    0.238
    ],
    [
     "lead_mine",
     "pm_diesel_pump_building_lead_mine",
     736,
-    0.3,
-    0.1
+    0.25,
+    0.127
    ],
    [
     "copper_mine",
     "pm_diesel_pump_building_copper_mine",
     688,
-    0.01,
-    0.006
+    0.0,
+    0.003
    ]
   ],
   "unlocks": [],
   "auto": 4,
-  "enables": [],
-  "category": "production"
+  "gdp_pct_spain": 11.082533582231665,
+  "per10k_spain": 6.332876332703808,
+  "steps_spain": [
+   [
+    "iron_mine",
+    "pm_diesel_pump_building_iron_mine",
+    738,
+    9.5,
+    4.692
+   ],
+   [
+    "coal_mine",
+    "pm_diesel_pump_building_coal_mine",
+    838,
+    6.62,
+    3.43
+   ],
+   [
+    "motor_industry",
+    "pm_diesel_engines",
+    1748,
+    2.43,
+    1.42
+   ],
+   [
+    "sulfur_mine",
+    "pm_diesel_pump_building_sulfur_mine",
+    1301,
+    1.34,
+    0.821
+   ],
+   [
+    "lead_mine",
+    "pm_diesel_pump_building_lead_mine",
+    736,
+    0.66,
+    0.331
+   ],
+   [
+    "gold_mine",
+    "pm_diesel_pump_building_gold_mine",
+    832,
+    0.69,
+    0.329
+   ],
+   [
+    "copper_mine",
+    "pm_diesel_pump_building_copper_mine",
+    688,
+    0.1,
+    0.06
+   ]
+  ]
  },
  {
   "tech": "standing_army",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "navigation",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -1552,37 +2412,43 @@
    "whaling_station"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "drydocks",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mandatory_service",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "gunsmithing",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -1591,168 +2457,215 @@
    "artillery_foundry"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "artillery",
   "era": 1,
   "cost": 7500.0,
-  "gdp_pct": 0.02178376564698749,
-  "per10k": 0.02904502086264999,
+  "enables": [],
+  "gdp_pct": 0.02589834405535754,
+  "per10k": 0.03453112540714339,
   "steps": [
    [
     "artillery_foundry",
     "pm_bronze_cannons",
     172,
     0.14,
-    0.022
+    0.026
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.004091083641422472,
+  "per10k_spain": 0.005454778188563296,
+  "steps_spain": [
+   [
+    "artillery_foundry",
+    "pm_bronze_cannons",
+    172,
+    0.02,
+    0.004
+   ]
+  ]
  },
  {
   "tech": "military_drill",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "napoleonic_warfare",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "admiralty",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "army_reserves",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "line_infantry",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "paddle_steamer",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "field_works",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "logistics",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "triage",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "shell_gun",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.08563450041938442,
-  "per10k": 0.0856345004193844,
+  "enables": [],
+  "gdp_pct": 0.12017415335184664,
+  "per10k": 0.12017415335184664,
   "steps": [
    [
     "artillery_foundry",
     "pm_smoothbores",
     631,
     0.16,
-    0.052
+    0.078
    ],
    [
     "artillery_foundry",
     "pm_bronze_smoothbores",
     402,
     0.16,
-    0.033
+    0.042
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.01638794944150986,
+  "per10k_spain": 0.01638794944150986,
+  "steps_spain": [
+   [
+    "artillery_foundry",
+    "pm_smoothbores",
+    631,
+    0.02,
+    0.011
+   ],
+   [
+    "artillery_foundry",
+    "pm_bronze_smoothbores",
+    402,
+    0.02,
+    0.006
+   ]
+  ]
  },
  {
   "tech": "percussion_cap",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
@@ -1760,978 +2673,1183 @@
    "munition_plant"
   ],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "rifling",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.6420152576537105,
-  "per10k": 0.6420152576537105,
+  "enables": [],
+  "gdp_pct": 1.4322408561405071,
+  "per10k": 1.4322408561405071,
   "steps": [
    [
     "arms_industry",
     "pm_rifles",
     1061,
     1.16,
-    0.642
+    1.432
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.6582045638839586,
+  "per10k_spain": 0.6582045638839586,
+  "steps_spain": [
+   [
+    "arms_industry",
+    "pm_rifles",
+    1061,
+    0.53,
+    0.658
+   ]
+  ]
  },
  {
   "tech": "general_staff",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "screw_frigate",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0.40012676214199094,
-  "per10k": 0.40012676214199094,
+  "enables": [],
+  "gdp_pct": 0.6641871619718595,
+  "per10k": 0.6641871619718595,
   "steps": [
    [
     "shipyard",
     "pm_complex_shipbuilding",
     568,
     1.01,
-    0.4
+    0.664
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 1.3878142617380904,
+  "per10k_spain": 1.3878142617380904,
+  "steps_spain": [
+   [
+    "shipyard",
+    "pm_complex_shipbuilding",
+    568,
+    2.1,
+    1.388
+   ]
+  ]
  },
  {
   "tech": "power_of_the_purse",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "hydraulic_cranes",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "modern_nursing",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "enlistment_offices",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "electric_telegraph",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "military_statistics",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "repeaters",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.16862498777356424,
-  "per10k": 0.1348999902188514,
+  "enables": [],
+  "gdp_pct": 0.21339087730978204,
+  "per10k": 0.17071270184782564,
   "steps": [
    [
     "arms_industry",
     "pm_repeaters",
     255,
-    1.04,
-    0.169
+    1.11,
+    0.213
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.10310348955374536,
+  "per10k_spain": 0.0824827916429963,
+  "steps_spain": [
+   [
+    "arms_industry",
+    "pm_repeaters",
+    255,
+    0.53,
+    0.103
+   ]
+  ]
  },
  {
   "tech": "breech_loading_artillery",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 0.05987332153661206,
-  "per10k": 0.047898657229289654,
+  "enables": [],
+  "gdp_pct": 0.1023536803323884,
+  "per10k": 0.08188294426591072,
   "steps": [
    [
     "artillery_foundry",
     "pm_breech_loaders",
     583,
-    0.17,
-    0.06
+    0.19,
+    0.102
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.011724594186346653,
+  "per10k_spain": 0.009379675349077321,
+  "steps_spain": [
+   [
+    "artillery_foundry",
+    "pm_breech_loaders",
+    583,
+    0.02,
+    0.012
+   ]
+  ]
  },
  {
   "tech": "handcranked_machine_gun",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "self_propelled_torpedoes",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "monitor_tech",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "ironclad_tech",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "jeune_ecole",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "floating_harbor",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "gantry_cranes",
   "era": 3,
   "cost": 12500.0,
-  "gdp_pct": 1.0666348312758422,
-  "per10k": 0.8533078650206738,
+  "enables": [],
+  "gdp_pct": 1.6399474089523327,
+  "per10k": 1.311957927161866,
   "steps": [
    [
     "fishing_wharf",
     "pm_steam_trawlers",
     416,
-    2.78,
-    0.998
+    2.74,
+    1.536
    ],
    [
     "whaling_station",
     "pm_steam_whaling_ships",
     303,
-    0.25,
-    0.069
+    0.27,
+    0.104
    ]
   ],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 1.7516186955144077,
+  "per10k_spain": 1.4012949564115262,
+  "steps_spain": [
+   [
+    "fishing_wharf",
+    "pm_steam_trawlers",
+    416,
+    3.08,
+    1.729
+   ],
+   [
+    "whaling_station",
+    "pm_steam_whaling_ships",
+    303,
+    0.06,
+    0.022
+   ]
+  ]
  },
  {
   "tech": "trench_works",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "war_propaganda",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "wargaming",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "defense_in_depth",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "bolt_action_rifles",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.34199752123159316,
-  "per10k": 0.2279983474877288,
+  "enables": [],
+  "gdp_pct": 0.5397949967598694,
+  "per10k": 0.3598633311732463,
   "steps": [
    [
     "arms_industry",
     "pm_bolt_action_rifles",
     771,
-    1.04,
-    0.342
+    1.11,
+    0.54
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.2608112798036842,
+  "per10k_spain": 0.17387418653578945,
+  "steps_spain": [
+   [
+    "arms_industry",
+    "pm_bolt_action_rifles",
+    771,
+    0.53,
+    0.261
+   ]
+  ]
  },
  {
   "tech": "automatic_machine_guns",
   "era": 4,
   "cost": 15000.0,
-  "gdp_pct": 0.03248447184611534,
-  "per10k": 0.021656314564076892,
+  "enables": [],
+  "gdp_pct": 0.0445104812171638,
+  "per10k": 0.029673654144775866,
   "steps": [
    [
     "artillery_foundry",
     "pm_recoiled_barrels",
     390,
-    0.17,
-    0.032
+    0.19,
+    0.045
    ]
   ],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.005098666971383077,
+  "per10k_spain": 0.003399111314255385,
+  "steps_spain": [
+   [
+    "artillery_foundry",
+    "pm_recoiled_barrels",
+    390,
+    0.02,
+    0.005
+   ]
+  ]
  },
  {
   "tech": "submarine",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "destroyer",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "pre_dreadnought_tech",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "dreadnought_tech",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "sea_lane_strategies",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "landing_craft",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "concrete_dockyards",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "nco_training",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "chemical_warfare",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "stormtroopers",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "concrete_fortifications",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mobile_armor",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "military_aviation",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0.0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 1,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0.0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "flamethrowers",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "carrier_tech",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "battleship_tech",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "battlefleet_tactics",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "military"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "urbanization",
   "era": 1,
   "cost": 7500.0,
+  "enables": [
+   "state_building_construction_sector_max_level_add 10",
+   "country_max_weekly_construction_progress_add 10"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_building_construction_sector_max_level_add 10",
-   "country_max_weekly_construction_progress_add 10"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "urban_planning",
   "era": 1,
   "cost": 7500.0,
+  "enables": [
+   "state_building_construction_sector_max_level_add 5",
+   "country_max_weekly_construction_progress_add 5"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_building_construction_sector_max_level_add 5",
-   "country_max_weekly_construction_progress_add 5"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "rationalism",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "tech_bureaucracy",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "currency_standards",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "democracy",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "romanticism",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "international_trade",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "centralization",
   "era": 1,
   "cost": 7500.0,
+  "enables": [
+   "state_tax_capacity_add 25"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_tax_capacity_add 25"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "corporate_charters",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "banking",
   "era": 1,
   "cost": 7500.0,
+  "enables": [
+   "country_minting_mult 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_minting_mult 0.1"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "academia",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "colonization",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "international_relations",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "law_enforcement",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "stock_exchange",
   "era": 1,
   "cost": 7500.0,
+  "enables": [
+   "state_market_access_price_impact 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_market_access_price_impact 0.1"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "medical_degrees",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mass_communication",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "empiricism",
   "era": 1,
   "cost": 7500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "egalitarianism",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "pharmaceuticals",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "modern_sewerage",
   "era": 2,
   "cost": 10000.0,
+  "enables": [
+   "state_building_construction_sector_max_level_add 5",
+   "country_max_weekly_construction_progress_add 5"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_building_construction_sector_max_level_add 5",
-   "country_max_weekly_construction_progress_add 5"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "quinine",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "organized_sports",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "central_archives",
   "era": 2,
   "cost": 10000.0,
+  "enables": [
+   "state_tax_capacity_add 25"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_tax_capacity_add 25"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "central_banking",
   "era": 2,
   "cost": 10000.0,
+  "enables": [
+   "country_minting_mult 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_minting_mult 0.1"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "joint_stock_companies",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "dialectics",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "psychiatry",
   "era": 2,
   "cost": 10000.0,
+  "enables": [
+   "state_bureaucracy_population_base_cost_factor_mult -0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_bureaucracy_population_base_cost_factor_mult -0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "realism",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "nationalism",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "labor_movement",
   "era": 2,
   "cost": 10000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "postal_savings",
   "era": 2,
   "cost": 10000.0,
-  "gdp_pct": 0,
-  "per10k": 0.0,
-  "steps": [],
-  "unlocks": [],
-  "auto": 0,
   "enables": [
    "state_farmers_investment_pool_efficiency_mult 0.15",
    "state_shopkeepers_investment_pool_efficiency_mult 0.15",
@@ -2739,408 +3857,477 @@
    "state_engineers_investment_pool_efficiency_mult 0.15",
    "state_machinists_investment_pool_efficiency_mult 0.15"
   ],
-  "category": "society"
+  "gdp_pct": 0,
+  "per10k": 0.0,
+  "steps": [],
+  "unlocks": [],
+  "auto": 0,
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "human_rights",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "feminism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "steel_frame_buildings",
   "era": 3,
   "cost": 12500.0,
+  "enables": [
+   "state_building_construction_sector_max_level_add 5",
+   "country_max_weekly_construction_progress_add 5"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_building_construction_sector_max_level_add 5",
-   "country_max_weekly_construction_progress_add 5"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "civilizing_mission",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "anarchism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "socialism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "corporatism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "pan-nationalism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mutual_funds",
   "era": 3,
   "cost": 12500.0,
+  "enables": [
+   "country_minting_mult 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_minting_mult 0.1"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "investment_banks",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "camera",
   "era": 3,
   "cost": 12500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "philosophical_pragmatism",
   "era": 3,
   "cost": 12500.0,
+  "enables": [
+   "state_bureaucracy_population_base_cost_factor_mult -0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_bureaucracy_population_base_cost_factor_mult -0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "identification_documents",
   "era": 3,
   "cost": 12500.0,
+  "enables": [
+   "state_tax_capacity_add 25"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_tax_capacity_add 25"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "elevator",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "state_building_construction_sector_max_level_add 5",
+   "country_max_weekly_construction_progress_add 5"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_building_construction_sector_max_level_add 5",
-   "country_max_weekly_construction_progress_add 5"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "zeppelins",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "state_market_access_price_impact 0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_market_access_price_impact 0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "malaria_prevention",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "central_planning",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "state_tax_capacity_add 25",
+   "country_government_dividends_efficiency_add 0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_tax_capacity_add 25",
-   "country_government_dividends_efficiency_add 0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "political_agitation",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "international_exchange_standards",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "country_minting_mult 0.1"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_minting_mult 0.1"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "corporate_management",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "psychoanalysis",
   "era": 4,
   "cost": 15000.0,
+  "enables": [
+   "state_bureaucracy_population_base_cost_factor_mult -0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_bureaucracy_population_base_cost_factor_mult -0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "film",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "multilateral_alliances",
   "era": 4,
   "cost": 15000.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mass_surveillance",
   "era": 5,
   "cost": 17500.0,
+  "enables": [
+   "state_tax_capacity_add 25"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_tax_capacity_add 25"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "antibiotics",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "mass_propaganda",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "modern_financial_instruments",
   "era": 5,
   "cost": 17500.0,
+  "enables": [
+   "country_minting_mult 0.1",
+   "country_government_dividends_efficiency_add 0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "country_minting_mult 0.1",
-   "country_government_dividends_efficiency_add 0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "macroeconomics",
   "era": 5,
   "cost": 17500.0,
+  "enables": [
+   "state_market_access_price_impact 0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_market_access_price_impact 0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "behaviorism",
   "era": 5,
   "cost": 17500.0,
+  "enables": [
+   "state_bureaucracy_population_base_cost_factor_mult -0.05"
+  ],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [
-   "state_bureaucracy_population_base_cost_factor_mult -0.05"
-  ],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "analytical_philosophy",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  },
  {
   "tech": "paved_roads",
   "era": 5,
   "cost": 17500.0,
+  "enables": [],
   "gdp_pct": 0,
   "per10k": 0.0,
   "steps": [],
   "unlocks": [],
   "auto": 0,
-  "enables": [],
-  "category": "society"
+  "gdp_pct_spain": 0,
+  "per10k_spain": 0.0,
+  "steps_spain": []
  }
 ]

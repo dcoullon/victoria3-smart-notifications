@@ -19,6 +19,12 @@ switches to the method it unlocks:
 
 Per research point: score / the era's tech cost x 10,000.
 
+Two weight sets: "ai" (AI economies, share set by tech era as below) and
+"spain" (Damien's 1885 Spain, the only player economy logged so far, used for
+every era). Economies of scale cap techs (mechanized workshops +10, shift work
++20) add the GDP the higher cap gives the buildings above it, from their real
+levels (pm_lens1.py).
+
 Mapping of tech eras to data [assumed]: era 1 techs use 1836 prices and
 shares, era 2 uses 1841, eras 3 to 5 use 1885 prices and 1883-85 shares
 (no mid-game data yet, so era 3 is the weakest estimate).
@@ -62,7 +68,12 @@ def tech_mods(t):
     return [(k, E.num(v)) for k, _, v in mods if k] if isinstance(mods, list) else []
 
 
-def score(buildings, prices_by_set, shares_by_set, crude=False):
+EOS_TECH = {"mechanized_workshops": "20-30", "shift_work": "30-50"}  # +10 then +20 levels of cap
+
+
+def score(buildings, prices_by_set, shares_by_set, crude=False, share_of_era=None, eos_gain=None):
+    """share_of_era(era) -> share set name; eos_gain[set][cap step] -> % GDP."""
+    share_of_era = share_of_era or (lambda e: ERA_DATA.get(e, ("1885", "1883-85"))[1])
     techs = defaultdict(lambda: dict(score=0.0, steps=[], unlocks=[], auto=0))
     ref = {}  # (set, building) -> best VA per level
     for ps, prices in prices_by_set.items():
@@ -81,7 +92,7 @@ def score(buildings, prices_by_set, shares_by_set, crude=False):
                     continue
                 for t in p["techs"]:
                     e = era_num(t)
-                    ps, ss = ERA_DATA.get(e, ("1885", "1883-85"))
+                    ps, ss = ERA_DATA.get(e, ("1885", "1883-85"))[0], share_of_era(e)
                     if crude:
                         ps, ss = "base", "equal"
                     prices = prices_by_set[ps]
@@ -102,7 +113,10 @@ def score(buildings, prices_by_set, shares_by_set, crude=False):
                     share = shares_by_set[ss].get(b, 0.0)
                     if va <= 0 or share <= 0:
                         continue
-                    gain = share * d / va
+                    # Relative to the building's GDP per level BEFORE the step:
+                    # the best combination minus this step's gain.
+                    before = va - d if va - d > 0 else va
+                    gain = share * d / before
                     techs[t]["score"] += gain
                     techs[t]["steps"].append((b, p["pm"], round(d), round(share * 100, 2), round(gain * 100, 3)))
     if not crude:
@@ -110,11 +124,17 @@ def score(buildings, prices_by_set, shares_by_set, crude=False):
             for k, v in tech_mods(t):
                 if k.startswith("building_") and k.endswith("_throughput_add"):
                     b = k[len("building_"):-len("_throughput_add")]
-                    ss = ERA_DATA.get(era_num(t), ("1885", "1883-85"))[1]
+                    ss = share_of_era(era_num(t))
                     share = shares_by_set[ss].get(b, 0.0)
                     if share and b != "construction_sector":
                         techs[t]["score"] += share * v
                         techs[t]["steps"].append((b, k, v, round(share * 100, 2), round(share * v * 100, 3)))
+        for t, step in EOS_TECH.items():
+            ss = share_of_era(era_num(t))
+            v = (eos_gain or {}).get(ss, {}).get(step, 0.0) / 100
+            if v:
+                techs[t]["score"] += v
+                techs[t]["steps"].append(("economies of scale cap", step, round(v * 100, 3)))
     return techs
 
 
@@ -147,25 +167,30 @@ def main():
         with contextlib.redirect_stdout(io.StringIO()):
             prices[label], _ = P.observed_prices(folder, date)
     lens = json.loads(LENS1.read_text(encoding="utf-8"))
+    eos = lens.pop("_eos_cap_gain_pct", {})
     shares = {era: {r["type"]: r["share"] for r in rows} for era, rows in lens.items()}
-    techs = score(buildings, prices, shares)
+    sets = {"ai": None, "spain": lambda e: "spain-1885"}
+    scored = {k: score(buildings, prices, shares, share_of_era=f, eos_gain=eos) for k, f in sets.items()}
     en = enablers()
     rows = []
     for t in g.techs:
-        v = techs.get(t, dict(score=0, steps=[], unlocks=[], auto=0))
         e = era_num(t)
         cost = g.era_cost.get(g.tech_era(t), 0)
-        rows.append(dict(tech=t, era=e, cost=cost, gdp_pct=v["score"] * 100,
-                         per10k=v["score"] * 100 / cost * 1e4 if cost else 0,
-                         steps=sorted(v["steps"], key=lambda s: -s[-1]), unlocks=v["unlocks"],
-                         auto=v["auto"], enables=en.get(t, []),
-                         category=g.techs[t] and E.get(g.techs[t], "category")))
+        r = dict(tech=t, era=e, cost=cost, enables=en.get(t, []))
+        for k, techs in scored.items():
+            v = techs.get(t, dict(score=0, steps=[], unlocks=[], auto=0))
+            sfx = "" if k == "ai" else "_" + k
+            r["gdp_pct" + sfx] = v["score"] * 100
+            r["per10k" + sfx] = v["score"] * 100 / cost * 1e4 if cost else 0
+            r["steps" + sfx] = sorted(v["steps"], key=lambda s: -s[-1])
+            r["unlocks"], r["auto"] = v["unlocks"], v["auto"]
+        rows.append(r)
     for e in range(1, 6):
         er = sorted([r for r in rows if r["era"] == e and r["gdp_pct"] > 0], key=lambda r: -r["gdp_pct"])
         print(f"\n==== era {e}: {len(er)} techs with a GDP score (prices {ERA_DATA[e][0]}, shares {ERA_DATA[e][1]})")
         for r in er[:10]:
             top = "; ".join(f"{s[0]} {s[-1]:.2f}" for s in r["steps"][:3])
-            print(f"  {r['tech']:<30} +{r['gdp_pct']:5.2f}% GDP  ({r['per10k']:.2f} per 10k RP)  {top}")
+            print(f"  {r['tech']:<30} AI +{r['gdp_pct']:5.2f}%  Spain +{r['gdp_pct_spain']:5.2f}%  ({r['per10k']:.2f} per 10k RP)  {top}")
         ub = [r for r in rows if r["era"] == e and r["unlocks"]]
         print("  unlock buildings: " + ", ".join(f"{r['tech']} ({', '.join(r['unlocks'])})" for r in ub))
         enb = [r for r in rows if r["era"] == e and r["enables"]]

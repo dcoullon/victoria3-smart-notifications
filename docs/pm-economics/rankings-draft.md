@@ -85,33 +85,36 @@ Bottom 3 of (1): gold field 0.00, power plant 0.96, synthetics plant 1.79.
 
 ### Overall, per research point
 
-| Rank | Tech | Era | GDP added | Per 10k research points | Mostly through |
-|---|---|---|---|---|---|
-| 1 | steelworking | 1 | +3.96% | 5.28 | logging camp, tooling workshop |
-| 2 | pumpjacks | 3 | +3.90% | 3.12 | silk plantation, tea plantation |
-| 3 | compression ignition | 5 | +5.41% | 3.09 | coal mine, iron mine |
-| 4 | mechanical tools | 2 | +2.98% | 2.98 | tooling workshop, paper mill |
-| 5 | vulcanization | 3 | +2.58% | 2.07 | tooling workshop, textile mill |
-| 6 | electrical generation | 3 | +2.39% | 1.91 | tobacco plantation, logging camp |
-| 7 | mechanized workshops | 2 | +1.79% | 1.79 | textile mill, furniture manufactory |
-| 8 | lathe | 1 | +1.26% | 1.68 | furniture manufactory, textile mill |
-| 9 | watertube boiler | 2 | +1.62% | 1.62 | iron mine, coal mine |
-| 10 | chemical bleaching | 2 | +1.43% | 1.43 | paper mill, glassworks |
-| 11 | nitroglycerin | 2 | +1.02% | 1.02 | iron mine, coal mine |
-| 12 | atmospheric engine | 2 | +0.98% | 0.98 | iron mine, coal mine |
-| 13 | gantry cranes | 3 | +1.07% | 0.85 | fishing wharf, whaling station |
-| 14 | mechanized farming | 4 | +1.07% | 0.71 | livestock ranch, livestock ranch |
-| 15 | cotton gin | 1 | +0.51% | 0.68 | cotton plantation |
+| Rank | Tech | Era | GDP added, AI | Per 10k RP, AI | GDP added, Spain | Rank, Spain | Mostly through |
+|---|---|---|---|---|---|---|---|
+| 1 | steelworking | 1 | +6.41% | 8.54 | +10.53% | 1 | logging camp, tooling workshop |
+| 2 | pumpjacks | 3 | +6.19% | 4.95 | +5.14% | 10 | silk plantation, tea plantation |
+| 3 | compression ignition | 5 | +7.89% | 4.51 | +11.08% | 5 | coal mine, iron mine |
+| 4 | mechanical tools | 2 | +4.44% | 4.44 | +9.25% | 2 | tooling workshop, paper mill |
+| 5 | vulcanization | 3 | +3.72% | 2.98 | +6.33% | 6 | tooling workshop, textile mill |
+| 6 | mechanized workshops | 2 | +2.74% | 2.74 | +4.65% | 8 | textile mill, furniture manufactory |
+| 7 | shift work | 3 | +3.29% | 2.63 | +3.22% | 12 | economies of scale cap |
+| 8 | chemical bleaching | 2 | +2.51% | 2.51 | +2.12% | 13 | paper mill, glassworks |
+| 9 | electrical generation | 3 | +2.85% | 2.28 | +6.09% | 7 | tobacco plantation, logging camp |
+| 10 | watertube boiler | 2 | +2.25% | 2.25 | +7.37% | 4 | iron mine, coal mine |
+| 11 | lathe | 1 | +1.63% | 2.17 | +1.50% | 14 | furniture manufactory, textile mill |
+| 12 | rifling | 2 | +1.43% | 1.43 | +0.66% | 22 | arms industry |
+| 13 | gantry cranes | 3 | +1.64% | 1.31 | +1.75% | 16 | fishing wharf, whaling station |
+| 14 | nitroglycerin | 2 | +1.24% | 1.24 | +4.30% | 9 | iron mine, coal mine |
+| 15 | atmospheric engine | 2 | +1.20% | 1.20 | +4.01% | 11 | iron mine, coal mine |
 
-Era 1: steelworking +3.96%; lathe +1.26%; cotton gin +0.51%; distillation +0.47%; sericulture +0.37%.
+Bessemer process is 3rd with Spain's weights (+8.43%) and 20th with AI's
+(+0.77%).
 
-Era 2: mechanical tools +2.98%; mechanized workshops +1.79%; watertube boiler +1.62%; chemical bleaching +1.43%; nitroglycerin +1.02%.
+Era 1: steelworking +6.41% (Spain +10.53%); lathe +1.63% (Spain +1.50%); distillation +0.61% (Spain +0.11%); cotton gin +0.51% (Spain +0.53%); sericulture +0.37% (Spain +0.78%).
 
-Era 3: pumpjacks +3.90%; vulcanization +2.58%; electrical generation +2.39%; gantry cranes +1.07%; dynamite +0.72%.
+Era 2: mechanical tools +4.44% (Spain +9.25%); mechanized workshops +2.74% (Spain +4.65%); chemical bleaching +2.51% (Spain +2.12%); watertube boiler +2.25% (Spain +7.37%); rifling +1.43% (Spain +0.66%).
 
-Era 4: mechanized farming +1.07%; electric railway +0.87%; electrical capacitors +0.56%; plastics +0.53%; nitrogen fixation +0.48%.
+Era 3: pumpjacks +6.19% (Spain +5.14%); vulcanization +3.72% (Spain +6.33%); shift work +3.29% (Spain +3.22%); electrical generation +2.85% (Spain +6.09%); gantry cranes +1.64% (Spain +1.75%).
 
-Era 5: compression ignition +5.41%; arc welding +0.88%; oil turbine +0.00%.
+Era 4: electric railway +1.74% (Spain +2.73%); mechanized farming +1.32% (Spain +0.75%); plastics +0.95% (Spain +0.39%); electrical capacitors +0.74% (Spain +0.82%); nitrogen fixation +0.64% (Spain +0.33%).
+
+Era 5: compression ignition +7.89% (Spain +11.08%); arc welding +1.21% (Spain +0.63%).
 
 
-Tech score: % of GDP added once every building it improves uses the method it unlocks, weighted by AI GDP shares. Techs that unlock buildings, construction, tax capacity or companies are not scored yet (`tech-priority.md`).
+Tech score: % of GDP added once every building it improves uses the method it unlocks, divided by that building's GDP before the step (revised 2026-12-04), weighted by AI GDP shares or by Damien's 1885 Spain. Techs that unlock buildings, construction, tax capacity or companies are not scored yet (`tech-priority.md`).
