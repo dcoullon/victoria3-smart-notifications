@@ -75,6 +75,29 @@ counting as zero, market prices).
 - Tech value: GDP with the tech minus GDP without it, at the date it
   arrives.
 
+## Where version 1 (`tools/gdp_model.py`) differs
+
+Results in `model-v1.md`. Deliberate changes from the plan above:
+
+- **Pop basket:** the game's own buy package (wealth 15) instead of logged
+  buy orders net of building use, plus a constant income standing in for
+  the subsistence and urban economy the model leaves out. Both calibrated
+  on the 1841 fit (36.8% of GDP misplaced with wealth 10 and no extra
+  income, 25.6% with both).
+- **Wage rate:** one value, Feb 1836 (257.6), not one per era.
+- **Methods: prepare, then switch.** Each building type wants the best
+  method at base prices and switches once the market can feed the new
+  inputs; until then those inputs count as demand for the build rule,
+  which builds their producers first. Choosing at today's prices made big
+  producers flip-flop monthly; switching at once cut GDP by up to 85% at
+  each new era under missing-input penalties.
+- **Construction method:** the same: the goods of the next, cheaper
+  construction method count as demand until the switch. Switching first
+  stalled construction for 15 years.
+- **Resource cap:** 300 levels per farm, plantation, ranch, logging, fishing,
+  mining or oil type; every crop allowed (no climate).
+- **Left out:** military industry, shipyards, gold (no army demand).
+
 ## Runs needed from Damien
 
 None to build it. Everything above comes from the game files and the logs
