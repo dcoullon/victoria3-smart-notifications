@@ -579,6 +579,40 @@ def write_csv(log, st, d):
     print(f"\nwrote {d / 'buildings.csv'} ({len(log.buildings)} rows)")
 
 
+def player_timeline(log, game):
+    """Per yearly snapshot: the player's states (gained, lost), GDP, levels and
+    law changes, so wars, annexations and law switches show without notes."""
+    import gen_pme_observer as G  # law order the observer encodes in C6
+    slots = G.law_slots(game)
+    rows = []
+    for i, (date, _) in enumerate(log.snaps):
+        pc = [(c, d) for (s, c), d in log.countries.items() if s == i and d.get("player") == 1]
+        if not pc:
+            continue
+        name, d = pc[0]
+        states = {st for (s, st), v in log.states.items() if s == i and v.get("owner") == name}
+        rows.append((date, name, d, states))
+    if not rows:
+        return
+    section("10. Player timeline by year (states, GDP, laws)")
+    prev = None
+    for date, name, d, states in rows:
+        line = f"{date:18s} {name}: {len(states)} states, GDP {f(d.get('gdp'), 0)}, levels {f(d.get('levels'), 0)}"
+        if prev:
+            gained, lost = sorted(states - prev[3]), sorted(prev[3] - states)
+            if gained:
+                line += f"\n    gained {len(gained)}: {', '.join(gained)}"
+            if lost:
+                line += f"\n    lost {len(lost)}: {', '.join(lost)}"
+            old, new = prev[2].get("laws", "").split("/"), d.get("laws", "").split("/")
+            for (grp, laws), a, b in zip(slots, old, new):
+                if a != b and a.isdigit() and b.isdigit() and 0 < int(b) <= len(laws):
+                    was = laws[int(a) - 1] if 0 < int(a) <= len(laws) else "?"
+                    line += f"\n    {grp}: {was} -> {laws[int(b) - 1]}"
+        print(line)
+        prev = (date, name, d, states)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--logs-dir", type=Path)
@@ -604,6 +638,7 @@ def main():
     value_added(log)
     gdp_definitions(log, st)
     player_monthly(log)
+    player_timeline(log, a.game)
     if a.csv_dir:
         write_csv(log, st, a.csv_dir)
 
