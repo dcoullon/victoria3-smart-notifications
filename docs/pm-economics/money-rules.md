@@ -38,7 +38,7 @@ into the investment pool, and the rest, times the "efficiency" modifier
 
 | Law | Gov. dividends to pool | Gov. dividends efficiency | Private construction allocation | Reinvestment efficiency by profession |
 |---|---|---|---|---|
-| traditionalism | +0.25 | | +0.25 | all six owning professions -50%; also tax capacity -25% |
+| traditionalism | +0.25 | | +0.25 | shopkeepers, bureaucrats, capitalists, farmers, clergy, aristocrats -50%; also tax capacity -25% |
 | interventionism | +0.50 | +0.25 | +0.50 | |
 | agrarianism | +0.50 | +0.30 | +0.50 | aristocrats, clergy, farmers +50%; capitalists -25% |
 | industry banned | +0.25 | +0.30 | +0.50 | aristocrats contribute +0.25 |
