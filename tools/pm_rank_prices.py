@@ -24,7 +24,7 @@ era 1 for 1836, era 2 for 1841, era 4 for 1885 (an assumption about what is
 researched by then, stated in the output).
 
 Acceptance (2026-12-04): --check reproduces the base-price pass (tobacco
-plantation 2,280 GDP per level and 456 per 1,000 workers at era 3; chemical
+plantation 2,160 GDP per level and 432 per 1,000 workers at era 3; chemical
 plant 1,500); every observed price sits inside 0.25x to 1.75x base; each
 table prints for each price set.
 
@@ -91,7 +91,8 @@ def combos(B, cap):
     sets = []
     for pmg, kind, pms in B["groups"]:
         if any(x in pmg for x in LABOUR):
-            sets.append([pms[-1]])  # law-neutral labour, as in the base-price pass
+            # law-neutral labour: the default method (the last one is radio stations for tobacco)
+            sets.append([next((p for p in pms if "default" in p["pm"]), pms[-1])])
             continue
         ok = [p for p in pms if p["era"] <= cap and not p["laws"]] or [pms[0]]
         sets.append(ok)
@@ -194,7 +195,7 @@ def main():
     buildings = load_buildings()
     if a.check:
         rows = {r["b"]: r for r in rank(buildings, BASE, 3)}
-        for b, want_gdp, want_1k in (("tobacco_plantation", 2280, 456), ("chemical_plant", 1500, 300)):
+        for b, want_gdp, want_1k in (("tobacco_plantation", 2160, 432), ("chemical_plant", 1500, 300)):
             got = rows[b]
             ok = round(got["gdp"]) == want_gdp and round(got["per1k"]) == want_1k
             print(f"{b}: GDP/lvl {got['gdp']:.0f} (want {want_gdp}), per 1k {got['per1k']:.0f} (want {want_1k}) {'OK' if ok else 'MISMATCH'}")

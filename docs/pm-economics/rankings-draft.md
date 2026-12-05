@@ -35,7 +35,7 @@ Known biases, from Damien's review:
 | Rank | GDP per point, full staffing (1) | Profit per point, real buildings (2) |
 |---|---|---|
 | 1 | coffee plantation 9.37 | tobacco plantation 4.71 |
-| 2 | tobacco plantation 8.10 | tea plantation 3.82 |
+| 2 | tobacco plantation 7.41 | tea plantation 3.82 |
 | 3 | tea plantation 6.27 | logging camp 3.13 |
 | 4 | dye plantation 5.70 | sugar plantation 3.02 |
 | 5 | logging camp 5.32 | cotton plantation 2.67 |
@@ -52,7 +52,7 @@ Bottom 3 of (1): gold field 0.00, steel mill 0.58, copper mine 0.96.
 | Rank | GDP per point, full staffing (1) | Profit per point, real buildings (2) |
 |---|---|---|
 | 1 | coffee plantation 11.19 | opium plantation 5.04 |
-| 2 | tobacco plantation 7.39 | tobacco plantation 4.22 |
+| 2 | tobacco plantation 6.79 | tobacco plantation 4.22 |
 | 3 | logging camp 6.36 | tea plantation 3.59 |
 | 4 | iron mine 5.75 | sugar plantation 3.19 |
 | 5 | opium plantation 5.53 | cotton plantation 3.09 |
@@ -68,8 +68,8 @@ Bottom 3 of (1): gold field 0.00, steel mill 0.32, chemical plant 0.94.
 
 | Rank | GDP per point, full staffing (1) | Profit per point, real buildings (2) |
 |---|---|---|
-| 1 | tobacco plantation 8.37 | shipyard 5.56 |
-| 2 | logging camp 8.21 | banana plantation 4.50 |
+| 1 | logging camp 8.21 | shipyard 5.56 |
+| 2 | tobacco plantation 7.95 | banana plantation 4.50 |
 | 3 | glassworks 7.77 | coffee plantation 4.12 |
 | 4 | coffee plantation 7.66 | cotton plantation 3.96 |
 | 5 | sugar plantation 7.15 | opium plantation 3.75 |
@@ -88,14 +88,14 @@ Bottom 3 of (1): gold field 0.00, power plant 0.96, synthetics plant 1.79.
 | Rank | Tech | Era | GDP added, AI | Per 10k RP, AI | GDP added, Spain | Rank, Spain | Mostly through |
 |---|---|---|---|---|---|---|---|
 | 1 | steelworking | 1 | +6.41% | 8.54 | +10.53% | 1 | logging camp, tooling workshop |
-| 2 | pumpjacks | 3 | +6.19% | 4.95 | +5.14% | 10 | silk plantation, tea plantation |
+| 2 | pumpjacks | 3 | +6.20% | 4.96 | +5.18% | 10 | silk plantation, tea plantation |
 | 3 | compression ignition | 5 | +7.89% | 4.51 | +11.08% | 5 | coal mine, iron mine |
 | 4 | mechanical tools | 2 | +4.44% | 4.44 | +9.25% | 2 | tooling workshop, paper mill |
-| 5 | vulcanization | 3 | +3.72% | 2.98 | +6.33% | 6 | tooling workshop, textile mill |
+| 5 | vulcanization | 3 | +3.72% | 2.98 | +6.33% | 7 | tooling workshop, textile mill |
 | 6 | mechanized workshops | 2 | +2.74% | 2.74 | +4.65% | 8 | textile mill, furniture manufactory |
 | 7 | shift work | 3 | +3.29% | 2.63 | +3.22% | 12 | economies of scale cap |
 | 8 | chemical bleaching | 2 | +2.51% | 2.51 | +2.12% | 13 | paper mill, glassworks |
-| 9 | electrical generation | 3 | +2.85% | 2.28 | +6.09% | 7 | tobacco plantation, logging camp |
+| 9 | electrical generation | 3 | +2.96% | 2.37 | +6.34% | 6 | tobacco plantation, logging camp |
 | 10 | watertube boiler | 2 | +2.25% | 2.25 | +7.37% | 4 | iron mine, coal mine |
 | 11 | lathe | 1 | +1.63% | 2.17 | +1.50% | 14 | furniture manufactory, textile mill |
 | 12 | rifling | 2 | +1.43% | 1.43 | +0.66% | 22 | arms industry |
@@ -110,7 +110,7 @@ Era 1: steelworking +6.41% (Spain +10.53%); lathe +1.63% (Spain +1.50%); distill
 
 Era 2: mechanical tools +4.44% (Spain +9.25%); mechanized workshops +2.74% (Spain +4.65%); chemical bleaching +2.51% (Spain +2.12%); watertube boiler +2.25% (Spain +7.37%); rifling +1.43% (Spain +0.66%).
 
-Era 3: pumpjacks +6.19% (Spain +5.14%); vulcanization +3.72% (Spain +6.33%); shift work +3.29% (Spain +3.22%); electrical generation +2.85% (Spain +6.09%); gantry cranes +1.64% (Spain +1.75%).
+Era 3: pumpjacks +6.20% (Spain +5.18%); vulcanization +3.72% (Spain +6.33%); shift work +3.29% (Spain +3.22%); electrical generation +2.96% (Spain +6.34%); gantry cranes +1.64% (Spain +1.75%).
 
 Era 4: electric railway +1.74% (Spain +2.73%); mechanized farming +1.32% (Spain +0.75%); plastics +0.95% (Spain +0.39%); electrical capacitors +0.74% (Spain +0.82%); nitrogen fixation +0.64% (Spain +0.33%).
 

@@ -17,13 +17,13 @@ GDP per construction point per week:
 
 | Era | Best building | Loop building alone | Loop building with its suppliers |
 |---|---|---|---|
-| 1 | tobacco 7.40 | logging camp 5.00 | logging 4.00, steel mill 1.33 |
-| 2 | coffee 9.40, tobacco 7.40 | logging 5.00, iron mine 3.95 | steel mill 2.60 (36th of 39) |
-| 3 | tobacco 11.40 | steel mill 1.88, glassworks 3.17 | steel mill 3.08 (40th of 43); tobacco with suppliers 6.43 |
+| 1 | tobacco 6.80 | logging camp 5.00 | logging 4.00, steel mill 1.33 |
+| 2 | coffee 9.40, tobacco 6.80 | logging 5.00, iron mine 3.95 | steel mill 2.60 (36th of 39) |
+| 3 | tobacco 10.80 | steel mill 1.88, glassworks 3.17 | steel mill 3.08 (40th of 43); tobacco with suppliers 6.14 |
 
 For a loop building to tie the best non-loop one, its good would have to
-sell at: wood 1.40x base (era 1) or 1.73x (era 2), iron 1.76x, steel 2.27x
-(era 3), glass 4.09x. Prices cap at 1.75x, so steel, glass, tools and
+sell at: wood 1.30x base (era 1) or 1.73x (era 2), iron 1.76x, steel 2.19x
+(era 3), glass 3.86x. Prices cap at 1.75x, so steel, glass, tools and
 explosives makers never beat a plantation at base price on GDP per point.
 
 ## Why the loop still matters
@@ -48,11 +48,11 @@ pushes their price down. Each stops beating a logging camp (eras 1-2) at:
 
 | Era | Building | Price | Market then sells / buys |
 |---|---|---|---|
-| 1 | tobacco | 0.70x | 1.40 |
+| 1 | tobacco | 0.74x | 1.34 |
 | 1 | coffee | 0.80x | 1.27 |
 | 1 | dye | 0.83x | 1.22 |
 | 2 | coffee | 0.65x | 1.47 |
-| 2 | tobacco | 0.70x | 1.40 |
+| 2 | tobacco | 0.74x | 1.34 |
 | 2 | sugar | 0.93x | 1.09 |
 | 2 | sulfur | 0.94x | 1.08 |
 

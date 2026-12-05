@@ -48,10 +48,10 @@ like a player's", not "in 1836". The closed-market model replaces both.
 | 2 | bessemer process | +0.77% | +8.43% | steel mills |
 | 2 | nitroglycerin | +1.24% | +4.30% | iron 0.66, coal 0.40 |
 | 2 | atmospheric engine | +1.20% | +4.01% | iron 0.79, coal 0.30 |
-| 3 | pumpjacks | +6.19% | +5.14% | irrigation: silk 2.47, tea 1.51, opium 0.98 |
+| 3 | pumpjacks | +6.20% | +5.18% | irrigation: silk 2.47, tea 1.51, opium 0.98 |
 | 3 | vulcanization | +3.72% | +6.33% | tooling (rubber grips) 3.60 |
 | 3 | shift work | +3.29% | +3.22% | scale cap only |
-| 3 | electrical generation | +2.85% | +6.09% | tobacco 1.54, logging 1.31 |
+| 3 | electrical generation | +2.96% | +6.34% | tobacco 1.64, logging 1.31 |
 | 4 | electric railway | +1.74% | +2.73% | motor industry |
 | 4 | mechanized farming | +1.32% | +0.75% | ranches |
 | 5 | compression ignition | +7.89% | +11.08% | coal 4.14, iron 2.06, motors 0.91 |

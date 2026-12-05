@@ -121,7 +121,7 @@ frame, 540 per point):
 
 | Building | GDP/level/wk | Workers | GDP per 1k workers | Construction pts | Payback (weeks) |
 |---|---|---|---|---|---|
-| tobacco plantation | 2280 | 5000 | 456 | 200 | 47 |
+| tobacco plantation | 2160 | 5000 | 432 | 200 | 50 |
 | sugar plantation | 1920 | 6500 | 295 | 200 | 56 |
 | coffee plantation | 1880 | 6500 | 289 | 200 | 57 |
 | vineyard | 1700 | 5000 | 340 | 200 | 64 |
@@ -134,7 +134,7 @@ frame, 540 per point):
 | power plant | 280 | 1000 | 280 | 400 | 771 |
 
 Plantations, farms and logging cost 200 points; heavy industry 800. At base
-prices the resource buildings repay construction 3.9 to 16 times faster
+prices the resource buildings repay construction 3.9 to 15 times faster
 than the heavy industries listed. They
 are capped by state resources and arable land, which is why the industries
 still matter.
@@ -151,7 +151,7 @@ labour **[calc]**:
 | artillery foundry | 476 | | sulfur mine | 705 |
 | sulfur mine | 467 | | arms industry | 680 |
 | shipyard | 460 | | oil rig | 680 |
-| tobacco plantation | 456 | | explosives factory | 625 |
+| tobacco plantation | 432 | | explosives factory | 625 |
 
 Bottom in both eras: grain farms and ranches (101 to 170 per 1k). Military
 goods rank high at base prices, but only your own army and navy buy them, so

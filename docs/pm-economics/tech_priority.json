@@ -1386,8 +1386,8 @@
   "era": 3,
   "cost": 12500.0,
   "enables": [],
-  "gdp_pct": 6.185797775746591,
-  "per10k": 4.948638220597273,
+  "gdp_pct": 6.204041437327238,
+  "per10k": 4.963233149861789,
   "steps": [
    [
     "silk_plantation",
@@ -1422,7 +1422,7 @@
     "automatic_irrigation_building_tobacco_plantation",
     101,
     5.08,
-    0.327
+    0.345
    ],
    [
     "rubber_plantation",
@@ -1457,8 +1457,8 @@
    "oil_rig"
   ],
   "auto": 1,
-  "gdp_pct_spain": 5.139097004074371,
-  "per10k_spain": 4.111277603259497,
+  "gdp_pct_spain": 5.182256345348061,
+  "per10k_spain": 4.145805076278449,
   "steps_spain": [
    [
     "silk_plantation",
@@ -1472,7 +1472,7 @@
     "automatic_irrigation_building_tobacco_plantation",
     101,
     12.03,
-    0.774
+    0.817
    ],
    [
     "cotton_plantation",
@@ -1676,15 +1676,15 @@
   "era": 3,
   "cost": 12500.0,
   "enables": [],
-  "gdp_pct": 2.851764980621294,
-  "per10k": 2.2814119844970353,
+  "gdp_pct": 2.957992680320836,
+  "per10k": 2.366394144256669,
   "steps": [
    [
     "tobacco_plantation",
     "electric_rollers",
     388,
     5.08,
-    1.537
+    1.643
    ],
    [
     "logging_camp",
@@ -1698,15 +1698,15 @@
    "power_plant"
   ],
   "auto": 1,
-  "gdp_pct_spain": 6.085111322320811,
-  "per10k_spain": 4.86808905785665,
+  "gdp_pct_spain": 6.336416002786696,
+  "per10k_spain": 5.0691328022293565,
   "steps_spain": [
    [
     "tobacco_plantation",
     "electric_rollers",
     388,
     12.03,
-    3.637
+    3.888
    ],
    [
     "logging_camp",

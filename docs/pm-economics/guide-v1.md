@@ -16,10 +16,10 @@ wrong.
    *Wrong if:* construction goods sit above base for years and your GDP
    growth keeps pace with a game where they don't.
 3. **Otherwise build the most GDP per construction point at today's
-   prices,** which early is a cash crop: tobacco 7.40 a week per point,
+   prices,** which early is a cash crop: tobacco 6.80 a week per point,
    coffee 6.25, logging 5.00, a steel mill under 2 (base prices).
 4. **Stop on a cash crop when its price falls below its threshold**, where
-   a logging camp pays as well: tobacco 0.70x base, coffee 0.80x (0.65x
+   a logging camp pays as well: tobacco 0.74x base, coffee 0.80x (0.65x
    from era 2), dye 0.83x, sugar 0.93x.
    *Wrong if:* cash crops above these prices still lose you GDP growth
    against loop buildings.
@@ -43,7 +43,7 @@ asks for base price, not a surplus.
 | era 2 | mechanized workshops | +4.7% | textiles, furniture, scale cap 30 |
 | era 2 | nitroglycerin, atmospheric engine | +4.3%, +4.0% | mines |
 | era 3 | vulcanization | +6.3% | rubber grips in tooling, needs rubber |
-| era 3 | electrical generation | +6.1% | electric saw mills, tobacco |
+| era 3 | electrical generation | +6.3% | electric saw mills, tobacco |
 | era 3 | shift work | +3.2% | only once buildings pass 30 levels |
 | era 5 | compression ignition | +11.1% | diesel pumps in coal and iron mines |
 

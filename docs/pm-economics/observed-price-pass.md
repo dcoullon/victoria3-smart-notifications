@@ -25,7 +25,9 @@ The tech caps are my assumption of what is researched by then
   1841.
 
 The script checks itself against the base-price pass: tobacco plantation
-2,280 per level and 456 per 1,000 workers, chemical plant 1,500.
+2,160 per level and 432 per 1,000 workers, chemical plant 1,500. (Revised
+2026-12-04: both passes had taken radio stations as tobacco's law-neutral
+labour method; it is the default one, which makes 5 less tobacco.)
 
 ## 1. Which buildings are best
 
@@ -34,8 +36,8 @@ prices]**:
 
 | Rank | 1836 | 1841 | 1885 |
 |---|---|---|---|
-| 1 | coffee plantation 9.37 | coffee plantation 11.19 | tobacco plantation 8.37 |
-| 2 | tobacco plantation 8.10 | tobacco plantation 7.39 | logging camp 8.21 |
+| 1 | coffee plantation 9.37 | coffee plantation 11.19 | logging camp 8.21 |
+| 2 | tobacco plantation 7.41 | tobacco plantation 6.79 | tobacco plantation 7.95 |
 | 3 | tea plantation 6.27 | logging camp 6.36 | glassworks 7.77 |
 | 4 | dye plantation 5.70 | iron mine 5.75 | coffee plantation 7.66 |
 | 5 | logging camp 5.32 | opium plantation 5.53 | sugar plantation 7.15 |

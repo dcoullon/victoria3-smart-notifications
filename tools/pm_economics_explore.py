@@ -96,7 +96,7 @@ def combos(B, cap, allow_laws=False):
     sets = []
     for pmg, kind, pms in B["groups"]:
         if not allow_laws and ("exploitation" in pmg or "working_conditions" in pmg):
-            sets.append([pms[-1]]); continue
+            sets.append([next((p for p in pms if "default" in p["pm"]), pms[-1])]); continue
         ok = [p for p in pms if p["era"] <= cap and (allow_laws or not p["laws"])]
         if not ok:
             ok = [pms[0]]
