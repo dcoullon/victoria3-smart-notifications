@@ -53,10 +53,30 @@ smart_notifications_agitator_invite_available_alert = {
 	#   `invite_exile`'s own `possible` block uses
 	#   (`can_agitate = scope:actor`), so this reuses vanilla's real
 	#   eligibility gate instead of guessing a new one.
+	#
+	# can_agitate alone was not enough (playtest 2026-12-04, Khalsa State,
+	# 1836): the alert fired while the exile list was empty with "Only Show
+	# Available" ticked. invite_exile's `possible` block also requires the
+	# exile's religion under State Religion (or for Devout exiles), an
+	# acceptance of acceptance_status_3 or more, and no Closed Borders. The
+	# exile pool body below mirrors that whole block, scope:actor -> ROOT.
 	valid = {
 		has_dlc_feature = agitators
 		empty_agitator_slots >= 1
+		NOT = { has_law_or_variant = law_type:law_closed_borders }
 		any_character_in_exile_pool = {
+			trigger_if = {
+				limit = { is_interest_group_type = ig_devout }
+				religion = ROOT.religion
+			}
+			trigger_if = {
+				limit = {
+					NOT = { is_interest_group_type = ig_devout }
+					ROOT = { has_law = law_type:law_state_religion }
+				}
+				religion = ROOT.religion
+			}
+			character_acceptance = { target = ROOT value >= acceptance_status_3 }
 			can_agitate = ROOT
 		}
 	}
