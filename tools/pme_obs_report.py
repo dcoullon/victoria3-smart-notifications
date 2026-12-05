@@ -607,7 +607,7 @@ def player_timeline(log, game):
             old, new = prev[2].get("laws", "").split("/"), d.get("laws", "").split("/")
             for (grp, laws), a, b in zip(slots, old, new):
                 if a != b and a.isdigit() and b.isdigit() and 0 < int(b) <= len(laws):
-                    was = laws[int(a) - 1] if 0 < int(a) <= len(laws) else "?"
+                    was = laws[int(a) - 1] if 0 < int(a) <= len(laws) else "none"
                     line += f"\n    {grp}: {was} -> {laws[int(b) - 1]}"
         print(line)
         prev = (date, name, d, states)
