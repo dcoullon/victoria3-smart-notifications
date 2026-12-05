@@ -23,11 +23,15 @@ subtracts inputs (value added), as concept_gdp_desc says.
   PME|C4|<date>|<country>|inc=|exp=|pool=|divs=|cgov=|cpriv=|gwages=   every 360 days
   PME|C5|<date>|<country>|inctax=|divtax=|polltax=|constax=|fees=|invinc=  every 360 days
   PME|C6|<date>|<country>|laws=a/b/...    law index per law group (v4), every 360 days
+  PME|C7|C8|C9|<date>|<player>|...   the player's investment pool change from
+                                  reinvestment, its per-building breakdown, and from
+                                  construction (v5 candidates, tooltip strings), every 360 days
   PME|S|<date>|<state>|wage=..|...                        every 360 days
   PME|PG|<date>|<player>|gdp=|wgdp=|levels=   every month (v4)
   PME|CB|<date>|<country>|rank=k|gdp=|wgdp=  then PME|SB|<state>  then PME|B|B2|B3 lines
                                   (GDP on the same tick as the buildings, v4; rank=0:
-                                  monthly block of a player with 3 states or fewer)
+                                  the player, monthly with 3 states or fewer, else
+                                  yearly on a month of its own, v5)
                                   (B3 ends pm=a/b/c/d: active method index per group, v2)
                                   PME|B4|mat=|inc=|inm=  material expenses, income,
                                   input multiplier (v4 candidates)
@@ -54,10 +58,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pm_economics as E  # noqa: E402
 
 MOD = E.REPO / "smart_trade_observer"
-VERSION = 4  # v2: B3 carries pm=, the active method per group
+VERSION = 5  # v2: B3 carries pm=, the active method per group
             # v3: timers named per version, so a new version restarts the cycle
             # v4: laws (C6), local prices for every state yearly, B4 input
             #     costs, two countries' buildings per month
+            # v5: the player's buildings every year at any size (rank=0),
+            #     on a month of their own; C7-C9 investment pool breakdowns
 BOM = "﻿"
 DATE = "[TimeKeeper.GetCurrentDate.GetString]"
 
@@ -248,6 +254,17 @@ def on_actions():
         else:
             whos = [("is_player = yes gdp_ranking > 10", 11)]
         nxt = (f"\n\t\t\tset_global_variable = {v}_bld_{k + 1}" if k < BLD_STEPS else "")
+        # v5: the player's own yearly block goes first and takes its month
+        # alone; the ranked pair waits one month (debug.log rotates at ~512 KB)
+        if k == 1:
+            steps.append(f"""		else_if = {{
+			limit = {{ has_global_variable = {v}_player_due }}
+			remove_global_variable = {v}_player_due
+			every_country = {{
+				limit = {{ is_player = yes NOT = {{ any_scope_state = {{ count <= 3 }} }} }}
+				pme_snapshot_buildings = {{ RANK = 0 }}
+			}}
+		}}""")
         calls = "".join(f"""
 			every_country = {{
 				limit = {{ {who} }}
@@ -271,11 +288,23 @@ on_monthly_pulse = {{
 pme_monthly = {{
 	effect = {{
 		if = {{
+			limit = {{ has_global_variable = {v}_player_wait }}
+			remove_global_variable = {v}_player_wait
+			set_global_variable = {v}_player_due
+		}}
+		if = {{
 			limit = {{ NOT = {{ has_global_variable = {v}_year_cd }} }}
 			set_global_variable = {{ name = {v}_year_cd days = 360 }}
 			debug_log = "PME|SNAP|{DATE}|v{VERSION}"
 			pme_snapshot_markets = yes
 			pme_snapshot_countries = yes
+			set_global_variable = {v}_player_wait  # due next month, not on this heavy tick
+			every_country = {{
+				limit = {{ is_player = yes }}
+				debug_log = "PME|C7|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|frominv=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentDesc]"
+				debug_log = "PME|C8|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|byb=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentBreakdown]"
+				debug_log = "PME|C9|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|fromcons=[THIS.GetCountry.GetInvestmentPoolChangeFromConstructionDesc]"
+			}}
 		}}
 		if = {{
 			limit = {{ NOT = {{ has_global_variable = {v}_bld_cd }} }}

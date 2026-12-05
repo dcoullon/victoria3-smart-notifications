@@ -11,21 +11,41 @@ on_monthly_pulse = {
 pme_monthly = {
 	effect = {
 		if = {
-			limit = { NOT = { has_global_variable = pme_v4_year_cd } }
-			set_global_variable = { name = pme_v4_year_cd days = 360 }
-			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v4"
-			pme_snapshot_markets = yes
-			pme_snapshot_countries = yes
+			limit = { has_global_variable = pme_v5_player_wait }
+			remove_global_variable = pme_v5_player_wait
+			set_global_variable = pme_v5_player_due
 		}
 		if = {
-			limit = { NOT = { has_global_variable = pme_v4_bld_cd } }
-			set_global_variable = { name = pme_v4_bld_cd days = 1800 }
-			set_global_variable = pme_v4_bld_1
+			limit = { NOT = { has_global_variable = pme_v5_year_cd } }
+			set_global_variable = { name = pme_v5_year_cd days = 360 }
+			debug_log = "PME|SNAP|[TimeKeeper.GetCurrentDate.GetString]|v5"
+			pme_snapshot_markets = yes
+			pme_snapshot_countries = yes
+			set_global_variable = pme_v5_player_wait  # due next month, not on this heavy tick
+			every_country = {
+				limit = { is_player = yes }
+				debug_log = "PME|C7|[TimeKeeper.GetCurrentDate.GetString]|[THIS.GetCountry.GetNameNoFormatting]|frominv=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentDesc]"
+				debug_log = "PME|C8|[TimeKeeper.GetCurrentDate.GetString]|[THIS.GetCountry.GetNameNoFormatting]|byb=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentBreakdown]"
+				debug_log = "PME|C9|[TimeKeeper.GetCurrentDate.GetString]|[THIS.GetCountry.GetNameNoFormatting]|fromcons=[THIS.GetCountry.GetInvestmentPoolChangeFromConstructionDesc]"
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = pme_v5_bld_cd } }
+			set_global_variable = { name = pme_v5_bld_cd days = 1800 }
+			set_global_variable = pme_v5_bld_1
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_1 }
-			remove_global_variable = pme_v4_bld_1
-			set_global_variable = pme_v4_bld_2
+			limit = { has_global_variable = pme_v5_player_due }
+			remove_global_variable = pme_v5_player_due
+			every_country = {
+				limit = { is_player = yes NOT = { any_scope_state = { count <= 3 } } }
+				pme_snapshot_buildings = { RANK = 0 }
+			}
+		}
+		else_if = {
+			limit = { has_global_variable = pme_v5_bld_1 }
+			remove_global_variable = pme_v5_bld_1
+			set_global_variable = pme_v5_bld_2
 			every_country = {
 				limit = { gdp_ranking = 1 }
 				pme_snapshot_buildings = { RANK = 1 }
@@ -36,9 +56,9 @@ pme_monthly = {
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_2 }
-			remove_global_variable = pme_v4_bld_2
-			set_global_variable = pme_v4_bld_3
+			limit = { has_global_variable = pme_v5_bld_2 }
+			remove_global_variable = pme_v5_bld_2
+			set_global_variable = pme_v5_bld_3
 			every_country = {
 				limit = { gdp_ranking = 3 }
 				pme_snapshot_buildings = { RANK = 3 }
@@ -49,9 +69,9 @@ pme_monthly = {
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_3 }
-			remove_global_variable = pme_v4_bld_3
-			set_global_variable = pme_v4_bld_4
+			limit = { has_global_variable = pme_v5_bld_3 }
+			remove_global_variable = pme_v5_bld_3
+			set_global_variable = pme_v5_bld_4
 			every_country = {
 				limit = { gdp_ranking = 5 }
 				pme_snapshot_buildings = { RANK = 5 }
@@ -62,9 +82,9 @@ pme_monthly = {
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_4 }
-			remove_global_variable = pme_v4_bld_4
-			set_global_variable = pme_v4_bld_5
+			limit = { has_global_variable = pme_v5_bld_4 }
+			remove_global_variable = pme_v5_bld_4
+			set_global_variable = pme_v5_bld_5
 			every_country = {
 				limit = { gdp_ranking = 7 }
 				pme_snapshot_buildings = { RANK = 7 }
@@ -75,9 +95,9 @@ pme_monthly = {
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_5 }
-			remove_global_variable = pme_v4_bld_5
-			set_global_variable = pme_v4_bld_6
+			limit = { has_global_variable = pme_v5_bld_5 }
+			remove_global_variable = pme_v5_bld_5
+			set_global_variable = pme_v5_bld_6
 			every_country = {
 				limit = { gdp_ranking = 9 }
 				pme_snapshot_buildings = { RANK = 9 }
@@ -88,8 +108,8 @@ pme_monthly = {
 			}
 		}
 		else_if = {
-			limit = { has_global_variable = pme_v4_bld_6 }
-			remove_global_variable = pme_v4_bld_6
+			limit = { has_global_variable = pme_v5_bld_6 }
+			remove_global_variable = pme_v5_bld_6
 			every_country = {
 				limit = { is_player = yes gdp_ranking > 10 }
 				pme_snapshot_buildings = { RANK = 11 }
