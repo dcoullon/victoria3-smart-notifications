@@ -2,6 +2,7 @@
 
     python tools/gdp_model.py                       # all four build rules, 1836 to 1900
     python tools/gdp_model.py --rule loop           # one rule, with its full detail
+    python tools/gdp_model.py --rule returned --returned-net 1   # money returned per point, netted
     python tools/gdp_model.py --techs               # rank techs by GDP added (profit rule)
     python tools/gdp_model.py --techs --top 15      # only the 15 best from tech_priority.json
     python tools/gdp_model.py --accept              # acceptance checks 1 to 5
@@ -65,6 +66,23 @@ Build rules:
   weighted by profit per point (seeded). Crude stand-in for the AI.
 - agrarian: profit rule limited to farms, plantations, ranches, logging and
   fishing.
+- returned: same shortage fix, then the most construction money returned per
+  construction point (Damien, 2026-12-04):
+      (r_p x marginal profit + t_w x wages + loop kept) / construction points
+  marginal profit = the new level's profit minus the price change it causes
+  on the existing levels' output and inputs of that type (exact price
+  formula difference; price_slope gives its derivative); r_p = the share of a unit of profit that reaches
+  construction: (1 - overhead) x dividend tax + reinvest x (1 - dividend
+  tax); t_w = (1 - overhead) x income tax, the same for wages; loop kept =
+  for the current construction method's goods, the price drop the new level
+  causes x construction's weekly use x (1 - r_p): a transfer from producers
+  to construction, worth only the part producers' profit would not have
+  returned anyway. Both shares come from the Params money split, no new
+  constants.
+  --returned-net 1: the own-price correction also credits the other
+  buildings that buy (or sell) the same goods, since their profit returns at
+  the same r_p; without it the rule prices like a monopolist that owns only
+  the sellers.
 
 Assumptions (all [assumed], defaults in Params, every one a CLI flag):
 - Wage rate 257.6 per 10,000 weighted workers per week, fixed: the median
@@ -164,6 +182,8 @@ class Params:
     wealth: int = 15
     other_income: float = 0.704
     loop_margin: float = 1.25
+    returned_net: int = 0   # returned rule: 1 = credit the price change to the other buildings
+                            # that buy or sell the same goods (also returned at r_p)
     fix_threshold: float = 0.6
     ai_fix_threshold: float = 0.5
     era_year: dict = field(default_factory=lambda: {1: 1836, 2: 1850, 3: 1865, 4: 1880, 5: 1895})
@@ -184,6 +204,25 @@ def price(buy, sell, base=BASEP):
     d = np.where((sell <= 0) & (buy > 0), 1.0, d)
     d = np.where((buy <= 0) & (sell > 0), -1.0, d)
     return base * (1 + 0.75 * d)
+
+
+def price_slope(buy, sell, base=BASEP):
+    """(dp/dsell, dp/dbuy) of the price formula; 0 at the 0.25x/1.75x clamps.
+
+    sell < buy: p = base (1 + 0.75 (buy - sell) / sell): dp/dsell = -0.75 base buy / sell^2,
+                dp/dbuy = 0.75 base / sell.
+    sell >= buy: p = base (1 + 0.75 (buy - sell) / buy): dp/dsell = -0.75 base / buy,
+                 dp/dbuy = 0.75 base sell / buy^2."""
+    buy, sell = np.asarray(buy, float), np.asarray(sell, float)
+    pos = (buy > 0) & (sell > 0)
+    b, s = np.where(pos, buy, 1.0), np.where(pos, sell, 1.0)
+    short = s < b
+    ds = np.where(short, -0.75 * base * b / s ** 2, -0.75 * base / b)
+    db = np.where(short, 0.75 * base / s, 0.75 * base * s / b ** 2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = np.where(short, (b - s) / s, (b - s) / b)
+    inside = pos & (np.abs(x) < 1)
+    return np.where(inside, ds, 0.0), np.where(inside, db, 0.0)
 
 
 def shortage_penalty(r):
@@ -576,6 +615,45 @@ class Model:
             ok &= ~(S.resource & (self.L >= self.p.resource_cap))
         return np.where(ok, ppp, -np.inf), out
 
+    def returned_shares(self):
+        pr = self.p
+        r_p = (1 - pr.overhead) * pr.dividend_tax + pr.reinvest * (1 - pr.dividend_tax)
+        t_w = (1 - pr.overhead) * pr.income_tax
+        return r_p, t_w
+
+    def returned_scores(self, st, ok):
+        """Construction money returned per construction point per week, one new level of each type."""
+        S, pr = self.S, self.p
+        r_p, t_w = self.returned_shares()
+        out, inp, ww = self.chosen()
+        tp_old, tp_new = self.throughput(self.L), self.throughput(self.L + 1)
+        sell, buy = st["sell"], st["buy"] + self.virtual
+        add_out, add_in = out * tp_new[:, None], inp * tp_new[:, None]
+        ex_out = out * (self.L * tp_old)[:, None]           # existing levels' output
+        ex_in = inp * (self.L * tp_old)[:, None]
+        # Price change from the new level, per good: the formula's exact
+        # difference, not its slope (price_slope): one level is a large lump
+        # in a small market, where the linear slope overshoots (with only
+        # the profit term kept, the slope version reached 47.8M in 1900
+        # against the profit rule's 82.5M).
+        p0 = price(buy, sell)
+        pn = price(buy[None, :] + add_in, sell[None, :] + add_out)
+        dp = pn - p0[None, :]
+        new_prof = (add_out * pn).sum(1) - (add_in * pn).sum(1) - ww * pr.wage / 1e4
+        own_effect = (ex_out * dp).sum(1) - (ex_in * dp).sum(1)
+        mprof = new_prof + own_effect
+        if pr.returned_net:
+            # The price change is a transfer: other buildings buying the good
+            # gain what sellers lose, and their profit returns at the same r_p.
+            all_in, all_out = ex_in.sum(0), ex_out.sum(0)
+            mprof = mprof - (dp * (all_in[None, :] - ex_in)).sum(1) + (dp * (all_out[None, :] - ex_out)).sum(1)
+        wages = ww * pr.wage / 1e4
+        cons_use = getattr(self, "_levels_c", 0.0) * self.cm["goods"]
+        loop_kept = -(dp * cons_use[None, :]).sum(1) * (1 - r_p)
+        score = (r_p * mprof + t_w * wages + loop_kept) / S.cp
+        self.last_returned = dict(mprof=mprof, loop_kept=loop_kept)
+        return np.where(ok, score, -np.inf)
+
     def pick(self, st):
         ppp, out = self.candidates(st)
         thr = self.p.ai_fix_threshold if self.rule == "ai" else self.p.fix_threshold
@@ -604,6 +682,10 @@ class Model:
             if np.isfinite(other[bo]) and other[bo] > 0 and other[bo] > self.p.loop_margin * ppp[bl]:
                 return bo, "exception"
             return (bl, "loop") if ppp[bl] > 0 or other[bo] <= 0 else (bo, "exception")
+        if self.rule == "returned":
+            sc = self.returned_scores(st, np.isfinite(ppp))
+            b = int(np.argmax(sc))
+            return (b, "returned") if sc[b] > 0 else (None, None)
         if self.rule == "ai":
             w = np.where(np.isfinite(ppp) & (ppp > 0), ppp, 0)
             if w.sum() <= 0:
@@ -811,7 +893,7 @@ def dump(models):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rule", choices=["profit", "loop", "ai", "agrarian"])
+    ap.add_argument("--rule", choices=["profit", "loop", "ai", "agrarian", "returned"])
     ap.add_argument("--techs", action="store_true")
     ap.add_argument("--top", type=int)
     ap.add_argument("--horizon", type=int, default=10)

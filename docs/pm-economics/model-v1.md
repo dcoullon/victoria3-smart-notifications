@@ -108,6 +108,59 @@ are inside the noise.
   construction method's goods: profit 21%, 37%, 27%, 26% for 1836-49,
   1850-64, 1865-79, 1880-1900; loop 24%, 41%, 33%, 25%.
 
+## Money returned per point (rule "returned", 2026-12-04)
+
+Score per construction point: (r_p x marginal profit + t_w x wages + loop
+kept) / points. From the model's money split: r_p = 0.285 (dividend tax
+reaching construction plus reinvestment), t_w = 0.12 (income tax reaching
+construction). Marginal profit takes off the price change the new level
+causes on the type's existing levels; loop kept is construction's saving on
+its own goods, times (1 - r_p). Two versions:
+
+- **returned:** the own-price correction as specified (only the type's own
+  levels lose).
+- **returned, netted** (`--returned-net 1`): the same price change also
+  credits the other buildings that buy the good (and debits other sellers),
+  since their profit returns at the same r_p.
+
+Monthly GDP, £ millions, default settings, market / base prices:
+
+| Year | profit | loop | returned | returned, netted |
+|---|---|---|---|---|
+| 1875 | 6.98 / 7.78 | 7.30 / 8.06 | 7.17 / 10.80 | 8.22 / 11.51 |
+| 1890 | 24.51 / 33.60 | 25.34 / 36.45 | 18.81 / 27.13 | 48.40 / 62.23 |
+| 1900 | 82.50 / 108.43 | 83.70 / 114.42 | 22.56 / 37.63 | 97.36 / 133.23 |
+
+Against profit, ratio of GDP (median, lowest to highest):
+
+| | 10 runs, wage +0.0% to +0.9% | 27 settings (overhead, reinvestment, resource cap) |
+|---|---|---|
+| returned, 1875 | 1.025 (1.022 to 1.028) | 0.94 (0.49 to 1.18), ahead in 13 |
+| returned, 1900 | 0.274 (0.233 to 0.276) | 0.64 (0.21 to 1.81), ahead in 7 |
+| netted, 1875 | 1.177 (1.176 to 1.178) | 1.17 (0.98 to 2.06), ahead in 24 |
+| netted, 1890 | 1.864 (1.717 to 1.975) | not run |
+| netted, 1900 | 1.186 (1.016 to 1.200) | 1.01 (0.80 to 3.12), ahead in 15 |
+| loop, 1900 (for reference) | 1.032 (1.008 to 1.219) | 1.01 (0.73 to 2.12), ahead in 17 |
+
+- **The netted version is the first rule that beats profit outside the
+  noise:** +18% in 1875 in every wage run and in 24 of 27 settings, +71% or
+  more in 1890 in every wage run. By 1900 its lead over profit is small
+  and depends on the settings.
+- **The version without netting loses badly late** (27% of profit's 1900
+  GDP). Charging a new level for the price drop on its own type's output,
+  without crediting the buyers, makes it avoid any type that is already
+  large. It built 4,213 levels against profit's 10,613 and spread them
+  thin, losing economies of scale. In a closed market the buyers are your
+  own buildings, so that price drop is mostly a transfer.
+- What each term does (5 wage runs each, 1900 median; full rule 22.56M):
+  without the own-price term 56.01M, without loop kept 15.63M, without the
+  wage term 66.36M; with only the profit term it reproduces the profit rule
+  exactly (82.49M, 10,613 levels).
+- Mix, netted, 1900: iron, coal, sulfur, oil and lead at the 300 cap, so
+  mines over glass, steel and automotive (profit rule). Netted spends 40%,
+  58%, 37%, 41% of construction points on construction goods in 1836-49,
+  1850-64, 1865-79, 1880-1900, more than loop (24%, 41%, 33%, 25%).
+
 ## Building mix
 
 GDP share (levels), February snapshot, top 5.
