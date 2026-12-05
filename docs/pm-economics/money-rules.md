@@ -61,6 +61,29 @@ quarter, which is the mechanism behind "get out of traditionalism first".
 
 Consumption tax: 15% to 35% under every law listed.
 
+## Welfare laws and wages
+
+`common/laws/02_welfare.txt`, `institutions`, `modifiers_l_english.yml`:
+
+| Law | Wage target ("minimum wage") | Other |
+|---|---|---|
+| no social security | | |
+| poor laws | | welfare political strength -15% |
+| wage subsidies | +10% | |
+| old age pension | +15% | welfare payments +0.10, dependents' wage +20% |
+
+"Building wage target" is what a building treats as an acceptable wage:
+raising it raises average wages over time. The social security
+institution adds welfare payments +0.20 per level. Hard floor in the
+defines: a wage rate never drops below 10 a week per 1,000 workers
+(`MINIMUM_WAGE_RATE`). Unincorporated states get -20% wage target.
+
+Higher wages cut profit (less dividends and reinvestment) and raise income
+and consumption tax and pop demand. Which wins is what a mid-campaign
+switch shows: the yearly logs carry the law (C6), every building's wage
+rate and wage bill (B2), and the pool and taxes (C4, C5), so the year
+before and after the switch can be compared.
+
 ## GDP-linked rules in the current files
 
 - Minting: +1 per 1,000 GDP (`country_gdp` static modifier, multiplier
