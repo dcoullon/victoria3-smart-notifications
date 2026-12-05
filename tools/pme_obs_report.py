@@ -579,13 +579,40 @@ def write_csv(log, st, d):
     print(f"\nwrote {d / 'buildings.csv'} ({len(log.buildings)} rows)")
 
 
+def snap_date(text):
+    import datetime
+    try:
+        return datetime.datetime.strptime(text.strip(), "%B %d, %Y")
+    except ValueError:
+        return None
+
+
+def kept_snaps(log):
+    """Indices of the yearly snapshots on the timeline the player kept.
+
+    A reload (or a new game) writes a snapshot dated at or before one already
+    logged: everything from that date on belongs to the abandoned branch and
+    is dropped. Precision is one snapshot: a reload between two snapshots
+    leaves the earlier one, which both branches share."""
+    kept = []
+    for i, (date, _) in enumerate(log.snaps):
+        d = snap_date(date)
+        if d is None:
+            continue
+        while kept and snap_date(log.snaps[kept[-1]][0]) >= d:
+            kept.pop()
+        kept.append(i)
+    return kept
+
+
 def player_timeline(log, game):
     """Per yearly snapshot: the player's states (gained, lost), GDP, levels and
     law changes, so wars, annexations and law switches show without notes."""
     import gen_pme_observer as G  # law order the observer encodes in C6
     slots = G.law_slots(game)
     rows = []
-    for i, (date, _) in enumerate(log.snaps):
+    for i in kept_snaps(log):
+        date = log.snaps[i][0]
         pc = [(c, d) for (s, c), d in log.countries.items() if s == i and d.get("player") == 1]
         if not pc:
             continue
@@ -607,8 +634,10 @@ def player_timeline(log, game):
             old, new = prev[2].get("laws", "").split("/"), d.get("laws", "").split("/")
             for (grp, laws), a, b in zip(slots, old, new):
                 if a != b and a.isdigit() and b.isdigit() and 0 < int(b) <= len(laws):
-                    was = laws[int(a) - 1] if 0 < int(a) <= len(laws) else "none"
-                    line += f"\n    {grp}: {was} -> {laws[int(b) - 1]}"
+                    if 0 < int(a) <= len(laws):
+                        line += f"\n    {grp}: {laws[int(a) - 1]} -> {laws[int(b) - 1]}"
+                    else:  # e.g. navy model once the country gains a coast
+                        line += f"\n    {grp}: now available, {laws[int(b) - 1]} (game default, not a switch)"
         print(line)
         prev = (date, name, d, states)
 
