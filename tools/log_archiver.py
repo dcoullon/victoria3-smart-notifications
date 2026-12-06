@@ -36,6 +36,10 @@ existing tool works against it unchanged:
     python tools/scan_logs.py --census --logs-dir <the path it prints>
 
 Stop it with Ctrl+C when you quit the game.
+
+To continue the same campaign in a new game session, keep one archive:
+
+    python tools/log_archiver.py --append
 """
 import argparse
 import sys
@@ -193,12 +197,16 @@ class Tailer:
                 self.tail = (self.tail + chunk[:cut])[-TAIL:]
 
 
-def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
+def archive(src: Path, out_dir: Path, poll: float, quiet: bool, append: bool = False) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     dest = out_dir / "debug.log"
     # Start clean: a stale archive silently merged with a new run would be
-    # worse than no archive at all.
-    if dest.exists():
+    # worse than no archive at all. --append is the one exception: the same
+    # campaign continued in a new game session (the PME report keeps only the
+    # branch the player kept, so the reload into this session is handled).
+    if append and dest.exists():
+        print(f"appending to the existing archive ({dest.stat().st_size / 1024 / 1024:.1f} MB)")
+    elif dest.exists():
         backup = out_dir / "debug.previous.log"
         dest.replace(backup)
         if not quiet:
@@ -243,7 +251,7 @@ def archive(src: Path, out_dir: Path, poll: float, quiet: bool) -> int:
         print(f"WARNING: {t.gaps} rotation(s) could not be traced to a rotated "
               f"file: the archive has a hole at each one (see the GAP lines).")
     print(f"archive: {dest}")
-    if rotations == 0 and written:
+    if t.rotations == 0 and t.written:
         print("No rotation happened -- the plain logs folder would have been")
         print("enough this time, but the archive is still the complete record.")
     print()
@@ -263,8 +271,11 @@ def main():
                     help="seconds between checks (default 0.5; rotation took "
                          "1-2 minutes on the calibrate run, so this is ample)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--append", action="store_true",
+                    help="continue the existing archive instead of moving it "
+                         "aside (the same campaign in a new game session)")
     args = ap.parse_args()
-    return archive(args.src, args.out, args.poll, args.quiet)
+    return archive(args.src, args.out, args.poll, args.quiet, args.append)
 
 
 if __name__ == "__main__":
