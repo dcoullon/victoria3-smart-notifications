@@ -19,6 +19,16 @@ instrumentation and doc-only changes get a commit but **no** version bump
 unfinished feature made the number meaningless). Not full semver; this
 mod hasn't reached a 1.0 concept of "breaking changes" yet.
 
+## [0.47] - 2026-12-05 update (fix only, same version)
+
+No settings reset needed.
+
+### Fixed
+- "(SN) Agitator Invite Available" no longer fires when no exile can
+  actually be invited. It now applies the same rules as Invite Exile:
+  religion under State Religion (and for Devout exiles), acceptance, and
+  no Closed Borders.
+
 ## [0.47] - 2026-12-02 update for game 1.15.3 (fix only, same version)
 
 No settings reset needed.
