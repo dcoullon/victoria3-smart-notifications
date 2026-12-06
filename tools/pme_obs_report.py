@@ -412,8 +412,17 @@ def player_monthly(log):
         return
     section("9. Player GDP by month (observer v4)")
     print(f"{'date':18s} {'weekly GDP':>12s} {'change':>10s} {'levels':>7s}")
+    print("only the branch the player kept: a row dated at or before an earlier one drops the rows after it")
+    kept = []
+    for r in log.pg:  # same reload rule as kept_snaps, one month precision
+        d = snap_date(r.get("date") or "")
+        if d is None:
+            continue
+        while kept and snap_date(kept[-1]["date"]) >= d:
+            kept.pop()
+        kept.append(r)
     last = None
-    for r in log.pg:
+    for r in kept:
         w = r.get("wgdp")
         ch = f(w - last, 0) if w is not None and last is not None else "-"
         print(f"{r['date']:18s} {f(w, 0):>12s} {ch:>10s} {f(r.get('levels'), 0):>7s}")

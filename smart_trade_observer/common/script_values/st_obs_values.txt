@@ -46,8 +46,9 @@ st_obs_adj = {
 	value = 0
 	if = {
 		limit = {
-			target_country = { save_temporary_scope_as = st_obs_r }
-			source_country = { market = { is_adjacent_to_market = scope:st_obs_r.market } }
+			# A treaty dissolved by an annexation has a party with no market.
+			target_country = { exists = market save_temporary_scope_as = st_obs_r }
+			source_country = { exists = market market = { is_adjacent_to_market = scope:st_obs_r.market } }
 		}
 		value = 1
 	}
