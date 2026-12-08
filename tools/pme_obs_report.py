@@ -98,12 +98,18 @@ class Log:
                 self.snaps.append((r[1], r[2] if len(r) > 2 else ""))
                 snap = len(self.snaps) - 1
                 continue
-            if t in ("M", "MV", "MP") and len(r) >= 5:
+            if t in ("M", "MV", "MP", "MT") and len(r) >= 5:
                 m = self.markets[(snap, r[2])]
                 m["date"], m["owner"] = r[1], r[3]
                 body = r[4:]
                 if t == "M":
                     m["prices"] = self._goods(t, body[0])
+                elif t == "MT":  # v6: imports/exports/treaty imports/treaty exports
+                    parts = {g: [num(x) for x in v.split("/")] for g, v in goods_list(body[0]).items()}
+                    for i, k in enumerate(("imp", "exp", "timp", "texp")):
+                        m[k] = {g: (p[i] if len(p) > i else None) for g, p in parts.items()}
+                    for p in parts.values():
+                        self.fields[("MT", "trade")]["ok" if len(p) == 4 and None not in p else "bad"] += 1
                 elif t == "MV":
                     bs = goods_list(body[0])
                     m["buy"] = {g: num(v.split("/")[0]) for g, v in bs.items()}
@@ -117,7 +123,7 @@ class Log:
                     m["prod"] = self._goods("MP", body[2]) if len(body) > 2 else {}
             elif t == "W" and len(r) >= 4:
                 self.world[r[2]] = self._num("W", "price", r[3])
-            elif t in ("C", "C2", "C3", "C4", "C5", "C6") and len(r) >= 3:
+            elif t in ("C", "C2", "C3", "C4", "C5", "C6", "C10") and len(r) >= 3:
                 c = self.countries[(snap, r[2])]
                 c["date"] = r[1]
                 owner = r[2]
@@ -157,9 +163,13 @@ class Log:
                 cur = dict(cb or {}, state=(sb or {}).get("state"), lp=(sb or {}).get("sp"), **kv(r[1:]))
                 cur["lvl"] = self._num("B", "lvl", cur.get("lvl"))
                 self.buildings.append(cur)
-            elif t in ("B2", "B3", "B4") and cur is not None:
+            elif t in ("B2", "B3", "B4", "B5") and cur is not None:
                 for k, v in kv(r[1:]).items():
-                    cur[k] = v if k == "pm" else self._num(t, k, v)
+                    if k == "cash":  # v6: current/max cash reserves
+                        c0, _, c1 = v.partition("/")
+                        cur["cash"], cur["cash_max"] = self._num(t, k, c0), self._num(t, "cash_max", c1)
+                    else:
+                        cur[k] = v if k == "pm" else self._num(t, k, v)
 
     def _num(self, t, k, v):
         x = num(v) if v not in (None, "") else None

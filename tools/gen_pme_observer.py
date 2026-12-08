@@ -14,6 +14,8 @@ subtracts inputs (value added), as concept_gdp_desc says.
   PME|M|<date>|<market>|<owner>|<good>=<price>;...        every 360 days
   PME|MV|<date>|<market>|<good>=<buy>/<sell>;...          every 360 days
   PME|MP|<date>|<market>|gdp=..|<good>=<production>;...   every 360 days
+  PME|MT|<date>|<market>|<good>=<imports>/<exports>/<treaty imports>/<treaty exports>;...
+                                  the player's market only (v6), every 360 days
   PME|S2|<date>|<state>|ma=<market access>|infra=|use=  every 360 days
   PME|S3|<date>|<state>|<market>          the state's market (v4), every 360 days
   PME|SP|<date>|<state>|<good>=<local price>;...  every state every 360 days (v4),
@@ -26,6 +28,8 @@ subtracts inputs (value added), as concept_gdp_desc says.
   PME|C7|C8|C9|<date>|<player>|...   the player's investment pool change from
                                   reinvestment, its per-building breakdown, and from
                                   construction (v5 candidates, tooltip strings), every 360 days
+  PME|C10|<date>|<player>|pinc=|pgross=|expv=|impv=   pool income, export and
+                                  import value (v6), every 360 days
   PME|S|<date>|<state>|wage=..|...                        every 360 days
   PME|PG|<date>|<player>|gdp=|wgdp=|levels=   every month (v4)
   PME|CB|<date>|<country>|rank=k|gdp=|wgdp=  then PME|SB|<state>  then PME|B|B2|B3 lines
@@ -35,6 +39,9 @@ subtracts inputs (value added), as concept_gdp_desc says.
                                   (B3 ends pm=a/b/c/d: active method index per group, v2)
                                   PME|B4|mat=|inc=|inm=  material expenses, income,
                                   input multiplier (v4 candidates)
+                                  PME|B5|oc=|op=|os=|wp=|cr=|prof=|cash=a/b  the player's
+                                  buildings only: country/private/self ownership
+                                  fraction, weekly profit, cash reserves ratio (v6)
                                   two countries per month (v4), every 1800 days
 
 Countries: the player, plus the top 10 by GDP. Markets: owned by the player or
@@ -58,12 +65,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pm_economics as E  # noqa: E402
 
 MOD = E.REPO / "smart_trade_observer"
-VERSION = 5  # v2: B3 carries pm=, the active method per group
+VERSION = 6  # v2: B3 carries pm=, the active method per group
             # v3: timers named per version, so a new version restarts the cycle
             # v4: laws (C6), local prices for every state yearly, B4 input
             #     costs, two countries' buildings per month
             # v5: the player's buildings every year at any size (rank=0),
             #     on a month of their own; C7-C9 investment pool breakdowns
+            # v6: B5 ownership/profit/cash reserves on the player's buildings,
+            #     MT trade per good in the player's market, C10 pool income
 BOM = "﻿"
 DATE = "[TimeKeeper.GetCurrentDate.GetString]"
 
@@ -95,7 +104,27 @@ def values(goods):
                 f"pme_b_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = market_goods_buy_orders }} }} }}",
                 f"pme_s_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = market_goods_sell_orders }} }} }}",
                 f"pme_pr_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = market_goods_production }} }} }}",
-                f"pme_sp_{g} = {{ value = 0 add = {{ sg:{g} ?= {{ add = pme_state_price }} }} }}"]
+                f"pme_sp_{g} = {{ value = 0 add = {{ sg:{g} ?= {{ add = pme_state_price }} }} }}",
+                # v6: trade. imports/exports are comparison triggers used as
+                # values (candidates); treaty_imports/exports are value links
+                # (proven in smart_trade's st_rec_values.txt)
+                f"pme_im_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = market_goods_imports }} }} }}",
+                f"pme_ex_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = market_goods_exports }} }} }}",
+                f"pme_ti_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = treaty_imports }} }} }}",
+                f"pme_te_{g} = {{ value = 0 add = {{ mg:{g} ?= {{ add = treaty_exports }} }} }}"]
+    # v6: who owns a building and what it earns, for the construction-money
+    # rate per owner (docs/pm-economics). Comparison triggers used as values,
+    # candidates: one per script value so a dud only zeroes its own field.
+    out += ["",
+            "pme_own_c = { value = country_ownership_fraction }",
+            "pme_own_p = { value = private_ownership_fraction }",
+            "pme_own_s = { value = self_ownership_fraction }",
+            "pme_wprofit = { value = weekly_profit }",
+            "pme_cash_ratio = { value = cash_reserves_ratio }",
+            "pme_pool_income = { value = investment_pool_income }",
+            "pme_pool_gross = { value = investment_pool_gross_income }",
+            "pme_export_value = { value = total_export_value }",
+            "pme_import_value = { value = total_import_value }"]
     return "\n".join(out) + "\n"
 
 
@@ -175,6 +204,9 @@ def effects(goods, n_laws):
     volumes = ";".join(f"{g}=[THIS.ScriptValue('pme_b_{g}')|0]/[THIS.ScriptValue('pme_s_{g}')|0]" for g in goods)
     sprices = ";".join(f"{g}=[THIS.ScriptValue('pme_sp_{g}')|2]" for g in goods)
     production = ";".join(f"{g}=[THIS.ScriptValue('pme_pr_{g}')|0]" for g in goods)
+    trade = ";".join(f"{g}=[THIS.ScriptValue('pme_im_{g}')|0]/[THIS.ScriptValue('pme_ex_{g}')|0]"
+                     f"/[THIS.ScriptValue('pme_ti_{g}')|0]/[THIS.ScriptValue('pme_te_{g}')|0]"
+                     for g in goods)
     mname = "[THIS.GetMarket.GetNameNoFormatting]|[THIS.GetMarket.GetOwner.GetNameNoFormatting]"
     pm = "/".join(f"[THIS.ScriptValue('pme_pm{i + 1}')|0]" for i in range(PM_SLOTS))
     laws = "/".join(f"[THIS.ScriptValue('pme_law{i + 1}')|0]" for i in range(n_laws))
@@ -192,6 +224,10 @@ pme_snapshot_markets = {{
 		debug_log = "PME|M|{DATE}|{mname}|{prices}"
 		debug_log = "PME|MV|{DATE}|{mname}|{volumes}"
 		debug_log = "PME|MP|{DATE}|{mname}|gdp=[THIS.ScriptValue('pme_gdp')|0]|gdp2=[THIS.GetMarket.GetMarketGDPValue|0]|{production}"
+		if = {{
+			limit = {{ owner ?= {{ is_player = yes }} }}
+			debug_log = "PME|MT|{DATE}|{mname}|{trade}"
+		}}
 	}}
 {world}
 }}
@@ -228,6 +264,10 @@ pme_snapshot_buildings = {{
 			debug_log = "PME|B2|emp=[THIS.GetBuilding.GetNoOfEmployed]|wr=[THIS.GetBuilding.GetWageRate|2]|aw=[THIS.GetBuilding.GetAverageAnnualWage|2]|rev=[THIS.GetBuilding.GetLastRevenue|2]|wages=[THIS.GetBuilding.GetLastWagesExpenses|2]"
 			debug_log = "PME|B3|tp=[THIS.GetBuilding.GetThroughputBonusCurrent|3]|tpt=[THIS.GetBuilding.GetThroughputBonusTarget|3]|pm={pm}"
 				debug_log = "PME|B4|mat=[THIS.GetBuilding.GetLastMaterialExpenses|2]|inc=[THIS.GetBuilding.GetLastIncome|2]|inm=[THIS.GetBuilding.GetInputMult|3]"
+			if = {{
+				limit = {{ owner ?= {{ is_player = yes }} }}
+				debug_log = "PME|B5|oc=[THIS.ScriptValue('pme_own_c')|3]|op=[THIS.ScriptValue('pme_own_p')|3]|os=[THIS.ScriptValue('pme_own_s')|3]|wp=[THIS.ScriptValue('pme_wprofit')|2]|cr=[THIS.ScriptValue('pme_cash_ratio')|3]|prof=[THIS.GetBuilding.GetProfitability|3]|cash=[THIS.GetBuilding.GetCurrentCashReserves|0]/[THIS.GetBuilding.GetMaxCashReserves|0]"
+			}}
 		}}
 	}}
 }}
@@ -304,6 +344,7 @@ pme_monthly = {{
 				debug_log = "PME|C7|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|frominv=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentDesc]"
 				debug_log = "PME|C8|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|byb=[THIS.GetCountry.GetInvestmentPoolChangeFromInvestmentBreakdown]"
 				debug_log = "PME|C9|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|fromcons=[THIS.GetCountry.GetInvestmentPoolChangeFromConstructionDesc]"
+				debug_log = "PME|C10|{DATE}|[THIS.GetCountry.GetNameNoFormatting]|pinc=[THIS.ScriptValue('pme_pool_income')|0]|pgross=[THIS.ScriptValue('pme_pool_gross')|0]|expv=[THIS.ScriptValue('pme_export_value')|0]|impv=[THIS.ScriptValue('pme_import_value')|0]"
 			}}
 		}}
 		if = {{
