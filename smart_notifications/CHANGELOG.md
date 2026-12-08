@@ -19,6 +19,16 @@ instrumentation and doc-only changes get a commit but **no** version bump
 unfinished feature made the number meaningless). Not full semver; this
 mod hasn't reached a 1.0 concept of "breaking changes" yet.
 
+## [0.47] - 2026-12-08 update (fix only, same version)
+
+No settings reset needed.
+
+### Fixed
+- "(SN) Truce Expired" no longer fires once per subject after a war against
+  a great power and its subjects. When a country's truce and its subjects'
+  truces run out in the same month, you get one toast: "Truce with X and its
+  subjects has expired". Allies that are not subjects still get their own.
+
 ## [0.47] - 2026-12-05 update (fix only, same version)
 
 No settings reset needed.

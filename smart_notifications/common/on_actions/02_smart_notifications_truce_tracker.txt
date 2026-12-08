@@ -59,11 +59,61 @@ smart_notifications_truce_tracker = {
 						has_variable = smart_notifications_had_truce_with_player
 					}
 					remove_variable = smart_notifications_had_truce_with_player
+					# Mark only; posting waits for pass 3, once we know which
+					# of this month's expiries are subjects of another one.
+					set_variable = smart_notifications_truce_just_expired
 					debug_log = "SNW_TRUCE|expired_detected|partner=[THIS.GetCountry.GetNameNoFormatting]"
+				}
+			}
+
+			# Pass 2 (2026-12-08, user report: a war with Great Britain ends in
+			# one toast per protectorate/dominion when the truces run out).
+			# Same idea as vanilla's war messages, which speak for the overlord
+			# rather than each subject: a subject whose top overlord's truce
+			# with us ended this same month is folded into the overlord's
+			# toast. Allies that are not subjects keep their own toast.
+			every_country = {
+				limit = {
+					has_variable = smart_notifications_truce_just_expired
+					is_subject = yes
+					top_overlord = {
+						NOT = { this = root }
+						has_variable = smart_notifications_truce_just_expired
+					}
+				}
+				set_variable = smart_notifications_truce_folded
+				top_overlord = {
+					set_variable = smart_notifications_truce_has_folded_subjects
+				}
+				debug_log = "SNW_TRUCE|folded|partner=[THIS.GetCountry.GetNameNoFormatting]"
+			}
+
+			# Pass 3: one toast per remaining expiry, then clear this month's
+			# marks so nothing carries over to the next pulse.
+			every_country = {
+				limit = { has_variable = smart_notifications_truce_just_expired }
+				save_scope_as = smart_notifications_truce_partner
+				if = {
+					limit = { has_variable = smart_notifications_truce_folded }
+					remove_variable = smart_notifications_truce_folded
+				}
+				else_if = {
+					limit = { has_variable = smart_notifications_truce_has_folded_subjects }
+					root = {
+						post_notification = smart_notifications_truce_expired_with_subjects
+						debug_log = "SNW_TRUCE|notification_posted_with_subjects|partner=[SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting]"
+					}
+				}
+				else = {
 					root = {
 						post_notification = smart_notifications_truce_expired
 						debug_log = "SNW_TRUCE|notification_posted|partner=[SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting]"
 					}
+				}
+				remove_variable = smart_notifications_truce_just_expired
+				if = {
+					limit = { has_variable = smart_notifications_truce_has_folded_subjects }
+					remove_variable = smart_notifications_truce_has_folded_subjects
 				}
 			}
 		}

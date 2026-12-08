@@ -340,6 +340,19 @@ smart_notifications_truce_expired = {
 	color = neutral
 }
 
+# Same toast when subjects of the partner lost their truce with us the same
+# month and were folded into it (pass 2 of the truce tracker). Shares the
+# group, so it must keep the same notification_type.
+smart_notifications_truce_expired_with_subjects = {
+	type = country
+	group = "smart_notifications_truce_expired_group"
+
+	texture = "gfx/interface/icons/generic_icons/truce.dds"
+
+	notification_type = toast
+	color = neutral
+}
+
 
 # Smart Notifications mod: one-time toast per state entering a taxation
 # deficit, independent of the persistent

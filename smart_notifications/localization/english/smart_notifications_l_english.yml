@@ -47,6 +47,10 @@
  # now on, full stop.
  notification_smart_notifications_truce_expired_name:0 "Truce with [SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting] has expired"
  notification_smart_notifications_truce_expired_desc:0 "Our truce with [SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting] has run out. We are no longer protected from a new [concept_diplomatic_play] or [concept_war] against them, nor they from us."
+ # Same toast when the partner's subjects were folded into it (truce tracker pass 2).
+ notification_smart_notifications_truce_expired_with_subjects_tooltip:0 "#header $notification_smart_notifications_truce_expired_with_subjects_name$#!\n$TOOLTIP_DELIMITER$\n$notification_smart_notifications_truce_expired_with_subjects_desc$"
+ notification_smart_notifications_truce_expired_with_subjects_name:0 "Truce with [SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting] and its subjects has expired"
+ notification_smart_notifications_truce_expired_with_subjects_desc:0 "Our truces with [SCOPE.sC('smart_notifications_truce_partner').GetNameNoFormatting] and its subjects have run out. We are no longer protected from a new [concept_diplomatic_play] or [concept_war] against them, nor they from us."
 
  # Phase 4 -- Relational Notification Engine (see TODO.md and
  # 03_smart_notifications_relational_notifications.txt). Text/scope
