@@ -1,0 +1,7578 @@
+{
+ "yardstick_year": 1890,
+ "yardsticks": {
+  "wage": 0.06988050127533867,
+  "va_per_worker": 0.21148809288368178,
+  "emp": 5309178.0,
+  "admin_wages_per_level": 278.1574725274725,
+  "constr_wages_per_level": 82.58423076923077,
+  "constr_pms": [
+   "2/0/0/0",
+   "2/0/0/0",
+   "2/0/0/0",
+   "2/0/0/0",
+   "2/0/0/0",
+   "2/0/0/0",
+   "2/0/0/0"
+  ]
+ },
+ "ladder": [
+  {
+   "b": "sulfur_mine",
+   "first_era": 1,
+   "va": {
+    "1": 800.0,
+    "2": 2200.0,
+    "3": 2450.0,
+    "4": 2450.0,
+    "5": 3700.0
+   },
+   "per_cp": {
+    "1": 2.0,
+    "2": 5.5,
+    "3": 6.12,
+    "4": 6.12,
+    "5": 9.25
+   },
+   "mult": 4.625,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_sulfur_mine",
+    "pm_dynamite_building_sulfur_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "gold_mine",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 1700.0,
+    "3": 1950.0,
+    "4": 1950.0,
+    "5": 2700.0
+   },
+   "per_cp": {
+    "1": 1.5,
+    "2": 4.25,
+    "3": 4.88,
+    "4": 4.88,
+    "5": 6.75
+   },
+   "mult": 4.5,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_gold_mine",
+    "pm_dynamite_building_gold_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "artillery_foundry",
+   "first_era": 1,
+   "va": {
+    "1": 750.0,
+    "2": 1550.0,
+    "3": 2500.0,
+    "4": 3100.0,
+    "5": 3100.0
+   },
+   "per_cp": {
+    "1": 1.25,
+    "2": 2.58,
+    "3": 4.17,
+    "4": 5.17,
+    "5": 5.17
+   },
+   "mult": 4.133333333333334,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_recoiled_barrels",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "coal_mine",
+   "first_era": 1,
+   "va": {
+    "1": 550.0,
+    "2": 1400.0,
+    "3": 1450.0,
+    "4": 1450.0,
+    "5": 2150.0
+   },
+   "per_cp": {
+    "1": 1.38,
+    "2": 3.5,
+    "3": 3.62,
+    "4": 3.62,
+    "5": 5.38
+   },
+   "mult": 3.909090909090909,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_coal_mine",
+    "pm_dynamite_building_coal_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "iron_mine",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 1580.0,
+    "3": 1650.0,
+    "4": 1650.0,
+    "5": 2300.0
+   },
+   "per_cp": {
+    "1": 1.5,
+    "2": 3.95,
+    "3": 4.12,
+    "4": 4.12,
+    "5": 5.75
+   },
+   "mult": 3.8333333333333335,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_iron_mine",
+    "pm_dynamite_building_iron_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "lead_mine",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 1580.0,
+    "3": 1650.0,
+    "4": 1650.0,
+    "5": 2300.0
+   },
+   "per_cp": {
+    "1": 1.5,
+    "2": 3.95,
+    "3": 4.12,
+    "4": 4.12,
+    "5": 5.75
+   },
+   "mult": 3.8333333333333335,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_lead_mine",
+    "pm_dynamite_building_lead_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "copper_mine",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 1580.0,
+    "3": 1650.0,
+    "4": 1650.0,
+    "5": 2300.0
+   },
+   "per_cp": {
+    "1": 1.5,
+    "2": 3.95,
+    "3": 4.12,
+    "4": 4.12,
+    "5": 5.75
+   },
+   "mult": 3.8333333333333335,
+   "staff": {
+    "1": 5000.0,
+    "2": 5250.0,
+    "3": 5250.0,
+    "4": 5250.0,
+    "5": 5250.0
+   },
+   "combo_best": [
+    "pm_diesel_pump_building_copper_mine",
+    "pm_dynamite_building_copper_mine",
+    "pm_no_steam_automation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "arms_industry",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1900.0,
+    "3": 2400.0,
+    "4": 3400.0,
+    "5": 3400.0
+   },
+   "per_cp": {
+    "1": 1.67,
+    "2": 3.17,
+    "3": 4.0,
+    "4": 5.67,
+    "5": 5.67
+   },
+   "mult": 3.4,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_bolt_action_rifles",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "glassworks",
+   "first_era": 1,
+   "va": {
+    "1": 900.0,
+    "2": 1900.0,
+    "3": 1900.0,
+    "4": 2900.0,
+    "5": 2900.0
+   },
+   "per_cp": {
+    "1": 1.5,
+    "2": 3.17,
+    "3": 3.17,
+    "4": 4.83,
+    "5": 4.83
+   },
+   "mult": 3.2222222222222223,
+   "staff": {
+    "1": 5250.0,
+    "2": 5500.0,
+    "3": 5500.0,
+    "4": 5500.0,
+    "5": 5500.0
+   },
+   "combo_best": [
+    "pm_houseware_plastics",
+    "pm_bone_china",
+    "pm_manual_glassblowing"
+   ]
+  },
+  {
+   "b": "motor_industry",
+   "first_era": 2,
+   "va": {
+    "2": 900.0,
+    "3": 900.0,
+    "4": 1800.0,
+    "5": 2700.0
+   },
+   "per_cp": {
+    "2": 1.12,
+    "3": 1.12,
+    "4": 2.25,
+    "5": 3.38
+   },
+   "mult": 3.0,
+   "staff": {
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_diesel_engines",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "power_plant",
+   "first_era": 3,
+   "va": {
+    "3": 280.0,
+    "4": 530.0,
+    "5": 800.0
+   },
+   "per_cp": {
+    "3": 0.7,
+    "4": 1.32,
+    "5": 2.0
+   },
+   "mult": 2.857142857142857,
+   "staff": {
+    "3": 1000.0,
+    "4": 1000.0,
+    "5": 1000.0
+   },
+   "combo_best": [
+    "pm_oil-fired_plant"
+   ]
+  },
+  {
+   "b": "food_industry",
+   "first_era": 1,
+   "va": {
+    "1": 800.0,
+    "2": 1900.0,
+    "3": 2200.0,
+    "4": 2200.0,
+    "5": 2200.0
+   },
+   "per_cp": {
+    "1": 1.33,
+    "2": 3.17,
+    "3": 3.67,
+    "4": 3.67,
+    "5": 3.67
+   },
+   "mult": 2.75,
+   "staff": {
+    "1": 5350.0,
+    "2": 6400.0,
+    "3": 6600.0,
+    "4": 6600.0,
+    "5": 6600.0
+   },
+   "combo_best": [
+    "pm_baking_powder",
+    "pm_vacuum_canning",
+    "pm_patent_stills",
+    "pm_manual_dough_processing"
+   ]
+  },
+  {
+   "b": "sugar_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 750.0,
+    "2": 1080.0,
+    "3": 1920.0,
+    "4": 1920.0,
+    "5": 1920.0
+   },
+   "per_cp": {
+    "1": 3.75,
+    "2": 5.4,
+    "3": 9.6,
+    "4": 9.6,
+    "5": 9.6
+   },
+   "mult": 2.56,
+   "staff": {
+    "1": 10000.0,
+    "2": 8500.0,
+    "3": 6500.0,
+    "4": 6500.0,
+    "5": 6500.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_sugar_plantation",
+    "centrifugal_machine_sugar",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "tooling_workshop",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1600.0,
+    "3": 2500.0,
+    "4": 2500.0,
+    "5": 2500.0
+   },
+   "per_cp": {
+    "1": 1.67,
+    "2": 2.67,
+    "3": 4.17,
+    "4": 4.17,
+    "5": 4.17
+   },
+   "mult": 2.5,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_rubber_grips",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "paper_mill",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 1500.0,
+    "3": 1500.0,
+    "4": 1500.0,
+    "5": 1500.0
+   },
+   "per_cp": {
+    "1": 1.0,
+    "2": 2.5,
+    "3": 2.5,
+    "4": 2.5,
+    "5": 2.5
+   },
+   "mult": 2.5,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_bleached_paper",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "chemical_plant",
+   "first_era": 2,
+   "va": {
+    "2": 800.0,
+    "3": 1500.0,
+    "4": 2000.0,
+    "5": 2000.0
+   },
+   "per_cp": {
+    "2": 1.0,
+    "3": 1.88,
+    "4": 2.5,
+    "5": 2.5
+   },
+   "mult": 2.5,
+   "staff": {
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_nitrogen_fixation"
+   ]
+  },
+  {
+   "b": "steel_mill",
+   "first_era": 1,
+   "va": {
+    "1": 750.0,
+    "2": 1200.0,
+    "3": 1500.0,
+    "4": 1700.0,
+    "5": 1700.0
+   },
+   "per_cp": {
+    "1": 0.94,
+    "2": 1.5,
+    "3": 1.88,
+    "4": 2.12,
+    "5": 2.12
+   },
+   "mult": 2.2666666666666666,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_electric_arc_process",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "livestock_ranch",
+   "first_era": 1,
+   "va": {
+    "1": 470.0,
+    "2": 725.0,
+    "3": 725.0,
+    "4": 1050.0,
+    "5": 1050.0
+   },
+   "per_cp": {
+    "1": 2.35,
+    "2": 3.62,
+    "3": 3.62,
+    "4": 5.25,
+    "5": 5.25
+   },
+   "mult": 2.234042553191489,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_mechanized_slaughtering",
+    "pm_intensive_grazing_ranch",
+    "pm_standard_fences",
+    "pm_unrefrigerated"
+   ]
+  },
+  {
+   "b": "shipyard",
+   "first_era": 1,
+   "va": {
+    "1": 1200.0,
+    "2": 2300.0,
+    "3": 2300.0,
+    "4": 2300.0,
+    "5": 2600.0
+   },
+   "per_cp": {
+    "1": 2.0,
+    "2": 3.83,
+    "3": 3.83,
+    "4": 3.83,
+    "5": 4.33
+   },
+   "mult": 2.1666666666666665,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_arc_welding_shipbuilding"
+   ]
+  },
+  {
+   "b": "silk_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 600.0,
+    "2": 600.0,
+    "3": 1300.0,
+    "4": 1300.0,
+    "5": 1300.0
+   },
+   "per_cp": {
+    "1": 3.0,
+    "2": 3.0,
+    "3": 6.5,
+    "4": 6.5,
+    "5": 6.5
+   },
+   "mult": 2.1666666666666665,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_silk_plantation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "explosives_factory",
+   "first_era": 2,
+   "va": {
+    "2": 1300.0,
+    "3": 1700.0,
+    "4": 2500.0,
+    "5": 2500.0
+   },
+   "per_cp": {
+    "2": 1.62,
+    "3": 2.12,
+    "4": 3.12,
+    "5": 3.12
+   },
+   "mult": 1.9230769230769231,
+   "staff": {
+    "2": 5000.0,
+    "3": 4500.0,
+    "4": 4000.0,
+    "5": 4000.0
+   },
+   "combo_best": [
+    "pm_brine_electrolysis"
+   ]
+  },
+  {
+   "b": "oil_rig",
+   "first_era": 3,
+   "va": {
+    "3": 1800.0,
+    "4": 3400.0,
+    "5": 3400.0
+   },
+   "per_cp": {
+    "3": 4.5,
+    "4": 8.5,
+    "5": 8.5
+   },
+   "mult": 1.8888888888888888,
+   "staff": {
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_combustion_derricks",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "munition_plant",
+   "first_era": 2,
+   "va": {
+    "2": 700.0,
+    "3": 1300.0,
+    "4": 1300.0,
+    "5": 1300.0
+   },
+   "per_cp": {
+    "2": 0.88,
+    "3": 1.62,
+    "4": 1.62,
+    "5": 1.62
+   },
+   "mult": 1.8571428571428572,
+   "staff": {
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_explosive_shells",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "automotive_industry",
+   "first_era": 4,
+   "va": {
+    "4": 2000.0,
+    "5": 3600.0
+   },
+   "per_cp": {
+    "4": 2.5,
+    "5": 4.5
+   },
+   "mult": 1.8,
+   "staff": {
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_mass_automobile_production",
+    "pm_no_aeroplane_production",
+    "pm_no_tank_production",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "textile_mill",
+   "first_era": 1,
+   "va": {
+    "1": 1400.0,
+    "2": 1800.0,
+    "3": 2200.0,
+    "4": 2500.0,
+    "5": 2500.0
+   },
+   "per_cp": {
+    "1": 2.33,
+    "2": 3.0,
+    "3": 3.67,
+    "4": 4.17,
+    "5": 4.17
+   },
+   "mult": 1.7857142857142858,
+   "staff": {
+    "1": 5500.0,
+    "2": 5500.0,
+    "3": 6000.0,
+    "4": 6000.0,
+    "5": 6000.0
+   },
+   "combo_best": [
+    "pm_electric_sewing_machines",
+    "pm_elastics",
+    "pm_traditional_looms"
+   ]
+  },
+  {
+   "b": "furniture_manufactory",
+   "first_era": 1,
+   "va": {
+    "1": 1400.0,
+    "2": 2450.0,
+    "3": 2450.0,
+    "4": 2450.0,
+    "5": 2450.0
+   },
+   "per_cp": {
+    "1": 2.33,
+    "2": 4.08,
+    "3": 4.08,
+    "4": 4.08,
+    "5": 4.08
+   },
+   "mult": 1.75,
+   "staff": {
+    "1": 5500.0,
+    "2": 6500.0,
+    "3": 6500.0,
+    "4": 6500.0,
+    "5": 6500.0
+   },
+   "combo_best": [
+    "pm_mechanized_workshops",
+    "pm_precision_tools",
+    "pm_automation_disabled"
+   ]
+  },
+  {
+   "b": "wheat_farm",
+   "first_era": 1,
+   "va": {
+    "1": 480.0,
+    "2": 530.0,
+    "3": 680.0,
+    "4": 830.0,
+    "5": 830.0
+   },
+   "per_cp": {
+    "1": 2.4,
+    "2": 2.65,
+    "3": 3.4,
+    "4": 4.15,
+    "5": 4.15
+   },
+   "mult": 1.7291666666666667,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_chemical_fertilizer",
+    "pm_citrus_orchards",
+    "pm_tools_disabled"
+   ]
+  },
+  {
+   "b": "maize_farm",
+   "first_era": 1,
+   "va": {
+    "1": 480.0,
+    "2": 530.0,
+    "3": 680.0,
+    "4": 830.0,
+    "5": 830.0
+   },
+   "per_cp": {
+    "1": 2.4,
+    "2": 2.65,
+    "3": 3.4,
+    "4": 4.15,
+    "5": 4.15
+   },
+   "mult": 1.7291666666666667,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_chemical_fertilizer",
+    "pm_citrus_orchards",
+    "pm_tools_disabled"
+   ]
+  },
+  {
+   "b": "millet_farm",
+   "first_era": 1,
+   "va": {
+    "1": 480.0,
+    "2": 530.0,
+    "3": 680.0,
+    "4": 830.0,
+    "5": 830.0
+   },
+   "per_cp": {
+    "1": 2.4,
+    "2": 2.65,
+    "3": 3.4,
+    "4": 4.15,
+    "5": 4.15
+   },
+   "mult": 1.7291666666666667,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_chemical_fertilizer",
+    "pm_fig_orchards",
+    "pm_tools_disabled"
+   ]
+  },
+  {
+   "b": "fishing_wharf",
+   "first_era": 1,
+   "va": {
+    "1": 700.0,
+    "2": 700.0,
+    "3": 1200.0,
+    "4": 1200.0,
+    "5": 1200.0
+   },
+   "per_cp": {
+    "1": 3.5,
+    "2": 3.5,
+    "3": 6.0,
+    "4": 6.0,
+    "5": 6.0
+   },
+   "mult": 1.7142857142857142,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_steam_trawlers",
+    "pm_unrefrigerated"
+   ]
+  },
+  {
+   "b": "rye_farm",
+   "first_era": 1,
+   "va": {
+    "1": 500.0,
+    "2": 550.0,
+    "3": 700.0,
+    "4": 850.0,
+    "5": 850.0
+   },
+   "per_cp": {
+    "1": 2.5,
+    "2": 2.75,
+    "3": 3.5,
+    "4": 4.25,
+    "5": 4.25
+   },
+   "mult": 1.7,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_chemical_fertilizer",
+    "pm_potatoes",
+    "pm_tools_disabled"
+   ]
+  },
+  {
+   "b": "vineyard",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 1700.0,
+    "4": 1700.0,
+    "5": 1700.0
+   },
+   "per_cp": {
+    "1": 5.0,
+    "2": 5.0,
+    "3": 8.5,
+    "4": 8.5,
+    "5": 8.5
+   },
+   "mult": 1.7,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_vineyard",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "opium_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 1700.0,
+    "4": 1700.0,
+    "5": 1700.0
+   },
+   "per_cp": {
+    "1": 5.0,
+    "2": 5.0,
+    "3": 8.5,
+    "4": 8.5,
+    "5": 8.5
+   },
+   "mult": 1.7,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 4500.0,
+    "4": 4500.0,
+    "5": 4500.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_opium_plantation",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "tobacco_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 1360.0,
+    "2": 1360.0,
+    "3": 2160.0,
+    "4": 2160.0,
+    "5": 2160.0
+   },
+   "per_cp": {
+    "1": 6.8,
+    "2": 6.8,
+    "3": 10.8,
+    "4": 10.8,
+    "5": 10.8
+   },
+   "mult": 1.588235294117647,
+   "staff": {
+    "1": 7500.0,
+    "2": 7500.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_tobacco_plantation",
+    "electric_rollers",
+    "default_labour_tobacco",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "whaling_station",
+   "first_era": 1,
+   "va": {
+    "1": 800.0,
+    "2": 800.0,
+    "3": 1250.0,
+    "4": 1250.0,
+    "5": 1250.0
+   },
+   "per_cp": {
+    "1": 4.0,
+    "2": 4.0,
+    "3": 6.25,
+    "4": 6.25,
+    "5": 6.25
+   },
+   "mult": 1.5625,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_steam_whaling_ships",
+    "pm_unrefrigerated"
+   ]
+  },
+  {
+   "b": "tea_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 1510.0,
+    "4": 1510.0,
+    "5": 1510.0
+   },
+   "per_cp": {
+    "1": 5.0,
+    "2": 5.0,
+    "3": 7.55,
+    "4": 7.55,
+    "5": 7.55
+   },
+   "mult": 1.51,
+   "staff": {
+    "1": 7000.0,
+    "2": 7000.0,
+    "3": 6000.0,
+    "4": 6000.0,
+    "5": 6000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_tea_plantation",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "coffee_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 1250.0,
+    "2": 1880.0,
+    "3": 1880.0,
+    "4": 1880.0,
+    "5": 1880.0
+   },
+   "per_cp": {
+    "1": 6.25,
+    "2": 9.4,
+    "3": 9.4,
+    "4": 9.4,
+    "5": 9.4
+   },
+   "mult": 1.504,
+   "staff": {
+    "1": 8500.0,
+    "2": 6500.0,
+    "3": 6500.0,
+    "4": 6500.0,
+    "5": 6500.0
+   },
+   "combo_best": [
+    "coffee_plantation_wet_process_mechanical",
+    "coffee_plantation_mechanical_drying",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "rice_farm",
+   "first_era": 1,
+   "va": {
+    "1": 810.0,
+    "2": 810.0,
+    "3": 1010.0,
+    "4": 1210.0,
+    "5": 1210.0
+   },
+   "per_cp": {
+    "1": 4.05,
+    "2": 4.05,
+    "3": 5.05,
+    "4": 6.05,
+    "5": 6.05
+   },
+   "mult": 1.4938271604938271,
+   "staff": {
+    "1": 10000.0,
+    "2": 10000.0,
+    "3": 10000.0,
+    "4": 10000.0,
+    "5": 10000.0
+   },
+   "combo_best": [
+    "pm_chemical_fertilizer_building_rice_farm",
+    "pm_fig_orchards_building_rice_farm",
+    "pm_tools_disabled"
+   ]
+  },
+  {
+   "b": "synthetics_plant",
+   "first_era": 3,
+   "va": {
+    "3": 1300.0,
+    "4": 1900.0,
+    "5": 1900.0
+   },
+   "per_cp": {
+    "3": 1.62,
+    "4": 2.38,
+    "5": 2.38
+   },
+   "mult": 1.4615384615384615,
+   "staff": {
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_dye_production",
+    "pm_rayon"
+   ]
+  },
+  {
+   "b": "logging_camp",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 1450.0,
+    "4": 1450.0,
+    "5": 1450.0
+   },
+   "per_cp": {
+    "1": 5.0,
+    "2": 5.0,
+    "3": 7.25,
+    "4": 7.25,
+    "5": 7.25
+   },
+   "mult": 1.45,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "pm_electric_saw_mills",
+    "pm_no_hardwood",
+    "pm_no_equipment",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "cotton_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 900.0,
+    "2": 900.0,
+    "3": 1300.0,
+    "4": 1300.0,
+    "5": 1300.0
+   },
+   "per_cp": {
+    "1": 4.5,
+    "2": 4.5,
+    "3": 6.5,
+    "4": 6.5,
+    "5": 6.5
+   },
+   "mult": 1.4444444444444444,
+   "staff": {
+    "1": 8000.0,
+    "2": 8000.0,
+    "3": 7000.0,
+    "4": 7000.0,
+    "5": 7000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_cotton_plantation",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "dye_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 1200.0,
+    "2": 1200.0,
+    "3": 1500.0,
+    "4": 1500.0,
+    "5": 1500.0
+   },
+   "per_cp": {
+    "1": 6.0,
+    "2": 6.0,
+    "3": 7.5,
+    "4": 7.5,
+    "5": 7.5
+   },
+   "mult": 1.25,
+   "staff": {
+    "1": 7000.0,
+    "2": 7000.0,
+    "3": 6500.0,
+    "4": 6500.0,
+    "5": 6500.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_dye_plantation",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "gold_field",
+   "first_era": 1,
+   "va": {
+    "1": 1000.0,
+    "2": 1000.0,
+    "3": 1000.0,
+    "4": 1000.0,
+    "5": 1000.0
+   },
+   "per_cp": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+   },
+   "mult": 1.0,
+   "staff": {
+    "1": 5000.0,
+    "2": 5000.0,
+    "3": 5000.0,
+    "4": 5000.0,
+    "5": 5000.0
+   },
+   "combo_best": [
+    "default_building_gold_field"
+   ]
+  },
+  {
+   "b": "banana_plantation",
+   "first_era": 1,
+   "va": {
+    "1": 900.0,
+    "2": 900.0,
+    "3": 900.0,
+    "4": 900.0,
+    "5": 900.0
+   },
+   "per_cp": {
+    "1": 4.5,
+    "2": 4.5,
+    "3": 4.5,
+    "4": 4.5,
+    "5": 4.5
+   },
+   "mult": 1.0,
+   "staff": {
+    "1": 6000.0,
+    "2": 6000.0,
+    "3": 6000.0,
+    "4": 6000.0,
+    "5": 6000.0
+   },
+   "combo_best": [
+    "default_building_banana_plantation",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "rubber_plantation",
+   "first_era": 3,
+   "va": {
+    "3": 1300.0,
+    "4": 1300.0,
+    "5": 1300.0
+   },
+   "per_cp": {
+    "3": 6.5,
+    "4": 6.5,
+    "5": 6.5
+   },
+   "mult": 1.0,
+   "staff": {
+    "3": 6000.0,
+    "4": 6000.0,
+    "5": 6000.0
+   },
+   "combo_best": [
+    "automatic_irrigation_building_rubber_plantation",
+    "default_labour",
+    "pm_road_carts"
+   ]
+  },
+  {
+   "b": "electrics_industry",
+   "first_era": 4,
+   "va": {
+    "4": 1700.0,
+    "5": 1700.0
+   },
+   "per_cp": {
+    "4": 2.12,
+    "5": 2.12
+   },
+   "mult": 1.0,
+   "staff": {
+    "4": 5500.0,
+    "5": 5500.0
+   },
+   "combo_best": [
+    "pm_telephones",
+    "pm_radios"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "b": "food_industry",
+   "kind": "base",
+   "frm": "pm_bakery",
+   "to": "pm_sweeteners",
+   "techs": [
+    "distillation"
+   ],
+   "era": 1,
+   "d_va": 150.0,
+   "out_v": 600.0,
+   "in_v": 450.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "sugar": -15.0,
+    "groceries": 20.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "base",
+   "frm": "pm_sweeteners",
+   "to": "pm_baking_powder",
+   "techs": [
+    "baking_powder"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 1650.0,
+   "in_v": 1250.0,
+   "ret": 1.32,
+   "d_staff": 0.0,
+   "goods": {
+    "grain": -40.0,
+    "sugar": -15.0,
+    "groceries": 55.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "secondary",
+   "frm": "pm_disabled_canning",
+   "to": "pm_cannery",
+   "techs": [
+    "canneries"
+   ],
+   "era": 2,
+   "d_va": 300.0,
+   "out_v": 1300.0,
+   "in_v": 1000.0,
+   "ret": 1.3,
+   "d_staff": 500.0,
+   "goods": {
+    "grain": 20.0,
+    "meat": -20.0,
+    "iron": -10.0,
+    "groceries": 30.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "secondary",
+   "frm": "pm_cannery",
+   "to": "pm_cannery_fish",
+   "techs": [
+    "canneries"
+   ],
+   "era": 2,
+   "d_va": 0.0,
+   "out_v": 600.0,
+   "in_v": 600.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fish": -30.0,
+    "meat": 20.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "secondary",
+   "frm": "pm_cannery_fish",
+   "to": "pm_vacuum_canning",
+   "techs": [
+    "vacuum_canning"
+   ],
+   "era": 3,
+   "d_va": 300.0,
+   "out_v": 1100.0,
+   "in_v": 800.0,
+   "ret": 1.375,
+   "d_staff": 200.0,
+   "goods": {
+    "grain": 10.0,
+    "meat": -20.0,
+    "oil": -5.0,
+    "groceries": 30.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "secondary",
+   "frm": "pm_disabled_distillery",
+   "to": "pm_pot_stills",
+   "techs": [
+    "distillation"
+   ],
+   "era": 1,
+   "d_va": 100.0,
+   "out_v": 1500.0,
+   "in_v": 1400.0,
+   "ret": 1.0714285714285714,
+   "d_staff": 350.0,
+   "goods": {
+    "sugar": -25.0,
+    "glass": -5.0,
+    "liquor": 50.0,
+    "groceries": -15.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "secondary",
+   "frm": "pm_pot_stills",
+   "to": "pm_patent_stills",
+   "techs": [
+    "fractional_distillation"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 750.0,
+   "in_v": 350.0,
+   "ret": 2.142857142857143,
+   "d_staff": 550.0,
+   "goods": {
+    "copper": -5.0,
+    "liquor": 25.0,
+    "groceries": -5.0
+   }
+  },
+  {
+   "b": "food_industry",
+   "kind": "automation",
+   "frm": "pm_manual_dough_processing",
+   "to": "pm_automated_bakery",
+   "techs": [
+    "dough_rollers"
+   ],
+   "era": 5,
+   "d_va": -270.0,
+   "out_v": 0,
+   "in_v": 270.0,
+   "ret": 0.0,
+   "d_staff": -2500.0,
+   "goods": {
+    "electricity": -5.0,
+    "copper": -1.0,
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.108,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "textile_mill",
+   "kind": "base",
+   "frm": "pm_handsewn_clothes",
+   "to": "pm_dye_workshops",
+   "techs": [
+    "lathe"
+   ],
+   "era": 1,
+   "d_va": 250.0,
+   "out_v": 450.0,
+   "in_v": 200.0,
+   "ret": 2.25,
+   "d_staff": 0.0,
+   "goods": {
+    "dye": -5.0,
+    "clothes": 15.0
+   }
+  },
+  {
+   "b": "textile_mill",
+   "kind": "base",
+   "frm": "pm_dye_workshops",
+   "to": "pm_sewing_machines",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 1200.0,
+   "in_v": 800.0,
+   "ret": 1.5,
+   "d_staff": 0.0,
+   "goods": {
+    "fabric": -20.0,
+    "dye": -5.0,
+    "tools": -5.0,
+    "clothes": 40.0
+   }
+  },
+  {
+   "b": "textile_mill",
+   "kind": "base",
+   "frm": "pm_sewing_machines",
+   "to": "pm_electric_sewing_machines",
+   "techs": [
+    "electrical_capacitors"
+   ],
+   "era": 4,
+   "d_va": 300.0,
+   "out_v": 1200.0,
+   "in_v": 900.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "dye": -10.0,
+    "tools": -3.0,
+    "copper": -2.0,
+    "electricity": -10.0,
+    "clothes": 40.0
+   }
+  },
+  {
+   "b": "textile_mill",
+   "kind": "secondary",
+   "frm": "pm_no_luxury_clothes",
+   "to": "pm_craftsman_sewing",
+   "techs": [],
+   "era": 0,
+   "d_va": 600.0,
+   "out_v": 2100.0,
+   "in_v": 1500.0,
+   "ret": 1.4,
+   "d_staff": 500.0,
+   "goods": {
+    "silk": -15.0,
+    "fabric": 15.0,
+    "clothes": -30.0,
+    "luxury_clothes": 30.0
+   }
+  },
+  {
+   "b": "textile_mill",
+   "kind": "secondary",
+   "frm": "pm_craftsman_sewing",
+   "to": "pm_elastics",
+   "techs": [
+    "vulcanization"
+   ],
+   "era": 3,
+   "d_va": 400.0,
+   "out_v": 2800.0,
+   "in_v": 2400.0,
+   "ret": 1.1666666666666667,
+   "d_staff": 500.0,
+   "goods": {
+    "rubber": -10.0,
+    "silk": -20.0,
+    "fabric": 20.0,
+    "clothes": -40.0,
+    "luxury_clothes": 40.0
+   }
+  },
+  {
+   "b": "textile_mill",
+   "kind": "automation",
+   "frm": "pm_traditional_looms",
+   "to": "pm_mechanized_looms",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": -200.0,
+   "out_v": 0,
+   "in_v": 200.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0
+   },
+   "cost_per_worker": 0.13333333333333333,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "textile_mill",
+   "kind": "automation",
+   "frm": "pm_mechanized_looms",
+   "to": "pm_automatic_power_looms",
+   "techs": [
+    "electrical_capacitors"
+   ],
+   "era": 4,
+   "d_va": -300.0,
+   "out_v": 80.0,
+   "in_v": 380.0,
+   "ret": 0.21052631578947367,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": 2.0,
+    "copper": -2.0,
+    "electricity": -10.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "base",
+   "frm": "pm_handcrafted_furniture",
+   "to": "pm_lathe",
+   "techs": [
+    "lathe"
+   ],
+   "era": 1,
+   "d_va": 400.0,
+   "out_v": 600.0,
+   "in_v": 200.0,
+   "ret": 3.0,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "furniture": 20.0
+   }
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "base",
+   "frm": "pm_lathe",
+   "to": "pm_mechanized_workshops",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": 750.0,
+   "out_v": 1350.0,
+   "in_v": 600.0,
+   "ret": 2.25,
+   "d_staff": 500.0,
+   "goods": {
+    "wood": -20.0,
+    "tools": -5.0,
+    "furniture": 45.0
+   }
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "secondary",
+   "frm": "pm_no_luxuries",
+   "to": "pm_luxury_furniture",
+   "techs": [],
+   "era": 0,
+   "d_va": 450.0,
+   "out_v": 1800.0,
+   "in_v": 1350.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 500.0,
+   "goods": {
+    "hardwood": -15.0,
+    "wood": 15.0,
+    "furniture": -25.0,
+    "luxury_furniture": 25.0
+   }
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "secondary",
+   "frm": "pm_luxury_furniture",
+   "to": "pm_precision_tools",
+   "techs": [
+    "mechanical_tools"
+   ],
+   "era": 2,
+   "d_va": 300.0,
+   "out_v": 2000.0,
+   "in_v": 1700.0,
+   "ret": 1.1764705882352942,
+   "d_staff": 500.0,
+   "goods": {
+    "hardwood": -10.0,
+    "tools": -10.0,
+    "wood": 10.0,
+    "furniture": -30.0,
+    "luxury_furniture": 30.0
+   }
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_furniture_manufactory",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_furniture_manufactory",
+   "to": "pm_rotary_valve_engine_building_furniture_manufactory",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_furniture_manufactory",
+   "to": "pm_assembly_lines_building_furniture_manufactory",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -50.0,
+   "out_v": 340.0,
+   "in_v": 390.0,
+   "ret": 0.8717948717948718,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": 1.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.05,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "glassworks",
+   "kind": "base",
+   "frm": "pm_forest_glass",
+   "to": "pm_leaded_glass",
+   "techs": [
+    "lathe"
+   ],
+   "era": 1,
+   "d_va": 200.0,
+   "out_v": 600.0,
+   "in_v": 400.0,
+   "ret": 1.5,
+   "d_staff": 0.0,
+   "goods": {
+    "wood": 10.0,
+    "lead": -10.0,
+    "glass": 10.0
+   }
+  },
+  {
+   "b": "glassworks",
+   "kind": "base",
+   "frm": "pm_leaded_glass",
+   "to": "pm_crystal_glass",
+   "techs": [
+    "crystal_glass"
+   ],
+   "era": 2,
+   "d_va": 200.0,
+   "out_v": 1200.0,
+   "in_v": 1000.0,
+   "ret": 1.2,
+   "d_staff": 0.0,
+   "goods": {
+    "lead": -25.0,
+    "glass": 20.0,
+    "wood": 20.0
+   }
+  },
+  {
+   "b": "glassworks",
+   "kind": "base",
+   "frm": "pm_crystal_glass",
+   "to": "pm_houseware_plastics",
+   "techs": [
+    "plastics"
+   ],
+   "era": 4,
+   "d_va": 1000.0,
+   "out_v": 1800.0,
+   "in_v": 800.0,
+   "ret": 2.25,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -20.0,
+    "lead": 5.0,
+    "glass": 40.0
+   }
+  },
+  {
+   "b": "glassworks",
+   "kind": "secondary",
+   "frm": "pm_disabled_ceramics",
+   "to": "pm_ceramics",
+   "techs": [],
+   "era": 0,
+   "d_va": 100.0,
+   "out_v": 700.0,
+   "in_v": 600.0,
+   "ret": 1.1666666666666667,
+   "d_staff": 250.0,
+   "goods": {
+    "dye": -5.0,
+    "glass": -10.0,
+    "porcelain": 10.0
+   }
+  },
+  {
+   "b": "glassworks",
+   "kind": "secondary",
+   "frm": "pm_ceramics",
+   "to": "pm_bone_china",
+   "techs": [
+    "chemical_bleaching"
+   ],
+   "era": 2,
+   "d_va": 800.0,
+   "out_v": 1400.0,
+   "in_v": 600.0,
+   "ret": 2.3333333333333335,
+   "d_staff": 250.0,
+   "goods": {
+    "dye": -5.0,
+    "glass": -10.0,
+    "porcelain": 20.0
+   }
+  },
+  {
+   "b": "glassworks",
+   "kind": "secondary",
+   "frm": "pm_manual_glassblowing",
+   "to": "pm_automatic_bottle_blowers",
+   "techs": [
+    "automatic_bottle_blowers"
+   ],
+   "era": 4,
+   "d_va": -400.0,
+   "out_v": 0,
+   "in_v": 400.0,
+   "ret": 0.0,
+   "d_staff": -2500.0,
+   "goods": {
+    "tools": -2.0,
+    "engines": -2.0,
+    "oil": -5.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "base",
+   "frm": "pm_crude_tools",
+   "to": "pm_pig_iron",
+   "techs": [
+    "steelworking"
+   ],
+   "era": 1,
+   "d_va": 400.0,
+   "out_v": 1200.0,
+   "in_v": 800.0,
+   "ret": 1.5,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -20.0,
+    "tools": 30.0
+   }
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "base",
+   "frm": "pm_pig_iron",
+   "to": "pm_steel",
+   "techs": [
+    "mechanical_tools"
+   ],
+   "era": 2,
+   "d_va": 600.0,
+   "out_v": 1600.0,
+   "in_v": 1000.0,
+   "ret": 1.6,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -20.0,
+    "tools": 20.0,
+    "iron": 20.0
+   }
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "base",
+   "frm": "pm_steel",
+   "to": "pm_rubber_grips",
+   "techs": [
+    "vulcanization"
+   ],
+   "era": 3,
+   "d_va": 900.0,
+   "out_v": 1800.0,
+   "in_v": 900.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "rubber": -10.0,
+    "steel": -10.0,
+    "tools": 30.0,
+    "wood": 30.0
+   }
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_tooling_workshop",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -300.0,
+   "out_v": 0,
+   "in_v": 300.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.2,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_tooling_workshop",
+   "to": "pm_rotary_valve_engine_building_tooling_workshop",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_tooling_workshop",
+   "to": "pm_assembly_lines_building_tooling_workshop",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -100.0,
+   "out_v": 450.0,
+   "in_v": 550.0,
+   "ret": 0.8181818181818182,
+   "d_staff": -1000.0,
+   "goods": {
+    "oil": -9.0,
+    "copper": -1.0,
+    "electricity": -5.0,
+    "coal": 15.0
+   },
+   "cost_per_worker": 0.1,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "paper_mill",
+   "kind": "base",
+   "frm": "pm_pulp_pressing",
+   "to": "pm_sulfite_pulping",
+   "techs": [
+    "mechanical_tools"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 900.0,
+   "in_v": 500.0,
+   "ret": 1.8,
+   "d_staff": 0.0,
+   "goods": {
+    "sulfur": -10.0,
+    "paper": 30.0
+   }
+  },
+  {
+   "b": "paper_mill",
+   "kind": "base",
+   "frm": "pm_sulfite_pulping",
+   "to": "pm_bleached_paper",
+   "techs": [
+    "chemical_bleaching"
+   ],
+   "era": 2,
+   "d_va": 500.0,
+   "out_v": 900.0,
+   "in_v": 400.0,
+   "ret": 2.25,
+   "d_staff": 0.0,
+   "goods": {
+    "dye": -10.0,
+    "paper": 30.0
+   }
+  },
+  {
+   "b": "paper_mill",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_paper_mill",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "paper_mill",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_paper_mill",
+   "to": "pm_rotary_valve_engine_building_paper_mill",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "chemical_plant",
+   "kind": "secondary",
+   "frm": "pm_artificial_fertilizers",
+   "to": "pm_improved_fertilizer",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 700.0,
+   "out_v": 1500.0,
+   "in_v": 800.0,
+   "ret": 1.875,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -20.0,
+    "fertilizer": 50.0
+   }
+  },
+  {
+   "b": "chemical_plant",
+   "kind": "secondary",
+   "frm": "pm_improved_fertilizer",
+   "to": "pm_nitrogen_fixation",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 500.0,
+   "out_v": 1800.0,
+   "in_v": 1300.0,
+   "ret": 1.3846153846153846,
+   "d_staff": 0.0,
+   "goods": {
+    "sulfur": -10.0,
+    "oil": -20.0,
+    "fertilizer": 60.0
+   }
+  },
+  {
+   "b": "explosives_factory",
+   "kind": "secondary",
+   "frm": "pm_leblanc_process",
+   "to": "pm_ammonia-soda_process",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 1500.0,
+   "in_v": 1100.0,
+   "ret": 1.3636363636363635,
+   "d_staff": 0.0,
+   "goods": {
+    "sulfur": -10.0,
+    "fertilizer": -10.0,
+    "paper": -10.0,
+    "explosives": 30.0
+   }
+  },
+  {
+   "b": "explosives_factory",
+   "kind": "secondary",
+   "frm": "pm_ammonia-soda_process",
+   "to": "pm_vacuum_evaporation",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 400.0,
+   "out_v": 1500.0,
+   "in_v": 1100.0,
+   "ret": 1.3636363636363635,
+   "d_staff": -500.0,
+   "goods": {
+    "sulfur": -10.0,
+    "fertilizer": -10.0,
+    "paper": -10.0,
+    "explosives": 30.0
+   }
+  },
+  {
+   "b": "explosives_factory",
+   "kind": "secondary",
+   "frm": "pm_vacuum_evaporation",
+   "to": "pm_brine_electrolysis",
+   "techs": [
+    "electrical_capacitors"
+   ],
+   "era": 4,
+   "d_va": 800.0,
+   "out_v": 2000.0,
+   "in_v": 1200.0,
+   "ret": 1.6666666666666667,
+   "d_staff": -500.0,
+   "goods": {
+    "fertilizer": -10.0,
+    "paper": -10.0,
+    "electricity": -20.0,
+    "explosives": 40.0
+   }
+  },
+  {
+   "b": "synthetics_plant",
+   "kind": "secondary",
+   "frm": "pm_no_artificial_fibers",
+   "to": "pm_rayon",
+   "techs": [
+    "art_silk"
+   ],
+   "era": 4,
+   "d_va": 600.0,
+   "out_v": 1200.0,
+   "in_v": 600.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "wood": -10.0,
+    "dye": -10.0,
+    "silk": 30.0
+   }
+  },
+  {
+   "b": "steel_mill",
+   "kind": "secondary",
+   "frm": "pm_blister_steel_process",
+   "to": "pm_bessemer_process",
+   "techs": [
+    "bessemer_process"
+   ],
+   "era": 2,
+   "d_va": 450.0,
+   "out_v": 1250.0,
+   "in_v": 800.0,
+   "ret": 1.5625,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -20.0,
+    "steel": 25.0
+   }
+  },
+  {
+   "b": "steel_mill",
+   "kind": "secondary",
+   "frm": "pm_bessemer_process",
+   "to": "pm_open_hearth_process",
+   "techs": [
+    "open_hearth_process"
+   ],
+   "era": 3,
+   "d_va": 300.0,
+   "out_v": 1500.0,
+   "in_v": 1200.0,
+   "ret": 1.25,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -30.0,
+    "steel": 30.0
+   }
+  },
+  {
+   "b": "steel_mill",
+   "kind": "secondary",
+   "frm": "pm_open_hearth_process",
+   "to": "pm_electric_arc_process",
+   "techs": [
+    "electric_arc_process"
+   ],
+   "era": 4,
+   "d_va": 200.0,
+   "out_v": 1500.0,
+   "in_v": 1300.0,
+   "ret": 1.1538461538461537,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -10.0,
+    "electricity": -30.0,
+    "steel": 30.0
+   }
+  },
+  {
+   "b": "steel_mill",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_steel_mill",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "steel_mill",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_steel_mill",
+   "to": "pm_rotary_valve_engine_building_steel_mill",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "motor_industry",
+   "kind": "base",
+   "frm": "pm_steam_engines",
+   "to": "pm_electric_engines",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": 900.0,
+   "out_v": 2400.0,
+   "in_v": 1500.0,
+   "ret": 1.6,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -10.0,
+    "electricity": -20.0,
+    "copper": -10.0,
+    "engines": 40.0
+   }
+  },
+  {
+   "b": "motor_industry",
+   "kind": "base",
+   "frm": "pm_electric_engines",
+   "to": "pm_diesel_engines",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 900.0,
+   "out_v": 3400.0,
+   "in_v": 2500.0,
+   "ret": 1.36,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -10.0,
+    "oil": -50.0,
+    "engines": 40.0,
+    "electricity": 20.0,
+    "copper": 10.0
+   }
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_motor_industry",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.35,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_motor_industry",
+   "to": "pm_rotary_valve_engine_building_motor_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_motor_industry",
+   "to": "pm_assembly_lines_building_motor_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -50.0,
+   "out_v": 340.0,
+   "in_v": 390.0,
+   "ret": 0.8717948717948718,
+   "d_staff": -500.0,
+   "goods": {
+    "tools": 1.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.1,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "shipyard",
+   "kind": "base",
+   "frm": "pm_basic_shipbuilding",
+   "to": "pm_complex_shipbuilding",
+   "techs": [
+    "screw_frigate"
+   ],
+   "era": 2,
+   "d_va": 1100.0,
+   "out_v": 2200.0,
+   "in_v": 1100.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "wood": 20.0,
+    "hardwood": -20.0,
+    "engines": -5.0,
+    "clippers": 30.0
+   }
+  },
+  {
+   "b": "shipyard",
+   "kind": "base",
+   "frm": "pm_complex_shipbuilding",
+   "to": "pm_metal_shipbuilding",
+   "techs": [
+    "gantry_cranes"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 6150.0,
+   "in_v": 6300.0,
+   "ret": 0.9761904761904762,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -30.0,
+    "coal": -10.0,
+    "engines": -5.0,
+    "steamers": 65.0,
+    "wood": 20.0,
+    "hardwood": 20.0,
+    "fabric": 20.0,
+    "clippers": -70.0
+   }
+  },
+  {
+   "b": "shipyard",
+   "kind": "base",
+   "frm": "pm_metal_shipbuilding",
+   "to": "pm_arc_welding_shipbuilding",
+   "techs": [
+    "arc_welding"
+   ],
+   "era": 5,
+   "d_va": 450.0,
+   "out_v": 1350.0,
+   "in_v": 900.0,
+   "ret": 1.5,
+   "d_staff": 0.0,
+   "goods": {
+    "electricity": -30.0,
+    "steamers": 15.0,
+    "coal": 10.0
+   }
+  },
+  {
+   "b": "automotive_industry",
+   "kind": "secondary",
+   "frm": "pm_automobile_production",
+   "to": "pm_mass_automobile_production",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 1600.0,
+   "out_v": 2000.0,
+   "in_v": 400.0,
+   "ret": 5.0,
+   "d_staff": 0.0,
+   "goods": {
+    "rubber": -5.0,
+    "oil": -5.0,
+    "automobiles": 20.0
+   }
+  },
+  {
+   "b": "automotive_industry",
+   "kind": "secondary",
+   "frm": "pm_no_aeroplane_production",
+   "to": "pm_aeroplane_production",
+   "techs": [
+    "military_aviation"
+   ],
+   "era": 4,
+   "d_va": -440.0,
+   "out_v": 800.0,
+   "in_v": 1240.0,
+   "ret": 0.6451612903225806,
+   "d_staff": 250.0,
+   "goods": {
+    "hardwood": -4.0,
+    "fabric": -4.0,
+    "automobiles": -10.0,
+    "aeroplanes": 10.0
+   }
+  },
+  {
+   "b": "automotive_industry",
+   "kind": "secondary",
+   "frm": "pm_no_tank_production",
+   "to": "pm_tank_production",
+   "techs": [
+    "mobile_armor"
+   ],
+   "era": 5,
+   "d_va": -650.0,
+   "out_v": 1600.0,
+   "in_v": 2250.0,
+   "ret": 0.7111111111111111,
+   "d_staff": 250.0,
+   "goods": {
+    "steel": -5.0,
+    "automobiles": -20.0,
+    "tanks": 20.0
+   }
+  },
+  {
+   "b": "automotive_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_assembly_lines_building_automotive_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -550.0,
+   "out_v": 0,
+   "in_v": 550.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -4.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0
+   },
+   "cost_per_worker": 0.36666666666666664,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "electrics_industry",
+   "kind": "secondary",
+   "frm": "pm_no_radios",
+   "to": "pm_radios",
+   "techs": [
+    "radio"
+   ],
+   "era": 4,
+   "d_va": 300.0,
+   "out_v": 3200.0,
+   "in_v": 2900.0,
+   "ret": 1.103448275862069,
+   "d_staff": 500.0,
+   "goods": {
+    "electricity": -50.0,
+    "telephones": -20.0,
+    "radios": 40.0
+   }
+  },
+  {
+   "b": "arms_industry",
+   "kind": "secondary",
+   "frm": "pm_muskets",
+   "to": "pm_rifles",
+   "techs": [
+    "rifling"
+   ],
+   "era": 2,
+   "d_va": 900.0,
+   "out_v": 1600.0,
+   "in_v": 700.0,
+   "ret": 2.2857142857142856,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -10.0,
+    "tools": -5.0,
+    "small_arms": 20.0,
+    "iron": 10.0
+   }
+  },
+  {
+   "b": "arms_industry",
+   "kind": "secondary",
+   "frm": "pm_rifles",
+   "to": "pm_repeaters",
+   "techs": [
+    "repeaters"
+   ],
+   "era": 3,
+   "d_va": 500.0,
+   "out_v": 1200.0,
+   "in_v": 700.0,
+   "ret": 1.7142857142857142,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -10.0,
+    "tools": -5.0,
+    "small_arms": 20.0
+   }
+  },
+  {
+   "b": "arms_industry",
+   "kind": "secondary",
+   "frm": "pm_repeaters",
+   "to": "pm_bolt_action_rifles",
+   "techs": [
+    "bolt_action_rifles"
+   ],
+   "era": 4,
+   "d_va": 1000.0,
+   "out_v": 1800.0,
+   "in_v": 800.0,
+   "ret": 2.25,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -10.0,
+    "oil": -10.0,
+    "small_arms": 30.0
+   }
+  },
+  {
+   "b": "arms_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_arms_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "arms_industry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_arms_industry",
+   "to": "pm_assembly_lines_building_arms_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "secondary",
+   "frm": "pm_cannons",
+   "to": "pm_bronze_cannons",
+   "techs": [
+    "artillery"
+   ],
+   "era": 1,
+   "d_va": 0.0,
+   "out_v": 600.0,
+   "in_v": 600.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "copper": -10.0,
+    "hardwood": -5.0,
+    "iron": 15.0
+   }
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "secondary",
+   "frm": "pm_bronze_cannons",
+   "to": "pm_smoothbores",
+   "techs": [
+    "shell_gun"
+   ],
+   "era": 2,
+   "d_va": 800.0,
+   "out_v": 1800.0,
+   "in_v": 1000.0,
+   "ret": 1.8,
+   "d_staff": 0.0,
+   "goods": {
+    "iron": -25.0,
+    "artillery": 20.0,
+    "copper": 10.0
+   }
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "secondary",
+   "frm": "pm_smoothbores",
+   "to": "pm_bronze_smoothbores",
+   "techs": [
+    "shell_gun"
+   ],
+   "era": 2,
+   "d_va": 0.0,
+   "out_v": 1000.0,
+   "in_v": 1000.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "copper": -20.0,
+    "hardwood": -5.0,
+    "iron": 25.0
+   }
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "secondary",
+   "frm": "pm_bronze_smoothbores",
+   "to": "pm_breech_loaders",
+   "techs": [
+    "breech_loading_artillery"
+   ],
+   "era": 3,
+   "d_va": 950.0,
+   "out_v": 2600.0,
+   "in_v": 1650.0,
+   "ret": 1.5757575757575757,
+   "d_staff": 250.0,
+   "goods": {
+    "steel": -25.0,
+    "hardwood": 10.0,
+    "tools": -10.0,
+    "artillery": 20.0,
+    "copper": 20.0
+   }
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "secondary",
+   "frm": "pm_breech_loaders",
+   "to": "pm_recoiled_barrels",
+   "techs": [
+    "automatic_machine_guns"
+   ],
+   "era": 4,
+   "d_va": 600.0,
+   "out_v": 2150.0,
+   "in_v": 1550.0,
+   "ret": 1.3870967741935485,
+   "d_staff": 0.0,
+   "goods": {
+    "steel": -15.0,
+    "tools": -10.0,
+    "oil": -10.0,
+    "artillery": 25.0,
+    "hardwood": 10.0
+   }
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_arms_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_arms_industry",
+   "to": "pm_assembly_lines_building_arms_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "munition_plant",
+   "kind": "base",
+   "frm": "pm_percussion_caps",
+   "to": "pm_explosive_shells",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 600.0,
+   "out_v": 2000.0,
+   "in_v": 1400.0,
+   "ret": 1.4285714285714286,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -20.0,
+    "lead": -5.0,
+    "copper": -5.0,
+    "ammunition": 40.0
+   }
+  },
+  {
+   "b": "munition_plant",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_munition_plant",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "munition_plant",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_munition_plant",
+   "to": "pm_assembly_lines_building_munition_plant",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "base",
+   "frm": "pm_simple_farming",
+   "to": "pm_soil_enriching_farming",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 50.0,
+   "out_v": 200.0,
+   "in_v": 150.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 10.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "base",
+   "frm": "pm_soil_enriching_farming",
+   "to": "pm_fertilization",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "base",
+   "frm": "pm_fertilization",
+   "to": "pm_chemical_fertilizer",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_no_secondary",
+   "to": "pm_potatoes",
+   "techs": [],
+   "era": 0,
+   "d_va": 100.0,
+   "out_v": 300.0,
+   "in_v": 200.0,
+   "ret": 1.5,
+   "d_staff": 0,
+   "goods": {
+    "grain": -10.0,
+    "liquor": 10.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_potatoes",
+   "to": "pm_apple_orchards",
+   "techs": [],
+   "era": 0,
+   "d_va": -20.0,
+   "out_v": 280.0,
+   "in_v": 300.0,
+   "ret": 0.9333333333333333,
+   "d_staff": 0,
+   "goods": {
+    "grain": 2.0,
+    "fruit": 7.0,
+    "sugar": 1.0,
+    "liquor": -10.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_apple_orchards",
+   "to": "pm_sugar_beets",
+   "techs": [
+    "fractional_distillation"
+   ],
+   "era": 2,
+   "d_va": -60.0,
+   "out_v": 150.0,
+   "in_v": 210.0,
+   "ret": 0.7142857142857143,
+   "d_staff": 0,
+   "goods": {
+    "grain": 3.0,
+    "sugar": 3.0,
+    "fruit": -7.0
+   }
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "base",
+   "frm": "pm_simple_farming",
+   "to": "pm_herring_meal_farming",
+   "techs": [],
+   "era": 0,
+   "d_va": 0.0,
+   "out_v": 100.0,
+   "in_v": 100.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fish": -5.0,
+    "grain": 5.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "base",
+   "frm": "pm_herring_meal_farming",
+   "to": "pm_soil_enriching_farming",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 50.0,
+   "out_v": 200.0,
+   "in_v": 150.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 5.0,
+    "fish": 5.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "base",
+   "frm": "pm_soil_enriching_farming",
+   "to": "pm_fertilization",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "base",
+   "frm": "pm_fertilization",
+   "to": "pm_chemical_fertilizer",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_no_secondary",
+   "to": "pm_citrus_orchards",
+   "techs": [],
+   "era": 0,
+   "d_va": 80.0,
+   "out_v": 240.0,
+   "in_v": 160.0,
+   "ret": 1.5,
+   "d_staff": 0,
+   "goods": {
+    "grain": -8.0,
+    "fruit": 7.0,
+    "sugar": 1.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_citrus_orchards",
+   "to": "pm_sugar_beets",
+   "techs": [
+    "fractional_distillation"
+   ],
+   "era": 2,
+   "d_va": -60.0,
+   "out_v": 150.0,
+   "in_v": 210.0,
+   "ret": 0.7142857142857143,
+   "d_staff": 0,
+   "goods": {
+    "grain": 3.0,
+    "sugar": 3.0,
+    "fruit": -7.0
+   }
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rice_farm",
+   "kind": "base",
+   "frm": "pm_simple_farming_building_rice_farm",
+   "to": "pm_herring_meal_farming_building_rice_farm",
+   "techs": [],
+   "era": 0,
+   "d_va": 0.0,
+   "out_v": 200.0,
+   "in_v": 200.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fish": -10.0,
+    "grain": 10.0
+   }
+  },
+  {
+   "b": "rice_farm",
+   "kind": "base",
+   "frm": "pm_herring_meal_farming_building_rice_farm",
+   "to": "pm_soil_enriching_farming_building_rice_farm",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 0.0,
+   "out_v": 300.0,
+   "in_v": 300.0,
+   "ret": 1.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -10.0,
+    "grain": 5.0,
+    "fish": 10.0
+   }
+  },
+  {
+   "b": "rice_farm",
+   "kind": "base",
+   "frm": "pm_soil_enriching_farming_building_rice_farm",
+   "to": "pm_fertilization_building_rice_farm",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 200.0,
+   "out_v": 500.0,
+   "in_v": 300.0,
+   "ret": 1.6666666666666667,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -10.0,
+    "grain": 25.0
+   }
+  },
+  {
+   "b": "rice_farm",
+   "kind": "base",
+   "frm": "pm_fertilization_building_rice_farm",
+   "to": "pm_chemical_fertilizer_building_rice_farm",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 200.0,
+   "out_v": 500.0,
+   "in_v": 300.0,
+   "ret": 1.6666666666666667,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -10.0,
+    "grain": 25.0
+   }
+  },
+  {
+   "b": "rice_farm",
+   "kind": "secondary",
+   "frm": "pm_no_secondary",
+   "to": "pm_fig_orchards_building_rice_farm",
+   "techs": [],
+   "era": 0,
+   "d_va": 110.0,
+   "out_v": 510.0,
+   "in_v": 400.0,
+   "ret": 1.275,
+   "d_staff": 0,
+   "goods": {
+    "grain": -20.0,
+    "fruit": 15.0,
+    "sugar": 2.0
+   }
+  },
+  {
+   "b": "rice_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools_building_rice_farm",
+   "techs": [],
+   "era": 0,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rice_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_building_rice_farm",
+   "to": "pm_steam_threshers_building_rice_farm",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -60.0,
+   "out_v": 0,
+   "in_v": 60.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "coal": -2.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "base",
+   "frm": "pm_simple_farming",
+   "to": "pm_soil_enriching_farming",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 50.0,
+   "out_v": 200.0,
+   "in_v": 150.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 10.0
+   }
+  },
+  {
+   "b": "maize_farm",
+   "kind": "base",
+   "frm": "pm_soil_enriching_farming",
+   "to": "pm_fertilization",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "maize_farm",
+   "kind": "base",
+   "frm": "pm_fertilization",
+   "to": "pm_chemical_fertilizer",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_no_secondary",
+   "to": "pm_citrus_orchards",
+   "techs": [],
+   "era": 0,
+   "d_va": 80.0,
+   "out_v": 240.0,
+   "in_v": 160.0,
+   "ret": 1.5,
+   "d_staff": 0,
+   "goods": {
+    "grain": -8.0,
+    "fruit": 7.0,
+    "sugar": 1.0
+   }
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "base",
+   "frm": "pm_simple_farming",
+   "to": "pm_soil_enriching_farming",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 50.0,
+   "out_v": 200.0,
+   "in_v": 150.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 10.0
+   }
+  },
+  {
+   "b": "millet_farm",
+   "kind": "base",
+   "frm": "pm_soil_enriching_farming",
+   "to": "pm_fertilization",
+   "techs": [
+    "improved_fertilizer"
+   ],
+   "era": 3,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "millet_farm",
+   "kind": "base",
+   "frm": "pm_fertilization",
+   "to": "pm_chemical_fertilizer",
+   "techs": [
+    "nitrogen_fixation"
+   ],
+   "era": 4,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "fertilizer": -5.0,
+    "grain": 15.0
+   }
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_no_secondary",
+   "to": "pm_fig_orchards",
+   "techs": [],
+   "era": 0,
+   "d_va": 80.0,
+   "out_v": 240.0,
+   "in_v": 160.0,
+   "ret": 1.5,
+   "d_staff": 0,
+   "goods": {
+    "grain": -8.0,
+    "fruit": 7.0,
+    "sugar": 1.0
+   }
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "base",
+   "frm": "pm_open_air_stockyards",
+   "to": "pm_butchering_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": 70.0,
+   "out_v": 150.0,
+   "in_v": 80.0,
+   "ret": 1.875,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -2.0,
+    "meat": 5.0
+   }
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "base",
+   "frm": "pm_butchering_tools",
+   "to": "pm_slaughterhouses",
+   "techs": [
+    "mechanical_tools"
+   ],
+   "era": 2,
+   "d_va": 180.0,
+   "out_v": 300.0,
+   "in_v": 120.0,
+   "ret": 2.5,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -3.0,
+    "meat": 10.0
+   }
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "base",
+   "frm": "pm_slaughterhouses",
+   "to": "pm_mechanized_slaughtering",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": 150.0,
+   "out_v": 300.0,
+   "in_v": 150.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "coal": -5.0,
+    "meat": 10.0
+   }
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_simple_ranch",
+   "to": "pm_sheep_farms",
+   "techs": [
+    "intensive_agriculture"
+   ],
+   "era": 2,
+   "d_va": 75.0,
+   "out_v": 275.0,
+   "in_v": 200.0,
+   "ret": 1.375,
+   "d_staff": 0,
+   "goods": {
+    "grain": -10.0,
+    "fabric": 10.0,
+    "fertilizer": 2.5
+   }
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_sheep_farms",
+   "to": "pm_intensive_grazing_ranch",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": 175.0,
+   "out_v": 275.0,
+   "in_v": 100.0,
+   "ret": 2.75,
+   "d_staff": 0,
+   "goods": {
+    "grain": -5.0,
+    "fabric": 10.0,
+    "fertilizer": 2.5
+   }
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_standard_fences",
+   "to": "pm_barbed_wire_fences",
+   "techs": [
+    "field_works"
+   ],
+   "era": 2,
+   "d_va": -40.0,
+   "out_v": 0,
+   "in_v": 40.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "iron": -1.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_barbed_wire_fences",
+   "to": "pm_electric_fencing",
+   "techs": [
+    "electrical_generation"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "electricity": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_livestock_ranch",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "electricity": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_livestock_ranch",
+   "to": "pm_refrigerated_rail_cars_building_livestock_ranch",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "transportation": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "vineyard",
+   "kind": "base",
+   "frm": "default_building_vineyard",
+   "to": "automatic_irrigation_building_vineyard",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 700.0,
+   "out_v": 1000.0,
+   "in_v": 300.0,
+   "ret": 3.3333333333333335,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -5.0,
+    "wine": 20.0
+   }
+  },
+  {
+   "b": "vineyard",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coal_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_coal_mine",
+   "to": "pm_atmospheric_engine_pump_building_coal_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 250.0,
+   "out_v": 450.0,
+   "in_v": 200.0,
+   "ret": 2.25,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "coal_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_coal_mine",
+   "to": "pm_condensing_engine_pump_building_coal_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 400.0,
+   "out_v": 600.0,
+   "in_v": 200.0,
+   "ret": 3.0,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": 20.0
+   }
+  },
+  {
+   "b": "coal_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_coal_mine",
+   "to": "pm_diesel_pump_building_coal_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 700.0,
+   "out_v": 900.0,
+   "in_v": 200.0,
+   "ret": 4.5,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "coal": 30.0
+   }
+  },
+  {
+   "b": "coal_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_coal_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 200.0,
+   "out_v": 450.0,
+   "in_v": 250.0,
+   "ret": 1.8,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "coal_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_coal_mine",
+   "to": "pm_dynamite_building_coal_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 50.0,
+   "out_v": 300.0,
+   "in_v": 250.0,
+   "ret": 1.2,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "coal": 10.0
+   }
+  },
+  {
+   "b": "coal_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_building_coal_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -3.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coal_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "iron_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_iron_mine",
+   "to": "pm_atmospheric_engine_pump_building_iron_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 300.0,
+   "out_v": 800.0,
+   "in_v": 500.0,
+   "ret": 1.6,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -10.0,
+    "iron": 20.0
+   }
+  },
+  {
+   "b": "iron_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_iron_mine",
+   "to": "pm_condensing_engine_pump_building_iron_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 450.0,
+   "out_v": 800.0,
+   "in_v": 350.0,
+   "ret": 2.2857142857142856,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0,
+    "iron": 20.0
+   }
+  },
+  {
+   "b": "iron_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_iron_mine",
+   "to": "pm_diesel_pump_building_iron_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 650.0,
+   "out_v": 850.0,
+   "in_v": 200.0,
+   "ret": 4.25,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "iron": 10.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "iron_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_iron_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 230.0,
+   "out_v": 480.0,
+   "in_v": 250.0,
+   "ret": 1.92,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "iron": 12.0
+   }
+  },
+  {
+   "b": "iron_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_iron_mine",
+   "to": "pm_dynamite_building_iron_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 70.0,
+   "out_v": 320.0,
+   "in_v": 250.0,
+   "ret": 1.28,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "iron": 8.0
+   }
+  },
+  {
+   "b": "iron_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "iron_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "lead_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_lead_mine",
+   "to": "pm_atmospheric_engine_pump_building_lead_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 300.0,
+   "out_v": 800.0,
+   "in_v": 500.0,
+   "ret": 1.6,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -10.0,
+    "lead": 20.0
+   }
+  },
+  {
+   "b": "lead_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_lead_mine",
+   "to": "pm_condensing_engine_pump_building_lead_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 450.0,
+   "out_v": 800.0,
+   "in_v": 350.0,
+   "ret": 2.2857142857142856,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0,
+    "lead": 20.0
+   }
+  },
+  {
+   "b": "lead_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_lead_mine",
+   "to": "pm_diesel_pump_building_lead_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 650.0,
+   "out_v": 850.0,
+   "in_v": 200.0,
+   "ret": 4.25,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "lead": 10.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "lead_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_lead_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 230.0,
+   "out_v": 480.0,
+   "in_v": 250.0,
+   "ret": 1.92,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "lead": 12.0
+   }
+  },
+  {
+   "b": "lead_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_lead_mine",
+   "to": "pm_dynamite_building_lead_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 70.0,
+   "out_v": 320.0,
+   "in_v": 250.0,
+   "ret": 1.28,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "lead": 8.0
+   }
+  },
+  {
+   "b": "lead_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "lead_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_sulfur_mine",
+   "to": "pm_atmospheric_engine_pump_building_sulfur_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 500.0,
+   "out_v": 1000.0,
+   "in_v": 500.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -10.0,
+    "sulfur": 20.0
+   }
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_sulfur_mine",
+   "to": "pm_condensing_engine_pump_building_sulfur_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 650.0,
+   "out_v": 1000.0,
+   "in_v": 350.0,
+   "ret": 2.857142857142857,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0,
+    "sulfur": 20.0
+   }
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_sulfur_mine",
+   "to": "pm_diesel_pump_building_sulfur_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 1250.0,
+   "out_v": 1450.0,
+   "in_v": 200.0,
+   "ret": 7.25,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "sulfur": 20.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_sulfur_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 250.0,
+   "out_v": 500.0,
+   "in_v": 250.0,
+   "ret": 2.0,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "sulfur": 10.0
+   }
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_sulfur_mine",
+   "to": "pm_dynamite_building_sulfur_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 250.0,
+   "out_v": 500.0,
+   "in_v": 250.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "sulfur": 10.0
+   }
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "gold_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_gold_mine",
+   "to": "pm_atmospheric_engine_pump_building_gold_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 200.0,
+   "out_v": 700.0,
+   "in_v": 500.0,
+   "ret": 1.4,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -10.0,
+    "gold": 7.0
+   }
+  },
+  {
+   "b": "gold_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_gold_mine",
+   "to": "pm_condensing_engine_pump_building_gold_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 650.0,
+   "out_v": 1000.0,
+   "in_v": 350.0,
+   "ret": 2.857142857142857,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0,
+    "gold": 10.0
+   }
+  },
+  {
+   "b": "gold_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_gold_mine",
+   "to": "pm_diesel_pump_building_gold_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 750.0,
+   "out_v": 950.0,
+   "in_v": 200.0,
+   "ret": 4.75,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "gold": 5.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "gold_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_gold_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 250.0,
+   "out_v": 500.0,
+   "in_v": 250.0,
+   "ret": 2.0,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "gold": 5.0
+   }
+  },
+  {
+   "b": "gold_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_gold_mine",
+   "to": "pm_dynamite_building_gold_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 250.0,
+   "out_v": 500.0,
+   "in_v": 250.0,
+   "ret": 2.0,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "gold": 5.0
+   }
+  },
+  {
+   "b": "gold_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "gold_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "copper_mine",
+   "kind": "secondary",
+   "frm": "pm_picks_and_shovels_building_copper_mine",
+   "to": "pm_atmospheric_engine_pump_building_copper_mine",
+   "techs": [
+    "atmospheric_engine"
+   ],
+   "era": 2,
+   "d_va": 300.0,
+   "out_v": 800.0,
+   "in_v": 500.0,
+   "ret": 1.6,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -10.0,
+    "copper": 20.0
+   }
+  },
+  {
+   "b": "copper_mine",
+   "kind": "secondary",
+   "frm": "pm_atmospheric_engine_pump_building_copper_mine",
+   "to": "pm_condensing_engine_pump_building_copper_mine",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 450.0,
+   "out_v": 800.0,
+   "in_v": 350.0,
+   "ret": 2.2857142857142856,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0,
+    "copper": 20.0
+   }
+  },
+  {
+   "b": "copper_mine",
+   "kind": "secondary",
+   "frm": "pm_condensing_engine_pump_building_copper_mine",
+   "to": "pm_diesel_pump_building_copper_mine",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": 650.0,
+   "out_v": 850.0,
+   "in_v": 200.0,
+   "ret": 4.25,
+   "d_staff": 0.0,
+   "goods": {
+    "oil": -5.0,
+    "copper": 10.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "copper_mine",
+   "kind": "secondary",
+   "frm": "pm_no_explosives",
+   "to": "pm_nitroglycerin_building_copper_mine",
+   "techs": [
+    "nitroglycerin"
+   ],
+   "era": 2,
+   "d_va": 230.0,
+   "out_v": 480.0,
+   "in_v": 250.0,
+   "ret": 1.92,
+   "d_staff": 250.0,
+   "goods": {
+    "explosives": -5.0,
+    "copper": 12.0
+   }
+  },
+  {
+   "b": "copper_mine",
+   "kind": "secondary",
+   "frm": "pm_nitroglycerin_building_copper_mine",
+   "to": "pm_dynamite_building_copper_mine",
+   "techs": [
+    "dynamite"
+   ],
+   "era": 3,
+   "d_va": 70.0,
+   "out_v": 320.0,
+   "in_v": 250.0,
+   "ret": 1.28,
+   "d_staff": 0.0,
+   "goods": {
+    "explosives": -5.0,
+    "copper": 8.0
+   }
+  },
+  {
+   "b": "copper_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "copper_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coffee_plantation",
+   "kind": "base",
+   "frm": "coffee_plantation_dry_process",
+   "to": "coffee_plantation_wet_process_manual",
+   "techs": [
+    "mechanical_tools"
+   ],
+   "era": 2,
+   "d_va": 50.0,
+   "out_v": 250.0,
+   "in_v": 200.0,
+   "ret": 1.25,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coffee": 5.0
+   }
+  },
+  {
+   "b": "coffee_plantation",
+   "kind": "base",
+   "frm": "coffee_plantation_wet_process_manual",
+   "to": "coffee_plantation_wet_process_mechanical",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": 320.0,
+   "out_v": 500.0,
+   "in_v": 180.0,
+   "ret": 2.7777777777777777,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -3.0,
+    "coffee": 10.0
+   }
+  },
+  {
+   "b": "coffee_plantation",
+   "kind": "secondary",
+   "frm": "coffee_plantation_patio_drying",
+   "to": "coffee_plantation_mechanical_drying",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": 260.0,
+   "out_v": 500.0,
+   "in_v": 240.0,
+   "ret": 2.0833333333333335,
+   "d_staff": -500.0,
+   "goods": {
+    "tools": -3.0,
+    "engines": -2.0,
+    "coffee": 10.0
+   }
+  },
+  {
+   "b": "coffee_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "cotton_plantation",
+   "kind": "base",
+   "frm": "default_building_cotton_plantation",
+   "to": "automatic_irrigation_building_cotton_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 400.0,
+   "out_v": 700.0,
+   "in_v": 300.0,
+   "ret": 2.3333333333333335,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -5.0,
+    "fabric": 35.0
+   }
+  },
+  {
+   "b": "cotton_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "dye_plantation",
+   "kind": "base",
+   "frm": "default_building_dye_plantation",
+   "to": "automatic_irrigation_building_dye_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 300.0,
+   "out_v": 600.0,
+   "in_v": 300.0,
+   "ret": 2.0,
+   "d_staff": -500.0,
+   "goods": {
+    "engines": -5.0,
+    "dye": 15.0
+   }
+  },
+  {
+   "b": "dye_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "opium_plantation",
+   "kind": "base",
+   "frm": "default_building_opium_plantation",
+   "to": "automatic_irrigation_building_opium_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 700.0,
+   "out_v": 1000.0,
+   "in_v": 300.0,
+   "ret": 3.3333333333333335,
+   "d_staff": -500.0,
+   "goods": {
+    "engines": -5.0,
+    "opium": 20.0
+   }
+  },
+  {
+   "b": "opium_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tea_plantation",
+   "kind": "base",
+   "frm": "default_building_tea_plantation",
+   "to": "automatic_irrigation_building_tea_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 510.0,
+   "out_v": 750.0,
+   "in_v": 240.0,
+   "ret": 3.125,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -4.0,
+    "tea": 15.0
+   }
+  },
+  {
+   "b": "tea_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tobacco_plantation",
+   "kind": "base",
+   "frm": "default_building_tobacco_plantation",
+   "to": "automatic_irrigation_building_tobacco_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 300.0,
+   "out_v": 600.0,
+   "in_v": 300.0,
+   "ret": 2.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -5.0,
+    "tobacco": 15.0
+   }
+  },
+  {
+   "b": "tobacco_plantation",
+   "kind": "secondary",
+   "frm": "hand_rolled",
+   "to": "molds",
+   "techs": [],
+   "era": 0,
+   "d_va": 160.0,
+   "out_v": 200.0,
+   "in_v": 40.0,
+   "ret": 5.0,
+   "d_staff": -500.0,
+   "goods": {
+    "iron": -1.0,
+    "tobacco": 5.0
+   }
+  },
+  {
+   "b": "tobacco_plantation",
+   "kind": "secondary",
+   "frm": "molds",
+   "to": "electric_rollers",
+   "techs": [
+    "electrical_generation"
+   ],
+   "era": 3,
+   "d_va": 500.0,
+   "out_v": 600.0,
+   "in_v": 100.0,
+   "ret": 6.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "iron": -1.0,
+    "electricity": -2.0,
+    "tobacco": 15.0
+   }
+  },
+  {
+   "b": "tobacco_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "base",
+   "frm": "default_building_sugar_plantation",
+   "to": "automatic_irrigation_building_sugar_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 450.0,
+   "out_v": 750.0,
+   "in_v": 300.0,
+   "ret": 2.5,
+   "d_staff": -1500.0,
+   "goods": {
+    "engines": -5.0,
+    "sugar": 25.0
+   }
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "secondary",
+   "frm": "ox_driven_rollers_sugar",
+   "to": "vacuum_pan_sugar",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": 120.0,
+   "out_v": 150.0,
+   "in_v": 30.0,
+   "ret": 5.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "coal": -1.0,
+    "sugar": 5.0
+   }
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "secondary",
+   "frm": "vacuum_pan_sugar",
+   "to": "steam_powered_evaporation_sugar",
+   "techs": [
+    "fractional_distillation"
+   ],
+   "era": 2,
+   "d_va": 210.0,
+   "out_v": 300.0,
+   "in_v": 90.0,
+   "ret": 3.3333333333333335,
+   "d_staff": -500.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -1.0,
+    "sugar": 10.0
+   }
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "secondary",
+   "frm": "steam_powered_evaporation_sugar",
+   "to": "centrifugal_machine_sugar",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": 390.0,
+   "out_v": 450.0,
+   "in_v": 60.0,
+   "ret": 7.5,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -2.0,
+    "sugar": 15.0
+   }
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "banana_plantation",
+   "kind": "base",
+   "frm": "default_building_banana_plantation",
+   "to": "automatic_irrigation_building_banana_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 0.0,
+   "out_v": 300.0,
+   "in_v": 300.0,
+   "ret": 1.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -5.0,
+    "fruit": 10.0
+   }
+  },
+  {
+   "b": "banana_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "silk_plantation",
+   "kind": "base",
+   "frm": "default_building_silk_plantation",
+   "to": "automatic_irrigation_building_silk_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 700.0,
+   "out_v": 1000.0,
+   "in_v": 300.0,
+   "ret": 3.3333333333333335,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -5.0,
+    "silk": 25.0
+   }
+  },
+  {
+   "b": "silk_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "power_plant",
+   "kind": "base",
+   "frm": "pm_early_power_plant",
+   "to": "pm_coal-fired_plant",
+   "techs": [
+    "steam_turbine"
+   ],
+   "era": 4,
+   "d_va": 250.0,
+   "out_v": 750.0,
+   "in_v": 500.0,
+   "ret": 1.5,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -2.0,
+    "coal": -10.0,
+    "copper": -2.0,
+    "electricity": 25.0
+   }
+  },
+  {
+   "b": "power_plant",
+   "kind": "base",
+   "frm": "pm_coal-fired_plant",
+   "to": "pm_oil-fired_plant",
+   "techs": [
+    "oil_turbine"
+   ],
+   "era": 5,
+   "d_va": 270.0,
+   "out_v": 1350.0,
+   "in_v": 1080.0,
+   "ret": 1.25,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -4.0,
+    "oil": -20.0,
+    "copper": -1.0,
+    "electricity": 30.0,
+    "coal": 15.0
+   }
+  },
+  {
+   "b": "logging_camp",
+   "kind": "base",
+   "frm": "pm_simple_forestry",
+   "to": "pm_saw_mills",
+   "techs": [
+    "steelworking"
+   ],
+   "era": 1,
+   "d_va": 400.0,
+   "out_v": 600.0,
+   "in_v": 200.0,
+   "ret": 3.0,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "wood": 30.0
+   }
+  },
+  {
+   "b": "logging_camp",
+   "kind": "base",
+   "frm": "pm_saw_mills",
+   "to": "pm_electric_saw_mills",
+   "techs": [
+    "electrical_generation"
+   ],
+   "era": 3,
+   "d_va": 450.0,
+   "out_v": 800.0,
+   "in_v": 350.0,
+   "ret": 2.2857142857142856,
+   "d_staff": 0.0,
+   "goods": {
+    "tools": -5.0,
+    "electricity": -5.0,
+    "wood": 40.0
+   }
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_no_hardwood",
+   "to": "pm_hardwood",
+   "techs": [],
+   "era": 0,
+   "d_va": -100.0,
+   "out_v": 400.0,
+   "in_v": 500.0,
+   "ret": 0.8,
+   "d_staff": 0,
+   "goods": {
+    "wood": -25.0,
+    "hardwood": 10.0
+   }
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_hardwood",
+   "to": "pm_increased_hardwood",
+   "techs": [],
+   "era": 0,
+   "d_va": 100.0,
+   "out_v": 400.0,
+   "in_v": 300.0,
+   "ret": 1.3333333333333333,
+   "d_staff": 0,
+   "goods": {
+    "wood": -15.0,
+    "hardwood": 10.0
+   }
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_no_equipment",
+   "to": "pm_steam_donkey_building_logging_camp",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_steam_donkey_building_logging_camp",
+   "to": "pm_chainsaws",
+   "techs": [
+    "combustion_engine"
+   ],
+   "era": 4,
+   "d_va": -40.0,
+   "out_v": 120.0,
+   "in_v": 160.0,
+   "ret": 0.75,
+   "d_staff": -250.0,
+   "goods": {
+    "oil": -4.0,
+    "coal": 4.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rubber_plantation",
+   "kind": "base",
+   "frm": "default_building_rubber_plantation",
+   "to": "automatic_irrigation_building_rubber_plantation",
+   "techs": [
+    "pumpjacks"
+   ],
+   "era": 3,
+   "d_va": 500.0,
+   "out_v": 800.0,
+   "in_v": 300.0,
+   "ret": 2.6666666666666665,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -5.0,
+    "rubber": 20.0
+   }
+  },
+  {
+   "b": "rubber_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "base",
+   "frm": "pm_simple_fishing",
+   "to": "pm_fishing_trawlers",
+   "techs": [],
+   "era": 0,
+   "d_va": 200.0,
+   "out_v": 500.0,
+   "in_v": 300.0,
+   "ret": 1.6666666666666667,
+   "d_staff": 0.0,
+   "goods": {
+    "clippers": -5.0,
+    "fish": 25.0
+   }
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "base",
+   "frm": "pm_fishing_trawlers",
+   "to": "pm_steam_trawlers",
+   "techs": [
+    "gantry_cranes"
+   ],
+   "era": 3,
+   "d_va": 500.0,
+   "out_v": 1300.0,
+   "in_v": 800.0,
+   "ret": 1.625,
+   "d_staff": 0.0,
+   "goods": {
+    "steamers": -5.0,
+    "coal": -15.0,
+    "fish": 50.0,
+    "clippers": 5.0
+   }
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_fishing_wharf",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -4.0,
+    "copper": -1.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_fishing_wharf",
+   "to": "pm_refrigerated_rail_cars_building_fishing_wharf",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_rail_cars_building_fishing_wharf",
+   "to": "pm_flash_freezing_building_fishing_wharf",
+   "techs": [
+    "flash_freezing"
+   ],
+   "era": 5,
+   "d_va": -120.0,
+   "out_v": 0,
+   "in_v": 120.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -2.0,
+    "transportation": -2.0
+   },
+   "cost_per_worker": 0.12,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "base",
+   "frm": "pm_simple_whaling",
+   "to": "pm_wooden_whaling_ships",
+   "techs": [],
+   "era": 0,
+   "d_va": 250.0,
+   "out_v": 550.0,
+   "in_v": 300.0,
+   "ret": 1.8333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "clippers": -5.0,
+    "meat": 5.0,
+    "oil": 10.0
+   }
+  },
+  {
+   "b": "whaling_station",
+   "kind": "base",
+   "frm": "pm_wooden_whaling_ships",
+   "to": "pm_steam_whaling_ships",
+   "techs": [
+    "gantry_cranes"
+   ],
+   "era": 3,
+   "d_va": 450.0,
+   "out_v": 1400.0,
+   "in_v": 950.0,
+   "ret": 1.4736842105263157,
+   "d_staff": 0.0,
+   "goods": {
+    "steamers": -5.0,
+    "coal": -20.0,
+    "meat": 10.0,
+    "oil": 20.0,
+    "clippers": 5.0
+   }
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_whaling_station",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -4.0,
+    "copper": -1.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_whaling_station",
+   "to": "pm_refrigerated_rail_cars_building_whaling_station",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_rail_cars_building_whaling_station",
+   "to": "pm_flash_freezing_building_whaling_station",
+   "techs": [
+    "flash_freezing"
+   ],
+   "era": 5,
+   "d_va": -120.0,
+   "out_v": 0,
+   "in_v": 120.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -2.0,
+    "transportation": -2.0
+   },
+   "cost_per_worker": 0.12,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "oil_rig",
+   "kind": "base",
+   "frm": "pm_steam_derricks",
+   "to": "pm_combustion_derricks",
+   "techs": [
+    "combustion_engine"
+   ],
+   "era": 4,
+   "d_va": 1600.0,
+   "out_v": 1900.0,
+   "in_v": 300.0,
+   "ret": 6.333333333333333,
+   "d_staff": 0.0,
+   "goods": {
+    "engines": -5.0,
+    "oil": 40.0,
+    "coal": 10.0
+   }
+  }
+ ],
+ "automation": [
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_steam_threshers",
+   "to": "pm_tractors",
+   "techs": [
+    "mechanized_farming"
+   ],
+   "era": 4,
+   "d_va": -10.0,
+   "out_v": 80.0,
+   "in_v": 90.0,
+   "ret": 0.8888888888888888,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0,
+    "engines": -1.0,
+    "tools": 2.0
+   },
+   "cost_per_worker": 0.02,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tractors",
+   "to": "pm_compression_ignition_tractors",
+   "techs": [
+    "compression_ignition"
+   ],
+   "era": 5,
+   "d_va": -20.0,
+   "out_v": 60.0,
+   "in_v": 80.0,
+   "ret": 0.75,
+   "d_staff": -500.0,
+   "goods": {
+    "oil": -2.0,
+    "coal": 2.0
+   },
+   "cost_per_worker": 0.04,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_furniture_manufactory",
+   "to": "pm_assembly_lines_building_furniture_manufactory",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -50.0,
+   "out_v": 340.0,
+   "in_v": 390.0,
+   "ret": 0.8717948717948718,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": 1.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.05,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rice_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_building_rice_farm",
+   "to": "pm_steam_threshers_building_rice_farm",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -60.0,
+   "out_v": 0,
+   "in_v": 60.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "coal": -2.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tools",
+   "to": "pm_steam_threshers",
+   "techs": [
+    "threshing_machine"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_barbed_wire_fences",
+   "to": "pm_electric_fencing",
+   "techs": [
+    "electrical_generation"
+   ],
+   "era": 3,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "electricity": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_livestock_ranch",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "electricity": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_livestock_ranch",
+   "to": "pm_refrigerated_rail_cars_building_livestock_ranch",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -30.0,
+   "out_v": 0,
+   "in_v": 30.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "transportation": -1.0
+   },
+   "cost_per_worker": 0.06,
+   "pays_owner": true,
+   "pays_economy": true
+  },
+  {
+   "b": "rye_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "wheat_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rice_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools_building_rice_farm",
+   "techs": [],
+   "era": 0,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "maize_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "millet_farm",
+   "kind": "secondary",
+   "frm": "pm_tools_disabled",
+   "to": "pm_tools",
+   "techs": [],
+   "era": 0,
+   "d_va": -80.0,
+   "out_v": 0,
+   "in_v": 80.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "livestock_ranch",
+   "kind": "secondary",
+   "frm": "pm_standard_fences",
+   "to": "pm_barbed_wire_fences",
+   "techs": [
+    "field_works"
+   ],
+   "era": 2,
+   "d_va": -40.0,
+   "out_v": 0,
+   "in_v": 40.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "iron": -1.0
+   },
+   "cost_per_worker": 0.08,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_tooling_workshop",
+   "to": "pm_assembly_lines_building_tooling_workshop",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -100.0,
+   "out_v": 450.0,
+   "in_v": 550.0,
+   "ret": 0.8181818181818182,
+   "d_staff": -1000.0,
+   "goods": {
+    "oil": -9.0,
+    "copper": -1.0,
+    "electricity": -5.0,
+    "coal": 15.0
+   },
+   "cost_per_worker": 0.1,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_motor_industry",
+   "to": "pm_assembly_lines_building_motor_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -50.0,
+   "out_v": 340.0,
+   "in_v": 390.0,
+   "ret": 0.8717948717948718,
+   "d_staff": -500.0,
+   "goods": {
+    "tools": 1.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.1,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "food_industry",
+   "kind": "automation",
+   "frm": "pm_manual_dough_processing",
+   "to": "pm_automated_bakery",
+   "techs": [
+    "dough_rollers"
+   ],
+   "era": 5,
+   "d_va": -270.0,
+   "out_v": 0,
+   "in_v": 270.0,
+   "ret": 0.0,
+   "d_staff": -2500.0,
+   "goods": {
+    "electricity": -5.0,
+    "copper": -1.0,
+    "tools": -2.0
+   },
+   "cost_per_worker": 0.108,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_rail_cars_building_fishing_wharf",
+   "to": "pm_flash_freezing_building_fishing_wharf",
+   "techs": [
+    "flash_freezing"
+   ],
+   "era": 5,
+   "d_va": -120.0,
+   "out_v": 0,
+   "in_v": 120.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -2.0,
+    "transportation": -2.0
+   },
+   "cost_per_worker": 0.12,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_rail_cars_building_whaling_station",
+   "to": "pm_flash_freezing_building_whaling_station",
+   "techs": [
+    "flash_freezing"
+   ],
+   "era": 5,
+   "d_va": -120.0,
+   "out_v": 0,
+   "in_v": 120.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -2.0,
+    "transportation": -2.0
+   },
+   "cost_per_worker": 0.12,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "textile_mill",
+   "kind": "automation",
+   "frm": "pm_traditional_looms",
+   "to": "pm_mechanized_looms",
+   "techs": [
+    "mechanized_workshops"
+   ],
+   "era": 2,
+   "d_va": -200.0,
+   "out_v": 0,
+   "in_v": 200.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0
+   },
+   "cost_per_worker": 0.13333333333333333,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "vineyard",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coal_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_building_coal_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -3.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coal_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "iron_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "lead_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "gold_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "copper_mine",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_rail_transport_mine",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "coffee_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "cotton_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "dye_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "opium_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tea_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tobacco_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sugar_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "banana_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "silk_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "rubber_plantation",
+   "kind": "automation",
+   "frm": "pm_road_carts",
+   "to": "pm_steam_rail_transport",
+   "techs": [
+    "railways"
+   ],
+   "era": 2,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_fishing_wharf",
+   "to": "pm_refrigerated_rail_cars_building_fishing_wharf",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_refrigerated_storage_building_whaling_station",
+   "to": "pm_refrigerated_rail_cars_building_whaling_station",
+   "techs": [
+    "electric_railway"
+   ],
+   "era": 4,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "transportation": -5.0
+   },
+   "cost_per_worker": 0.15,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "glassworks",
+   "kind": "secondary",
+   "frm": "pm_manual_glassblowing",
+   "to": "pm_automatic_bottle_blowers",
+   "techs": [
+    "automatic_bottle_blowers"
+   ],
+   "era": 4,
+   "d_va": -400.0,
+   "out_v": 0,
+   "in_v": 400.0,
+   "ret": 0.0,
+   "d_staff": -2500.0,
+   "goods": {
+    "tools": -2.0,
+    "engines": -2.0,
+    "oil": -5.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_steam_donkey_building_logging_camp",
+   "to": "pm_chainsaws",
+   "techs": [
+    "combustion_engine"
+   ],
+   "era": 4,
+   "d_va": -40.0,
+   "out_v": 120.0,
+   "in_v": 160.0,
+   "ret": 0.75,
+   "d_staff": -250.0,
+   "goods": {
+    "oil": -4.0,
+    "coal": 4.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "fishing_wharf",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_fishing_wharf",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -4.0,
+    "copper": -1.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "whaling_station",
+   "kind": "secondary",
+   "frm": "pm_unrefrigerated",
+   "to": "pm_refrigerated_storage_building_whaling_station",
+   "techs": [
+    "pasteurization"
+   ],
+   "era": 4,
+   "d_va": -160.0,
+   "out_v": 0,
+   "in_v": 160.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "electricity": -4.0,
+    "copper": -1.0
+   },
+   "cost_per_worker": 0.16,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "arms_industry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_arms_industry",
+   "to": "pm_assembly_lines_building_arms_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_arms_industry",
+   "to": "pm_assembly_lines_building_arms_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "munition_plant",
+   "kind": "automation",
+   "frm": "pm_rotary_valve_engine_building_munition_plant",
+   "to": "pm_assembly_lines_building_munition_plant",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -90.0,
+   "out_v": 300.0,
+   "in_v": 390.0,
+   "ret": 0.7692307692307693,
+   "d_staff": -500.0,
+   "goods": {
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0,
+    "coal": 10.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "iron_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "lead_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "sulfur_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "gold_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "copper_mine",
+   "kind": "automation",
+   "frm": "pm_no_steam_automation",
+   "to": "pm_steam_donkey_mine",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "logging_camp",
+   "kind": "secondary",
+   "frm": "pm_no_equipment",
+   "to": "pm_steam_donkey_building_logging_camp",
+   "techs": [
+    "steam_donkey"
+   ],
+   "era": 3,
+   "d_va": -180.0,
+   "out_v": 0,
+   "in_v": 180.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "engines": -1.0,
+    "coal": -4.0
+   },
+   "cost_per_worker": 0.18,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_tooling_workshop",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -300.0,
+   "out_v": 0,
+   "in_v": 300.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.2,
+   "pays_owner": false,
+   "pays_economy": true
+  },
+  {
+   "b": "arms_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_arms_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "artillery_foundry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_arms_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "munition_plant",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_rotary_valve_engine_building_munition_plant",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -460.0,
+   "out_v": 0,
+   "in_v": 460.0,
+   "ret": 0.0,
+   "d_staff": -2000.0,
+   "goods": {
+    "tools": -4.0,
+    "coal": -10.0
+   },
+   "cost_per_worker": 0.23,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_furniture_manufactory",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "paper_mill",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_paper_mill",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "steel_mill",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_steel_mill",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.23333333333333334,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "textile_mill",
+   "kind": "automation",
+   "frm": "pm_mechanized_looms",
+   "to": "pm_automatic_power_looms",
+   "techs": [
+    "electrical_capacitors"
+   ],
+   "era": 4,
+   "d_va": -300.0,
+   "out_v": 80.0,
+   "in_v": 380.0,
+   "ret": 0.21052631578947367,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": 2.0,
+    "copper": -2.0,
+    "electricity": -10.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "furniture_manufactory",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_furniture_manufactory",
+   "to": "pm_rotary_valve_engine_building_furniture_manufactory",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "tooling_workshop",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_tooling_workshop",
+   "to": "pm_rotary_valve_engine_building_tooling_workshop",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "paper_mill",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_paper_mill",
+   "to": "pm_rotary_valve_engine_building_paper_mill",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "steel_mill",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_steel_mill",
+   "to": "pm_rotary_valve_engine_building_steel_mill",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_watertube_boiler_building_motor_industry",
+   "to": "pm_rotary_valve_engine_building_motor_industry",
+   "techs": [
+    "rotary_valve_engine"
+   ],
+   "era": 3,
+   "d_va": -150.0,
+   "out_v": 0,
+   "in_v": 150.0,
+   "ret": 0.0,
+   "d_staff": -500.0,
+   "goods": {
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.3,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "motor_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_watertube_boiler_building_motor_industry",
+   "techs": [
+    "watertube_boiler"
+   ],
+   "era": 2,
+   "d_va": -350.0,
+   "out_v": 0,
+   "in_v": 350.0,
+   "ret": 0.0,
+   "d_staff": -1000.0,
+   "goods": {
+    "tools": -5.0,
+    "coal": -5.0
+   },
+   "cost_per_worker": 0.35,
+   "pays_owner": false,
+   "pays_economy": false
+  },
+  {
+   "b": "automotive_industry",
+   "kind": "automation",
+   "frm": "pm_automation_disabled",
+   "to": "pm_assembly_lines_building_automotive_industry",
+   "techs": [
+    "conveyors"
+   ],
+   "era": 4,
+   "d_va": -550.0,
+   "out_v": 0,
+   "in_v": 550.0,
+   "ret": 0.0,
+   "d_staff": -1500.0,
+   "goods": {
+    "tools": -4.0,
+    "copper": -1.0,
+    "oil": -5.0,
+    "electricity": -5.0
+   },
+   "cost_per_worker": 0.36666666666666664,
+   "pays_owner": false,
+   "pays_economy": false
+  }
+ ],
+ "admin": [
+  {
+   "pm": "pm_simple_organization",
+   "bureaucracy": 10.0,
+   "tax_capacity": 2.0,
+   "inputs": 0,
+   "new_level_per_pt": 27.81574725274725
+  },
+  {
+   "pm": "pm_horizontal_drawer_cabinets",
+   "bureaucracy": 50.0,
+   "tax_capacity": 10.0,
+   "inputs": 300.0,
+   "new_level_per_pt": 11.56314945054945,
+   "step_per_pt": 7.5
+  },
+  {
+   "pm": "pm_vertical_filing_cabinets",
+   "bureaucracy": 65.0,
+   "tax_capacity": 15.0,
+   "inputs": 600.0,
+   "new_level_per_pt": 13.510114961961115,
+   "step_per_pt": 20.0
+  },
+  {
+   "pm": "pm_switch_boards",
+   "bureaucracy": 100.0,
+   "tax_capacity": 30.0,
+   "inputs": 950.0,
+   "new_level_per_pt": 12.281574725274725,
+   "step_per_pt": 10.0
+  }
+ ],
+ "construction": [
+  {
+   "pm": "pm_wooden_buildings",
+   "points": 2.0,
+   "goods_cost": 2000.0,
+   "goods_per_pt": 1000.0,
+   "wages_per_pt": 41.292115384615386,
+   "total_per_pt": 1041.2921153846155,
+   "techs": []
+  },
+  {
+   "pm": "pm_iron_frame_buildings",
+   "points": 5.0,
+   "goods_cost": 3600.0,
+   "goods_per_pt": 720.0,
+   "wages_per_pt": 16.516846153846153,
+   "total_per_pt": 736.5168461538462,
+   "techs": [
+    "urban_planning"
+   ]
+  },
+  {
+   "pm": "pm_steel_frame_buildings",
+   "points": 10.0,
+   "goods_cost": 5400.0,
+   "goods_per_pt": 540.0,
+   "wages_per_pt": 8.258423076923076,
+   "total_per_pt": 548.2584230769231,
+   "techs": [
+    "steel_frame_buildings"
+   ]
+  },
+  {
+   "pm": "pm_arc_welded_buildings",
+   "points": 15.0,
+   "goods_cost": 7900.0,
+   "goods_per_pt": 526.6666666666666,
+   "wages_per_pt": 5.505615384615385,
+   "total_per_pt": 532.1722820512821,
+   "techs": [
+    "arc_welding"
+   ]
+  }
+ ]
+}
