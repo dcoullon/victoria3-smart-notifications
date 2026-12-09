@@ -735,6 +735,15 @@ the 7 keys in `REPLACED_LOC_BASELINE`. Death tolls (`kill_population*`,
 lost their figure too: they share `POP_EFFECT_FILTER`, which cannot tell
 which template calls it. The full history is in git before this commit.
 
+Parked (Damien, 2026-12-08: bring back only if a real event shows the
+need): a group-size figure on the 3 `KILL_POPULATION_PERCENT*` keys alone,
+never on `POP_EFFECT_FILTER`. These are the only death tolls vanilla gives
+without a count (57 event uses, 52 of them in one state). `State.GetPopulationForCulture`
+and `GetPopulationForReligion` exist; no per-state pop type or interest
+group function was found, so those would fall back to the state total. The
+loc cannot multiply `$VALUE$`, so it can show the group, not the deaths.
+`convert_population` (19 event uses) shows only a percentage too.
+
 ## Channels posted to (and one open follow-up)
 
 - **Vic3 Discord `#v3-mod-gallery`** — posted 2026-09-14.
