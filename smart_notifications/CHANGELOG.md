@@ -19,7 +19,7 @@ instrumentation and doc-only changes get a commit but **no** version bump
 unfinished feature made the number meaningless). Not full semver; this
 mod hasn't reached a 1.0 concept of "breaking changes" yet.
 
-## [0.47] - 2026-12-08 update (fix only, same version)
+## [0.47] - 2026-12-08 update (same version)
 
 No settings reset needed.
 
@@ -28,6 +28,12 @@ No settings reset needed.
   a great power and its subjects. When a country's truce and its subjects'
   truces run out in the same month, you get one toast: "Truce with X and its
   subjects has expired". Allies that are not subjects still get their own.
+
+### Removed
+- Population figures in events ("(3.83M nationwide)", "(2.1M inhabitants)").
+  Since game 1.15.3 the game itself shows how many people a "become more
+  Radical / Loyalist" choice affects, counted exactly for that state and
+  group, which the mod could not do. Death tolls show vanilla's text again.
 
 ## [0.47] - 2026-12-05 update (fix only, same version)
 

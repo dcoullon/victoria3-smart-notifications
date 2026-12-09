@@ -720,112 +720,20 @@ own separate mod. No version target until that's decided.
       treaty terms, so the phase closed with no new content needed and
       these tools have nothing left to scope.
 
-## DONE (0.45) — population figures in all 11 languages (built and confirmed 2026-11-18)
+## REMOVED 2026-12-08 — population figures in events (0.40 to 0.47)
 
-**Confirmed 2026-11-18** (Damien's French Spain 1860 save, dev junction
-mounted, screenshot 20261118115620_1.jpg): the "Ville d'abondance" event
-showed "Classe supérieure Groupes sociaux (177K dans tout le pays)" and
-"Classe moyenne Groupes sociaux (2.05M dans tout le pays)"; zero error.log
-lines from the mod. So `replace/<lang>/` works outside English. Criterion
-(2), the state line, was not seen on screen; it lives in the same loaded
-file, so it is covered by the same mechanism. The engine's "set but never
-used" note on the removed player-country global is gone in the same run.
-
-The 0.40 population-in-events feature was English-only: it predates the
-0.42 translation pass, which skipped `localization/replace/`. Now
-`python tools/gen_sn_event_context.py` writes
-`localization/replace/<lang>/smart_notifications_event_context_l_<lang>.yml`
-for the ten other languages from each language's OWN vanilla strings (one
-rule; applied to English vanilla it reproduces the hand-written English file
-key for key, which `--check` enforces). `check_sn_event_context_is_current`
-fails as soon as a patch changes any of the seven vanilla strings in any
-language.
-
-**Acceptance criteria.** With the game language set to French: (1) an event
-option with a single-culture (or religion, interest group, profession,
-strata) radicals/loyalists effect shows `(<number> dans tout le pays)` right
-after the group's description; (2) a state-scoped effect shows
-`(<number> habitants)` right after the state's name; (3) no raw key
-(`SMART_NOTIFICATIONS_EVT_SIZE_...`) anywhere; (4) zero new lines in
-`error.log` (`python tools/scan_logs.py`). French stands in for the other
-nine: the mechanism (`localization/replace/<lang>/`) is the same folder
-logic in every language, so one language confirms it. Russian is the one
-worth a second glance if a session is in Russian anyway: its state name is
-a tooltip block, so the insertion point differs.
-
-**Test recipe (2026-11-18).** Game language French, playset with "Smart
-Notifications - Dev" (the junction) instead of the Workshop copy,
-`-debug_mode`, any save. Console: `event russian_central_asia.3`, hover the
-only option: the Turkmen radicals line ends in "(N dans tout le pays)"
-(N may be 0). Console: `event 1848.5`, hover the third option ("neither"):
-"en <capital> (N habitants) deviennent plus radicaux". F12 on each hover;
-do not save afterwards (the options change laws and modifiers).
-
-**Not confirmed:** that `replace/<lang>/` works outside English (only
-English has ever been tested in this repo). Until it is, the Workshop
-descriptions keep saying population figures are English only (the Chinese
-one does). After confirmation: bump the version, add the CHANGELOG entry,
-and drop that caveat from `STEAM_WORKSHOP_DESCRIPTION.schinese.bbcode`.
-
-## UNVERIFIED — event context feature, already shipped in v0.40
-
-Merged into Smart Notifications 2026-09-14 as
-`localization/replace/english/smart_notifications_event_context_l_english.yml`.
-
-**Corrected 2026-09-15:** this section used to be headed "before the next
-release" and to say "no version bump yet". Both were wrong — 0.40 was bumped,
-tagged *and* published on 2026-09-14 (`python tools/published_version.py`).
-These two branches are live and unconfirmed, not pending.
-
-**Acceptance criteria.** (1) A state-scoped effect using the `in <state>` form
-renders `+5.0% of Czech Pops (1.2M nationwide) in Bohemia (2.1M inhabitants)
-become more Radical` — both figures present. (2) A strata-filtered effect
-renders `(12.4M nationwide)`. Zero new lines in `error.log` either way.
-
-**How it gets checked.** Neither can be asserted statically: whether the engine
-invokes a given loc template is engine behaviour. But both are pure
-observation, cost no dedicated launch, and ride along with any session — read
-the screenshot back with `python tools/shot.py --region panel`. Also worth
-watching for, unprompted: a **single-filter culture** effect in a
-country-scoped choice that shows no `(N nationwide)` figure at all — one
-screenshot from 2026-09-14 14:23 appears to show exactly that, which would be a
-third un-hit template rather than a bug, but it has not been checked.
-
-Confirm both, then note the result here and in the CHANGELOG:
-
-1. **State-scoped effects, the `in <state>` form.** Still unconfirmed.
-   Expect `+5.0% of Czech Pops (1.2M nationwide) in Bohemia (2.1M
-   inhabitants) become more Radical`. Neither `ADD_RADICALS_IN_STATE_THIRD`
-   nor `ADD_LOYALISTS_IN_STATE_THIRD` has been seen live.
-
-   **Observed 2026-09-14 (The Great Molasses Flood, Bohemia): there is a
-   THIRD rendering path we had not accounted for.** When several pop effects
-   share one state scope, the engine hoists the state name into a header and
-   renders each line with the BARE `ADD_RADICALS` template -- no country, no
-   state, no `in ...` clause:
-
-   ```
-   Bohemia
-     +5.0% of Machinists Pops (97.6K nationwide) become more Radical
-     +5.0% of Engineers Pops  (15.2K nationwide) become more Radical
-   ```
-
-   Our nationwide figure renders correctly there (that is the screenshot
-   above), but the `(2.1M inhabitants)` addition does not, because that
-   template is never invoked. Nothing is broken; the state size simply
-   cannot appear in this form. The bare `ADD_RADICALS` template binds
-   neither COUNTRY nor STATE, so there is nothing else to add to it -- this
-   is the ceiling for the grouped presentation, and it is where the
-   "nationwide is a bit odd here" feeling comes from, since only Bohemia's
-   machinists are affected.
-2. **Strata-filtered effects.** An effect reading "lower/middle/upper strata
-   Pops". Expect `(12.4M nationwide)`. These use `GetPlayer`, which an audit
-   of all 246 strata effects showed is safe (zero apply to a foreign
-   country), but the accessor chain
-   `GetTrendValue(GetPlayer.Get*StrataPopulationTrend)` has never rendered.
-
-Confirmed working: interest group, culture, religion, pop type; the
-single-filter guard; zero error.log output.
+Game 1.15.3 added its own count to the 8 radicals/loyalists templates
+(`POP_LOYALTY_EFFECT_AFFECTED`, `$AFFECTED_DESC$`): the number of pops that
+actually change, exact for that state and group (2% of Agra's 20.1M showed
+as 402K). It is left out when that number is zero (Agra, no Academics:
+screenshots 20261208155438_1 and 20261208160953_1). Our nationwide and
+state figures were bounds on a number the game now prints, and misleading
+when it prints none. Deleted: the 11 `localization/replace/` files,
+`tools/gen_sn_event_context.py`, `check_sn_event_context_is_current`, and
+the 7 keys in `REPLACED_LOC_BASELINE`. Death tolls (`kill_population*`,
+56 single-filter uses in vanilla against 1,290 for radicals/loyalists)
+lost their figure too: they share `POP_EFFECT_FILTER`, which cannot tell
+which template calls it. The full history is in git before this commit.
 
 ## Channels posted to (and one open follow-up)
 
