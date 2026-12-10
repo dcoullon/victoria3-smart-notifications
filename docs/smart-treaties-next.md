@@ -20,8 +20,19 @@ goods cards' frame rate.
 ## Open (2026-12-10): happiness on cards, import partners, flicker
 
 Damien's three ideas. Priority (his): the first. **All three built
-2026-12-10, not yet run in game, no version bump.** What changed against the
-plan below (his calls the same day):
+2026-12-10. First run the same day: loads clean, recipe below not played
+yet, no version bump.**
+
+Run of 2026-12-10 (Khalsa Raj, November 1906 to October 1911):
+- Seen: no error naming the mod. The thumbs draw on goods coming from Carnatic
+  (dye +6, luxury clothes +5, tea +2), their signs match its market. The
+  monthly import scan (rubber) ran once a month, 3 countries each time.
+- Not seen: any figure against the game's own acceptance, a click on a card or
+  the thumbs-up, the list of goods we send, a good's own panel open while time
+  runs, a "Get" row, frame rate.
+- To look at: ammunition read thumbs-down with Carnatic's balance at 0.
+
+What changed against the plan below (his calls the same day):
 
 - The thumb and number replace vanilla's on BOTH lists, goods we send too:
   the same meaning on each, the most acceptance the good can buy. Goods we
