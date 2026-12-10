@@ -52,6 +52,39 @@ st_rec_pair_ok = {
 	}
 }
 
+# The same rules for a good the PARTNER sends (st_rec_try_import): st_hm is
+# its market's goods, st_ho ours. Vanilla refuses it when we already send the
+# partner this good. The acceptance test is st_rec_try_import's.
+st_rec_import_ok = {
+	NOT = { this = scope:st_rec_c }
+	NOT = { has_war_with = scope:st_rec_c }
+	scope:st_rec_c = { is_junior_in_customs_union = no }
+	is_market_reachable_for_trade = scope:st_rec_c.market
+	OR = {
+		var:st_rec_adj > 0
+		AND = {
+			any_scope_state = { has_port_state = yes }
+			scope:st_rec_c = { any_scope_state = { has_port_state = yes } }
+		}
+	}
+	OR = {
+		scope:st_rec_c = { supply_network_strength >= 0.75 }
+		is_adjacent_to_country = scope:st_rec_c
+	}
+	NOT = {
+		any_scope_treaty = {
+			binds = scope:st_rec_c
+			any_scope_article = {
+				has_type = goods_transfer
+				input_goods = scope:st_rec_g
+				source_country = root
+			}
+		}
+	}
+	scope:st_hm = { treaty_exports < market_export_cap }
+	scope:st_ho = { treaty_imports < market_import_cap }
+}
+
 # Both capitals on the same continent (vanilla's geographic regions), for the
 # shipping route factor (st_rec_route). A capital in none of the five counts
 # as far, the higher cost.

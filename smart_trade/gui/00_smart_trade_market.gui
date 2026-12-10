@@ -428,6 +428,7 @@ types smart_trade_market_types
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k1').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -459,6 +460,7 @@ types smart_trade_market_types
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k2').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -490,6 +492,7 @@ types smart_trade_market_types
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k3').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -521,6 +524,7 @@ types smart_trade_market_types
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k4').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -552,6 +556,7 @@ types smart_trade_market_types
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k5').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {

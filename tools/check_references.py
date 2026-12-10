@@ -1388,6 +1388,36 @@ def check_st_price_model(root: Path) -> list[str]:
     return []
 
 
+def check_st_happy(root: Path) -> list[str]:
+    """Smart Treaties' happiness figures (2026-12-10): the generated script
+    values and the import thumbs-up, interpreted against vanilla's own score
+    on random markets (tools/check_st_happy.py, quick mode)."""
+    import subprocess
+    if not VANILLA_ROOT.is_dir():
+        _skip("tools/check_st_happy.py", "Victoria 3 not installed on this machine")
+        return []
+    r = subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "check_st_happy.py"), "--quick"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        fails = [l for l in r.stdout.splitlines() if l.startswith("[FAIL]")]
+        return [f"tools/check_st_happy.py: {f}" for f in fails] or [
+            f"tools/check_st_happy.py: {(r.stdout + r.stderr).strip()[-400:]}"]
+    return []
+
+
+def check_st_one_key_has_no_date(root: Path) -> list[str]:
+    """The good's own panel must not key its partner list on the date: it
+    blanked, rescanned and refilled on every game day, a flicker at speed 5
+    (2026-12-10; archived logs: steel, 39 scans in 6 s). Keyed by the good,
+    it rescans on opening, on switching good, on refresh and monthly."""
+    path = root / "gui" / "00_smart_trade_goods.gui"
+    if not path.is_file():
+        return []
+    return [f"{path.name}:{no}: 'st_rec_one_key' is compared or set with the date; the list would flicker daily"
+            for no, line in enumerate(_read(path).split("\n"), 1)
+            if "st_rec_one_key" in line and "GetCurrentDate" in line]
+
+
 def check_rq_generated_files_current(root: Path) -> list[str]:
     """Research Queue's tech panel override is generated from the installed
     game's tech_tree.gui, so a game patch that changes that panel, or a hand
@@ -2661,6 +2691,8 @@ def run_all(root: Path) -> list[str]:
         errs += check_no_cheat_verbs(root)
         errs += check_st_generated_files_current(root)
         errs += check_st_price_model(root)
+        errs += check_st_happy(root)
+        errs += check_st_one_key_has_no_date(root)
         errs += check_st_entry_width_matches_vanilla(root)
         errs += check_st_cards_skip_border_trigger(root)
         errs += check_st_amended_read_only_in_renegotiation(root)

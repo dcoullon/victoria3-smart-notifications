@@ -53,7 +53,7 @@ st_rec_open_show_sgui = {
 # in as scope:st_rec_one. Three routes, each logging its own tag:
 # ONE_OPEN (the panel window's _show, when it opens), ONE_SWITCH (the
 # "Looking for partners" line's _show, when the panel shows a good with no
-# list for today), ONE_REFRESH (the refresh button).
+# list), ONE_REFRESH (the refresh button).
 st_rec_one_sgui = {
 	scope = country
 	is_shown = { is_player = yes }

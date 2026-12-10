@@ -17,6 +17,137 @@ Revised 2026-11-10 after the measurement run (Damien):
 The predictor stays as it is for now. Any change to it later must keep the
 goods cards' frame rate.
 
+## Open (2026-12-10): happiness on cards, import partners, flicker
+
+Damien's three ideas. Priority (his): the first. **All three built
+2026-12-10, not yet run in game, no version bump.** What changed against the
+plan below (his calls the same day):
+
+- The thumb and number replace vanilla's on BOTH lists, goods we send too:
+  the same meaning on each, the most acceptance the good can buy. Goods we
+  send keep their money figure and still start at Best, which can read less
+  than the thumb's number; the thumbs-up button gets it.
+- The import thumbs-up button is now the export one's search
+  (`accept_search(sends=False)`), not a jump to the top of the partner's
+  range. The cards cannot use that search (it reads the acceptance of the one
+  good in the draft), so they use the formula, and the button checks it.
+- Vanilla's score is copied from its file at generation time, not rewritten
+  (`tools/st_happy.py`). `tools/check_st_happy.py` interprets the result
+  against vanilla's own text: 6,000 random markets, 785 with a thumbs-up, card
+  points 0 wrong, quantity within one unit, button 0 wrong of 240. It caught
+  +10 reading +9 from decimal rounding, fixed before any run.
+- Import rows take the quantity of the import Max button (our shortage + 10,
+  within what the partner fully values), not the smallest happy quantity:
+  that list is about getting the good.
+- GUI file 6.26 to 6.55 MB (the import button's search).
+
+**Confirmation run (one launch, dev copies).** Any save with a few partners.
+1. Game at speed 5, open the panel of a good you are short of (steel, tools)
+   and leave it open 20 seconds. Pass: up to 3 "Get ... from ..." rows or the
+   "You are short" line, and the text never blinks. Log: one `ONE_OPEN`, no
+   `ONE_SWITCH`, `ONE_MONTH` once a month. Screenshot.
+2. Pause, click a "Get" row's treaty button, add a Goods Transfer from them.
+   Pass: the good picks itself at the row's quantity.
+3. In that same list, screenshot, then click another card with a thumbs-up.
+   Hover the thumb on the picked card. Pass: the number equals the one the
+   card showed. Click the thumbs-up button: number unchanged, quantity within
+   one unit.
+4. The list of goods you send: screenshot. Pick one, click its thumbs-up
+   button. Pass: the picked card's hover reads the number the card showed.
+Then Claude reads error.log for st_happy, st_imp, st_hm, st_ho, st_hc.
+If every card still shows vanilla's bare thumb, the creation step never set
+the figure; if cards show a grey face everywhere, the script value reads 0.
+
+### A. What makes the partner happiest, on each goods card they would send
+
+Cards for goods the player receives show no figure today (the chain stops
+after 5 steps). Proposal: top right, in place of vanilla's thumb, "thumb +12":
+the most acceptance that good can buy. Hover: the quantity. Click: picks the
+good at that quantity. Points and not units on the card, because 300 tools
+and 40 art cannot be compared and +12 and +5 can.
+
+- **Exact, not a search.** `13_goods_transfer.txt`, source_country branch:
+  with E = `ai_treaty_export_value:partner` / 6, cap = 0.3 x surplus + 10,
+  P = max(production, 10): score(q) = min(min(q, cap) x E / P, min(E, 10)),
+  x (1 + cheaper / 2) when the good is over 10% cheap there, x 1.25 for a
+  matching AI strategy, minus a penalty past the cap. Smallest quantity with
+  the full score: max(10, min(cap, P x min(1, 10 / E))). Checked against brute
+  force on 5,000 random shapes: 0 misses (the formula as read from the file,
+  not the game itself).
+- **Never a crazy quantity:** at most 30% of their surplus + 10, less when
+  fewer units already buy the full score. Cap it by the slider's maximum
+  (`market_import_cap`, `market_export_cap`) too.
+- **Ceilings:** one good gives at most +17.2 (10 x 1.375 x 1.25); all goods
+  transfers in one treaty at most +25 (`combined_acceptance_cap_max`). The
+  tooltip should say the second.
+- **Why vanilla's thumb is replaced:** it is scored at a quantity the engine
+  picks, so it can be red on a good that is green at the right quantity. Two
+  thumbs that disagree on one card would be worse than none.
+- **Correction to run 12's note:** the AI's export/import wish is not
+  engine-only. Script reads it (`reference/script_docs/event_targets.log`,
+  `ai_treaty_export_value`, `ai_treaty_import_value`, input market_goods). The
+  GUI cannot; a script value called with scopes can (the `st_draft_q0` form).
+  Later, the same closed form could replace the send side's thumbs-up search
+  (638 statements, twice), 1.37 of the GUI file's 6.26 MB (22%).
+- **Build:** script values `st_happy_q` and `st_happy_pts` (root = partner,
+  `scope:st_pg` = good, generated `mg:<good>` branches, since no link takes a
+  good as a scope); a receive branch in `lazy_widgets` storing both as text;
+  the card chip; the receive pick and the receive thumbs-up set `st_happy_q`;
+  loc in 11 languages; a static check that the copied constants (0.3, 10, / 6,
+  0.1, 1.25 lists, 0.25 and the food multipliers) still match vanilla's file.
+- **Cost:** work only when the list opens, 2 script-value reads a card (not
+  measured). Reference: a paying send card runs 2,161 to 2,436 steps, and one
+  for a good already sent up to 56 script-value reads. Per frame: reading a
+  stored text, measured 2026-10-16 at 74 fps against 78 with no figure, and
+  vanilla's 3 acceptance calls per card per frame go away on these cards.
+
+Accepted when: picking a card gives the draft row exactly the acceptance the
+card showed (dev build prints both; 3 goods, one of them a food); one unit
+less reads lower or equal, 20% more never reads higher; send cards are
+unchanged; fps with the receive list open is at least today's.
+
+### B. Best countries to get a good from
+
+In the good's own panel, when our market has under 10 to spare. The section is
+empty there today: the archived logs hold 24 viewings of a good's panel (Damien's sessions, some of
+them test runs), 17 with no surplus at home. Rows, made-up figures: "Get 120 Steel
+from Prussia (+4): +9". Same 3 rows, same header, one list or the other, never both.
+
+- **Which partners:** the mirror of `st_rec_pair_ok`, market surplus of 10 or
+  more, base acceptance + article score at least 0. Quantity: `st_happy_q`
+  capped by our shortage + 10. Rank by quantity, then acceptance.
+- **Demand is thin:** two Steam threads, two posters asking (Candidates, item
+  2); most replies say trade centers import on their own. The case rests on
+  military goods, early industry, and the empty section.
+- **Depends on A** for the quantity and the score. No profit search, so it is
+  cheaper than the send list's scan.
+- **The treaty button** must open the draft on a transfer the partner sends;
+  `REC_PICK_COND` tests `C_MINE` and needs a receive twin.
+- **Cost:** one scan per opening or switch; nothing per frame beyond the 3
+  rows that exist.
+
+Accepted when: a good we are short of lists up to 3 countries; for the top
+one, the draft at that quantity reads the same article score; a good we have
+spare still lists who to send to.
+
+### C. Flicker in a good's panel: cause found
+
+`ONE_KEY` = good + today's date. Each new day the key no longer matches: the
+rows or "No partner would pay" hide, "Looking for partners..." shows, its
+`_show` rescans, the line comes back. The log archives show it: steel, 39
+scans in 6 s (13 July to 20 August 1856), all with nothing to suggest; 75 in
+21 s in 1860. Of 331 archived panel scans, 24 were a new viewing; the other
+307 were mostly this. Each one also recomputes every market owner's base
+acceptance (`st_rec_acc_fresh` lasts 1 day).
+
+Fix: key on the good alone. Rescan on opening, on switching good, on the
+refresh button, and in place on the monthly pulse (the last good viewed,
+`st_rec_xk`). Static check: `ONE_KEY` holds no `GetCurrentDate`.
+
+Accepted when: steel's panel open at speed 5 for 30 days logs one `ONE_OPEN`,
+no `ONE_SWITCH`, at most one monthly scan, and the text never changes to
+"Looking for partners...".
+
 ## Open (2026-12-02): E&F's "Global" tab disappears with Smart Treaties
 
 Report: 我的奶糖, Smart Treaties' Discussions page, 28 Nov 2026 (the only

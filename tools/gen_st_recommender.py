@@ -50,6 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_smart_trade_gui as G  # noqa: E402  (REGISTER_FACTORS, ROUTE_NEAR, ROUTE_FAR)
+import st_happy as H  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 MOD = REPO / "smart_trade"
@@ -427,7 +428,8 @@ st_rec_vs_min = {{ value = var:st_rec_best subtract = var:st_rec_min }}
 """ + "\n".join(
         f"st_rec_vs_slot{n} = {{ value = var:st_rec_best subtract = var:st_rec_g{n} }}"
         for n in range(1, SLOTS + 1)) + "\n" + "\n".join(
-        f"st_rec_vs_xslot{n} = {{ value = var:st_rec_best subtract = var:st_rec_xg{n} }}"
+        f"st_rec_vs_xslot{n} = {{ value = var:st_rec_best subtract = var:st_rec_xg{n} }}\n"
+        f"st_rec_vs_islot{n} = {{ value = var:st_rec_best subtract = var:st_rec_ig{n} }}"
         for n in range(1, ONE_SLOTS + 1)) + "\n" + """
 # The partner's base acceptance of a treaty with the player: vanilla's own
 # static_treaty_acceptance (common/script_values), which wants root = the
@@ -509,6 +511,39 @@ st_rec_pair_ok = {
 	}
 }
 
+# The same rules for a good the PARTNER sends (st_rec_try_import): st_hm is
+# its market's goods, st_ho ours. Vanilla refuses it when we already send the
+# partner this good. The acceptance test is st_rec_try_import's.
+st_rec_import_ok = {
+	NOT = { this = scope:st_rec_c }
+	NOT = { has_war_with = scope:st_rec_c }
+	scope:st_rec_c = { is_junior_in_customs_union = no }
+	is_market_reachable_for_trade = scope:st_rec_c.market
+	OR = {
+		var:st_rec_adj > 0
+		AND = {
+			any_scope_state = { has_port_state = yes }
+			scope:st_rec_c = { any_scope_state = { has_port_state = yes } }
+		}
+	}
+	OR = {
+		scope:st_rec_c = { supply_network_strength >= 0.75 }
+		is_adjacent_to_country = scope:st_rec_c
+	}
+	NOT = {
+		any_scope_treaty = {
+			binds = scope:st_rec_c
+			any_scope_article = {
+				has_type = goods_transfer
+				input_goods = scope:st_rec_g
+				source_country = root
+			}
+		}
+	}
+	scope:st_hm = { treaty_exports < market_export_cap }
+	scope:st_ho = { treaty_imports < market_import_cap }
+}
+
 # Both capitals on the same continent (vanilla's geographic regions), for the
 # shipping route factor (st_rec_route). A capital in none of the five counts
 # as far, the higher cost.
@@ -582,16 +617,19 @@ def search_steps():
     return "\n".join(out)
 
 
-def insert_block(prefix="st_rec_", slots=SLOTS, indent=0):
+def insert_block(prefix="st_rec_", slots=SLOTS, indent=0, points=False):
     """Insert the candidate (st_rec_best/_bestq/_bc/_bk) into the sorted
     slots: find the first slot it beats, shift the rest down. prefix
     "st_rec_" is the Trade tab's top 5 across goods (with the good, k, per
-    slot); "st_rec_x" is one good's own top partners (no k: one good)."""
+    slot); "st_rec_x" is one good's own top partners (no k: one good);
+    "st_rec_i" the same good's best senders, with the acceptance points (p)."""
     with_k = prefix == "st_rec_"
-    vs = "st_rec_vs_slot" if with_k else "st_rec_vs_xslot"
+    vs = "st_rec_vs_slot" if with_k else f"st_rec_vs_{prefix[-1]}slot"
 
     def copy(src, dst):
         k = (f"\t\t\t\tset_variable = {{ name = {prefix}k{dst} value = var:{prefix}k{src} }}\n" if with_k else "")
+        if points:
+            k += f"\t\t\t\tset_variable = {{ name = {prefix}p{dst} value = var:{prefix}p{src} }}\n"
         return (f"\t\t\tif = {{ limit = {{ has_variable = {prefix}c{src} }}\n"
                 f"\t\t\t\tset_variable = {{ name = {prefix}g{dst} value = var:{prefix}g{src} }}\n"
                 f"\t\t\t\tset_variable = {{ name = {prefix}q{dst} value = var:{prefix}q{src} }}\n"
@@ -600,6 +638,8 @@ def insert_block(prefix="st_rec_", slots=SLOTS, indent=0):
 
     def put(n):
         k = f"\n\t\t\tset_variable = {{ name = {prefix}k{n} value = var:st_rec_bk }}" if with_k else ""
+        if points:
+            k += f"\n\t\t\tset_variable = {{ name = {prefix}p{n} value = var:st_rec_ipts }}"
         return (f"\t\t\tset_variable = {{ name = {prefix}g{n} value = var:st_rec_best }}\n"
                 f"\t\t\tset_variable = {{ name = {prefix}q{n} value = var:st_rec_bestq }}\n"
                 f"\t\t\tset_variable = {{ name = {prefix}c{n} value = var:st_rec_bc }}" + k)
@@ -673,7 +713,32 @@ def per_good_blocks(goods, one=False):
     runs only the block of the good saved as scope:st_rec_one and puts each
     partner into that good's own top list (st_rec_try_partner_x)."""
     out = []
+    imp = """
+\t\t# short of it: who can send it to us (st_rec_try_import)
+\t\telse_if = {
+\t\t\tlimit = { scope:st_rec_h = { is_tradeable = yes } }
+\t\t\tset_variable = { name = st_rec_short value = 1 }
+\t\t\tscope:st_rec_h = { save_scope_as = st_ho }
+\t\t\tevery_market = {
+\t\t\t\tlimit = {
+\t\t\t\t\tNOT = { this = scope:st_rec_home }
+\t\t\t\t\texists = mg:@@KEY@@
+\t\t\t\t\texists = owner
+\t\t\t\t}
+\t\t\t\tmg:@@KEY@@ = { save_scope_as = st_hm }
+\t\t\t\towner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+\t\t\t\tif = {
+\t\t\t\t\tlimit = { is_adjacent_to_market = scope:st_rec_home }
+\t\t\t\t\troot = { set_variable = { name = st_rec_adj value = 1 } }
+\t\t\t\t}
+\t\t\t\telse = {
+\t\t\t\t\troot = { set_variable = { name = st_rec_adj value = 0 } }
+\t\t\t\t}
+\t\t\t\troot = { st_rec_try_import = yes }
+\t\t\t}
+\t\t}"""
     for key, tq in goods:
+        imports = imp.replace("@@KEY@@", key) if one else ""
         only = f" scope:st_rec_one = g:{key}" if one else ""
         try_ = "st_rec_try_partner_x" if one else "st_rec_try_partner"
         start = "" if one else "\t\t\tst_rec_good_start = yes\n"
@@ -713,7 +778,7 @@ def per_good_blocks(goods, one=False):
 \t\t\t\t}}
 {p_try}
 \t\t\t}}
-{p_end}{end}\t\t}}
+{p_end}{end}\t\t}}{imports}
 \t}}""")
     body = "\n".join(out)
     return "\n".join("\t" + l for l in body.splitlines()) if one else body
@@ -748,6 +813,17 @@ def effects(goods):
         f"\tif = {{ limit = {{ has_variable = st_rec_xc{n} }} remove_variable = st_rec_xc{n} }}\n"
         f"\tif = {{ limit = {{ has_variable = st_rec_xq{n} }} remove_variable = st_rec_xq{n} }}"
         for n in range(1, ONE_SLOTS + 1))
+    one_reset += "\n\tif = { limit = { has_variable = st_rec_short } remove_variable = st_rec_short }\n" + "\n".join(
+        f"\tset_variable = {{ name = st_rec_ig{n} value = -1 }}\n"
+        + "\n".join(f"\tif = {{ limit = {{ has_variable = st_rec_i{v}{n} }} remove_variable = st_rec_i{v}{n} }}"
+                    for v in "cqp")
+        for n in range(1, ONE_SLOTS + 1))
+    imp_logs = "\n".join(
+        f"\tif = {{ limit = {{ has_variable = st_rec_ic{n} }}\n"
+        f"\t\tdebug_log = \"ST_REC|IMP|{n}|[THIS.Var('st_rec_xk').GetGoods.GetKey]|"
+        f"[THIS.Var('st_rec_ic{n}').GetCountry.GetNameNoFormatting]|q=[THIS.Var('st_rec_iq{n}').GetValue|2]|"
+        f"pts=[THIS.Var('st_rec_ip{n}').GetValue|0]\"\n\t}}"
+        for n in range(1, ONE_SLOTS + 1))
     logs = "\n".join(
         f"\tif = {{ limit = {{ has_variable = st_rec_c{n} }}\n"
         f"\t\tdebug_log = \"ST_REC|ROW|[TimeKeeper.GetCurrentDate.GetString]|{n}|"
@@ -761,7 +837,7 @@ def effects(goods):
              "st_rec_d", "st_rec_tq", "st_rec_sur", "st_rec_adj", "st_rec_best", "st_rec_bestq",
              "st_rec_bc", "st_rec_bk", "st_rec_mm",
              "st_rec_ph", "st_rec_pp", "st_rec_kh", "st_rec_kp", "st_rec_hc", "st_rec_lim",
-             "st_rec_q0", "st_rec_qx", "st_rec_qs", "st_rec_qall", "st_rec_lk", "st_rec_lc"]
+             "st_rec_q0", "st_rec_qx", "st_rec_qs", "st_rec_qall", "st_rec_lk", "st_rec_lc", "st_rec_ipts"]
     cleanup = "\n".join(f"\tif = {{ limit = {{ has_variable = {v} }} remove_variable = {v} }}" for v in temps)
     return HEADER + f"""#
 # Run with the PLAYER's country as scope (root and this): monthly from
@@ -850,7 +926,33 @@ st_rec_scan_one = {{
 {per_good_blocks(goods, one=True)}
 	}}
 	debug_log = "ST_REC|ONE|[TimeKeeper.GetCurrentDate.GetString]|[THIS.Var('st_rec_xk').GetGoods.GetKey]|pairs=[THIS.Var('st_rec_n_pairs').GetValue|0]|searched=[THIS.Var('st_rec_n_full').GetValue|0]"
+{imp_logs}
 {cleanup}
+}}
+
+# One partner market that could SEND us a good we are short of (2026-12-10).
+# The quantity and what it is worth to them: st_imp_q, st_imp_pts
+# (st_happy_values.txt). Listed when their base acceptance plus those points
+# is not below 0; ranked by quantity, the acceptance settling ties.
+st_rec_try_import = {{
+	if = {{
+		limit = {{ st_rec_import_ok = yes }}
+		change_variable = {{ name = st_rec_n_pairs add = 1 }}
+		set_variable = {{ name = st_rec_d value = st_imp_spare }}
+		if = {{
+			limit = {{ var:st_rec_d >= {MIN_SURPLUS} }}
+			change_variable = {{ name = st_rec_n_full add = 1 }}
+			set_variable = {{ name = st_rec_ipts value = st_imp_pts }}
+			set_variable = {{ name = st_rec_d value = st_imp_total }}
+			if = {{
+				limit = {{ var:st_rec_d >= {MIN_ACCEPTANCE} }}
+				set_variable = {{ name = st_rec_bestq value = st_imp_q }}
+				set_variable = {{ name = st_rec_best value = st_imp_rank }}
+				set_variable = {{ name = st_rec_bc value = scope:st_rec_c }}
+{insert_block(prefix="st_rec_i", slots=ONE_SLOTS, indent=4, points=True)}
+			}}
+		}}
+	}}
 }}
 
 # One partner market for st_rec_scan_one: the same rules and search as
@@ -1035,7 +1137,17 @@ on_monthly_pulse_country = {
 }
 st_rec_monthly = {
 	trigger = { is_player = yes }
-	effect = { st_rec_scan = yes }
+	effect = {
+		st_rec_scan = yes
+		# the last good whose own panel was opened: its list, refreshed in
+		# place, so the open panel never blanks
+		if = {
+			limit = { has_variable = st_rec_xk }
+			var:st_rec_xk = { save_scope_as = st_rec_one }
+			debug_log = "ST_REC|ONE_MONTH|[TimeKeeper.GetCurrentDate.GetString]"
+			st_rec_scan_one = yes
+		}
+	}
 }
 
 
@@ -1115,7 +1227,7 @@ st_rec_open_show_sgui = {
 # in as scope:st_rec_one. Three routes, each logging its own tag:
 # ONE_OPEN (the panel window's _show, when it opens), ONE_SWITCH (the
 # "Looking for partners" line's _show, when the panel shows a good with no
-# list for today), ONE_REFRESH (the refresh button).
+# list), ONE_REFRESH (the refresh button).
 st_rec_one_sgui = {
 	scope = country
 	is_shown = { is_player = yes }
@@ -1271,6 +1383,7 @@ GUI_ROW = """							flowcontainer = {
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									# the good, for the goods picker to select (gen_smart_trade_gui.py, REC_PICK)
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_k@@N@@').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -1461,10 +1574,15 @@ types smart_trade_market_types
 # (st_rec_one_key): a good shown with no list for today shows a "Looking
 # for partners" line, whose _show state runs the one-good scan and sets the
 # key, which hides the line again. So opening a good, or switching to
-# another good in the open panel, scans that good at most once a day.
+# another good in the open panel, scans that good once.
 # ---------------------------------------------------------------------------
 GOODS_ANCHOR = "### BOUGHT BY / SOLD BY"
-ONE_KEY = "Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)"
+# The good alone, never the date (2026-12-10): keyed by good and day, the list
+# blanked, showed "Looking for partners" and rescanned on every game day
+# (archived logs: steel, 39 scans in 6 s at speed 5). The open hook rescans on
+# each opening, the monthly pulse refreshes the list in place.
+# check_st_one_key_has_no_date.
+ONE_KEY = "Goods.GetKey"
 def one_run(sgui, goods="Goods"):
     return (f"GetScriptedGui('{sgui}').Execute(GuiScope.SetRoot(GetPlayer.MakeScope)"
             f".AddScope('st_rec_one', {goods}.MakeScope).End)")
@@ -1473,7 +1591,7 @@ def one_run(sgui, goods="Goods"):
 ONE_RUN = one_run("st_rec_one_sgui")
 ONE_SWITCH = one_run("st_rec_one_switch_sgui")
 # the window root: its context is GoodsPanel.GetGoods, named explicitly
-ONE_OPEN_KEY = "Concatenate(GoodsPanel.GetGoods.GetKey, TimeKeeper.GetCurrentDate.GetString)"
+ONE_OPEN_KEY = "GoodsPanel.GetGoods.GetKey"
 ONE_OPEN = one_run("st_rec_one_open_sgui", "GoodsPanel.GetGoods")
 # Vanilla fills this slot of default_block_window the same way: a second
 # _show state with an on_start, next to the window's own (building_browser_panel.gui,
@@ -1538,7 +1656,7 @@ GOODS_BLOCK = """
 							margin = { 10 4 }
 							spacing = 2
 
-							# shown while there is no list for this good today; showing
+							# shown while there is no list for this good; showing
 							# it is what runs the scan, which hides it again
 							textbox = {
 								visible = "[Not(GetVariableSystem.HasValue('st_rec_one_key', @@ONE_KEY@@))]"
@@ -1546,7 +1664,7 @@ GOODS_BLOCK = """
 								autoresize = yes
 								align = nobaseline
 								# appears when the open panel switches to a good with no
-								# list for today (the window's _show covers opening it).
+								# list (the window's _show covers opening it).
 								# A trigger_on_create state here was dropped: the panel
 								# is built at startup, with no good, so it only logged an
 								# AddScope error (run 6).
@@ -1557,8 +1675,18 @@ GOODS_BLOCK = """
 								}
 							}
 @@ROWS@@
+							# short of the good: who can send it (st_rec_try_import)
+@@IMPORT_ROWS@@
 							textbox = {
-								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', @@ONE_KEY@@), Not(GetPlayer.MakeScope.Var('st_rec_xc1').IsSet))]"
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', @@ONE_KEY@@), And(GetPlayer.MakeScope.Var('st_rec_short').IsSet, Not(GetPlayer.MakeScope.Var('st_rec_ic1').IsSet)))]"
+								text = "ST_REC_IMP_NONE"
+								autoresize = yes
+								multiline = yes
+								maximumsize = { @panel_width_minus_10 -1 }
+								align = nobaseline
+							}
+							textbox = {
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', @@ONE_KEY@@), Not(Or(GetPlayer.MakeScope.Var('st_rec_short').IsSet, GetPlayer.MakeScope.Var('st_rec_xc1').IsSet)))]"
 								text = "ST_REC_ONE_NONE"
 								autoresize = yes
 								multiline = yes
@@ -1587,6 +1715,7 @@ GOODS_ROW = """							flowcontainer = {
 									tooltip = "ST_REC_TREATY_TT"
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -1606,7 +1735,14 @@ def gui_goods():
     body, line = extract_type(src, "goods_panel")
     assert body.count(GOODS_ANCHOR) == 1, "goods panel's Bought by / Sold by moved"
     rows = "\n".join(GOODS_ROW.replace("@@N@@", str(n)) for n in range(1, ONE_SLOTS + 1))
-    block = (GOODS_BLOCK.replace("@@ROWS@@", rows).replace("@@ONE_KEY@@", ONE_KEY)
+    # The import rows: the same row, other variables and text, and the good
+    # handed to the picker for a transfer the PARTNER sends.
+    imports = rows
+    for old, new in (("st_rec_xc", "st_rec_ic"), ("ST_REC_ONE_ROW_", "ST_REC_IMP_ROW_"),
+                     ("Set('st_rec_good',", "Set('st_rec_good_in',"), ("Clear('st_rec_good_in')", "Clear('st_rec_good')")):
+        assert imports.count(old) >= ONE_SLOTS, old
+        imports = imports.replace(old, new)
+    block = (GOODS_BLOCK.replace("@@ROWS@@", rows).replace("@@IMPORT_ROWS@@", imports).replace("@@ONE_KEY@@", ONE_KEY)
              .replace("@@ONE_RUN@@", ONE_RUN).replace("@@ONE_SWITCH@@", ONE_SWITCH)).strip("\n")
     opener = GOODS_OPEN.replace("@@ONE_OPEN_KEY@@", ONE_OPEN_KEY).replace("@@ONE_OPEN@@", ONE_OPEN)
     i = body.index(GOODS_ANCHOR)
@@ -1636,6 +1772,18 @@ types smart_trade_goods_types
 
 OUTPUTS = {
     "common/script_values/st_rec_values.txt": lambda g: script_values() + acc_scan_value(),
+    "common/script_values/st_happy_values.txt": lambda g: H.values(GAME, g, HEADER) + """
+# Their base acceptance (stored by the scan) plus what the good is worth, and
+# the rank: the quantity, then that total. Player's scope, inside the scan.
+st_imp_total = {
+	value = var:st_rec_ipts
+	if = {
+		limit = { scope:st_rec_c = { has_variable = st_rec_acc } }
+		add = scope:st_rec_c.var:st_rec_acc
+	}
+}
+st_imp_rank = { value = st_imp_total max = 999 divide = 1000 add = st_imp_q }
+""",
     "common/scripted_triggers/st_rec_triggers.txt": lambda g: scripted_triggers(),
     "common/scripted_effects/st_rec_effects.txt": lambda g: effects(g),
     "common/on_actions/st_rec_on_actions.txt": lambda g: on_actions(),

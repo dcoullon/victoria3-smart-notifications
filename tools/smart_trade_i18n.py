@@ -416,17 +416,17 @@ S["SMART_TRADE_MAX_RECV_TT"] = {
     "turkish": f"Miktarı [@@D_QMAX_RECV@@|0] yapar: {_FIR} ülkesinin verebileceğini aşmadan kıtlığınızı kapatır.",
 }
 S["SMART_TRADE_ACCEPT_RECV_TT"] = {
-    "english": "Set the quantity to [@@D_QACC_RECV@@|0] for the highest acceptance.",
-    "french": "Règle la quantité sur [@@D_QACC_RECV@@|0] pour l'acceptation la plus haute.",
-    "german": "Setzt die Menge auf [@@D_QACC_RECV@@|0] für die höchste Akzeptanz.",
-    "spanish": "Ajusta la cantidad a [@@D_QACC_RECV@@|0] para la máxima aceptación.",
-    "braz_por": "Define a quantidade para [@@D_QACC_RECV@@|0] para a maior aceitação.",
-    "polish": "Ustawia ilość na [@@D_QACC_RECV@@|0] dla najwyższej akceptacji.",
-    "russian": "Устанавливает количество [@@D_QACC_RECV@@|0] для наибольшей приемлемости.",
-    "simp_chinese": "将数量设为[@@D_QACC_RECV@@|0]，接受度最高。",
-    "japanese": "受諾が最も高くなるよう数量を[@@D_QACC_RECV@@|0]に設定します。",
-    "korean": "수용도가 가장 높도록 수량을 [@@D_QACC_RECV@@|0](으)로 설정합니다.",
-    "turkish": "En yüksek kabul için miktarı [@@D_QACC_RECV@@|0] yapar.",
+    "english": "Set the quantity to [@@HAPPY_Q_DRAFT_RECV@@|0] for the highest acceptance.",
+    "french": "Règle la quantité sur [@@HAPPY_Q_DRAFT_RECV@@|0] pour l'acceptation la plus haute.",
+    "german": "Setzt die Menge auf [@@HAPPY_Q_DRAFT_RECV@@|0] für die höchste Akzeptanz.",
+    "spanish": "Ajusta la cantidad a [@@HAPPY_Q_DRAFT_RECV@@|0] para la máxima aceptación.",
+    "braz_por": "Define a quantidade para [@@HAPPY_Q_DRAFT_RECV@@|0] para a maior aceitação.",
+    "polish": "Ustawia ilość na [@@HAPPY_Q_DRAFT_RECV@@|0] dla najwyższej akceptacji.",
+    "russian": "Устанавливает количество [@@HAPPY_Q_DRAFT_RECV@@|0] для наибольшей приемлемости.",
+    "simp_chinese": "将数量设为[@@HAPPY_Q_DRAFT_RECV@@|0]，接受度最高。",
+    "japanese": "受諾が最も高くなるよう数量を[@@HAPPY_Q_DRAFT_RECV@@|0]に設定します。",
+    "korean": "수용도가 가장 높도록 수량을 [@@HAPPY_Q_DRAFT_RECV@@|0](으)로 설정합니다.",
+    "turkish": "En yüksek kabul için miktarı [@@HAPPY_Q_DRAFT_RECV@@|0] yapar.",
 }
 S["SMART_TRADE_TREATIES_TT"] = {
     "english": "#header Net treaty income#!\nGoods you send: @money![@@P_TRADE@@|D+=]\nShipping lane costs: @money![@@NEG_P_SHIP@@|D+=] (estimate)\nMoney transfers: @money![@@P_MONEY@@|D+=]\nShipping is paid in merchant marine at your market price; more ports lower it.\nSee the outliner's treaty list for details.",
@@ -668,6 +668,76 @@ for _n in range(1, 6):
                       GAIN="[" + _p.format("g") + ".GetValue|0]",
                       A=_REC_ACC)
         for _l, _t in _REC_ROW.items()}
+
+# The card's thumb (tools/st_happy.py): the most acceptance this good can buy
+# and the smallest quantity for it. "acceptance" is vanilla's own word in
+# TREATY_DRAFT_ACCEPTANCE_WITH_LABEL_GOODS, the line this one replaces.
+_HAPPY = {
+    "english": "Up to {P} acceptance, from {Q} a week",
+    "french": "Jusqu'à {P} d'acceptation, dès {Q} par semaine",
+    "german": "Bis zu {P} Akzeptanz, ab {Q} pro Woche",
+    "spanish": "Hasta {P} de aceptación, desde {Q} por semana",
+    "braz_por": "Até {P} de aceitação, a partir de {Q} por semana",
+    "polish": "Do {P} pkt akceptacji, od {Q} na tydzień",
+    "russian": "До {P} согласия, от {Q} в неделю",
+    "simp_chinese": "接受度最高{P}，每周{Q}起",
+    "japanese": "受諾 最大{P}、週{Q}から",
+    "korean": "수용도 최대 {P}, 주당 {Q}부터",
+    "turkish": "En fazla {P} kabul, haftada {Q} birimden itibaren",
+}
+for _k, _q in (("SEND", "@@HAPPY_Q_SEND@@"), ("RECV", "@@HAPPY_Q_RECV@@")):
+    S[f"ST_C_HAPPY_{_k}"] = {_l: _t.format(P="@@HAPPY_TEXT@@", Q=f"[{_q}|0]") for _l, _t in _HAPPY.items()}
+# Who can send us a good we are short of (gen_st_recommender.py, st_rec_try_import).
+_IMP_ROW = {
+    "english": "Get {Q} {G} from {C} ({A}): {P} acceptance",
+    "french": "Obtenir {Q} {G} de {C} ({A}) : {P} d'acceptation",
+    "german": "{Q} {G} von {C} ({A}) erhalten: {P} Akzeptanz",
+    "spanish": "Obtener {Q} {G} de {C} ({A}): {P} de aceptación",
+    "braz_por": "Obter {Q} {G} de {C} ({A}): {P} de aceitação",
+    "polish": "Otrzymaj {Q} {G}, nadawca: {C} ({A}), {P} pkt akceptacji",
+    "russian": "Получить {Q} {G}, отправитель: {C} ({A}), {P} согласия",
+    "simp_chinese": "从{C}（{A}）获得{Q}单位{G}：{P}接受度",
+    "japanese": "{C}（{A}）から{Q}の{G}を得る：{P} 受諾",
+    "korean": "{C}({A})에서 {Q} {G} 받기: {P} 수용도",
+    "turkish": "{Q} {G} al, gönderen: {C} ({A}), {P} kabul",
+}
+for _n in range(1, 4):
+    _p = "GetPlayer.MakeScope.Var('st_rec_i{}%d')" % _n
+    S[f"ST_REC_IMP_ROW_{_n}"] = {
+        _l: _t.format(Q="[" + _p.format("q") + ".GetValue|0]",
+                      G="[GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetName]",
+                      C="[" + _p.format("c") + ".GetCountry.GetName]",
+                      P="[" + _p.format("p") + ".GetValue|+=0]",
+                      A=_REC_ACC)
+        for _l, _t in _IMP_ROW.items()}
+S["ST_REC_IMP_NONE"] = {
+    "english": "You are short of this good, and no country would send it to you right now.",
+    "french": "Vous manquez de ce bien, et aucun pays ne vous en enverrait pour l'instant.",
+    "german": "Ihnen fehlt diese Ware, und derzeit würde kein Land sie Ihnen senden.",
+    "spanish": "Te falta este bien y ahora mismo ningún país te lo enviaría.",
+    "braz_por": "Este bem está em falta no seu mercado e no momento nenhum país o enviaria.",
+    "polish": "Brakuje ci tego towaru i obecnie żaden kraj by ci go nie wysłał.",
+    "russian": "Вам не хватает этого товара, и сейчас ни одна страна его вам не отправит.",
+    "simp_chinese": "你缺少此商品，目前没有国家愿意向你输送。",
+    "japanese": "この商品は不足していますが、現在送ってくれる国はありません。",
+    "korean": "이 상품이 부족하지만, 현재 보내 줄 국가가 없습니다.",
+    "turkish": "Bu mal sizde eksik ve şu anda hiçbir ülke size göndermez.",
+}
+_IMP_TT = {
+    "english": " When you are short of the good: the 3 countries that would send you the most, with the acceptance it adds.",
+    "french": " Si ce bien vous manque : les 3 pays qui vous en enverraient le plus, avec l'acceptation que cela ajoute.",
+    "german": " Wenn Ihnen die Ware fehlt: die 3 Länder, die Ihnen am meisten senden würden, mit der zusätzlichen Akzeptanz.",
+    "spanish": " Si te falta el bien: los 3 países que más te enviarían, con la aceptación que suma.",
+    "braz_por": " Se o bem estiver em falta: os 3 países que mais enviariam, com a aceitação que isso soma.",
+    "polish": " Gdy brakuje ci towaru: 3 kraje, które wysłałyby ci go najwięcej, z akceptacją, jaką to daje.",
+    "russian": " Если товара не хватает: 3 страны, которые отправили бы больше всего, и согласие, которое это добавит.",
+    "simp_chinese": "当你缺少此商品时：能向你输送最多的3个国家，以及由此增加的接受度。",
+    "japanese": "この商品が不足しているとき：最も多く送ってくれる3か国と、それで増える受諾。",
+    "korean": " 이 상품이 부족할 때: 가장 많이 보내 줄 3개국과 그로 인해 늘어나는 수용도.",
+    "turkish": " Bu mal sizde eksikse: en çok gönderecek 3 ülke ve bunun eklediği kabul.",
+}
+for _l, _t in _IMP_TT.items():
+    S["ST_REC_ONE_HEADER_TT"][_l] += _t
 
 # The treasury line's own label, prepended to vanilla's expenses headers.
 NET_TREATY_INCOME = {

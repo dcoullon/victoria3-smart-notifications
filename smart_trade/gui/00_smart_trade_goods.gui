@@ -28,7 +28,7 @@ types smart_trade_goods_types
 		blockoverride "animation_state_block" {
 			state = {
 				name = _show
-				on_start = "[GetVariableSystem.Set('st_rec_one_key', Concatenate(GoodsPanel.GetGoods.GetKey, TimeKeeper.GetCurrentDate.GetString))]"
+				on_start = "[GetVariableSystem.Set('st_rec_one_key', GoodsPanel.GetGoods.GetKey)]"
 				on_start = "[GetScriptedGui('st_rec_one_open_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('st_rec_one', GoodsPanel.GetGoods.MakeScope).End)]"
 			}
 		}
@@ -409,7 +409,7 @@ types smart_trade_goods_types
 								size = { 26 26 }
 								parentanchor = right|vcenter
 								position = { -10 0 }
-								onclick = "[GetVariableSystem.Set('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString))]"
+								onclick = "[GetVariableSystem.Set('st_rec_one_key', Goods.GetKey)]"
 								onclick = "[GetScriptedGui('st_rec_one_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('st_rec_one', Goods.MakeScope).End)]"
 								tooltip = "ST_REC_REFRESH_TT"
 							}
@@ -422,26 +422,26 @@ types smart_trade_goods_types
 							margin = { 10 4 }
 							spacing = 2
 
-							# shown while there is no list for this good today; showing
+							# shown while there is no list for this good; showing
 							# it is what runs the scan, which hides it again
 							textbox = {
-								visible = "[Not(GetVariableSystem.HasValue('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)))]"
+								visible = "[Not(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey))]"
 								text = "ST_REC_ONE_PENDING"
 								autoresize = yes
 								align = nobaseline
 								# appears when the open panel switches to a good with no
-								# list for today (the window's _show covers opening it).
+								# list (the window's _show covers opening it).
 								# A trigger_on_create state here was dropped: the panel
 								# is built at startup, with no good, so it only logged an
 								# AddScope error (run 6).
 								state = {
 									name = _show
-									on_start = "[GetVariableSystem.Set('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString))]"
+									on_start = "[GetVariableSystem.Set('st_rec_one_key', Goods.GetKey)]"
 									on_start = "[GetScriptedGui('st_rec_one_switch_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('st_rec_one', Goods.MakeScope).End)]"
 								}
 							}
 							flowcontainer = {
-								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)), GetPlayer.MakeScope.Var('st_rec_xc1').IsSet)]"
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_xc1').IsSet)]"
 								datacontext = "[GetPlayer.MakeScope.Var('st_rec_xc1').GetCountry]"
 								direction = horizontal
 								spacing = 5
@@ -457,6 +457,7 @@ types smart_trade_goods_types
 									tooltip = "ST_REC_TREATY_TT"
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -469,7 +470,7 @@ types smart_trade_goods_types
 								}
 							}
 							flowcontainer = {
-								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)), GetPlayer.MakeScope.Var('st_rec_xc2').IsSet)]"
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_xc2').IsSet)]"
 								datacontext = "[GetPlayer.MakeScope.Var('st_rec_xc2').GetCountry]"
 								direction = horizontal
 								spacing = 5
@@ -485,6 +486,7 @@ types smart_trade_goods_types
 									tooltip = "ST_REC_TREATY_TT"
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -497,7 +499,7 @@ types smart_trade_goods_types
 								}
 							}
 							flowcontainer = {
-								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)), GetPlayer.MakeScope.Var('st_rec_xc3').IsSet)]"
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_xc3').IsSet)]"
 								datacontext = "[GetPlayer.MakeScope.Var('st_rec_xc3').GetCountry]"
 								direction = horizontal
 								spacing = 5
@@ -513,6 +515,7 @@ types smart_trade_goods_types
 									tooltip = "ST_REC_TREATY_TT"
 									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
 									onclick = "[GetVariableSystem.Set('st_rec_good', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good_in')]"
 									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
 								}
 								textbox = {
@@ -524,8 +527,104 @@ types smart_trade_goods_types
 									align = nobaseline
 								}
 							}
+							# short of the good: who can send it (st_rec_try_import)
+							flowcontainer = {
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_ic1').IsSet)]"
+								datacontext = "[GetPlayer.MakeScope.Var('st_rec_ic1').GetCountry]"
+								direction = horizontal
+								spacing = 5
+								button_icon_round = {
+									size = { 26 26 }
+									parentanchor = vcenter
+									blockoverride "icon" {
+										texture = "gfx/interface/icons/generic_icons/diplomatic_treaties.dds"
+									}
+									blockoverride "icon_size" {
+										size = { 75% 75% }
+									}
+									tooltip = "ST_REC_TREATY_TT"
+									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
+									onclick = "[GetVariableSystem.Set('st_rec_good_in', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good')]"
+									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
+								}
+								textbox = {
+									parentanchor = vcenter
+									text = "ST_REC_IMP_ROW_1"
+									autoresize = yes
+									multiline = yes
+									maximumsize = { 499 -1 }
+									align = nobaseline
+								}
+							}
+							flowcontainer = {
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_ic2').IsSet)]"
+								datacontext = "[GetPlayer.MakeScope.Var('st_rec_ic2').GetCountry]"
+								direction = horizontal
+								spacing = 5
+								button_icon_round = {
+									size = { 26 26 }
+									parentanchor = vcenter
+									blockoverride "icon" {
+										texture = "gfx/interface/icons/generic_icons/diplomatic_treaties.dds"
+									}
+									blockoverride "icon_size" {
+										size = { 75% 75% }
+									}
+									tooltip = "ST_REC_TREATY_TT"
+									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
+									onclick = "[GetVariableSystem.Set('st_rec_good_in', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good')]"
+									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
+								}
+								textbox = {
+									parentanchor = vcenter
+									text = "ST_REC_IMP_ROW_2"
+									autoresize = yes
+									multiline = yes
+									maximumsize = { 499 -1 }
+									align = nobaseline
+								}
+							}
+							flowcontainer = {
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), GetPlayer.MakeScope.Var('st_rec_ic3').IsSet)]"
+								datacontext = "[GetPlayer.MakeScope.Var('st_rec_ic3').GetCountry]"
+								direction = horizontal
+								spacing = 5
+								button_icon_round = {
+									size = { 26 26 }
+									parentanchor = vcenter
+									blockoverride "icon" {
+										texture = "gfx/interface/icons/generic_icons/diplomatic_treaties.dds"
+									}
+									blockoverride "icon_size" {
+										size = { 75% 75% }
+									}
+									tooltip = "ST_REC_TREATY_TT"
+									enabled = "[GetPlayer.CanSignTreatyWith(Country.Self)]"
+									onclick = "[GetVariableSystem.Set('st_rec_good_in', GetPlayer.MakeScope.Var('st_rec_xk').GetGoods.GetKey)]"
+									onclick = "[GetVariableSystem.Clear('st_rec_good')]"
+									onclick = "[InformationPanelBar.OpenTreatyDraftPanelForNewDraft(GetPlayer.Self, Country.Self)]"
+								}
+								textbox = {
+									parentanchor = vcenter
+									text = "ST_REC_IMP_ROW_3"
+									autoresize = yes
+									multiline = yes
+									maximumsize = { 499 -1 }
+									align = nobaseline
+								}
+							}
 							textbox = {
-								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Concatenate(Goods.GetKey, TimeKeeper.GetCurrentDate.GetString)), Not(GetPlayer.MakeScope.Var('st_rec_xc1').IsSet))]"
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), And(GetPlayer.MakeScope.Var('st_rec_short').IsSet, Not(GetPlayer.MakeScope.Var('st_rec_ic1').IsSet)))]"
+								text = "ST_REC_IMP_NONE"
+								autoresize = yes
+								multiline = yes
+								maximumsize = { @panel_width_minus_10 -1 }
+								align = nobaseline
+							}
+							textbox = {
+								visible = "[And(GetVariableSystem.HasValue('st_rec_one_key', Goods.GetKey), Not(Or(GetPlayer.MakeScope.Var('st_rec_short').IsSet, GetPlayer.MakeScope.Var('st_rec_xc1').IsSet)))]"
 								text = "ST_REC_ONE_NONE"
 								autoresize = yes
 								multiline = yes

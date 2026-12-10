@@ -97,6 +97,7 @@ st_rec_scan = {
 	if = { limit = { has_variable = st_rec_qall } remove_variable = st_rec_qall }
 	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 	if = { limit = { has_variable = st_rec_lc } remove_variable = st_rec_lc }
+	if = { limit = { has_variable = st_rec_ipts } remove_variable = st_rec_ipts }
 }
 
 # Shared by st_rec_scan and st_rec_scan_one: the home market, the bars, and
@@ -1641,6 +1642,19 @@ st_rec_scan_one = {
 	set_variable = { name = st_rec_xg3 value = -1 }
 	if = { limit = { has_variable = st_rec_xc3 } remove_variable = st_rec_xc3 }
 	if = { limit = { has_variable = st_rec_xq3 } remove_variable = st_rec_xq3 }
+	if = { limit = { has_variable = st_rec_short } remove_variable = st_rec_short }
+	set_variable = { name = st_rec_ig1 value = -1 }
+	if = { limit = { has_variable = st_rec_ic1 } remove_variable = st_rec_ic1 }
+	if = { limit = { has_variable = st_rec_iq1 } remove_variable = st_rec_iq1 }
+	if = { limit = { has_variable = st_rec_ip1 } remove_variable = st_rec_ip1 }
+	set_variable = { name = st_rec_ig2 value = -1 }
+	if = { limit = { has_variable = st_rec_ic2 } remove_variable = st_rec_ic2 }
+	if = { limit = { has_variable = st_rec_iq2 } remove_variable = st_rec_iq2 }
+	if = { limit = { has_variable = st_rec_ip2 } remove_variable = st_rec_ip2 }
+	set_variable = { name = st_rec_ig3 value = -1 }
+	if = { limit = { has_variable = st_rec_ic3 } remove_variable = st_rec_ic3 }
+	if = { limit = { has_variable = st_rec_iq3 } remove_variable = st_rec_iq3 }
+	if = { limit = { has_variable = st_rec_ip3 } remove_variable = st_rec_ip3 }
 	if = {
 		limit = {
 			OR = {
@@ -1682,6 +1696,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:ammunition
+						exists = owner
+					}
+					mg:ammunition = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# small_arms
 		if = {
@@ -1708,6 +1745,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:small_arms
+						exists = owner
+					}
+					mg:small_arms = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -1738,6 +1798,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:artillery
+						exists = owner
+					}
+					mg:artillery = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# tanks
 		if = {
@@ -1764,6 +1847,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:tanks
+						exists = owner
+					}
+					mg:tanks = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -1794,6 +1900,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:aeroplanes
+						exists = owner
+					}
+					mg:aeroplanes = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# manowars
 		if = {
@@ -1820,6 +1949,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:manowars
+						exists = owner
+					}
+					mg:manowars = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -1850,6 +2002,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:ironclads
+						exists = owner
+					}
+					mg:ironclads = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# grain
 		if = {
@@ -1876,6 +2051,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:grain
+						exists = owner
+					}
+					mg:grain = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -1906,6 +2104,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:fish
+						exists = owner
+					}
+					mg:fish = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# fabric
 		if = {
@@ -1932,6 +2153,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:fabric
+						exists = owner
+					}
+					mg:fabric = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -1962,6 +2206,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:wood
+						exists = owner
+					}
+					mg:wood = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# groceries
 		if = {
@@ -1988,6 +2255,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:groceries
+						exists = owner
+					}
+					mg:groceries = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2018,6 +2308,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:clothes
+						exists = owner
+					}
+					mg:clothes = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# furniture
 		if = {
@@ -2044,6 +2357,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:furniture
+						exists = owner
+					}
+					mg:furniture = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2074,6 +2410,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:paper
+						exists = owner
+					}
+					mg:paper = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# merchant_marine
 		if = {
@@ -2100,6 +2459,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:merchant_marine
+						exists = owner
+					}
+					mg:merchant_marine = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2130,6 +2512,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:clippers
+						exists = owner
+					}
+					mg:clippers = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# steamers
 		if = {
@@ -2156,6 +2561,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:steamers
+						exists = owner
+					}
+					mg:steamers = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2186,6 +2614,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:silk
+						exists = owner
+					}
+					mg:silk = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# dye
 		if = {
@@ -2212,6 +2663,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:dye
+						exists = owner
+					}
+					mg:dye = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2242,6 +2716,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:sulfur
+						exists = owner
+					}
+					mg:sulfur = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# coal
 		if = {
@@ -2268,6 +2765,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:coal
+						exists = owner
+					}
+					mg:coal = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2298,6 +2818,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:iron
+						exists = owner
+					}
+					mg:iron = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# lead
 		if = {
@@ -2324,6 +2867,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:lead
+						exists = owner
+					}
+					mg:lead = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2354,6 +2920,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:copper
+						exists = owner
+					}
+					mg:copper = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# hardwood
 		if = {
@@ -2380,6 +2969,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:hardwood
+						exists = owner
+					}
+					mg:hardwood = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2410,6 +3022,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:rubber
+						exists = owner
+					}
+					mg:rubber = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# oil
 		if = {
@@ -2436,6 +3071,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:oil
+						exists = owner
+					}
+					mg:oil = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2466,6 +3124,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:engines
+						exists = owner
+					}
+					mg:engines = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# steel
 		if = {
@@ -2492,6 +3173,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:steel
+						exists = owner
+					}
+					mg:steel = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2522,6 +3226,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:glass
+						exists = owner
+					}
+					mg:glass = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# fertilizer
 		if = {
@@ -2548,6 +3275,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:fertilizer
+						exists = owner
+					}
+					mg:fertilizer = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2578,6 +3328,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:tools
+						exists = owner
+					}
+					mg:tools = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# explosives
 		if = {
@@ -2604,6 +3377,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:explosives
+						exists = owner
+					}
+					mg:explosives = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2634,6 +3430,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:porcelain
+						exists = owner
+					}
+					mg:porcelain = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# meat
 		if = {
@@ -2660,6 +3479,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:meat
+						exists = owner
+					}
+					mg:meat = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2690,6 +3532,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:fruit
+						exists = owner
+					}
+					mg:fruit = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# liquor
 		if = {
@@ -2716,6 +3581,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:liquor
+						exists = owner
+					}
+					mg:liquor = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2746,6 +3634,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:wine
+						exists = owner
+					}
+					mg:wine = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# tea
 		if = {
@@ -2772,6 +3683,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:tea
+						exists = owner
+					}
+					mg:tea = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2802,6 +3736,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:coffee
+						exists = owner
+					}
+					mg:coffee = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# sugar
 		if = {
@@ -2828,6 +3785,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:sugar
+						exists = owner
+					}
+					mg:sugar = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2858,6 +3838,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:tobacco
+						exists = owner
+					}
+					mg:tobacco = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# opium
 		if = {
@@ -2884,6 +3887,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:opium
+						exists = owner
+					}
+					mg:opium = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2914,6 +3940,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:automobiles
+						exists = owner
+					}
+					mg:automobiles = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# telephones
 		if = {
@@ -2940,6 +3989,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:telephones
+						exists = owner
+					}
+					mg:telephones = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -2970,6 +4042,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:radios
+						exists = owner
+					}
+					mg:radios = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# luxury_clothes
 		if = {
@@ -2996,6 +4091,29 @@ st_rec_scan_one = {
 						root = { set_variable = { name = st_rec_adj value = 0 } }
 					}
 					root = { st_rec_try_partner_x = yes }
+				}
+			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:luxury_clothes
+						exists = owner
+					}
+					mg:luxury_clothes = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
 				}
 			}
 		}
@@ -3026,6 +4144,29 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:luxury_furniture
+						exists = owner
+					}
+					mg:luxury_furniture = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 		# fine_art
 		if = {
@@ -3054,9 +4195,41 @@ st_rec_scan_one = {
 					root = { st_rec_try_partner_x = yes }
 				}
 			}
+			# short of it: who can send it to us (st_rec_try_import)
+			else_if = {
+				limit = { scope:st_rec_h = { is_tradeable = yes } }
+				set_variable = { name = st_rec_short value = 1 }
+				scope:st_rec_h = { save_scope_as = st_ho }
+				every_market = {
+					limit = {
+						NOT = { this = scope:st_rec_home }
+						exists = mg:fine_art
+						exists = owner
+					}
+					mg:fine_art = { save_scope_as = st_hm }
+					owner = { save_scope_as = st_rec_c save_scope_as = st_hc save_scope_as = st_hs }
+					if = {
+						limit = { is_adjacent_to_market = scope:st_rec_home }
+						root = { set_variable = { name = st_rec_adj value = 1 } }
+					}
+					else = {
+						root = { set_variable = { name = st_rec_adj value = 0 } }
+					}
+					root = { st_rec_try_import = yes }
+				}
+			}
 		}
 	}
 	debug_log = "ST_REC|ONE|[TimeKeeper.GetCurrentDate.GetString]|[THIS.Var('st_rec_xk').GetGoods.GetKey]|pairs=[THIS.Var('st_rec_n_pairs').GetValue|0]|searched=[THIS.Var('st_rec_n_full').GetValue|0]"
+	if = { limit = { has_variable = st_rec_ic1 }
+		debug_log = "ST_REC|IMP|1|[THIS.Var('st_rec_xk').GetGoods.GetKey]|[THIS.Var('st_rec_ic1').GetCountry.GetNameNoFormatting]|q=[THIS.Var('st_rec_iq1').GetValue|2]|pts=[THIS.Var('st_rec_ip1').GetValue|0]"
+	}
+	if = { limit = { has_variable = st_rec_ic2 }
+		debug_log = "ST_REC|IMP|2|[THIS.Var('st_rec_xk').GetGoods.GetKey]|[THIS.Var('st_rec_ic2').GetCountry.GetNameNoFormatting]|q=[THIS.Var('st_rec_iq2').GetValue|2]|pts=[THIS.Var('st_rec_ip2').GetValue|0]"
+	}
+	if = { limit = { has_variable = st_rec_ic3 }
+		debug_log = "ST_REC|IMP|3|[THIS.Var('st_rec_xk').GetGoods.GetKey]|[THIS.Var('st_rec_ic3').GetCountry.GetNameNoFormatting]|q=[THIS.Var('st_rec_iq3').GetValue|2]|pts=[THIS.Var('st_rec_ip3').GetValue|0]"
+	}
 	if = { limit = { has_variable = st_rec_bh } remove_variable = st_rec_bh }
 	if = { limit = { has_variable = st_rec_sh } remove_variable = st_rec_sh }
 	if = { limit = { has_variable = st_rec_bp } remove_variable = st_rec_bp }
@@ -3090,6 +4263,77 @@ st_rec_scan_one = {
 	if = { limit = { has_variable = st_rec_qall } remove_variable = st_rec_qall }
 	if = { limit = { has_variable = st_rec_lk } remove_variable = st_rec_lk }
 	if = { limit = { has_variable = st_rec_lc } remove_variable = st_rec_lc }
+	if = { limit = { has_variable = st_rec_ipts } remove_variable = st_rec_ipts }
+}
+
+# One partner market that could SEND us a good we are short of (2026-12-10).
+# The quantity and what it is worth to them: st_imp_q, st_imp_pts
+# (st_happy_values.txt). Listed when their base acceptance plus those points
+# is not below 0; ranked by quantity, the acceptance settling ties.
+st_rec_try_import = {
+	if = {
+		limit = { st_rec_import_ok = yes }
+		change_variable = { name = st_rec_n_pairs add = 1 }
+		set_variable = { name = st_rec_d value = st_imp_spare }
+		if = {
+			limit = { var:st_rec_d >= 10 }
+			change_variable = { name = st_rec_n_full add = 1 }
+			set_variable = { name = st_rec_ipts value = st_imp_pts }
+			set_variable = { name = st_rec_d value = st_imp_total }
+			if = {
+				limit = { var:st_rec_d >= 0 }
+				set_variable = { name = st_rec_bestq value = st_imp_q }
+				set_variable = { name = st_rec_best value = st_imp_rank }
+				set_variable = { name = st_rec_bc value = scope:st_rec_c }
+						set_variable = { name = st_rec_d value = st_rec_vs_islot1 }
+						if = {
+							limit = { var:st_rec_d > 0 }
+							if = { limit = { has_variable = st_rec_ic2 }
+								set_variable = { name = st_rec_ig3 value = var:st_rec_ig2 }
+								set_variable = { name = st_rec_iq3 value = var:st_rec_iq2 }
+								set_variable = { name = st_rec_ic3 value = var:st_rec_ic2 }
+								set_variable = { name = st_rec_ip3 value = var:st_rec_ip2 }
+							}
+							if = { limit = { has_variable = st_rec_ic1 }
+								set_variable = { name = st_rec_ig2 value = var:st_rec_ig1 }
+								set_variable = { name = st_rec_iq2 value = var:st_rec_iq1 }
+								set_variable = { name = st_rec_ic2 value = var:st_rec_ic1 }
+								set_variable = { name = st_rec_ip2 value = var:st_rec_ip1 }
+							}
+							set_variable = { name = st_rec_ig1 value = var:st_rec_best }
+							set_variable = { name = st_rec_iq1 value = var:st_rec_bestq }
+							set_variable = { name = st_rec_ic1 value = var:st_rec_bc }
+							set_variable = { name = st_rec_ip1 value = var:st_rec_ipts }
+						}
+						else = {
+							set_variable = { name = st_rec_d value = st_rec_vs_islot2 }
+							if = {
+								limit = { var:st_rec_d > 0 }
+								if = { limit = { has_variable = st_rec_ic2 }
+									set_variable = { name = st_rec_ig3 value = var:st_rec_ig2 }
+									set_variable = { name = st_rec_iq3 value = var:st_rec_iq2 }
+									set_variable = { name = st_rec_ic3 value = var:st_rec_ic2 }
+									set_variable = { name = st_rec_ip3 value = var:st_rec_ip2 }
+								}
+								set_variable = { name = st_rec_ig2 value = var:st_rec_best }
+								set_variable = { name = st_rec_iq2 value = var:st_rec_bestq }
+								set_variable = { name = st_rec_ic2 value = var:st_rec_bc }
+								set_variable = { name = st_rec_ip2 value = var:st_rec_ipts }
+							}
+							else = {
+								set_variable = { name = st_rec_d value = st_rec_vs_islot3 }
+								if = {
+									limit = { var:st_rec_d > 0 }
+									set_variable = { name = st_rec_ig3 value = var:st_rec_best }
+									set_variable = { name = st_rec_iq3 value = var:st_rec_bestq }
+									set_variable = { name = st_rec_ic3 value = var:st_rec_bc }
+									set_variable = { name = st_rec_ip3 value = var:st_rec_ipts }
+								}
+							}
+						}
+			}
+		}
+	}
 }
 
 # One partner market for st_rec_scan_one: the same rules and search as

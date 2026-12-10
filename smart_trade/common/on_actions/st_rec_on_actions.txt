@@ -7,7 +7,17 @@ on_monthly_pulse_country = {
 }
 st_rec_monthly = {
 	trigger = { is_player = yes }
-	effect = { st_rec_scan = yes }
+	effect = {
+		st_rec_scan = yes
+		# the last good whose own panel was opened: its list, refreshed in
+		# place, so the open panel never blanks
+		if = {
+			limit = { has_variable = st_rec_xk }
+			var:st_rec_xk = { save_scope_as = st_rec_one }
+			debug_log = "ST_REC|ONE_MONTH|[TimeKeeper.GetCurrentDate.GetString]"
+			st_rec_scan_one = yes
+		}
+	}
 }
 
 
