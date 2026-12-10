@@ -3,7 +3,9 @@
 # The most acceptance one good can buy from a partner, and the smallest
 # quantity for it. What, why and the scopes: tools/st_happy.py.
 
-# GUI, root = the partner, scopes st_pg st_pp st_hc st_hs. Both whole numbers.
+# GUI entry points, root = the partner, scopes st_pg st_pp st_hc st_hs.
+# The points, a whole number, -1 for anything negative: the card stores this
+# one reading as text and tells its thumb from it ("-1", "0", else up).
 st_happy_pts = {
 	value = 0
 	if = {
@@ -406,6 +408,7 @@ st_happy_pts = {
 		}
 		add = st_happy_whole
 	}
+	min = -1
 }
 
 st_happy_q = {
@@ -812,6 +815,816 @@ st_happy_q = {
 	}
 }
 
+# The range the AI fully values (T): where the import thumbs-up starts.
+st_happy_reach = {
+	value = 0
+	if = {
+		limit = {
+			scope:st_pg = g:ammunition
+			scope:st_hc = { market ?= { mg:ammunition ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:ammunition ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:small_arms
+			scope:st_hc = { market ?= { mg:small_arms ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:small_arms ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:artillery
+			scope:st_hc = { market ?= { mg:artillery ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:artillery ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tanks
+			scope:st_hc = { market ?= { mg:tanks ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tanks ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:aeroplanes
+			scope:st_hc = { market ?= { mg:aeroplanes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:aeroplanes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:manowars
+			scope:st_hc = { market ?= { mg:manowars ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:manowars ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:ironclads
+			scope:st_hc = { market ?= { mg:ironclads ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:ironclads ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:grain
+			scope:st_hc = { market ?= { mg:grain ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:grain ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fish
+			scope:st_hc = { market ?= { mg:fish ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fish ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fabric
+			scope:st_hc = { market ?= { mg:fabric ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fabric ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:wood
+			scope:st_hc = { market ?= { mg:wood ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:wood ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:groceries
+			scope:st_hc = { market ?= { mg:groceries ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:groceries ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:clothes
+			scope:st_hc = { market ?= { mg:clothes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:clothes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:furniture
+			scope:st_hc = { market ?= { mg:furniture ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:furniture ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:paper
+			scope:st_hc = { market ?= { mg:paper ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:paper ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:merchant_marine
+			scope:st_hc = { market ?= { mg:merchant_marine ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:merchant_marine ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:clippers
+			scope:st_hc = { market ?= { mg:clippers ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:clippers ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:steamers
+			scope:st_hc = { market ?= { mg:steamers ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:steamers ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:silk
+			scope:st_hc = { market ?= { mg:silk ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:silk ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:dye
+			scope:st_hc = { market ?= { mg:dye ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:dye ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:sulfur
+			scope:st_hc = { market ?= { mg:sulfur ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:sulfur ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:coal
+			scope:st_hc = { market ?= { mg:coal ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:coal ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:iron
+			scope:st_hc = { market ?= { mg:iron ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:iron ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:lead
+			scope:st_hc = { market ?= { mg:lead ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:lead ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:copper
+			scope:st_hc = { market ?= { mg:copper ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:copper ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:hardwood
+			scope:st_hc = { market ?= { mg:hardwood ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:hardwood ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:rubber
+			scope:st_hc = { market ?= { mg:rubber ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:rubber ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:oil
+			scope:st_hc = { market ?= { mg:oil ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:oil ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:engines
+			scope:st_hc = { market ?= { mg:engines ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:engines ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:steel
+			scope:st_hc = { market ?= { mg:steel ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:steel ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:glass
+			scope:st_hc = { market ?= { mg:glass ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:glass ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fertilizer
+			scope:st_hc = { market ?= { mg:fertilizer ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fertilizer ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tools
+			scope:st_hc = { market ?= { mg:tools ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tools ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:explosives
+			scope:st_hc = { market ?= { mg:explosives ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:explosives ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:porcelain
+			scope:st_hc = { market ?= { mg:porcelain ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:porcelain ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:meat
+			scope:st_hc = { market ?= { mg:meat ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:meat ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fruit
+			scope:st_hc = { market ?= { mg:fruit ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fruit ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:liquor
+			scope:st_hc = { market ?= { mg:liquor ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:liquor ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:wine
+			scope:st_hc = { market ?= { mg:wine ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:wine ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tea
+			scope:st_hc = { market ?= { mg:tea ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tea ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:coffee
+			scope:st_hc = { market ?= { mg:coffee ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:coffee ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:sugar
+			scope:st_hc = { market ?= { mg:sugar ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:sugar ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tobacco
+			scope:st_hc = { market ?= { mg:tobacco ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tobacco ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:opium
+			scope:st_hc = { market ?= { mg:opium ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:opium ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:automobiles
+			scope:st_hc = { market ?= { mg:automobiles ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:automobiles ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:telephones
+			scope:st_hc = { market ?= { mg:telephones ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:telephones ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:radios
+			scope:st_hc = { market ?= { mg:radios ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:radios ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:luxury_clothes
+			scope:st_hc = { market ?= { mg:luxury_clothes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:luxury_clothes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:luxury_furniture
+			scope:st_hc = { market ?= { mg:luxury_furniture ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:luxury_furniture ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fine_art
+			scope:st_hc = { market ?= { mg:fine_art ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fine_art ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_happy_top
+	}
+}
+
+# The goods panel row's quantity, also the Max button of goods we receive.
+st_happy_row = {
+	value = 0
+	if = {
+		limit = {
+			scope:st_pg = g:ammunition
+			scope:st_hc = { market ?= { mg:ammunition ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:ammunition ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:small_arms
+			scope:st_hc = { market ?= { mg:small_arms ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:small_arms ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:artillery
+			scope:st_hc = { market ?= { mg:artillery ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:artillery ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tanks
+			scope:st_hc = { market ?= { mg:tanks ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tanks ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:aeroplanes
+			scope:st_hc = { market ?= { mg:aeroplanes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:aeroplanes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:manowars
+			scope:st_hc = { market ?= { mg:manowars ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:manowars ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:ironclads
+			scope:st_hc = { market ?= { mg:ironclads ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:ironclads ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:grain
+			scope:st_hc = { market ?= { mg:grain ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:grain ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fish
+			scope:st_hc = { market ?= { mg:fish ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fish ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fabric
+			scope:st_hc = { market ?= { mg:fabric ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fabric ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:wood
+			scope:st_hc = { market ?= { mg:wood ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:wood ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:groceries
+			scope:st_hc = { market ?= { mg:groceries ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:groceries ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:clothes
+			scope:st_hc = { market ?= { mg:clothes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:clothes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:furniture
+			scope:st_hc = { market ?= { mg:furniture ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:furniture ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:paper
+			scope:st_hc = { market ?= { mg:paper ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:paper ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:merchant_marine
+			scope:st_hc = { market ?= { mg:merchant_marine ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:merchant_marine ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:clippers
+			scope:st_hc = { market ?= { mg:clippers ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:clippers ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:steamers
+			scope:st_hc = { market ?= { mg:steamers ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:steamers ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:silk
+			scope:st_hc = { market ?= { mg:silk ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:silk ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:dye
+			scope:st_hc = { market ?= { mg:dye ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:dye ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:sulfur
+			scope:st_hc = { market ?= { mg:sulfur ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:sulfur ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:coal
+			scope:st_hc = { market ?= { mg:coal ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:coal ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:iron
+			scope:st_hc = { market ?= { mg:iron ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:iron ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:lead
+			scope:st_hc = { market ?= { mg:lead ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:lead ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:copper
+			scope:st_hc = { market ?= { mg:copper ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:copper ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:hardwood
+			scope:st_hc = { market ?= { mg:hardwood ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:hardwood ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:rubber
+			scope:st_hc = { market ?= { mg:rubber ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:rubber ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:oil
+			scope:st_hc = { market ?= { mg:oil ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:oil ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:engines
+			scope:st_hc = { market ?= { mg:engines ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:engines ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:steel
+			scope:st_hc = { market ?= { mg:steel ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:steel ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:glass
+			scope:st_hc = { market ?= { mg:glass ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:glass ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fertilizer
+			scope:st_hc = { market ?= { mg:fertilizer ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fertilizer ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tools
+			scope:st_hc = { market ?= { mg:tools ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tools ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:explosives
+			scope:st_hc = { market ?= { mg:explosives ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:explosives ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:porcelain
+			scope:st_hc = { market ?= { mg:porcelain ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:porcelain ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:meat
+			scope:st_hc = { market ?= { mg:meat ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:meat ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fruit
+			scope:st_hc = { market ?= { mg:fruit ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fruit ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:liquor
+			scope:st_hc = { market ?= { mg:liquor ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:liquor ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:wine
+			scope:st_hc = { market ?= { mg:wine ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:wine ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tea
+			scope:st_hc = { market ?= { mg:tea ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tea ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:coffee
+			scope:st_hc = { market ?= { mg:coffee ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:coffee ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:sugar
+			scope:st_hc = { market ?= { mg:sugar ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:sugar ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:tobacco
+			scope:st_hc = { market ?= { mg:tobacco ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:tobacco ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:opium
+			scope:st_hc = { market ?= { mg:opium ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:opium ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:automobiles
+			scope:st_hc = { market ?= { mg:automobiles ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:automobiles ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:telephones
+			scope:st_hc = { market ?= { mg:telephones ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:telephones ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:radios
+			scope:st_hc = { market ?= { mg:radios ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:radios ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:luxury_clothes
+			scope:st_hc = { market ?= { mg:luxury_clothes ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:luxury_clothes ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:luxury_furniture
+			scope:st_hc = { market ?= { mg:luxury_furniture ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:luxury_furniture ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+	else_if = {
+		limit = {
+			scope:st_pg = g:fine_art
+			scope:st_hc = { market ?= { mg:fine_art ?= { save_temporary_scope_as = st_hm } } }
+			scope:st_pp = { market ?= { mg:fine_art ?= { save_temporary_scope_as = st_ho } } }
+		}
+		add = st_imp_q
+	}
+}
+
 # The AI's wish (W), its market's size (Z), the range it fully values (T).
 st_happy_wish = {
 	value = 0
@@ -847,6 +1660,7 @@ st_happy_top = {
 		multiply = -1
 	}
 	add = 10
+	min = 10
 }
 # The slider's own maximum (vanilla's quantity_max_value).
 st_happy_slider = {
@@ -1249,8 +2063,11 @@ st_happy_units = {
 # --- The good's own panel: who can send us a good we are short of ------------
 # (st_rec_try_import; the partner sends, so st_hs = st_hc.) The quantity is
 # the import Max button's: our shortage + 10, never more than the partner
-# fully values, nor the slider's maximum.
-st_imp_need = { value = 0 scope:st_ho = { subtract = market_goods_delta } add = 10 }
+# fully values, nor the slider's maximum. Two measures on purpose: the AI
+# scores market_goods_delta (production + imports - consumption - exports),
+# while our price, and the balance the player reads, follow the orders. They
+# differ by more than 1 unit in 27% of 60,179 logged readings (2026-12-10).
+st_imp_need = { value = 0 scope:st_ho = { add = market_goods_buy_orders subtract = market_goods_sell_orders } add = 10 }
 st_imp_spare = { value = 0 scope:st_hm = { add = market_goods_delta } }
 st_imp_q = {
 	value = st_happy_top

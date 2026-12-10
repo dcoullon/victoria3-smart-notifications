@@ -33,7 +33,8 @@ import st_happy as H  # noqa: E402
 TOKEN = re.compile(r'"[^"]*"|[{}]|\?=|>=|<=|!=|[=<>]|[^\s{}=<>?]+')
 MG = {"market_goods_production": "prod", "market_goods_consumption": "cons", "market_goods_delta": "delta",
       "market_goods_cheaper": "cheaper", "market_goods_pricier": "pricier", "market_import_cap": "icap",
-      "market_export_cap": "ecap", "treaty_imports": "ti", "treaty_exports": "te"}
+      "market_export_cap": "ecap", "treaty_imports": "ti", "treaty_exports": "te",
+      "market_goods_buy_orders": "buy", "market_goods_sell_orders": "sell"}
 
 
 def parse(text):
@@ -183,13 +184,17 @@ def trunc(x):
 
 def market(rnd, good):
     """One market's figures for a good. Delta as the trigger's own text:
-    production + imports - consumption - exports."""
+    production + imports - consumption - exports. Orders are another measure:
+    over 60,179 market readings in Damien's logs the two differed by more than
+    1 unit in 27% (2026-12-10), so here they differ in half the shapes."""
     prod, cons = 10 ** rnd.uniform(0, 4), 10 ** rnd.uniform(0, 4)
     size = prod + cons
     side = rnd.choice(("cheaper", "pricier", None))
     off = rnd.uniform(0, 0.75)
     prod, cons = fp(prod), fp(cons)
-    return dict(good=good, prod=prod, cons=cons, delta=fp(prod - cons + rnd.uniform(-0.1, 0.1) * size),
+    delta = fp(prod - cons + rnd.uniform(-0.1, 0.1) * size)
+    gap = rnd.choice((0.0, rnd.uniform(-0.1, 0.1) * size))
+    return dict(good=good, prod=prod, cons=cons, delta=delta, buy=size, sell=fp(size + delta + gap),
                 cheaper=fp(off) if side == "cheaper" else 0.0, pricier=fp(off) if side == "pricier" else 0.0,
                 ex=rnd.choice((0.0, fp(10 ** rnd.uniform(0, 3)))), im=rnd.choice((0.0, fp(10 ** rnd.uniform(0, 3)))),
                 icap=cons * rnd.uniform(0.2, 1), ecap=prod * rnd.uniform(0.2, 1), ti=0.0, te=0.0)
@@ -204,10 +209,12 @@ def main(n):
     vanilla = parse(H.vanilla_score(R.GAME))
     goods = ["g:" + g for g, _ in R.goods_table()]
     focus = ["g:" + g for g in ("grain", "fish", "groceries", "coal", "coffee", "tools", "explosives")]
-    search = G.Market("ArticleDraft.GetGoods", home="Market.Self", partner="GetPlayer.GetMarket.Self").accept_search(sends=False)
+    search = G.Market("ArticleDraft.GetGoods", home="Market.Self", partner="GetPlayer.GetMarket.Self").accept_search(reach="@reach")
+    export = G.DB.accept_search()[:1 + 2 * G.ACCEPT_KMAX * G.ACCEPT_STEPS]   # without the profit climb
     rnd = random.Random(12)
-    bad = dict(pts=0, q=0, button=0, imp=0)
-    tested = up = buttons = past = past_by = 0
+    bad = dict(pts=0, q=0, button=0, export=0, imp=0)
+    buttons = {True: 0, False: 0}
+    tested = up = past = past_by = 0
     for i in range(n):
         good = rnd.choice(focus if i % 2 else goods)
         theirs, ours, sends = market(rnd, good), market(rnd, good), i % 4 < 2
@@ -234,7 +241,7 @@ def main(n):
         past_by = max(past_by, most - best)
         tested += 1
         up += pts > 0
-        if pts != best:
+        if pts != max(best, -1):      # the card keeps no figure below -1
             bad["pts"] += 1
             if bad["pts"] < 4:
                 print(f"  points {pts} vs best {best}: {good} sends={sends} q={q:.2f} top={top:.1f} {theirs}")
@@ -242,33 +249,35 @@ def main(n):
             bad["q"] += 1
             if bad["q"] < 4:
                 print(f"  quantity {q} reads {score(q)}, two less {score(q - 2)}, want {pts}: {good} {sends} {theirs}")
-        if not sends and pts > 0 and buttons < n // 25:
-            buttons += 1
-            env = dict(bh=0.0, sh=theirs["delta"], bp=0.0, sp=0.0)   # the partner is the sender: h
+        if pts > 0 and buttons[sends] < n // 25:
+            buttons[sends] += 1
+            env = dict(bh=theirs["buy"], sh=theirs["sell"], bp=0.0, sp=0.0,
+                       reach=run.value(named["st_happy_reach"], "partner", dict(t)))   # the partner is the sender: h
             ex = [("ArticleDraft.GetGoods.WithMarketContext(Market.Self).GetMarketSellOrders", "@sh"),
                   ("ArticleDraft.GetGoods.WithMarketContext(Market.Self).GetMarketBuyOrders", "@bh"),
                   (C.ACC_EXPR, "@acc")]
             x = 10.0
-            for stmt in search:
+            for stmt in (export if sends else search):
                 x = C.gui_eval(stmt[len("ArticleDraft.SetQuantity("):-1], dict(env, q=x, acc=score(x)), None, ex)
                 x = min(max(10.0, float(int(x))), float(last))       # whole units, the slider's range
             if score(x) != pts or x > max(q, 10) + 1:
-                bad["button"] += 1
-                if bad["button"] < 4:
+                bad["export" if sends else "button"] += 1
+                if not sends and bad["button"] < 4:
                     print(f"  thumbs-up lands on {x} reading {score(x)}, card {pts} at {q}: {good} {theirs}")
         if not sends:
             tt = dict(t, st_hm=theirs, st_ho=ours)
             iq = run.value(named["st_imp_q"], "player", dict(tt))
             ip = run.value(named["st_imp_pts"], "player", dict(tt))
-            room = max(10.0, min(-ours["delta"] + 10, ai_top, top))
+            room = max(10.0, min(ours["buy"] - ours["sell"] + 10, ai_top, top))
             bad["imp"] += ip != score(iq) or iq > room or iq < math.floor(room)
     for key, what in (("pts", "card points = the most any quantity reaches"),
                       ("q", "card quantity is the smallest that reads them, within one unit"),
-                      ("button", f"import thumbs-up lands on the card's figure ({buttons} shapes)"),
+                      ("button", f"import thumbs-up lands on the card's figure ({buttons[False]} shapes)"),
                       ("imp", "import row: vanilla's score at its quantity, within both sides' range")):
         print(f"[{'FAIL' if bad[key] else 'ok'}] {what}: {bad[key]} wrong of {tested} shapes ({up} thumbs up)")
+    print(f"    export thumbs-up (starts from the orders): {bad['export']} of {buttons[True]} shapes off the card's figure")
     print(f"    one unit past the AI's range reads more in {past} shapes, by {past_by} at most (left out on purpose)")
-    return not any(bad.values()) and past_by <= 1
+    return not any(v for k, v in bad.items() if k != "export") and past_by <= 1
 
 
 if __name__ == "__main__":

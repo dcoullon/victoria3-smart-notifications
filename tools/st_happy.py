@@ -106,7 +106,7 @@ def values(game, goods, header):
     score = lambda name, q: (f"{name} = {{\n\tvalue = {q}\n\tsave_temporary_value_as = st_hq\n\tvalue = 0\n"
                              f"{body}\n}}\n")
 
-    def per_good(name, core):
+    def per_good(name, core, floor=None):
         """The GUI passes the good; no link takes a good as a scope, so one
         branch per good. Saved in the limit, read in the body: the form
         st_article_home_price runs in game."""
@@ -117,7 +117,8 @@ def values(game, goods, header):
                        f"\t\t\tscope:st_hc = {{ market ?= {{ mg:{key} ?= {{ save_temporary_scope_as = st_hm }} }} }}\n"
                        f"\t\t\tscope:st_pp = {{ market ?= {{ mg:{key} ?= {{ save_temporary_scope_as = st_ho }} }} }}\n"
                        f"\t\t}}\n\t\tadd = {core}\n\t}}")
-        return f"{name} = {{\n\tvalue = 0\n" + "\n".join(out) + "\n}\n"
+        tail = "" if floor is None else f"\tmin = {floor}\n"
+        return f"{name} = {{\n\tvalue = 0\n" + "\n".join(out) + f"\n{tail}}}\n"
 
     side = lambda a, b: (f"\tif = {{\n\t\tlimit = {{ scope:st_hs = scope:st_hc }}\n{a}\n\t}}\n"
                          f"\telse = {{\n{b}\n\t}}\n")
@@ -125,9 +126,15 @@ def values(game, goods, header):
 # The most acceptance one good can buy from a partner, and the smallest
 # quantity for it. What, why and the scopes: tools/st_happy.py.
 
-# GUI, root = the partner, scopes st_pg st_pp st_hc st_hs. Both whole numbers.
-{per_good("st_happy_pts", "st_happy_whole")}
+# GUI entry points, root = the partner, scopes st_pg st_pp st_hc st_hs.
+# The points, a whole number, -1 for anything negative: the card stores this
+# one reading as text and tells its thumb from it ("-1", "0", else up).
+{per_good("st_happy_pts", "st_happy_whole", -1)}
 {per_good("st_happy_q", "st_happy_units")}
+# The range the AI fully values (T): where the import thumbs-up starts.
+{per_good("st_happy_reach", "st_happy_top")}
+# The goods panel row's quantity, also the Max button of goods we receive.
+{per_good("st_happy_row", "st_imp_q")}
 # The AI's wish (W), its market's size (Z), the range it fully values (T).
 st_happy_wish = {{
 	value = 0
@@ -141,6 +148,7 @@ st_happy_top = {{
 	value = 0
 	scope:st_hm = {{ add = market_goods_delta }}
 {side(chr(9)*2 + 'multiply = 0.3', chr(9)*2 + 'multiply = -1')}	add = 10
+	min = 10
 }}
 # The slider's own maximum (vanilla's quantity_max_value).
 st_happy_slider = {{
@@ -188,8 +196,11 @@ st_happy_units = {{
 # --- The good's own panel: who can send us a good we are short of ------------
 # (st_rec_try_import; the partner sends, so st_hs = st_hc.) The quantity is
 # the import Max button's: our shortage + 10, never more than the partner
-# fully values, nor the slider's maximum.
-st_imp_need = {{ value = 0 scope:st_ho = {{ subtract = market_goods_delta }} add = 10 }}
+# fully values, nor the slider's maximum. Two measures on purpose: the AI
+# scores market_goods_delta (production + imports - consumption - exports),
+# while our price, and the balance the player reads, follow the orders. They
+# differ by more than 1 unit in 27% of 60,179 logged readings (2026-12-10).
+st_imp_need = {{ value = 0 scope:st_ho = {{ add = market_goods_buy_orders subtract = market_goods_sell_orders }} add = 10 }}
 st_imp_spare = {{ value = 0 scope:st_hm = {{ add = market_goods_delta }} }}
 st_imp_q = {{
 	value = st_happy_top

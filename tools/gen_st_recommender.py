@@ -1267,6 +1267,83 @@ st_rec_one_switch_sgui = {
 	ai_is_valid = { always = no }
 	ai_chance = { base = 0 }
 }
+
+# Does the draft's live acceptance read what the goods card promised?
+# (happy_log in tools/gen_smart_trade_gui.py, on a click. TEMPORARY, to be
+# taken out with its call sites before a release.) CARD: a good the partner sends was picked;
+# BTN: the thumbs-up, either direction; ROW: a goods panel row's pick.
+st_happy_card_ok_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = {
+		# never runs: the GUI sets these scopes, which the engine's static
+		# check cannot see
+		if = { limit = { always = no } g:coal = { save_scope_as = st_pg } save_scope_as = st_pp save_scope_as = st_hc save_scope_as = st_hs }
+		debug_log = "ST_HAPPY|CARD_OK|[TimeKeeper.GetCurrentDate.GetString]|[SCOPE.sGoods('st_pg').GetKey]|[SCOPE.sC('st_hc').GetNameNoFormatting]"
+		debug_log = "ST_HAPPY|  pts=[THIS.ScriptValue('st_happy_pts')|0]|q=[THIS.ScriptValue('st_happy_q')|0]|range=[THIS.ScriptValue('st_happy_reach')|2]|row=[THIS.ScriptValue('st_happy_row')|0]"
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_happy_card_off_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = {
+		# never runs: the GUI sets these scopes, which the engine's static
+		# check cannot see
+		if = { limit = { always = no } g:coal = { save_scope_as = st_pg } save_scope_as = st_pp save_scope_as = st_hc save_scope_as = st_hs }
+		debug_log = "ST_HAPPY|CARD_OFF|[TimeKeeper.GetCurrentDate.GetString]|[SCOPE.sGoods('st_pg').GetKey]|[SCOPE.sC('st_hc').GetNameNoFormatting]"
+		debug_log = "ST_HAPPY|  pts=[THIS.ScriptValue('st_happy_pts')|0]|q=[THIS.ScriptValue('st_happy_q')|0]|range=[THIS.ScriptValue('st_happy_reach')|2]|row=[THIS.ScriptValue('st_happy_row')|0]"
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_happy_btn_ok_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = {
+		# never runs: the GUI sets these scopes, which the engine's static
+		# check cannot see
+		if = { limit = { always = no } g:coal = { save_scope_as = st_pg } save_scope_as = st_pp save_scope_as = st_hc save_scope_as = st_hs }
+		debug_log = "ST_HAPPY|BTN_OK|[TimeKeeper.GetCurrentDate.GetString]|[SCOPE.sGoods('st_pg').GetKey]|[SCOPE.sC('st_hc').GetNameNoFormatting]"
+		debug_log = "ST_HAPPY|  pts=[THIS.ScriptValue('st_happy_pts')|0]|q=[THIS.ScriptValue('st_happy_q')|0]|range=[THIS.ScriptValue('st_happy_reach')|2]|row=[THIS.ScriptValue('st_happy_row')|0]"
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_happy_btn_off_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = {
+		# never runs: the GUI sets these scopes, which the engine's static
+		# check cannot see
+		if = { limit = { always = no } g:coal = { save_scope_as = st_pg } save_scope_as = st_pp save_scope_as = st_hc save_scope_as = st_hs }
+		debug_log = "ST_HAPPY|BTN_OFF|[TimeKeeper.GetCurrentDate.GetString]|[SCOPE.sGoods('st_pg').GetKey]|[SCOPE.sC('st_hc').GetNameNoFormatting]"
+		debug_log = "ST_HAPPY|  pts=[THIS.ScriptValue('st_happy_pts')|0]|q=[THIS.ScriptValue('st_happy_q')|0]|range=[THIS.ScriptValue('st_happy_reach')|2]|row=[THIS.ScriptValue('st_happy_row')|0]"
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_happy_row_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = {
+		# never runs: the GUI sets these scopes, which the engine's static
+		# check cannot see
+		if = { limit = { always = no } g:coal = { save_scope_as = st_pg } save_scope_as = st_pp save_scope_as = st_hc save_scope_as = st_hs }
+		debug_log = "ST_HAPPY|ROW|[TimeKeeper.GetCurrentDate.GetString]|[SCOPE.sGoods('st_pg').GetKey]|[SCOPE.sC('st_hc').GetNameNoFormatting]"
+		debug_log = "ST_HAPPY|  pts=[THIS.ScriptValue('st_happy_pts')|0]|q=[THIS.ScriptValue('st_happy_q')|0]|range=[THIS.ScriptValue('st_happy_reach')|2]|row=[THIS.ScriptValue('st_happy_row')|0]"
+	}
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
+st_happy_skip_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	effect = { if = { limit = { always = no } save_scope_as = st_hc } }
+	ai_is_valid = { always = no }
+	ai_chance = { base = 0 }
+}
 """
 
 

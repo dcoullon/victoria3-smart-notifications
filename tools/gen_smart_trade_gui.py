@@ -207,13 +207,13 @@ class Market:
         # fully values. "Max" = Accept, capped by what the player's own market
         # can spare (sending) or use (receiving): Damien's min(their need, our
         # side), 2026-10-05. Both floored at vanilla's minimum of 10.
-        # Today's orders, base or not: vanilla scores the AI's acceptance
-        # from them, and Best climbs past this cap only while the game's own
+        # Today's orders, base or not. Vanilla scores the AI's acceptance from
+        # market_goods_delta, which can differ from them (tools/st_happy.py,
+        # 2026-12-10; not changed here until a run confirms it), and Best climbs past this cap only while the game's own
         # acceptance figure stays positive (past_cap).
         self.q_accept_send = mx(fx(10), add(sub(self.bp, self.sp), fx(10)))
         self.q_max_send = mx(fx(10), mn(self.q_accept_send, sub(self.sh, self.bh)))
-        self.q_accept_recv = mx(fx(10), add(mul(fx(0.3), sub(self.sh, self.bh)), fx(10)))
-        self.q_max_recv = mx(fx(10), mn(self.q_accept_recv, add(sub(self.bp, self.sp), fx(10))))
+        # Receiving: script values (D_QMAX_RECV, accept_search's reach).
         self.q_ai = self.q_accept_send
         self.cap = self.q_accept_send
         # THE PRICE MODEL (one for every prediction; the Python mirror and its
@@ -567,7 +567,7 @@ class Market:
         out.append(f"ArticleDraft.SetQuantity({sel(g(f'And(Not(GreaterThan_int32({acc}, {chr(39)}(int32)0{chr(39)})), {above})'), sub(q, fx(1)), q)})")
         return out
 
-    def accept_search(self, sends=True):
+    def accept_search(self, reach=None):
         """onclick statements for the thumbs-up when the PLAYER sends: the
         smallest quantity that still gets the AI's full acceptance, then the
         profit climb from there (so a profitable good ends at the larger of
@@ -589,9 +589,12 @@ class Market:
         step, must not undo a step that never happened: its "step back" is
         allowed only once the quantity has left shortage + 10.
 
-        sends=False: the PARTNER sends (home = its market). The same walk from
-        the top of ITS range, 30% of its surplus + 10, and no profit climb:
-        goods we receive cost our treasury nothing."""
+        reach: the PARTNER sends (home = its market). The same walk from the
+        top of ITS range, and no profit climb: goods we receive cost our
+        treasury nothing. reach is that top as a script value, 0.3 x
+        market_goods_delta + 10, at least 10: the orders, which the GUI could
+        read, are another number and started 13 of 240 simulated walks in the
+        wrong place (tools/check_st_happy.py, 2026-12-10)."""
         q = "ArticleDraft.GetQuantity"
         acc = "ArticleDraft.GetAcceptance(TreatyDraft.GetRightCountry.Self)"
         # The button carries datacontext = the partner's market, so these
@@ -599,15 +602,14 @@ class Market:
         g = "ArticleDraft.GetGoods.WithMarketContext(Market.Self)"
         shortage = sub(f"{g}.GetMarketBuyOrders", f"{g}.GetMarketSellOrders")
         top = self.cap
-        if not sends:
-            shortage = mul(fx(0.3), sub(f"{g}.GetMarketSellOrders", f"{g}.GetMarketBuyOrders"))
-            top = self.q_accept_recv
         # "Has left shortage + 10": q < cap - 0.999, written without the
         # cap's Max(10, ...) (when the cap is 10 no step can move anyway).
         # 0.999, not less: if the game keeps whole units, the start is
         # floor(cap), up to 0.999 below cap, and must still read as "not
         # moved" (simulated: 0.9 sent 14 of 150 cases to 65,000+ units).
         moved = lt(add(q, fx(-9.001)), shortage)
+        if reach:
+            top, moved = reach, lt(add(q, fx(0.999)), reach)
         out = [f"ArticleDraft.SetQuantity({top})"]
         for k in range(ACCEPT_KMAX, 0, -1):
             for e in range(ACCEPT_STEPS - 1, -1, -1):
@@ -615,7 +617,7 @@ class Market:
                 down = sub(q, d)
                 out.append(f"ArticleDraft.SetQuantity({sel(f'And(EqualTo_int32({acc}, {chr(39)}(int32){k}{chr(39)}), {gt(down, fx(9.9))})', down, q)})")
                 out.append(f"ArticleDraft.SetQuantity({sel(f'And(LessThan_int32({acc}, {chr(39)}(int32){k}{chr(39)}), {moved})', add(q, d), q)})")
-        return out + self.register(reset=False) if sends else out
+        return out if reach else out + self.register(reset=False)
 
     def ph1(self, q):
         """Our first-week price after q units (the price model)."""
@@ -725,7 +727,6 @@ R_NET_LAND = add(add(R_MARGIN, R_STACK), R_CROSS)
 RENEG = "TreatyDraft.IsRenegotiation"
 D_QAI = D.q_ai
 D_QMAX_SEND, D_QACC_SEND = D.q_max_send, D.q_accept_send
-D_QMAX_RECV, D_QACC_RECV = D.q_max_recv, D.q_accept_recv
 # Profitable at its own best quantity, not merely on the first unit (the
 # floor of 10 units can turn a positive first-unit margin into a loss).
 # With a good already sent the full test (Market.pays10: the limit, the cap,
@@ -874,29 +875,31 @@ def happy(value, goods, player_sends):
 HAPPY_Q_SEND, HAPPY_Q_RECV = happy("st_happy_q", "Goods", True), happy("st_happy_q", "Goods", False)
 HAPPY_PTS_RECV = happy("st_happy_pts", "Goods", False)
 HAPPY_Q_DRAFT_RECV = happy("st_happy_q", "ArticleDraft.GetGoods", False)
-# Two GUI variables per card: the points as text, and the thumb to show
-# (p up, n down, z neither). Keyed by both countries, so a list for another
-# partner or the other direction can never show them.
+# Goods we receive: Max, and the goods panel's rows (the same quantity).
+HAPPY_ROW_RECV = happy("st_happy_row", "Goods", False)
+D_QMAX_RECV = happy("st_happy_row", "ArticleDraft.GetGoods", False)
+# One GUI variable per card: the points as text, "-1" for anything negative.
+# The thumb is told from the text, so the figure is computed once (it was
+# three times until 2026-12-10, and the list opened slower). Keyed by both
+# countries, so a list for another partner or direction can never show it.
 _HAPPY_ID = ("Concatenate4(ArticleDraft.GetFirstOrSource.GetIDString, '_', "
              "ArticleDraft.GetSecondOrTarget.GetIDString, Goods.GetKey)")
-HAPPY_PTS_KEY = f"Concatenate('st_hp_', {_HAPPY_ID})"
 HAPPY_KEY = f"Concatenate('st_ht_', {_HAPPY_ID})"
 HAPPY_HAS = f"And(ArticleDraft.HasType('goods_transfer'), GetVariableSystem.Exists({HAPPY_KEY}))"
-HAPPY_UP, HAPPY_DOWN, HAPPY_MEH = (f"GetVariableSystem.HasValue({HAPPY_KEY}, '{v}')" for v in "pnz")
+HAPPY_DOWN, HAPPY_MEH = (f"GetVariableSystem.HasValue({HAPPY_KEY}, '{v}')" for v in ("-1", "0"))
+HAPPY_UP = f"Not(Or({HAPPY_DOWN}, {HAPPY_MEH}))"     # read under HAPPY_HAS only
 HAPPY_SHOW = f"And(Not({WAR}), TreatyDraft.GetRightCountry.IsAI)"
-HAPPY_TEXT = f"#P +[GetVariableSystem.Get({HAPPY_PTS_KEY})]#!"
+HAPPY_TEXT = f"#P +[GetVariableSystem.Get({HAPPY_KEY})]#!"
 HAPPY_GO = (f"PdxGuiWidget.FindChild('st_happy').TriggerAnimation(Select_CString({C_MINE}, 'st_ho', "
             f"Select_CString({C_THEIRS}, 'st_hi', 'st_none')))")
 
 
 def happy_widget():
-    """The card's happiness step: one state per direction, two reads each."""
+    """The card's happiness step: one state per direction, one read each."""
     def state(name, sends):
         v = happy("st_happy_pts", "Goods", sends)
         return (f"state = {{\n\tname = {name}\n"
-                f"\ton_start = \"[GetVariableSystem.Set({HAPPY_PTS_KEY}, ToString_int32(FixedPointToInt({v})))]\"\n"
-                f"\ton_start = \"[GetVariableSystem.Set({HAPPY_KEY}, Select_CString({gt(v, fx(0.5))}, 'p', "
-                f"Select_CString({lt(v, fx(-0.5))}, 'n', 'z')))]\"\n}}\n")
+                f"\ton_start = \"[GetVariableSystem.Set({HAPPY_KEY}, ToString_int32(FixedPointToInt({v})))]\"\n}}\n")
     return ("widget = {\n\tname = \"st_happy\"\n\tsize = { 0 0 }\n"
             "state = {\n\tname = st_none\n}\n" + state("st_ho", True) + state("st_hi", False) + "}")
 
@@ -904,13 +907,45 @@ def happy_widget():
 # A good the partner sends: picking it starts at the quantity the card's
 # figure is for, when there is one to be had; otherwise vanilla's.
 C_PICK_RECV = (f"ArticleDraft.SetQuantity({sel(f'And({C_THEIRS}, {gt(HAPPY_PTS_RECV, fx(0.5))})', HAPPY_Q_RECV, 'ArticleDraft.GetQuantity')})")
+
+
+def happy_log(where, goods, sends, when=None):
+    """Dev check, run on a click: does the game's own acceptance of the draft
+    read what the card says? Writes ST_HAPPY|<where>_OK or _OFF to debug.log
+    (st_rec_sgui.txt). TEMPORARY: once a run has confirmed the figures, take
+    out happy_log's call sites and the st_happy_*_sgui before any release;
+    package_release would strip the lines but ship the calls. `when`: cases that
+    can be compared at all. The GUI cannot hand script a number, so it picks
+    which scripted GUI to run."""
+    pts = happy("st_happy_pts", goods, sends)
+    acc = "ArticleDraft.GetAcceptance(TreatyDraft.GetRightCountry.Self)"
+    partner = "ArticleDraft.GetSecondOrTarget" if sends else "ArticleDraft.GetFirstOrSource"
+    sender = "GetPlayer" if sends else partner
+    comparable = gt(pts, fx(0.5))
+    if when:
+        comparable = f"And({when}, {comparable})"
+    which = (f"Select_CString({comparable}, Select_CString(EqualTo_int32({acc}, FixedPointToInt({pts})), "
+             f"'st_happy_{where}_ok_sgui', 'st_happy_{where}_off_sgui'), 'st_happy_skip_sgui')")
+    return (f"GetScriptedGui({which}).Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('st_pg', {goods}.MakeScope)"
+            f".AddScope('st_pp', GetPlayer.MakeScope).AddScope('st_hc', {partner}.MakeScope)"
+            f".AddScope('st_hs', {sender}.MakeScope).End)")
+
+
+C_PICK_LOG = happy_log("card", "Goods", False, C_THEIRS)
+HAPPY_ROW_LOG = ("GetScriptedGui('st_happy_row_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope)"
+                 ".AddScope('st_pg', Goods.MakeScope).AddScope('st_pp', GetPlayer.MakeScope)"
+                 ".AddScope('st_hc', ArticleDraft.GetFirstOrSource.MakeScope)"
+                 ".AddScope('st_hs', ArticleDraft.GetFirstOrSource.MakeScope).End)")
+D_ACCEPT_ONCLICKS += f'\nonclick = "[{happy_log("btn", "ArticleDraft.GetGoods", True)}]"'
 # The thumbs-up for goods the partner sends: the export button's own search,
 # on the other side's range (2026-12-10; it used to jump to the top of that
 # range). It reads the game's live acceptance, so it lands right even where a
 # card's formula would not, and pressing it after picking a card checks one
 # against the other. The button carries datacontext = the partner's market.
 D_ACCEPT_RECV_ONCLICKS = "\n".join(f'onclick = "[{s}]"' for s in Market(
-    "ArticleDraft.GetGoods", home="Market.Self", partner="GetPlayer.GetMarket.Self").accept_search(sends=False))
+    "ArticleDraft.GetGoods", home="Market.Self", partner="GetPlayer.GetMarket.Self").accept_search(
+        reach=happy("st_happy_reach", "ArticleDraft.GetGoods", False))
+    + [happy_log("btn", "ArticleDraft.GetGoods", False, f"Not({RENEG})")])
 
 # Draft header: does the partner's market border ours? (Context: Country is
 # one side of the header, TreatyDraft present.)
@@ -1972,7 +2007,8 @@ REC_PICK_WIDGET = ("widget = {\n\tname = \"st_rec_pre\"\n\tsize = { 0 0 }\n"
                    + "}\nstate = {\n\tname = st_rec_in\n"
                    "\ton_start = \"[GetVariableSystem.Clear('st_rec_good_in')]\"\n"
                    "\ton_start = \"[ArticleDraft.SetGood(Goods.Self)]\"\n"
-                   f"\ton_start = \"[ArticleDraft.SetQuantity({C.q_max_recv})]\"\n"
+                   f"\ton_start = \"[ArticleDraft.SetQuantity({HAPPY_ROW_RECV})]\"\n"
+                   f"\ton_start = \"[{HAPPY_ROW_LOG}]\"\n"
                    + "}\n}")
 
 ITEM_ANCHOR = 'item = {\n\t\t\tcontainer = {'
@@ -2104,7 +2140,8 @@ PICK_BEST = PICK_ANCHOR + '''
 						@@C_PICK_ONCLICKS@@
 						### SMART TRADE: a good the partner sends, at the quantity
 						### its thumb is for
-						onclick = "[@@C_PICK_RECV@@]"'''
+						onclick = "[@@C_PICK_RECV@@]"
+						onclick = "[@@C_PICK_LOG@@]"'''
 
 # 3. The quantity row under the goods: a Best button next to "/ week", for
 #    after the player has moved the slider (Damien's option 3).

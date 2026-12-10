@@ -184,3 +184,20 @@ st_obs_s_mm = {
 		}
 	}
 }
+
+# The AI's acceptance uses this, our GUI figures use the orders (2026-12-10:
+# do they differ in game as production + imports - consumption - exports does?).
+st_obs_s_delta = {
+	value = 0
+	if = {
+		limit = { source_country = { save_temporary_scope_as = st_obs_s } }
+		add = { "input_market_goods(scope:st_obs_s)" ?= { add = market_goods_delta } }
+	}
+}
+st_obs_t_delta = {
+	value = 0
+	if = {
+		limit = { target_country = { save_temporary_scope_as = st_obs_r } }
+		add = { "input_market_goods(scope:st_obs_r)" ?= { add = market_goods_delta } }
+	}
+}
