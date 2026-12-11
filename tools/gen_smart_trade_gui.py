@@ -207,9 +207,8 @@ class Market:
         # fully values. "Max" = Accept, capped by what the player's own market
         # can spare (sending) or use (receiving): Damien's min(their need, our
         # side), 2026-10-05. Both floored at vanilla's minimum of 10.
-        # Today's orders, base or not. Vanilla scores the AI's acceptance from
-        # market_goods_delta, which can differ from them (tools/st_happy.py,
-        # 2026-12-10; not changed here until a run confirms it), and Best climbs past this cap only while the game's own
+        # Today's orders, base or not: vanilla scores the AI's acceptance
+        # from them, and Best climbs past this cap only while the game's own
         # acceptance figure stays positive (past_cap).
         self.q_accept_send = mx(fx(10), add(sub(self.bp, self.sp), fx(10)))
         self.q_max_send = mx(fx(10), mn(self.q_accept_send, sub(self.sh, self.bh)))
@@ -592,9 +591,8 @@ class Market:
         reach: the PARTNER sends (home = its market). The same walk from the
         top of ITS range, and no profit climb: goods we receive cost our
         treasury nothing. reach is that top as a script value, 0.3 x
-        market_goods_delta + 10, at least 10: the orders, which the GUI could
-        read, are another number and started 13 of 240 simulated walks in the
-        wrong place (tools/check_st_happy.py, 2026-12-10)."""
+        market_goods_delta + 10, at least 10 (the same number the GUI could
+        build from the orders)."""
         q = "ArticleDraft.GetQuantity"
         acc = "ArticleDraft.GetAcceptance(TreatyDraft.GetRightCountry.Self)"
         # The button carries datacontext = the partner's market, so these
@@ -2255,7 +2253,8 @@ ROW_BEST = ROW_ANCHOR + '''
 					blockoverride "tip" { tooltip = "SMART_TRADE_MAX_RECV_TT" }
 				}
 				smart_trade_best_button = {
-					visible = "[@@D_MINE_TGT@@]"
+					### not in a war goal: nobody to please there
+					visible = "[And(@@D_MINE_TGT@@, Not(@@WAR@@))]"
 					parentanchor = vcenter
 					datacontext = "[ArticleDraft.GetFirstOrSource.GetMarket]"
 					blockoverride "action" {

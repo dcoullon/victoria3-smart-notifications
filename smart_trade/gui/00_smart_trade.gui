@@ -3559,7 +3559,8 @@ onclick = "[ArticleDraft.SetQuantity(Select_CFixedPoint(GreaterThan_CFixedPoint(
 					blockoverride "tip" { tooltip = "SMART_TRADE_MAX_RECV_TT" }
 				}
 				smart_trade_best_button = {
-					visible = "[And(And(ArticleDraft.HasType('goods_transfer'), ArticleDraft.HasInputValue('goods')), ArticleDraft.GetSecondOrTarget.IsLocalPlayer)]"
+					### not in a war goal: nobody to please there
+					visible = "[And(And(And(ArticleDraft.HasType('goods_transfer'), ArticleDraft.HasInputValue('goods')), ArticleDraft.GetSecondOrTarget.IsLocalPlayer), Not(PdxGuiWidget.HasContext('WarGoalDraft')))]"
 					parentanchor = vcenter
 					datacontext = "[ArticleDraft.GetFirstOrSource.GetMarket]"
 					blockoverride "action" {

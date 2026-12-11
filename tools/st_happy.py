@@ -196,10 +196,9 @@ st_happy_units = {{
 # --- The good's own panel: who can send us a good we are short of ------------
 # (st_rec_try_import; the partner sends, so st_hs = st_hc.) The quantity is
 # the import Max button's: our shortage + 10, never more than the partner
-# fully values, nor the slider's maximum. Two measures on purpose: the AI
-# scores market_goods_delta (production + imports - consumption - exports),
-# while our price, and the balance the player reads, follow the orders. They
-# differ by more than 1 unit in 27% of 60,179 logged readings (2026-12-10).
+# fully values, nor the slider's maximum. market_goods_delta is
+# sell orders minus buy orders, whatever the engine's doc says (2026-12-10,
+# docs/engine-notes.md).
 st_imp_need = {{ value = 0 scope:st_ho = {{ add = market_goods_buy_orders subtract = market_goods_sell_orders }} add = 10 }}
 st_imp_spare = {{ value = 0 scope:st_hm = {{ add = market_goods_delta }} }}
 st_imp_q = {{

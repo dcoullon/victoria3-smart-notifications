@@ -33,24 +33,30 @@ Run of 2026-12-10 (Khalsa Raj, November 1906 to October 1911):
 - To look at: ammunition read thumbs-down with Carnatic's balance at 0.
 - Damien: frame rate the same (capped at 30), the menu a little slower to open.
 
-Review after it (same day, not run in game yet):
-- **The AI's score and the GUI's balance are two measures.** Vanilla scores
-  `market_goods_delta`, documented as production + imports - consumption -
-  exports; our GUI figures use buy and sell orders. In the observer's logs
-  (60,179 market readings) the two differ by more than 1 unit in 16,515 (27%).
-  That may be ammunition's thumbs-down. The import thumbs-up, Max for goods we
-  receive and the "Get" pick now use the trigger itself for the partner's
-  side (simulated: the thumbs-up missed 13 of 240, now 0). The observer logs
-  the trigger next to the orders (`sd=`, `td=`) to confirm it in game.
-- The export thumbs-up, Max and Best still use the orders for the partner's
-  need (simulated: the thumbs-up misses 4 of 240). Change them only if the run
-  confirms the two measures differ.
+Review after it (same day):
+- A suspected bug that was not one: the engine documents `market_goods_delta`
+  (what the AI scores) as production + imports - consumption - exports, which
+  is not the orders our GUI uses. The second run measured it: the trigger IS
+  sell orders minus buy orders (engine-notes.md). The buttons were right, the
+  export ones included. The import ones now read the trigger itself, same
+  number.
 - Each card computed its figure three times, now once: about 37,400 script
   steps for a list of 50 goods, down to 12,500 (interpreter count, not time).
 - The game now checks itself: `ST_HAPPY|CARD_OK` or `_OFF` on picking a card
   the partner sends, `BTN_OK` or `_OFF` on the thumbs-up (both directions),
   `ROW` on a "Get" pick. **Temporary: take out `happy_log`, its call sites and
   the `st_happy_*_sgui` before any release.**
+
+Second run, the evening (November 1911 to November 1917, archived in
+`logs/st_happy_2026-12-10`):
+- No error naming the mod. The grain panel opened once: one scan, 3 countries
+  (288 from Hungary, 213 from Russia, 58 from Kokand), then one refresh a
+  month and no other, so the rescans behind the flicker are gone.
+- War goal screen: no thumbs on the cards, as meant, but the thumbs-up button
+  showed. Hidden there since (nobody to please).
+- Not used: any card with a thumbs-up, the thumbs-up button, a "Get" row. So
+  no `ST_HAPPY` line, and the figures are still unconfirmed.
+- Ammunition's thumbs-down at a balance of 0 is unexplained.
 
 What changed against the plan below (his calls the same day):
 

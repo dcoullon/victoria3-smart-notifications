@@ -183,18 +183,16 @@ def trunc(x):
 
 
 def market(rnd, good):
-    """One market's figures for a good. Delta as the trigger's own text:
-    production + imports - consumption - exports. Orders are another measure:
-    over 60,179 market readings in Damien's logs the two differed by more than
-    1 unit in 27% (2026-12-10), so here they differ in half the shapes."""
+    """One market's figures for a good. Delta is sell orders minus buy orders
+    (1,928 readings in game, 2026-12-10: never more than 0.01 apart), and is
+    not exactly production minus consumption."""
     prod, cons = 10 ** rnd.uniform(0, 4), 10 ** rnd.uniform(0, 4)
     size = prod + cons
     side = rnd.choice(("cheaper", "pricier", None))
     off = rnd.uniform(0, 0.75)
     prod, cons = fp(prod), fp(cons)
     delta = fp(prod - cons + rnd.uniform(-0.1, 0.1) * size)
-    gap = rnd.choice((0.0, rnd.uniform(-0.1, 0.1) * size))
-    return dict(good=good, prod=prod, cons=cons, delta=delta, buy=size, sell=fp(size + delta + gap),
+    return dict(good=good, prod=prod, cons=cons, delta=delta, buy=size, sell=fp(size + delta),
                 cheaper=fp(off) if side == "cheaper" else 0.0, pricier=fp(off) if side == "pricier" else 0.0,
                 ex=rnd.choice((0.0, fp(10 ** rnd.uniform(0, 3)))), im=rnd.choice((0.0, fp(10 ** rnd.uniform(0, 3)))),
                 icap=cons * rnd.uniform(0.2, 1), ecap=prod * rnd.uniform(0.2, 1), ti=0.0, te=0.0)
@@ -273,11 +271,11 @@ def main(n):
     for key, what in (("pts", "card points = the most any quantity reaches"),
                       ("q", "card quantity is the smallest that reads them, within one unit"),
                       ("button", f"import thumbs-up lands on the card's figure ({buttons[False]} shapes)"),
+                      ("export", f"export thumbs-up reaches the card's figure ({buttons[True]} shapes)"),
                       ("imp", "import row: vanilla's score at its quantity, within both sides' range")):
         print(f"[{'FAIL' if bad[key] else 'ok'}] {what}: {bad[key]} wrong of {tested} shapes ({up} thumbs up)")
-    print(f"    export thumbs-up (starts from the orders): {bad['export']} of {buttons[True]} shapes off the card's figure")
     print(f"    one unit past the AI's range reads more in {past} shapes, by {past_by} at most (left out on purpose)")
-    return not any(v for k, v in bad.items() if k != "export") and past_by <= 1
+    return not any(bad.values()) and past_by <= 1
 
 
 if __name__ == "__main__":

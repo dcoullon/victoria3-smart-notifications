@@ -185,8 +185,8 @@ st_obs_s_mm = {
 	}
 }
 
-# The AI's acceptance uses this, our GUI figures use the orders (2026-12-10:
-# do they differ in game as production + imports - consumption - exports does?).
+# The trigger the AI's acceptance uses. It is sell orders minus buy orders, not
+# production + imports - consumption - exports as documented (2026-12-10).
 st_obs_s_delta = {
 	value = 0
 	if = {

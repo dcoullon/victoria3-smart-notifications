@@ -53,6 +53,7 @@ in new code; `CLAUDE.md` only states the rule, not the reasoning.
 - [GUI expressions run every frame: compute once on creation, store text](#gui-expressions-run-every-frame-compute-once-on-creation-store-text)
 - [Triggered GUI states run in widget-tree order, not call order](#triggered-gui-states-run-in-widget-tree-order-not-call-order)
 - [GetIDString needs a non-const object](#getidstring-needs-a-non-const-object)
+- [market_goods_delta is sell orders minus buy orders](#market_goods_delta-is-sell-orders-minus-buy-orders)
 
 <!-- /TOC -->
 
@@ -1930,3 +1931,20 @@ difference. `check_no_const_promote_to_idstring` flags the confirmed shape,
 `MapListOption.Get...Data.Get....GetIDString`. Other functions may need a
 non-const object too; only this one is confirmed. When a binding silently
 does nothing, grep error.log for "non const promote" first.
+
+## market_goods_delta is sell orders minus buy orders
+
+Confirmed 2026-12-10 with the observer mod, which logs the trigger next to
+the figures it could be made of, for both markets of each of the player's
+goods transfers, monthly.
+
+`script_docs/triggers.log` describes `market_goods_delta` as "(production +
+imports) - (consumption + exports)". It is not that: over 1,928 readings it
+stayed within 0.01 of sell orders minus buy orders, and in the 1,676 where
+the documented sum was more than 1 unit away from the orders, it matched the
+orders every time.
+
+So vanilla's treaty acceptance, which reads this trigger, and any GUI figure
+built from `GetMarketSellOrders` and `GetMarketBuyOrders` are one measure.
+Before this was measured, the doc text alone made correct buttons look wrong
+for an afternoon: log an engine value before trusting its description.
